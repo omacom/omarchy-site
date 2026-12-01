@@ -80,14 +80,18 @@ export async function macInstallerEntry({
   )
   if (dmg !== 200)
     return keep(`Mac installer ${version} at ${url} answered ${dmg}`)
-  const sumFile = await fetch(`${url}.sha256`).then(
-    (res) => (res.ok ? res.text() : `HTTP ${res.status}`),
-    (error) => error.message,
-  )
-  const sha256 = /^[0-9a-f]{64}\b/.exec(sumFile)?.[0]
+  let sha256
+  let reason = 'malformed'
+  try {
+    const res = await fetch(`${url}.sha256`)
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    sha256 = /^[0-9a-f]{64}\b/.exec(await res.text())?.[0]
+  } catch (error) {
+    reason = error.message
+  }
   if (!sha256) {
     return keep(
-      `no valid checksum for Mac installer ${version} at ${url}.sha256`,
+      `no valid checksum for Mac installer ${version} at ${url}.sha256 (${reason})`,
     )
   }
   if (

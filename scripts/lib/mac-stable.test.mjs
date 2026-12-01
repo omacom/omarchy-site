@@ -96,6 +96,7 @@ const fakeFetch =
       return new Response(null, { status: dmg })
     }
     if (target.endsWith('.dmg.sha256')) {
+      if (sumFile?.response) return sumFile.response
       return sumFile === undefined
         ? new Response(`${sum}  ${target.split('/').pop()}\n`)
         : new Response(sumFile.body, { status: sumFile.status ?? 200 })
@@ -132,13 +133,27 @@ test('lists the stable version with its checksum', async () => {
 
 test('keeps the listed entry when the .sha256 is missing', async () => {
   const { entry, warn } = await run(offering('2.3.18'), {
-    sumFile: { body: 'not found', status: 404 },
+    sumFile: { body: `${sum}  Omarchy-Mac-Installer-2.3.18.dmg`, status: 404 },
   })
   assert.equal(entry, current)
   assert.match(
     warn[0],
-    /2\.3\.18 .*Omarchy-Mac-Installer-2\.3\.18\.dmg\.sha256/,
+    /2\.3\.18 .*Omarchy-Mac-Installer-2\.3\.18\.dmg\.sha256 \(HTTP 404\)/,
   )
+})
+
+test('keeps the listed entry when the .sha256 body fails to read', async () => {
+  const { entry, warn } = await run(offering('2.3.18'), {
+    sumFile: {
+      response: {
+        ok: true,
+        status: 200,
+        text: () => Promise.reject(new Error('body stream reset')),
+      },
+    },
+  })
+  assert.equal(entry, current)
+  assert.match(warn[0], /\.sha256 \(body stream reset\)/)
 })
 
 test('keeps the listed entry when the .sha256 is malformed', async () => {
@@ -146,7 +161,7 @@ test('keeps the listed entry when the .sha256 is malformed', async () => {
     sumFile: { body: 'deadbeef  Omarchy-Mac-Installer-2.3.18.dmg' },
   })
   assert.equal(entry, current)
-  assert.match(warn[0], /no valid checksum/)
+  assert.match(warn[0], /no valid checksum .*\(malformed\)/)
 })
 
 test('keeps the listed entry when the download does not answer 200', async () => {
