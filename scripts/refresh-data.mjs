@@ -23,7 +23,7 @@ import { FEATURED_PLUGIN_IDS } from '../src/lib/featured-plugins.ts'
 import { assetId } from './lib/asset-id.mjs'
 import { decodeCalendarText } from './lib/ical.mjs'
 import { geocodeTitle } from './lib/geocode.mjs'
-import { STABLE_CATALOG_URL, stableInstaller } from './lib/mac-stable.mjs'
+import { macInstallerEntry } from './lib/mac-stable.mjs'
 import { releaseIsos } from './lib/release-isos.mjs'
 import {
   fetchDonations,
@@ -206,19 +206,8 @@ for (const [arch, iso] of Object.entries(listed.isos)) {
 }
 // The Omarchy M installer for Apple Silicon Macs: the version the signed
 // stable catalog offers, not GitHub's newest app release, which can be an
-// edge-only build the release gates have not promoted. A catalog that can't
-// be read or doesn't verify keeps the installer last listed.
-const mac = await fetch(STABLE_CATALOG_URL)
-  .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
-  .then(async (envelope) => {
-    const installer = stableInstaller(envelope)
-    return { ...installer, sha256: await sha256Of(`${installer.url}.sha256`) }
-  })
-  .catch((error) => {
-    console.warn(`version.json: stable Mac catalog not read, ${error.message}`)
-    return null
-  })
-listed.mac = mac?.sha256 ? mac : currentRelease.mac
+// edge-only build the release gates have not promoted.
+listed.mac = await macInstallerEntry({ current: currentRelease.mac })
 await writeFile(versionPath, JSON.stringify(listed, null, 1))
 console.log(
   `version.json: ${listed.version}, ISOs for ${Object.keys(listed.isos).join(' and ')}`,

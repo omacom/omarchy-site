@@ -47,3 +47,56 @@ export function stableInstaller(envelope, trustRoot = TRUST_ROOT) {
   }
   return { version, url }
 }
+
+/**
+ * The Mac installer entry for version.json: the stable catalog's version, its
+ * download URL and checksum. It follows stable rollbacks by design, with a
+ * notice. A catalog that can't be read or verified, a download that doesn't
+ * answer 200, or a missing or malformed `.sha256` keeps `current`, with a
+ * warning naming what failed.
+ */
+export async function macInstallerEntry({
+  current,
+  fetch = globalThis.fetch,
+  trustRoot = TRUST_ROOT,
+  log = console,
+}) {
+  const keep = (why) => {
+    log.warn(`version.json: ${why}; keeping Mac installer ${current?.version}`)
+    return current
+  }
+  let installer
+  try {
+    const res = await fetch(STABLE_CATALOG_URL)
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    installer = stableInstaller(await res.json(), trustRoot)
+  } catch (error) {
+    return keep(`stable Mac catalog not read, ${error.message}`)
+  }
+  const { version, url } = installer
+  const dmg = await fetch(url, { method: 'HEAD' }).then(
+    (res) => res.status,
+    (error) => error.message,
+  )
+  if (dmg !== 200)
+    return keep(`Mac installer ${version} at ${url} answered ${dmg}`)
+  const sumFile = await fetch(`${url}.sha256`).then(
+    (res) => (res.ok ? res.text() : `HTTP ${res.status}`),
+    (error) => error.message,
+  )
+  const sha256 = /^[0-9a-f]{64}\b/.exec(sumFile)?.[0]
+  if (!sha256) {
+    return keep(
+      `no valid checksum for Mac installer ${version} at ${url}.sha256`,
+    )
+  }
+  if (
+    current?.version &&
+    version.localeCompare(current.version, 'en', { numeric: true }) < 0
+  ) {
+    log.log(
+      `version.json: stable Mac catalog rolled back from ${current.version} to ${version}; following it`,
+    )
+  }
+  return { version, url, sha256 }
+}
