@@ -2,7 +2,7 @@
 import sharp from 'sharp'
 import locales from '../src/i18n/locales.json' with { type: 'json' }
 import { socialLabelMasks, colorSocialLabels } from './lib/social-labels.mjs'
-import { SITE_THEMES } from '../src/lib/site-themes.ts'
+import { STOCK_THEMES } from '../src/lib/site-themes.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,10 +15,12 @@ const css = fs.readFileSync(path.join(root, 'src/styles.css'), 'utf8')
 const W = 1200
 const H = 630
 const language = process.env.PUBLIC_SITE_LOCALE || 'en'
+// One edition's card when building that site, drafts included; otherwise
+// every published edition's, so a draft's unfinished copy is never required.
 const labelMasks = await socialLabelMasks(
   process.argv.includes('--site')
     ? [locales[language].contentLocale ?? language]
-    : undefined,
+    : Object.keys(locales).filter((code) => !locales[code].draft),
 )
 
 // The wordmark's own grid: 81 cells across, 19 down, each cell 51 wide by
@@ -39,7 +41,7 @@ const GRID_ROWS = Math.ceil(H / CH)
 const WM_COL = Math.round((COLS - 81) / 2)
 const WM_ROW = 10
 
-for (const theme of SITE_THEMES) {
+for (const theme of STOCK_THEMES) {
   const block = css.split(`[data-theme='${theme.id}'] {`)[1]?.split('}')[0]
   if (!block) throw new Error(`Missing CSS palette for ${theme.id}`)
   const color = (name) => {

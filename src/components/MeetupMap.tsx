@@ -73,13 +73,14 @@ export const PIN_AT = new Map(mapData.pins.map((p) => [p.id, p]))
 /** The countries the map draws, by code. */
 export const COUNTRIES_DRAWN = new Set(mapData.countries.map((c) => c.id))
 
+/** Every country as one shape in one colour, so the land reads as continents
+ *  without borders, shading, or the hairline seams separate shapes leave
+ *  where their edges meet. */
+const LAND = mapData.countries.map((c) => c.d).join('')
+
 export function MeetupMap({
   pins,
   box,
-  lit,
-  chosen,
-  pickable,
-  onPickCountry,
   active,
   onActive,
   className,
@@ -87,13 +88,6 @@ export function MeetupMap({
   pins: MapPin[]
   /** The part of the map to show. */
   box: MapBox
-  /** Country codes to light: the region being looked at. */
-  lit: Set<string>
-  /** The one country chosen, if any. */
-  chosen: string | null
-  /** Country codes with a meetup coming up, which a press can choose. */
-  pickable: Set<string>
-  onPickCountry: (code: string | null) => void
   /** The meetup the reader is on, on the map or in the list. */
   active: string | null
   onActive: (id: string | null) => void
@@ -180,35 +174,7 @@ export function MeetupMap({
             transformOrigin: '0 0',
           }}
         >
-          {mapData.countries.map((country) => {
-            const canPick = pickable.has(country.id)
-            const isChosen = chosen === country.id
-            return (
-              <path
-                key={country.id}
-                d={country.d}
-                onClick={
-                  canPick
-                    ? () => onPickCountry(isChosen ? null : country.id)
-                    : undefined
-                }
-                className={cn(
-                  'transition-[fill] duration-300 ease-out',
-                  isChosen
-                    ? 'fill-brand/40'
-                    : lit.has(country.id) && canPick
-                      ? 'fill-brand/20'
-                      : lit.has(country.id)
-                        ? 'fill-brand/8'
-                        : 'fill-surface-2',
-                  canPick && 'cursor-pointer hover:fill-brand/30',
-                )}
-                stroke="var(--color-bg)"
-                strokeWidth={0.7 * k}
-                strokeLinejoin="round"
-              />
-            )
-          })}
+          <path d={LAND} className="fill-surface-2" />
           {placed.map((pin) => {
             const delay = (orderOf.get(pin.id) ?? 0) * 35
             const r = (pin.past ? 2.2 : pin.shown ? 4 : 2.8) * k
