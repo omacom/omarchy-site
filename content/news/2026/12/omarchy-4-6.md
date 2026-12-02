@@ -67,7 +67,7 @@ We will be submitting our shim to Microsoft for signing shortly, and once that's
 
 ## NVIDIA RTX Spark and DGX Spark
 
-Omarchy 4.5 shipped preliminary support for NVIDIA's ARM machines. For 4.6, we've verified everything on the two RTX Spark laptops you can buy: the [ASUS ProArt P14](https://eshop.asus.com/us/31148-us-cnf-auto.html) and the [Dell XPS 16 Creator Edition](https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263).
+Omarchy 4.6 now has full and official support for two RTX Spark laptops: the [ASUS ProArt P14](https://eshop.asus.com/us/31148-us-cnf-auto.html) and the [Dell XPS 16 Creator Edition](https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263). We will be working with the remaining vendors of RTX Sparks to offer similar verification.
 
 **Models tuned to your memory.** On these machines the GPU shares one big pool of memory with the rest of the computer, so the models Omarchy offers depend on how much RAM you bought. Each pick was measured on the real laptop:
 
