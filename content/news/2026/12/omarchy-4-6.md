@@ -260,12 +260,18 @@ The desktop now stays smooth under memory pressure. Hyprland and the shell are n
 
 ## Snapdragon laptops
 
-Snapdragon support keeps growing fast. These are now set up properly, with disk unlock on the built-in screen and, where needed, working sound and Wi-Fi:
+Snapdragon laptops are great Omarchy machines now, and more of them just work with every release.
 
-- Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8" and 15"), and Surface Pro 11 (OLED and LCD)
-- ASUS: Zenbook A16, Zenbook A14, Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13
-- HP: OmniBook X 14 and OmniBook 3
+The ASUS Zenbook A14 and Zenbook A16 are our flagship integrations. Install Omarchy on either, and everything works from the first boot.
+
+The Lenovo Yoga Slim 7x is right behind them, now with reliable sleep and hibernation.
+
+These just work too:
+
+- ASUS: Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13
 - Lenovo: IdeaPad Slim 5x and IdeaCentre Mini
+- Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8" and 15"), and Surface Pro 11 (OLED and LCD)
+- HP: OmniBook X 14 and OmniBook 3
 - Acer Aspire 16 AI and Samsung Galaxy Book4 Edge 14
 - Snapdragon X2 laptops like the Lenovo ThinkPad T14s Gen 7 and the HP OmniBook X16
 
