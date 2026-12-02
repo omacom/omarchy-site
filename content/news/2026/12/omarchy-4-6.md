@@ -38,7 +38,7 @@ Open the agents panel (`Super + Ctrl + X`), hit +, and look under Use a local mo
 
 <div class="pair">
 <img src="omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice">
-<img src="omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: Gemini and Claude with their session and weekly limits, Fireworks with 30 days of spend, and Inkling 2 Mini running locally and starred as the default">
+<img src="omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: Fireworks with 30 days of spend, Grok and Muse with their session and weekly limits, and Inkling 2 Mini running locally and starred as the default">
 </div>
 
 Once it's running, a local model sits in the agents panel right next to your cloud subscriptions, and you can star it as your default.
