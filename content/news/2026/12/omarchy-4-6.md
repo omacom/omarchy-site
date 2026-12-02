@@ -79,8 +79,6 @@ New installs pin Folio, the browser, the terminal, your agent, Omacalc, Omawrite
 
 ![The dock on its glassy shelf below Folio and Neovim, once windows are open](omarchy-4-6-dock-windows.webp)
 
-![The apps grid in Tokyo Night, listing every installed app with a search field on top](omarchy-4-6-apps-grid.webp)
-
 ## Icon sets in your theme's colors
 
 App icons now come as an icon set, picked separately from your theme, which supplies the colors the set is drawn in. Pick one from previews under _Appearance > Icons_, or install more from git with _Install > Style > Icons_.
@@ -90,6 +88,8 @@ App icons now come as an icon set, picked separately from your theme, which supp
 - Original gives every app its own icon back.
 
 Qt apps now theme through qtengine, which follows Omarchy's colors and uses less memory per app. And the Yaru icon theme is gone, with Adwaita filling in everywhere.
+
+![The apps grid in Tokyo Night, with every installed app drawn in the Papercraft icon set](omarchy-4-6-apps-grid.webp)
 
 ## New Omarchy apps
 
