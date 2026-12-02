@@ -170,7 +170,7 @@ The boot splash that asks for your disk password is now drawn by Omarchy itself,
 
 ![The new login screen in three themes, Rosé Pine, Ristretto, and Nord, each with the Omarchy logo above the password field](omarchy-4-6-login.webp)
 
-Rather not type a password at all? _Setup > Security > Passwordless Login_ skips the login screen for the next boot, the next three, or always. It skips the lock screen when you wake the machine too.
+Running a server, or a machine in a secure location? _Setup > Security > Passwordless Login_ boots an encrypted machine straight to the desktop, with no password to type, for the next boot, the next three, or always. It replaces installing without encryption: every install is encrypted now, and you decide where it's safe to skip the prompt.
 
 ## Fingerprint setup in one panel
 
