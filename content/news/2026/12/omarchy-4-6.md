@@ -23,12 +23,10 @@ Open the agents panel (`Super + Ctrl + X`), hit +, and look under Use a local mo
 
 <div class="pair">
 <img src="omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice">
-<img src="omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: three Claude accounts, Gemini, Codex, Fireworks, and OpenRouter, with DeepSeek V4.1 Flash on a DGX Spark starred as the default">
+<img src="omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: Gemini and Claude with their session and weekly limits, Fireworks with 30 days of spend, and Inkling 2 Mini running locally and starred as the default">
 </div>
 
 Once it's running, a local model sits in the agents panel right next to your cloud subscriptions, and you can star it as your default.
-
-Every recipe has been measured on real hardware. You see how much memory it takes, how much context you get, and how fast it'll go before you commit. Prefer the terminal? `omarchy models use best text` does the same.
 
 **Start with Inkling 2 Mini.** Thinking Machines' Inkling 2 Mini is what Omarchy recommends on most machines, from a 32 GB laptop with AMD or Intel graphics up to a 64 GB RTX Spark. It's genuinely capable, and fast.
 
@@ -39,10 +37,6 @@ There's more in the catalog, and Omarchy only offers what fits your machine:
 - Qwen3.8 27B, as a second choice on 64 GB machines.
 - Qwen3.8 Flash Next, which leads on machines with 128 GB.
 - DeepSeek V4.1 Flash and GLM-5.3 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.
-
-Local models open in Pi, Mario Zechner's minimal coding agent, which now ships with Omarchy, themed to match.
-
-Every model runs in its own locked-down container with no network access, so the model itself never talks to the internet. It also runs at a lower priority than your desktop, so the rest of the computer stays quick while it thinks.
 
 Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line. Every other Omarchy machine on your tailnet then offers it under _+ > Use a network model_, and uses it as if it were local.
 
@@ -66,24 +60,16 @@ We will be submitting our shim to Microsoft for signing shortly, and once that's
 
 Omarchy 4.5 shipped preliminary support for NVIDIA's ARM machines. For 4.6, we've verified everything on the two RTX Spark laptops you can buy: the [ASUS ProArt P14](https://eshop.asus.com/us/31148-us-cnf-auto.html) and the [Dell XPS 16 Creator Edition](https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263).
 
-The XPS 16 gets speakers tuned for its woofers and its haptic touchpad working out of the box. And installing Omarchy or a new kernel on either is much quicker.
-
 **Models tuned to your memory.** On these machines the GPU shares one big pool of memory with the rest of the computer, so the models Omarchy offers depend on how much RAM you bought. Each pick was measured on the real laptop:
 
 - With 64 GB, Inkling 2 Mini is the recommendation. On the XPS 16 it loads in 33 GiB and writes 78 tokens per second, with 256K of context.
 - With 128 GB, Qwen3.8 Flash Next takes the lead. On the ProArt P14 it loads in 82 GiB and writes 94 tokens per second, with 256K of context.
 
-![Two local models on offer: DeepSeek V4.1 Flash on the DGX Spark cph-spark1 at 65 tokens per second with a million tokens of context, and Qwen3.8 27B](omarchy-4-6-spark-models.webp){: width="368"}
-
-**What 128 GB gets you.** Omarchy's strongest single-machine coding model, running entirely on your lap at 94 tokens per second. Or the lighter Inkling 2 Mini, which leaves most of the memory free for Fantasi's picture, video, and music models and everything else you have open.
-
-**And the DGX Spark.** Memory a model lets go of now goes straight back to the system. Cable two DGX Sparks together, and the agents panel offers to set them up to run DeepSeek V4.1 Flash across both, with a million tokens of context.
+**And the DGX Spark.** It's not just a box for models: the DGX Spark runs the full Omarchy desktop, so it can be your everyday computer too. Memory a model lets go of now goes straight back to the system. Cable two DGX Sparks together, and the agents panel offers to set them up to run DeepSeek V4.1 Flash across both, with a million tokens of context.
 
 ## A dock on every workspace
 
 The dock used to live only on floating workspaces, now tiling can do it too. Beautifully integrated with the new icons to fit the backgrounds. And to go glassy automatically when visibility demands it.
-
-By default it sits at the bottom of an empty workspace, its icons standing bare on your background.
 
 ![The dock on an empty workspace, its icons standing bare on a sunset wallpaper with a deer by a mountain lake](omarchy-4-6-dock.webp)
 
@@ -93,27 +79,17 @@ Open a window, and the icons move onto a glassy shelf.
 
 Right-click the apps button to change the dock's position, layout, visibility, or background, or drag it to another edge of the screen. The apps button opens a grid of every app you have, which `Super + Alt + Space` opens too.
 
-New installs pin Folio, the browser, the terminal, your agent, Omacalc, Omawrite, cliamp, and Game Vibes.
-
 ## Tiling, refined
 
 Tiling is still the heart of Omarchy, and now the windows that float on top of it are easier to handle.
 
 ![Floating windows with titlebars: btop, Omawrite, YouTube, and Folio, each with minimize, maximize, tile, and close buttons](omarchy-4-6-floating-windows.webp)
 
-- Every floating window gets a titlebar, on any workspace. That goes for dialogs, apps that open floating, and anything you pop out with `Super + T`.
-- Drag it by the titlebar, and minimize, maximize, or close it with the buttons.
-- A new tile button, right beside close, puts the window back into the tiled layout.
-- Minimize works on every workspace, and minimized windows wait in the dock.
-- Titlebars show just the app's icon, drawn in your icon set.
+Every floating window gets a titlebar, on any workspace. That goes for dialogs, apps that open floating, and anything you pop out with `Super + T`.
 
 ## Icon sets in your theme's colors
 
 App icons now come as an icon set, picked separately from your theme. The theme supplies the colors the set is drawn in.
-
-- Papercraft, the default, covers about 90 apps, Omarchy's own and everyday ones like Chrome, Slack, Spotify, and the web apps. It redraws them all when you switch themes.
-- Arcade draws them as 8-bit pixel art.
-- Original gives every app its own icon back.
 
 Pick one from previews under _Appearance > Icons_, or install more from git with _Install > Style > Icons_.
 
@@ -140,8 +116,6 @@ Omaview is Omarchy's own picture viewer and media player, and it replaces imv an
 ![Omaview in Everforest, showing a folder of twelve wallpapers as a grid](omarchy-4-6-omaview.webp)
 
 A folder opens as a grid, where the video under the pointer flips through frames from across the whole clip. Videos get a timeline with preview frames and chapter ticks, plus subtitles and audio tracks by language.
-
-HEIC, AVIF, and JPEG XL open too. Screen recordings and yt-dlp downloads open in Omaview when they finish.
 
 ### Plain for config files
 
