@@ -22,7 +22,7 @@ And the China editions:
 - [Omarchy China 4.6.0 RC3 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso) (SHA256: `cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41`)
 - [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso) (SHA256: `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`)
 
-Building machines that ship with Omarchy? The [OEM ISO](https://github.com/omacom/omarchy-iso/blob/quattro/docs/oem.md) installs at the factory without a single key press.
+Building machines that ship with Omarchy? The [OEM ISO (x86)](https://github.com/omacom/omarchy-iso/blob/quattro/docs/oem.md) installs at the factory without a single key press.
 
 ## Local models for your agents
 
