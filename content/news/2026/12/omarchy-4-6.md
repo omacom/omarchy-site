@@ -301,7 +301,6 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - `Super + Shift + Ctrl + Alt + C` records the screen without audio.
 - Hold Alt in the System menu to turn Reboot into Reboot to BIOS.
 - _Update > Password_ changes your login and disk passwords together.
-- Reset Computer is now _Remove > Factory Reset_, About moved to the System menu, Git setup moved to _Setup > Git_, and Direct Boot is gone.
 - New installs get a clear menu bar.
 - Notifications stay quiet while a window is fullscreen.
 - A closed laptop on external power no longer suspends.
