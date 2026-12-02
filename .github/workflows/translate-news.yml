@@ -24,7 +24,7 @@ jobs:
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event != 'pull_request' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 10
     outputs:
       revision: ${{ steps.pending.outputs.revision }}
@@ -77,7 +77,7 @@ jobs:
       fail-fast: false
       matrix:
         locale: ${{ fromJSON(needs.prepare.outputs.locales) }}
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -161,7 +161,7 @@ jobs:
     needs: [prepare, translate]
     # Keep valid results even if a different language runner failed.
     if: ${{ always() && !cancelled() && needs.prepare.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 15
     permissions:
       contents: write
@@ -259,7 +259,7 @@ jobs:
       max-parallel: ${{ fromJSON(vars.LANGUAGE_DEPLOY_PARALLEL || '6') }}
       matrix:
         locale: ${{ fromJSON(needs.commit.outputs.locales) }}
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
