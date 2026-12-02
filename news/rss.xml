@@ -26,59 +26,27 @@
 
 <p>Open the agents panel (<code>Super + Ctrl + X</code>), hit +, and look under Use a local model. Omarchy lists the open models that fit your exact machine, and marks the one it recommends. Pick one, and it installs, downloads, and starts right there on that screen.</p>
 
-<div class="pair">
-<img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="The Add an agent screen with Nemotron 3.5 Bolt marked Recommended under Use a local model, and Qwen3.8 27B as another choice" />
-<img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-local-models-download.webp" alt="The same screen with Nemotron 3.5 Bolt downloading at 124 MB/s" />
-</div>
+<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice" width="395" /></p>
 
 <p>Every recipe has been measured on real hardware. You see how much memory it takes, how much context you get, and how fast it’ll go before you commit. Prefer the terminal? <code>omarchy models use best text</code> does the same.</p>
 
-<p><strong>Start with Inkling 2 Mini.</strong> For most smaller machines, Thinking Machines’ Inkling 2 Mini is the place to begin. It runs on AMD and Intel graphics as well as on the Spark, and it’s genuinely capable.</p>
+<p><strong>Start with Inkling 2 Mini.</strong> Thinking Machines’ Inkling 2 Mini is what Omarchy recommends on most machines, from a 32 GB laptop with AMD or Intel graphics up to a 64 GB RTX Spark. It’s genuinely capable, and fast.</p>
 
 <p>It gets even better with all the Omarchy skills behind it. It knows how to make you a theme, a plugin, an app, or a game, and how to fix your system when something breaks.</p>
 
-<p>The rest of the catalog is for bigger machines, and Omarchy only offers what fits yours:</p>
+<p>There’s more in the catalog, and Omarchy only offers what fits your machine:</p>
 
 <ul>
-  <li>Qwen3.8 Flash Next, Qwen3.8 27B, and NVIDIA’s Nemotron 3.5 Bolt, all with 256K of context.</li>
-  <li>Qwen3.6 35B-A3B for Intel Arc B390 laptops with 64GB.</li>
-  <li>GLM-5.3 Flash and DeepSeek V4.1 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.</li>
+  <li>Qwen3.8 27B, as a second choice on 64 GB machines.</li>
+  <li>Qwen3.8 Flash Next, which leads on machines with 128 GB.</li>
+  <li>DeepSeek V4.1 Flash and GLM-5.3 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.</li>
 </ul>
+
+<p>Local models open in Pi, Mario Zechner’s minimal coding agent, which now ships with Omarchy, themed to match.</p>
 
 <p>Every model runs in its own locked-down container with no network access, so the model itself never talks to the internet. It also runs at a lower priority than your desktop, so the rest of the computer stays quick while it thinks.</p>
 
 <p>Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line. Every other Omarchy machine on your tailnet then offers it under <em>+ &gt; Use a network model</em>, and uses it as if it were local.</p>
-
-<h2 id="pi-omarchys-agent-for-local-models">Pi, Omarchy’s agent for local models</h2>
-
-<p>Local models open in Pi, Mario Zechner’s minimal coding agent. It now ships with Omarchy and updates with it.</p>
-
-<p>It’s been made to look the part: borders in your theme’s accent, no header, a one-line footer with context use and tokens per second, and a faint Omarchy mark behind a new session.</p>
-
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-pi.webp" alt="Pi in Catppuccin, with the faint Omarchy mark behind a new session and a prompt typed in the editor" /></p>
-
-<p>Omarchy gives it web_fetch and web_search tools, and its model picker lists every local and paired model you have.</p>
-
-<h2 id="one-agents-panel-for-everything">One agents panel for everything</h2>
-
-<p>The agents panel is now where all of it lives, in one list you can drag into whatever order you like. There’s a line for each subscription account, each pay-as-you-go provider, and each local model.</p>
-
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="The agents panel listing three Claude accounts, Gemini, Codex, Fireworks with 30 days of spend, OpenRouter's balance, and DeepSeek V4.1 Flash on a DGX Spark starred as the default" width="375" /></p>
-
-<p>Adding an agent always starts at +. Claude, Codex, Grok, Gemini, Muse, Cursor, and Copilot are under subscriptions. Fireworks, OpenCode, OpenRouter, DeepSeek, and more are under pay as you go.</p>
-
-<p>Signing in shows the download as it happens, then the browser login, and gives that harness a launcher of its own. Pay-as-you-go providers show your spend over the last 30 days, one bar per day.</p>
-
-<p>From the same panel you can also:</p>
-
-<ul>
-  <li>Star a line to make it your default agent, which <code>Super + Shift + Ctrl + A</code> and the Quake console (<code>Super + ~</code>) open.</li>
-  <li>Use Make something cool to hand your agent a ready-made prompt for a theme, a plugin, an app, or a game.</li>
-  <li>Open <code>~/.agents/AGENTS.md</code> from the document icon at the top. It’s one instructions file that Omarchy links into every harness, so Claude Code, Codex, OpenCode, Pi, and the rest all follow the same rules.</li>
-  <li>Add a second Claude or Codex account. Switching moves running Claude sessions along with it, and you can set an alert for when an account is running low.</li>
-</ul>
-
-<p>Coding agents and command-line tools are now regular packages that update with the system. The ones that aren’t installed by default are under the new <em>Install &gt; CLI</em> menu.</p>
 
 <h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot, and no more BIOS</h2>
 
@@ -112,7 +80,7 @@
 
 <p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-spark-models.webp" alt="Two local models on offer: DeepSeek V4.1 Flash on the DGX Spark cph-spark1 at 65 tokens per second with a million tokens of context, and Qwen3.8 27B" width="368" /></p>
 
-<p>NVIDIA’s Nemotron 3.5 Bolt is in the catalog just for RTX Spark. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.</p>
+<p>Inkling 2 Mini is the recommended model on a 64 GB Spark, and Qwen3.8 Flash Next on one with 128 GB. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.</p>
 
 <h2 id="a-dock-on-every-workspace">A dock on every workspace</h2>
 

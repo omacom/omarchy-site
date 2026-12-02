@@ -18,55 +18,25 @@ Omarchy is the agentic OS, and now the agents don't need the cloud.
 
 Open the agents panel (`Super + Ctrl + X`), hit +, and look under Use a local model. Omarchy lists the open models that fit your exact machine, and marks the one it recommends. Pick one, and it installs, downloads, and starts right there on that screen.
 
-<div class="pair">
-<img src="omarchy-4-6-local-models.webp" alt="The Add an agent screen with Nemotron 3.5 Bolt marked Recommended under Use a local model, and Qwen3.8 27B as another choice">
-<img src="omarchy-4-6-local-models-download.webp" alt="The same screen with Nemotron 3.5 Bolt downloading at 124 MB/s">
-</div>
+![The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice](omarchy-4-6-local-models.webp){: width="395"}
 
 Every recipe has been measured on real hardware. You see how much memory it takes, how much context you get, and how fast it'll go before you commit. Prefer the terminal? `omarchy models use best text` does the same.
 
-**Start with Inkling 2 Mini.** For most smaller machines, Thinking Machines' Inkling 2 Mini is the place to begin. It runs on AMD and Intel graphics as well as on the Spark, and it's genuinely capable.
+**Start with Inkling 2 Mini.** Thinking Machines' Inkling 2 Mini is what Omarchy recommends on most machines, from a 32 GB laptop with AMD or Intel graphics up to a 64 GB RTX Spark. It's genuinely capable, and fast.
 
 It gets even better with all the Omarchy skills behind it. It knows how to make you a theme, a plugin, an app, or a game, and how to fix your system when something breaks.
 
-The rest of the catalog is for bigger machines, and Omarchy only offers what fits yours:
+There's more in the catalog, and Omarchy only offers what fits your machine:
 
-- Qwen3.8 Flash Next, Qwen3.8 27B, and NVIDIA's Nemotron 3.5 Bolt, all with 256K of context.
-- Qwen3.6 35B-A3B for Intel Arc B390 laptops with 64GB.
-- GLM-5.3 Flash and DeepSeek V4.1 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.
+- Qwen3.8 27B, as a second choice on 64 GB machines.
+- Qwen3.8 Flash Next, which leads on machines with 128 GB.
+- DeepSeek V4.1 Flash and GLM-5.3 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.
+
+Local models open in Pi, Mario Zechner's minimal coding agent, which now ships with Omarchy, themed to match.
 
 Every model runs in its own locked-down container with no network access, so the model itself never talks to the internet. It also runs at a lower priority than your desktop, so the rest of the computer stays quick while it thinks.
 
 Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line. Every other Omarchy machine on your tailnet then offers it under _+ > Use a network model_, and uses it as if it were local.
-
-## Pi, Omarchy's agent for local models
-
-Local models open in Pi, Mario Zechner's minimal coding agent. It now ships with Omarchy and updates with it.
-
-It's been made to look the part: borders in your theme's accent, no header, a one-line footer with context use and tokens per second, and a faint Omarchy mark behind a new session.
-
-![Pi in Catppuccin, with the faint Omarchy mark behind a new session and a prompt typed in the editor](omarchy-4-6-pi.webp)
-
-Omarchy gives it web_fetch and web_search tools, and its model picker lists every local and paired model you have.
-
-## One agents panel for everything
-
-The agents panel is now where all of it lives, in one list you can drag into whatever order you like. There's a line for each subscription account, each pay-as-you-go provider, and each local model.
-
-![The agents panel listing three Claude accounts, Gemini, Codex, Fireworks with 30 days of spend, OpenRouter's balance, and DeepSeek V4.1 Flash on a DGX Spark starred as the default](omarchy-4-6-agents-panel.webp){: width="375"}
-
-Adding an agent always starts at +. Claude, Codex, Grok, Gemini, Muse, Cursor, and Copilot are under subscriptions. Fireworks, OpenCode, OpenRouter, DeepSeek, and more are under pay as you go.
-
-Signing in shows the download as it happens, then the browser login, and gives that harness a launcher of its own. Pay-as-you-go providers show your spend over the last 30 days, one bar per day.
-
-From the same panel you can also:
-
-- Star a line to make it your default agent, which `Super + Shift + Ctrl + A` and the Quake console (`Super + ~`) open.
-- Use Make something cool to hand your agent a ready-made prompt for a theme, a plugin, an app, or a game.
-- Open `~/.agents/AGENTS.md` from the document icon at the top. It's one instructions file that Omarchy links into every harness, so Claude Code, Codex, OpenCode, Pi, and the rest all follow the same rules.
-- Add a second Claude or Codex account. Switching moves running Claude sessions along with it, and you can set an alert for when an account is running low.
-
-Coding agents and command-line tools are now regular packages that update with the system. The ones that aren't installed by default are under the new _Install > CLI_ menu.
 
 ## Fortnite, Secure Boot, and no more BIOS
 
@@ -98,7 +68,7 @@ These are also the best machines for local models Omarchy knows. The GPU shares 
 
 ![Two local models on offer: DeepSeek V4.1 Flash on the DGX Spark cph-spark1 at 65 tokens per second with a million tokens of context, and Qwen3.8 27B](omarchy-4-6-spark-models.webp){: width="368"}
 
-NVIDIA's Nemotron 3.5 Bolt is in the catalog just for RTX Spark. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.
+Inkling 2 Mini is the recommended model on a 64 GB Spark, and Qwen3.8 Flash Next on one with 128 GB. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.
 
 ## A dock on every workspace
 
