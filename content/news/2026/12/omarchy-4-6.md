@@ -1,0 +1,342 @@
+---
+title: Omarchy 4.6 runs your agents on local models
+date: 2026-12-02 16:00 -0500
+author: DHH
+author_url: https://dhh.dk
+description: Omarchy 4.6 runs coding agents on local models, makes Fortnite compatible with Secure Boot through systemd-boot, brings a family of Omarchy apps and a dock on every workspace, and speeds up everything from boot to shutdown.
+---
+
+Omarchy 4.6 brings open models home. Your coding agents can now run on a model that lives entirely on your own machine, or on another machine on your tailnet, set up right from the agents panel. The same local models make pictures in Fantasi and endless music in Flowtunes.
+
+Fortnite is now compatible with Omarchy. A new bootloader, systemd-boot, makes Secure Boot possible with kernels Omarchy signs itself. And there's a whole family of Omarchy apps to go with it: Folio for files, Omaview for pictures and video, Plain for config, Omawrite for writing, Hype for presentations, Signed for PDFs, and Game Vibes for the games your agent makes, all launched from a new dock on every workspace.
+
+Already on Omarchy? Run _Update > Omarchy_. New machine? [Grab it here](/#install).
+
+## Fortnite, Secure Boot, and no more BIOS
+
+Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gaming_ to get Epic's native Linux launcher, which sets up Proton for you. Games from Epic, Heroic, and Lutris are now treated as games by the desktop: they float at their own size, keep the screen awake in fullscreen, and keep the touchpad live while you hold WASD.
+
+What makes it possible is the new bootloader. New installs on UEFI machines now boot with systemd-boot, which brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown. Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong.
+
+Turning Secure Boot on still takes one trip into your BIOS, to put it in Setup Mode so Omarchy's keys can be added. We're waiting on Microsoft to sign Omarchy's shim, and once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
+
+systemd-boot also makes snapshots easier to reach. Hold Space at boot, or pick _System > Snapshots_, to boot an earlier snapshot once. Like it? Make it the system with Restore This Snapshot. Dual booting with Windows works too, with Omarchy's images on their own partition beside Windows.
+
+## Local models for your agents
+
+Omarchy is the agentic OS, and now the agents don't need the cloud. Open the agents panel (`Super + Ctrl + X`), hit +, and pick Use a local model. Omarchy shows the open models from its curated catalog that fit your exact machine, marks the one it recommends, and installs, downloads, and starts it right there on that screen. Prefer the terminal? `omarchy models use best text` does the same. Each recipe has been measured on real hardware, so you know how much memory it takes, how much context you get, and how fast it'll go before you commit.
+
+Every model runs in its own locked-down container with no network access, so nothing you ask it leaves the machine, and at a lower priority than your desktop, so the rest of the computer stays quick while it thinks. You can run several at once. Each one gets its own line in the agents panel next to your subscriptions, showing its memory, speed, and context, with play, pause, and an update button when there's a new version. Each also gets its own entry in the app launcher, with a warm-up screen while it loads.
+
+Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line, and every other Omarchy machine on your tailnet offers it under _+ > Use a network model_. Pick one and it pairs over SSH in the background, then shows up in the panel to use as if it were local. And if you cable two DGX Sparks together, the panel offers to set them up to run models across both.
+
+The catalog is tuned for big unified-memory machines like the AMD Ryzen AI Max+ 395, the DGX Spark, and NVIDIA's RTX Spark, and Omarchy only offers what fits yours:
+
+- Qwen3.8 Flash Next, Qwen3.8 27B, NVIDIA's Nemotron 3.5 Bolt, and Thinking Machines' Inkling 2 Mini, all with 256K of context.
+- Qwen3.6 35B-A3B for Intel Arc B390 laptops with 64GB.
+- GLM-5.3 Flash and DeepSeek V4.1 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.
+
+## Pi, Omarchy's agent for local models
+
+Local models open in Pi, Mario Zechner's minimal coding agent, which now ships with Omarchy and updates with it. It's been made to look the part: borders in your theme's accent, no header, a one-line footer with context use and tokens per second, and a faint Omarchy mark behind a new session. Omarchy gives it web_fetch and web_search tools, and its model picker lists every local and paired model you have.
+
+![Pi in Catppuccin, with the faint Omarchy mark behind a new session and a prompt typed in the editor](omarchy-4-6-pi.webp)
+
+## One agents panel for everything
+
+The agents panel is now where all of it lives, in one list you can drag into whatever order you like: a line for each subscription account, each pay-as-you-go provider, and each local model. Adding an agent always starts at +, with Claude, Codex, Grok, Gemini, Muse, Cursor, and Copilot under subscriptions, and Fireworks, OpenCode, OpenRouter, DeepSeek, and more under pay as you go.
+
+![The agents panel in Tokyo Night on a new install, asking you to set up your first agent from a subscription or pay as you go](omarchy-4-6-agents-panel.webp){: width="394"}
+
+Signing in shows the download as it happens, then the browser login, and gives that harness a launcher of its own. Signing in to Claude also installs Claude's browser extension. Pay-as-you-go providers show your spend over the last 30 days, one bar per day.
+
+From the same panel you can also:
+
+- Star a line to make it your default agent, which `Super + Shift + Ctrl + A` and the Quake console (`Super + ~`) open.
+- Use Make something cool to hand your agent a ready-made prompt for a theme, a plugin, an app, or a game.
+- Open `~/.agents/AGENTS.md` from the document icon at the top. It's a single instructions file that Omarchy links into every harness that keeps its own, so Claude Code, Codex, OpenCode, Pi, and the rest all follow the same rules.
+- Add a second Claude or Codex account. The new one becomes active, switching moves running Claude sessions along with it, and you can set an alert for when an account is running low.
+
+Coding agents and command-line tools are now regular packages that update with the system, and the ones that aren't installed by default are under the new _Install > CLI_ menu. `omarchy agent resume` picks up your last agent session where you left it.
+
+## A dock on every workspace
+
+The dock used to live only on floating workspaces. Now it's on every one. By default it sits at the bottom of an empty workspace and gets out of the way once a window opens, and its icons stand bare on your background until there's a window behind them, when they move onto a glassy shelf. Right-click the apps button to change its position, layout, visibility, or background, or drag it to another edge of the screen.
+
+New installs pin Folio, the browser, the terminal, your agent, Omacalc, Omawrite, cliamp, and Game Vibes. The apps button opens a grid of every app you have, which `Super + Alt + Space` opens too.
+
+![The default dock three times: Papercraft icons in Tokyo Night and in Catppuccin Latte, and Arcade icons in Gruvbox](omarchy-4-6-docks.webp){: width="459"}
+
+![The apps grid in Tokyo Night, listing every installed app with a search field on top](omarchy-4-6-apps-grid.webp)
+
+## Icon sets in your theme's colors
+
+App icons now come as an icon set, picked separately from your theme, which supplies the colors the set is drawn in. Pick one from previews under _Appearance > Icons_, or install more from git with _Install > Style > Icons_.
+
+- Papercraft, the default, covers about 90 apps, Omarchy's own and everyday ones like Chrome, Slack, Spotify, and the web apps, and redraws them all when you switch themes.
+- Arcade draws them as 8-bit pixel art.
+- Original gives every app its own icon back.
+
+Qt apps now theme through qtengine, which follows Omarchy's colors and uses less memory per app. And the Yaru icon theme is gone, with Adwaita filling in everywhere.
+
+## Omarchy's own apps
+
+Omarchy now comes with a whole set of its own apps. They're all built in Qt, keyboard-first, follow your theme and language as you switch, and do one thing well.
+
+### Folio for files
+
+Folio is Omarchy's own file manager, and it replaces Nautilus on every install, existing ones included. You get grid, list, and column views, plus a full-size preview on Space for pictures, video, PDFs, and Markdown. Dropbox, Taildrop, LocalSend, and your tailnet machines are all a click away. `Super + Shift + F` opens it as before, and it now also handles the Open and Save dialogs for other apps, so your browser and editor get the same views, sidebar, and keys.
+
+![Folio in Catppuccin Latte, showing a folder of wallpapers in the column view with a preview of the selected picture](omarchy-4-6-folio.webp)
+
+### Omaview for pictures, video, and music
+
+Omaview is Omarchy's own picture viewer and media player, and it replaces imv and mpv. Open a photo, a video, a song, or a whole folder in one window. A folder opens as a grid, where the video under the pointer flips through frames from across the whole clip. Videos get a timeline with preview frames and chapter ticks, subtitles and audio tracks by language, and it remembers where you stopped in anything long. HEIC, AVIF, and JPEG XL open too, and screen recordings and yt-dlp downloads open in Omaview when they finish.
+
+![Omaview in Everforest, showing a folder of wallpapers as a grid](omarchy-4-6-omaview.webp)
+
+### Plain for config files
+
+New installs open config and text files in Plain: regular keys like `Ctrl + S`, `Ctrl + Z`, and `Ctrl + F`, your theme's colors, and saves that never damage a file. Neovim is still installed, and existing installs keep it as their editor. Whatever editor you pick under _Setup > Defaults > Editor_ now opens text files from every app.
+
+![Plain in Tokyo Night, editing ~/.config/hypr/hyprland.lua](omarchy-4-6-plain.webp)
+
+### Omawrite for writing
+
+Omawrite is a blank page for Markdown, one document at a time, now set in IBM Plex Mono. Markdown files open in it by default.
+
+![Omawrite in Flexoki Light, with an essay called The joy of a quiet computer](omarchy-4-6-omawrite.webp)
+
+### Hype for presentations
+
+Hype makes presentations from a Markdown file, with a visual editor to put the slides in order, images and video, and code. Export to PDF or PowerPoint when you're done.
+
+![Hype in Kanagawa, editing a six-slide deck with the slides in a sidebar](omarchy-4-6-hype.webp)
+
+### Signed for PDFs
+
+Signed opens a PDF and lets you drop your signature, a line of text, or today's date anywhere on a page, then saves a signed copy, optionally sealed with a certificate so any later change shows.
+
+![Signed in Rosé Pine, with a residential lease open and the Signature, Text, and Date buttons on top](omarchy-4-6-signed.webp)
+
+### Omacut and Omacalc
+
+Omacut trims a video to the right length at either end. Omacalc is a calculator, and nothing more.
+
+![Omacut in Nord, trimming a clip on its filmstrip](omarchy-4-6-omacut.webp){: width="560"}
+
+![Omacalc in Gruvbox](omarchy-4-6-omacalc.webp){: width="190"}
+
+### Monologue, Omasnap, and Aether
+
+Monologue records you on your webcam: pick a camera and microphone once, press Space to record, and trim the take in its built-in editor. Omasnap takes screenshots and lets you mark them up before you share them. And Aether builds a whole theme from a wallpaper you pick.
+
+![Aether in Matte Black, ready to pick a wallpaper to build a theme from](omarchy-4-6-aether.webp)
+
+### Fantasi makes pictures, Flowtunes makes music
+
+Fantasi makes images, video clips, and songs on your own machine with Omarchy's local models. Describe a picture and watch it come to life, then change it by saying what should change, start from a picture of your own, or combine up to four. Everything you make is kept with its prompt in `~/Pictures/Generated` and `~/Music/Generated`, and Fantasi is also where you set up, start, stop, update, and remove the image, video, and music models.
+
+![Fantasi showing a cabin under the northern lights, with a fox and a lighthouse in the history beside it](omarchy-4-6-fantasi.webp)
+
+Flowtunes plays endless music in the genre you pick, made on your own machine by the local music model. Pick Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, or one of the others, and the music never stops, with the next two tunes always ready so a skip never waits. Turn on lyrics and the tunes are sung, in your language.
+
+![Flowtunes playing a lo-fi tune, its shape drawn in dots over an aurora](omarchy-4-6-flowtunes.webp){: width="560"}
+
+### Game Vibes
+
+Game Vibes is a little arcade for the games your agent makes, opening full screen with a demoscene cracktro for a menu. It comes with Checkmate, 3D chess with four sculpted sets; Cards, Klondike solitaire in four card series; Neon Swarm; and Death Wish, a ten-room platformer. Make a new one with _Make something cool > Game_ in the agents panel, keep working on it live with your agent in Game Vibes' studio, or install someone else's from git with _Install > Gaming > Game Vibes_, just like a theme.
+
+![The Game Vibes cracktro menu in Hackerman, with Cards selected and Checkmate and the other games beside it](omarchy-4-6-gamevibes.webp)
+
+![Checkmate in Retro 82, with the Midnight Atelier pieces set up on the board](omarchy-4-6-checkmate.webp){: width="400"}
+
+![Cards in White, with a fresh Klondike deal](omarchy-4-6-cards.webp){: width="400"}
+
+## A new login and boot
+
+The boot splash that asks for your disk password is now drawn by Omarchy itself, and the login screen is new too. Shutting down fades to the Omarchy mark in your theme's colors. And if you'd rather not type a password at all, _Setup > Security > Passwordless Login_ skips the login screen for the next boot, the next three, or always, and skips the lock screen when you wake the machine too.
+
+## Fingerprint setup in one panel
+
+Setting up your fingerprint used to happen in a terminal. Now it's a full-screen panel that walks you through enrolling a finger, then sets it up for sudo, password prompts, and the lock screen in one go. Opening the lid wakes the lock screen and the fingerprint reader together.
+
+## Try Omarchy live from the ISO
+
+Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real, and then reboot and pick install when you're sold.
+
+## Google Chrome is the new default browser
+
+New installs now get Google Chrome instead of Chromium. It's faster, since Google builds it with profile-guided optimization (Speedometer 32 vs 25 on a Ryzen AI Max+). Signing in to sync your bookmarks and passwords just works. And Netflix and other DRM video finally play. Chrome opens straight to a browser window, with no welcome screens and Omarchy's extensions already in place. Already on Chromium? You'll be offered the switch once, after the update.
+
+New browser windows now open in well under a tenth of a second, video plays and records with hardware acceleration, and Ladybird is under _Install > Browser_ for the curious. Spotify and Netflix ship as default web apps on new installs. If you have the native Spotify client installed, `Super + Shift + M` still opens it.
+
+## Themes that move
+
+Theme intros now ship in their own package, with new ones for Gruvbox, Kanagawa, Lupine, and Solitude, and switching backgrounds plays the new one's intro and slides across every monitor without a black flash. Eight themes (Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack, and White) now also have a live background loop that plays in place of the still when animations are on. On battery, they show the still to save power.
+
+## A new display panel
+
+The display panel now shows one monitor at a time, with its own brightness, scale, resolution, and refresh rate. Below that is a map of all your displays, at their real relative sizes. Drag one next to another and it snaps into place. Right-click to rotate it. Or flip the whole setup between Extend and Mirror.
+
+Your choices are now saved per physical monitor, not per port. So when your dock decides your external display is DP-3 today instead of DP-1, it still comes up just the way you left it. The settings that used to live in `~/.config/hypr/monitors.lua` move over to the panel automatically, and that file is now just for any extras the panel doesn't cover.
+
+## More panels
+
+- A camera panel to tune your webcam's picture.
+- A panel for the Shure MV7+ microphone.
+- The power panel shows how much your battery drains while asleep, its health, and the last 24 hours, with a battery saver.
+- `omarchy network wifi`, `omarchy network ethernet`, and `omarchy bluetooth` for the terminal, and `omarchy rollcall` to check that all your hardware is working.
+- GitHub sign-in from _Setup > Git_, with the token page filled in for you.
+
+## Touchpad gestures
+
+Gestures used to be commented-out examples. Now they're on by default:
+
+- Three fingers left or right switches workspace.
+- Three fingers up toggles the agent console.
+- Three fingers down opens the Omarchy menu.
+- Four fingers left or right moves the window to the next workspace.
+- Four fingers down toggles fullscreen.
+
+Already set up your own gestures? The update spots that and leaves yours alone. Rather not have any? Set `omarchy_default_gestures = false` in `~/.config/hypr/hyprland.lua`.
+
+## A native screensaver
+
+The screensaver used to run in a terminal on each monitor, and only a keypress would close it. Now it's a native Wayland screensaver from tobi that draws across every display at once and disappears the moment you move the mouse, click, scroll, or press a key.
+
+## Faster everywhere
+
+- Booting no longer waits on the network or the firewall, and the stalls after an update are gone, saving a second or two on every boot. NVIDIA machines boot about 1.5 seconds faster again.
+- Shutdown and reboot are quicker too, with user services given 2 seconds to stop instead of 5.
+- Terminals, Bash, and the session itself start faster, and the background picker opens instantly.
+- The desktop stays smooth under memory pressure. Hyprland and the shell are never swapped out and get priority over apps, and zram is capped at 8 GiB, which took the worst frame stalls from about 160 ms to 17 ms. Machines with 8 GB get their own tuning on top.
+- Integrated AMD and Intel GPUs can now use all but 8 GiB of your RAM, not half, which gives local models more room.
+- Drives mount with a native automounter, printing starts only when you print, and Omarchy tells you when an app runs out of memory.
+- Installs are faster, with hardware packages in one batch and prebuilt drivers in place of compiling them. The ISO is smaller too.
+
+## More hardware
+
+Snapdragon support keeps growing. These are now set up properly, with disk unlock on the built-in screen and, where needed, working sound and Wi-Fi:
+
+- Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8" and 15"), and Surface Pro 11 (OLED and LCD)
+- ASUS: Zenbook A16, Zenbook A14, Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13
+- HP: OmniBook X 14 and OmniBook 3
+- Lenovo: IdeaPad Slim 5x and IdeaCentre Mini
+- Acer Aspire 16 AI and Samsung Galaxy Book4 Edge 14
+- Snapdragon X2 laptops like the Lenovo ThinkPad T14s Gen 7 and the HP OmniBook X16
+
+Older Snapdragon 8cx, 850, 835, and 7c laptops boot too. And Omarchy installs a firmware package for each of 33 Snapdragon machines, so a machine that never had Windows on it still gets sound, battery readings, and GPU acceleration.
+
+Elsewhere:
+
+- The Anduril BlueChip is supported, with a theme of its own.
+- NVIDIA machines on the Omarchy kernel now use prebuilt driver modules, so kernel updates no longer stop to compile the driver, and NVIDIA laptops get Dynamic Boost.
+- Wide-gamut displays like the Pro Display XDR no longer show oversaturated colors on Apple Silicon, and Intel Macs get their FaceTime HD camera.
+- The HP ZBook Ultra G3a gets working speakers, microphones, and fingerprint enrollment, and no longer freezes for 80 seconds waking from sleep. The HP OmniBook Ultra 14 gets working sound.
+- The ASUS Zenbook A16 sleeps reliably again, and the Zenbook 14 gets deep sleep.
+- The Dell XPS 16 gets proper stereo, the Raspberry Pi 4 gets Bluetooth and 1440p, ChromeOS laptops like Googlebooks handle their lid, and FocalTech fingerprint readers now work.
+- Razer keyboards light up in your theme's colors.
+
+## Region, and Omarchy in China
+
+_Setup > Region_ holds your Language, your Timezone, and the new Formats, which sets dates, numbers, money, units, and paper size without changing the language. _Learn > Omarchy_ opens the manual in your language, and `omarchy update` now speaks it too.
+
+A region can also pick a fresh install's apps, hotkeys, and default theme, starting with China. The China ISO:
+
+- Binds Bilibili, Weibo, Qwen, DeepSeek, and Amap to the keys that open YouTube, X, ChatGPT, Grok, and Maps elsewhere.
+- Hides the services that can't be reached there.
+- Swaps Slack for DingTalk and Cloudflare DNS for AliDNS.
+- Points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors.
+- Starts on the Jade Horse theme.
+
+![The Bilibili, Weibo, Amap, and YouTube icons drawn in the Papercraft, Arcade, and Original icon sets](omarchy-4-6-china-icons.webp){: width="480"}
+
+## A smoother first boot
+
+The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly, and machines that come with Omarchy can show their maker's branding and agreement there.
+
+Omarchy also no longer asks what to call your computer. It names it after you and the hardware, like `dhh-dell-xps14`, and _Setup > Network > Hostname_ changes it.
+
+## Changed defaults and hotkeys
+
+- `Super + Ctrl + X` opens the agents panel. If you still had it bound to dictation from an older install, the update moves that over so the two don't fire together.
+- `Super + Shift + Ctrl + A` opens your default agent. `Super + Shift + A` still opens ChatGPT.
+- `Super + Alt + Space` opens the apps grid.
+- `Super + L` now cycles tiling, floating, and scrolling layouts in that order, and `Super + P` is gone.
+- `Super + Shift + Ctrl + Alt + C` records the screen without audio.
+- Hold Alt in the System menu to turn Reboot into Reboot to BIOS.
+- _Update > Password_ changes your login and disk passwords together.
+- Reset Computer is now _Remove > Factory Reset_, About moved to the System menu, Git setup moved to _Setup > Git_, and Direct Boot is gone.
+- New installs get a clear menu bar.
+- Notifications stay quiet while a window is fullscreen.
+- A closed laptop on external power no longer suspends.
+- Variable refresh rate, tearing, and direct scanout are off by default again.
+- New installs start the top row of ASUS and Apple-style keyboards on the media keys. Hold Fn for F1 to F12, or run `omarchy device keyboard toprow fnkeys` to make function keys the default. All keyboard settings now live under _Setup > Keyboard_.
+- Hotkeys follow your keyboard layout: bindings on / and . work on layouts that need Shift for them, the keybindings menu names keys as they're printed, and holding Right Alt to dictate works on layouts that use it as AltGr.
+- The display key (on laptops like the Zenbook A16) cycles the workspace layout, like `Super + L`.
+- Papers replaces Evince as the document viewer. Papers doesn't open PostScript or DVI files.
+- The iA Writer fonts are no longer installed. Omawrite now uses IBM Plex Mono.
+- Moonlight is no longer preinstalled. It's under _Install > Gaming_, and existing installs keep it.
+
+## More features
+
+- Add Hex as a local dictation engine next to Superwhisper and Voxtype by [@dhh](https://github.com/dhh) in [#17186](https://github.com/omacom/omarchy/pull/17186)
+- Add the Herdr desktop app to _Install > AI_, with your theme and the same keybindings as the terminal herdr, by [@jankeesvw](https://github.com/jankeesvw), [@claytonfaria](https://github.com/claytonfaria) and [@dhh](https://github.com/dhh) in [#17132](https://github.com/omacom/omarchy/pull/17132), [#17118](https://github.com/omacom/omarchy/pull/17118) and [#18073](https://github.com/omacom/omarchy/pull/18073)
+- Add Antigravity to _Install > AI_ by [@pranavb](https://github.com/pranavb) in [#19557](https://github.com/omacom/omarchy/pull/19557)
+- Add Notion and WeChat to _Install > Service_ by [@dhh](https://github.com/dhh) in [#17557](https://github.com/omacom/omarchy/pull/17557) and [#19654](https://github.com/omacom/omarchy/pull/19654)
+- Add MangoHud, Gamescope, and GameMode as Gaming Tools, with controller support for every launcher, by [@dhh](https://github.com/dhh) in [#20586](https://github.com/omacom/omarchy/pull/20586)
+- Add Terminal, Browser, and Activity Monitor to the app launcher, and show the focused app's version there, by [@dhh](https://github.com/dhh) in [#18658](https://github.com/omacom/omarchy/pull/18658), [#18764](https://github.com/omacom/omarchy/pull/18764) and [#18647](https://github.com/omacom/omarchy/pull/18647)
+- Make Glassy windows apply to every window, terminals and floating workspaces included, by [@dhh](https://github.com/dhh) in [#18186](https://github.com/omacom/omarchy/pull/18186)
+- Show Dropbox sync progress and transfer speed in its panel by [@dhh](https://github.com/dhh) in [#18356](https://github.com/omacom/omarchy/pull/18356)
+- Show the microphone level on the screen recording indicator by [@jankeesvw](https://github.com/jankeesvw) in [#18359](https://github.com/omacom/omarchy/pull/18359)
+- Rename Tailscale connections from the panel, and label them by tailnet, by [@dhh](https://github.com/dhh) in [#18615](https://github.com/omacom/omarchy/pull/18615) and [#18614](https://github.com/omacom/omarchy/pull/18614)
+- Show the Wi-Fi password as spaced dots, with a toggle to reveal it, by [@dhh](https://github.com/dhh) in [#19103](https://github.com/omacom/omarchy/pull/19103)
+- Show the first update as the bar's update icon instead of a notification by [@dhh](https://github.com/dhh) in [#19644](https://github.com/omacom/omarchy/pull/19644)
+- Invite you to set up an agent and fingerprint as soon as you're online, instead of after the first update, by [@dhh](https://github.com/dhh) in [#17628](https://github.com/omacom/omarchy/pull/17628)
+- Shake the lock screen's password field on a wrong password by [@jankeesvw](https://github.com/jankeesvw) in [#20682](https://github.com/omacom/omarchy/pull/20682)
+- Show which agent a password prompt comes from by [@jankeesvw](https://github.com/jankeesvw) in [#20103](https://github.com/omacom/omarchy/pull/20103)
+- Show tooltips on the bar's indicator icons by [@abdulkalam1233](https://github.com/abdulkalam1233) in [#19205](https://github.com/omacom/omarchy/pull/19205)
+- Cap large screen recordings at 4K so they play everywhere by [@jorgemanrubia](https://github.com/jorgemanrubia) in [#20105](https://github.com/omacom/omarchy/pull/20105)
+- Show the GPU in btop on Apple Silicon by [@maralcbr](https://github.com/maralcbr) in [#21186](https://github.com/omacom/omarchy/pull/21186)
+- Pick the global ISO's region from your timezone by [@xdanger](https://github.com/xdanger) in [#20209](https://github.com/omacom/omarchy/pull/20209)
+- Use warm amber for the Gruvbox keyboard backlight by [@fldc](https://github.com/fldc) in [#20031](https://github.com/omacom/omarchy/pull/20031)
+- Label 5120x2160 ultrawide modes 5K2K by [@JeppeBylov](https://github.com/JeppeBylov) in [#20026](https://github.com/omacom/omarchy/pull/20026)
+
+## Fixes
+
+- Fix desktop apps getting silently killed by giving PipeWire realtime priority through rtkit by [@emirb](https://github.com/emirb) in [#16824](https://github.com/omacom/omarchy/pull/16824)
+- Make updates sturdier: fetch the signing keys without public keyservers, restart a stale shell before migrations, and skip the config error banner when Hyprland itself is upgraded, by [@emirb](https://github.com/emirb) and [@dhh](https://github.com/dhh) in [#18508](https://github.com/omacom/omarchy/pull/18508), [#17524](https://github.com/omacom/omarchy/pull/17524) and [#17553](https://github.com/omacom/omarchy/pull/17553)
+- Finish `omarchy update` even when an AUR package fails by [@falkoro](https://github.com/falkoro) in [#18279](https://github.com/omacom/omarchy/pull/18279)
+- Remove the .NET 9 runtime that broke updates by [@jasasonc](https://github.com/jasasonc) in [#20447](https://github.com/omacom/omarchy/pull/20447)
+- Stop boots freezing after a correct disk password by [@emirb](https://github.com/emirb) in [#20909](https://github.com/omacom/omarchy/pull/20909)
+- Retry mounting drives that were just unlocked by [@jasasonc](https://github.com/jasasonc) in [#21151](https://github.com/omacom/omarchy/pull/21151)
+- Keep terminals alive when something inside them runs out of memory by [@birkskyum](https://github.com/birkskyum) in [#21315](https://github.com/omacom/omarchy/pull/21315)
+- Keep the agent usage refresh from stuttering games by [@itstxl](https://github.com/itstxl) and [@eisen0419](https://github.com/eisen0419) in [#19831](https://github.com/omacom/omarchy/pull/19831) and [#19026](https://github.com/omacom/omarchy/pull/19026)
+- Let browsers and Steam keep the screen awake by [@emirb](https://github.com/emirb) in [#20606](https://github.com/omacom/omarchy/pull/20606)
+- Mute Hyprland's system bell so terminals stop chiming by [@dhh](https://github.com/dhh) and [@alexissan](https://github.com/alexissan) in [#17152](https://github.com/omacom/omarchy/pull/17152) and [#18047](https://github.com/omacom/omarchy/pull/18047)
+- Turn off animations when Hyprland renders on the CPU by [@scottjones](https://github.com/scottjones) in [#17035](https://github.com/omacom/omarchy/pull/17035)
+- Keep hibernation available while Bitwarden runs on encrypted installs by [@birkskyum](https://github.com/birkskyum) in [#16212](https://github.com/omacom/omarchy/pull/16212)
+- Show Wi-Fi signal bars that agree with each other by [@emirb](https://github.com/emirb) in [#18091](https://github.com/omacom/omarchy/pull/18091)
+- Refresh the weather and update status as soon as the network comes online by [@dhh](https://github.com/dhh) in [#18083](https://github.com/omacom/omarchy/pull/18083)
+- Fix the weather forecast being refused by Open-Meteo by [@AnPod](https://github.com/AnPod) in [#19133](https://github.com/omacom/omarchy/pull/19133)
+- Bind the Quake console to the key above Tab on every layout by [@AnPod](https://github.com/AnPod) in [#17708](https://github.com/omacom/omarchy/pull/17708)
+- Keep the lock screen dark after a media key wakes it by [@raffsmagic](https://github.com/raffsmagic) in [#18595](https://github.com/omacom/omarchy/pull/18595)
+- Recover the login screen after sleep when no local session exists by [@Sebo1411](https://github.com/Sebo1411) in [#19273](https://github.com/omacom/omarchy/pull/19273)
+- Warn about low battery even when a weak charger is plugged in by [@sanjyay](https://github.com/sanjyay) in [#11161](https://github.com/omacom/omarchy/pull/11161)
+- Re-arm idle timers after changing them by [@rookepoole](https://github.com/rookepoole) in [#9570](https://github.com/omacom/omarchy/pull/9570)
+- Leave unplugged microphones out of the audio panel by [@jasasonc](https://github.com/jasasonc) in [#18725](https://github.com/omacom/omarchy/pull/18725)
+- Install Ghostscript so driverless printers print again by [@jasasonc](https://github.com/jasasonc) in [#18472](https://github.com/omacom/omarchy/pull/18472)
+- Snap a screenshot click on any monitor, not only the focused one, by [@falkoro](https://github.com/falkoro) in [#19030](https://github.com/omacom/omarchy/pull/19030)
+- Keep the charging icon steady right after plugging in by [@fidecastro](https://github.com/fidecastro) in [#19046](https://github.com/omacom/omarchy/pull/19046)
+- Force the GL renderer for GTK4 apps on NVIDIA by [@gladimdim](https://github.com/gladimdim) in [#9814](https://github.com/omacom/omarchy/pull/9814)
+- Avoid GPU hangs on AMD Baffin cards during screen recording by [@andrewrbrady](https://github.com/andrewrbrady) in [#10125](https://github.com/omacom/omarchy/pull/10125)
+- Make Wine tray icons respond to double-click and right-click by [@ryanrhughes](https://github.com/ryanrhughes) in [#18597](https://github.com/omacom/omarchy/pull/18597)
+- Fix GPU hangs on the MacBookPro16,1 by [@jonreyna](https://github.com/jonreyna) in [#20856](https://github.com/omacom/omarchy/pull/20856)
+- Fix the HP OmniBook X 14's speakers by [@kk1987](https://github.com/kk1987) in [#17664](https://github.com/omacom/omarchy/pull/17664)
+- Turn on Panel Self Refresh for the Surface Pro 11 OLED by [@turbineBMW](https://github.com/turbineBMW) in [#20477](https://github.com/omacom/omarchy/pull/20477)
+- Quiet the fans on T2 Macs, and tune the Zenbook 14's speakers, by [@emirb](https://github.com/emirb) in [#21316](https://github.com/omacom/omarchy/pull/21316) and [#20541](https://github.com/omacom/omarchy/pull/20541)
+- Fix ukify signing and stale boot defaults by [@stphliyz-lgtm](https://github.com/stphliyz-lgtm) in [#21084](https://github.com/omacom/omarchy/pull/21084) and [#21087](https://github.com/omacom/omarchy/pull/21087)
+- Tidy up help, usage, and exit codes across a dozen commands by [@ThePrimeagen](https://github.com/ThePrimeagen) in [#18790](https://github.com/omacom/omarchy/pull/18790), [#18792](https://github.com/omacom/omarchy/pull/18792), [#18794](https://github.com/omacom/omarchy/pull/18794), [#18797](https://github.com/omacom/omarchy/pull/18797), [#18806](https://github.com/omacom/omarchy/pull/18806), [#18815](https://github.com/omacom/omarchy/pull/18815) and [#18819](https://github.com/omacom/omarchy/pull/18819)
+
+**Full Changelog**: https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0
