@@ -10,17 +10,23 @@ Omarchy 4.6 brings open models home. Your coding agents can now run on a model t
 
 Fortnite is now compatible with Omarchy. A new bootloader makes Secure Boot possible. NVIDIA's RTX Spark laptops and the DGX Spark feel right at home. And there are new Omarchy apps for files, media, config, pictures, music, and games, all launched from a new dock on every workspace.
 
-This is release candidate 3, so help us test it, and please [report any issues](https://github.com/omacom/omarchy/issues) you run into:
+This is release candidate 3, so help us test it, and please [report any issues](https://github.com/omacom/omarchy/issues) you run into. Each ISO has its SHA256 below it:
 
-- [Omarchy 4.6.0 RC3 for x86](https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso) (SHA256: `e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42`)
-- [Omarchy 4.6.0 RC3 for ARM](https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso) (SHA256: `bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a`)
-- [Omarchy 4.6.0 RC3 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso) (SHA256: `34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10`)
+- [Omarchy 4.6.0 RC3 for x86](https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso)<br>
+  `e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42`
+- [Omarchy 4.6.0 RC3 for ARM](https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso)<br>
+  `bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a`
+- [Omarchy 4.6.0 RC3 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso)<br>
+  `34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10`
 
 And the China editions:
 
-- [Omarchy China 4.6.0 RC3 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso) (SHA256: `cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588`)
-- [Omarchy China 4.6.0 RC3 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso) (SHA256: `cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41`)
-- [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso) (SHA256: `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`)
+- [Omarchy China 4.6.0 RC3 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso)<br>
+  `cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588`
+- [Omarchy China 4.6.0 RC3 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso)<br>
+  `cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41`
+- [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso)<br>
+  `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`
 
 Building machines that ship with Omarchy? The [OEM ISO (x86)](https://github.com/omacom/omarchy-iso/blob/quattro/docs/oem.md) installs at the factory without a single key press.
 
