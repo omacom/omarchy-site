@@ -288,9 +288,7 @@ Snapdragon support keeps growing fast. These are now set up properly, with disk 
 - Acer Aspire 16 AI and Samsung Galaxy Book4 Edge 14
 - Snapdragon X2 laptops like the Lenovo ThinkPad T14s Gen 7 and the HP OmniBook X16
 
-The Anduril BlueChip is supported too, with a theme of its own.
-
-![The Anduril BlueChip theme on a desktop with Neovim, btop, a terminal, and Folio tiled](omarchy-4-6-bluechip.webp)
+The Anduril BlueChip is supported too.
 
 Older Snapdragon 8cx, 850, 835, and 7c laptops boot too.
 
