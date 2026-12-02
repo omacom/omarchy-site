@@ -8,7 +8,7 @@ description: Omarchy 4.6 runs coding agents on local models, makes Fortnite comp
 
 Omarchy 4.6 brings open models home. Your coding agents can now run on a model that lives entirely on your own machine, or on another machine on your tailnet, set up right from the agents panel. The same local models make pictures in Fantasi and endless music in Flowtunes.
 
-Fortnite is now compatible with Omarchy. A new bootloader, systemd-boot, makes Secure Boot possible with kernels Omarchy signs itself. And there's a whole family of Omarchy apps to go with it: Folio for files, Omaview for pictures and video, Plain for config, Omawrite for writing, Hype for presentations, Signed for PDFs, and Game Vibes for the games your agent makes, all launched from a new dock on every workspace.
+Fortnite is now compatible with Omarchy. A new bootloader, systemd-boot, makes Secure Boot possible with kernels Omarchy signs itself. NVIDIA's RTX Spark laptops and the DGX Spark now feel right at home. And there are new Omarchy apps to go with it: Folio for files, Omaview for pictures and video, Plain for config, Fantasi and Flowtunes for making pictures and music on local models, and Game Vibes for the games your agent makes, all launched from a new dock on every workspace.
 
 Already on Omarchy? Run _Update > Omarchy_. New machine? [Grab it here](/#install).
 
@@ -22,13 +22,19 @@ Secure Boot is for x86 machines with a TPM 2.0 chip, and turning it on still tak
 
 systemd-boot also makes snapshots easier to reach. Hold Space at boot, or pick _System > Snapshots_, to boot an earlier snapshot once. Like it? Make it the system with Restore This Snapshot. Dual booting with Windows works too, with Omarchy's images on their own partition beside Windows.
 
+## NVIDIA RTX Spark and DGX Spark
+
+Omarchy 4.5 shipped the first ARM ISO with preliminary support for NVIDIA's ARM machines. Omarchy 4.6 makes them feel at home. The Dell XPS 16 with RTX Spark gets speakers tuned for its woofers, proper stereo, and its haptic touchpad working out of the box. The HP OmniBook X 14 with RTX Spark gets both its speakers and its microphones. And installing Omarchy or a new kernel on an RTX Spark laptop is much quicker, now that the slow rescue boot image from the bring-up days is gone, with a boot image that's 16 MB smaller to boot.
+
+These are also the best machines for local models Omarchy knows. The GPU shares one big pool of memory with the rest of the computer, so models that would never fit on a regular graphics card run right on your lap. NVIDIA's Nemotron 3.5 Bolt is in the catalog just for RTX Spark. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.
+
 ## Local models for your agents
 
 Omarchy is the agentic OS, and now the agents don't need the cloud. Open the agents panel (`Super + Ctrl + X`), hit +, and pick Use a local model. Omarchy shows the open models from its curated catalog that fit your exact machine, marks the one it recommends, and installs, downloads, and starts it right there on that screen. Prefer the terminal? `omarchy models use best text` does the same. Each recipe has been measured on real hardware, so you know how much memory it takes, how much context you get, and how fast it'll go before you commit.
 
 Every model runs in its own locked-down container with no network access, so the model itself never talks to the internet, and at a lower priority than your desktop, so the rest of the computer stays quick while it thinks. You can run several at once. Each one gets its own line in the agents panel next to your subscriptions, showing its memory, speed, and context, with play, pause, and an update button when there's a new version. Each also gets its own entry in the app launcher, with a warm-up screen while it loads.
 
-Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line, and every other Omarchy machine on your tailnet offers it under _+ > Use a network model_. Pick one and it pairs over SSH in the background, then shows up in the panel to use as if it were local. And if you cable two DGX Sparks together, the panel offers to set them up to run models across both.
+Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line, and every other Omarchy machine on your tailnet offers it under _+ > Use a network model_. Pick one and it pairs over SSH in the background, then shows up in the panel to use as if it were local.
 
 The catalog is tuned for big unified-memory machines like the AMD Ryzen AI Max+ 395, the DGX Spark, and NVIDIA's RTX Spark, and Omarchy only offers what fits yours:
 
@@ -79,9 +85,9 @@ App icons now come as an icon set, picked separately from your theme, which supp
 
 Qt apps now theme through qtengine, which follows Omarchy's colors and uses less memory per app. And the Yaru icon theme is gone, with Adwaita filling in everywhere.
 
-## Omarchy's own apps
+## New Omarchy apps
 
-Omarchy now comes with a whole set of its own apps. They're all built in Qt, keyboard-first, follow your theme and language as you switch, and do one thing well.
+Omarchy 4.6 adds five more of its own apps to the ones 4.5 brought. Like Hype, Signed, and Omawrite, they're built in Qt, keyboard-first, follow your theme and language as you switch, and do one thing well.
 
 ### Folio for files
 
@@ -97,41 +103,9 @@ Omaview is Omarchy's own picture viewer and media player, and it replaces imv an
 
 ### Plain for config files
 
-New installs open config and text files in Plain: regular keys like `Ctrl + S`, `Ctrl + Z`, and `Ctrl + F`, your theme's colors, and saves that never damage a file. Neovim is still installed, and existing installs keep it as their editor. Whatever editor you pick under _Setup > Defaults > Editor_ now opens text files from every app.
+New installs open config and text files in Plain: regular keys like `Ctrl + S`, `Ctrl + Z`, and `Ctrl + F`, your theme's colors, and saves that never damage a file. Neovim is still installed, and existing installs keep it as their editor. Whatever editor you pick under _Setup > Defaults > Editor_ now opens text files from every app. And Markdown files now open in Omawrite.
 
 ![Plain in Tokyo Night, editing ~/.config/hypr/hyprland.lua](omarchy-4-6-plain.webp)
-
-### Omawrite for writing
-
-Omawrite is a blank page for Markdown, one document at a time, now set in IBM Plex Mono. Markdown files open in it by default.
-
-![Omawrite in Flexoki Light, with an essay called The joy of a quiet computer](omarchy-4-6-omawrite.webp)
-
-### Hype for presentations
-
-Hype makes presentations from a Markdown file, with a visual editor to put the slides in order, images and video, and code. Export to PDF or PowerPoint when you're done.
-
-![Hype in Kanagawa, editing a six-slide deck with the slides in a sidebar](omarchy-4-6-hype.webp)
-
-### Signed for PDFs
-
-Signed opens a PDF and lets you drop your signature, a line of text, or today's date anywhere on a page, then saves a signed copy, optionally sealed with a certificate so any later change shows.
-
-![Signed in Rosé Pine, with a residential lease open and the Signature, Text, and Date buttons on top](omarchy-4-6-signed.webp)
-
-### Omacut and Omacalc
-
-Omacut trims a video to the right length at either end. Omacalc is a calculator, and nothing more.
-
-![Omacut in Nord, trimming a clip on its filmstrip](omarchy-4-6-omacut.webp){: width="560"}
-
-![Omacalc in Gruvbox](omarchy-4-6-omacalc.webp){: width="190"}
-
-### Monologue, Omasnap, and Aether
-
-Monologue records you on your webcam: pick a camera and microphone once, press Space to record, and trim the take in its built-in editor. Omasnap takes screenshots and lets you mark them up before you share them. And Aether builds a whole theme from a wallpaper you pick.
-
-![Aether in Matte Black, ready to pick a wallpaper to build a theme from](omarchy-4-6-aether.webp)
 
 ### Fantasi makes pictures, Flowtunes makes music
 
@@ -157,9 +131,13 @@ Game Vibes is a little arcade for the games your agent makes, opening full scree
 
 The boot splash that asks for your disk password is now drawn by Omarchy itself, and the login screen is new too. Shutting down fades to the Omarchy mark in your theme's colors. And if you'd rather not type a password at all, _Setup > Security > Passwordless Login_ skips the login screen for the next boot, the next three, or always, and skips the lock screen when you wake the machine too.
 
+![The new login screen in Everforest, with the Omarchy logo above the password field](omarchy-4-6-login.webp)
+
 ## Fingerprint setup in one panel
 
 Setting up your fingerprint used to happen in a terminal. Now it's a full-screen panel that walks you through enrolling a finger, then sets it up for sudo, password prompts, and the lock screen in one go. Opening the lid wakes the lock screen and the fingerprint reader together.
+
+<video src="omarchy-4-6-fingerprint.mp4" autoplay muted loop playsinline aria-label="Enrolling a fingerprint in the new panel, in Ristretto"></video>
 
 ## Try Omarchy live from the ISO
 
@@ -174,6 +152,8 @@ New browser windows now open in well under a tenth of a second, video plays and 
 ## Themes that move
 
 Theme intros now ship in their own package, with new ones for Gruvbox, Kanagawa, Lupine, and Solitude, and switching backgrounds plays the new one's intro and slides across every monitor without a black flash. Eight themes (Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack, and White) now also have a live background loop that plays in place of the still when animations are on. On battery, they show the still to save power.
+
+<video src="omarchy-4-6-last-horizon-intro.mp4" autoplay muted loop playsinline aria-label="The Last Horizon intro, where she opens her eyes"></video>
 
 ## A new display panel
 
@@ -215,9 +195,9 @@ The screensaver used to run in a terminal on each monitor, and only a keypress w
 - Drives mount with a native automounter, printing starts only when you print, and Omarchy tells you when an app runs out of memory.
 - Installs are faster, with hardware packages in one batch and prebuilt drivers in place of compiling them. The ISO is smaller too.
 
-## More hardware
+## Snapdragon laptops
 
-Snapdragon support keeps growing. These are now set up properly, with disk unlock on the built-in screen and, where needed, working sound and Wi-Fi:
+Snapdragon support keeps growing fast. These are now set up properly, with disk unlock on the built-in screen and, where needed, working sound and Wi-Fi:
 
 - Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8" and 15"), and Surface Pro 11 (OLED and LCD)
 - ASUS: Zenbook A16, Zenbook A14, Zenbook 14, Vivobook S 15 and S 16, and ProArt PZ13
@@ -228,29 +208,27 @@ Snapdragon support keeps growing. These are now set up properly, with disk unloc
 
 Older Snapdragon 8cx, 850, 835, and 7c laptops boot too. And Omarchy installs a firmware package for each of 33 Snapdragon machines, so a machine that never had Windows on it still gets sound, battery readings, and GPU acceleration.
 
-Elsewhere:
+## More hardware
 
 - The Anduril BlueChip is supported, with a theme of its own.
 - NVIDIA machines on the Omarchy kernel now use prebuilt driver modules, so kernel updates no longer stop to compile the driver, and NVIDIA laptops get Dynamic Boost.
 - Wide-gamut displays like the Pro Display XDR no longer show oversaturated colors on Apple Silicon, and Intel Macs get their FaceTime HD camera.
 - The HP ZBook Ultra G3a gets working speakers, microphones, and fingerprint enrollment, and no longer freezes for 80 seconds waking from sleep. The HP OmniBook Ultra 14 gets working sound.
 - The ASUS Zenbook A16 sleeps reliably again, and the Zenbook 14 gets deep sleep.
-- The Dell XPS 16 gets proper stereo, the Raspberry Pi 4 gets Bluetooth and 1440p, ChromeOS laptops like Googlebooks handle their lid, and FocalTech fingerprint readers now work.
+- The Raspberry Pi 4 gets Bluetooth and 1440p, ChromeOS laptops like Googlebooks handle their lid, and FocalTech fingerprint readers now work.
 - Razer keyboards light up in your theme's colors.
 
-## Region, and Omarchy in China
+## Omarchy China
 
-_Setup > Region_ holds your Language, your Timezone, and the new Formats, which sets dates, numbers, money, units, and paper size without changing the language. _Learn > Omarchy_ opens the manual in your language, and `omarchy update` now speaks it too.
-
-A region can also pick a fresh install's apps, hotkeys, and default theme, starting with China. The China ISO:
+Omarchy now has its own edition for China. The China ISO:
 
 - Binds Bilibili, Weibo, Qwen, DeepSeek, and Amap to the keys that open YouTube, X, ChatGPT, Grok, and Maps elsewhere.
 - Hides the services that can't be reached there.
 - Swaps Slack for DingTalk and Cloudflare DNS for AliDNS.
-- Points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors.
+- Downloads Omarchy's own packages, ARM included, from mirrors in China, and points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors too.
 - Starts on the Jade Horse theme.
 
-![The Bilibili, Weibo, Amap, and YouTube icons drawn in the Papercraft, Arcade, and Original icon sets](omarchy-4-6-china-icons.webp){: width="480"}
+![Jade Horse's default background: horses running across a misty green mountain valley under a full moon](omarchy-4-6-jade-horse.webp)
 
 ## A smoother first boot
 
@@ -281,6 +259,8 @@ Omarchy also no longer asks what to call your computer. It names it after you an
 
 ## More features
 
+- Add _Setup > Region_ with Language, Timezone, and a new Formats setting for dates, numbers, money, units, and paper size by [@dhh](https://github.com/dhh) in [#19358](https://github.com/omacom/omarchy/pull/19358)
+- Open the manual in your language from _Learn > Omarchy_, and translate what `omarchy update` says, by [@dhh](https://github.com/dhh) in [#19659](https://github.com/omacom/omarchy/pull/19659) and [#19649](https://github.com/omacom/omarchy/pull/19649)
 - Add Hex as a local dictation engine next to Superwhisper and Voxtype by [@dhh](https://github.com/dhh) in [#17186](https://github.com/omacom/omarchy/pull/17186)
 - Add the Herdr desktop app to _Install > AI_, with your theme and the same keybindings as the terminal herdr, by [@jankeesvw](https://github.com/jankeesvw), [@claytonfaria](https://github.com/claytonfaria) and [@dhh](https://github.com/dhh) in [#17132](https://github.com/omacom/omarchy/pull/17132), [#17118](https://github.com/omacom/omarchy/pull/17118) and [#18073](https://github.com/omacom/omarchy/pull/18073)
 - Add Antigravity to _Install > AI_ by [@pranavb](https://github.com/pranavb) in [#19557](https://github.com/omacom/omarchy/pull/19557)
