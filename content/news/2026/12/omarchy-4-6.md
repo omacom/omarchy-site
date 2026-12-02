@@ -32,6 +32,8 @@ And the China editions:
 
 Building machines that ship with Omarchy? The [OEM ISO (x86)](https://github.com/omacom/omarchy-iso/blob/quattro/docs/oem.md) installs at the factory without a single key press.
 
+Already on Omarchy? Pick _Update > Channel > RC_ to get the release candidate.
+
 ## Local models for your agents
 
 Omarchy is the agentic OS, and now the agents don't need the cloud.
@@ -217,6 +219,8 @@ The China ISO:
 - Downloads Omarchy's own packages, ARM included, from mirrors in China, and points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors too.
 - Starts on the Jade Horse theme.
 
+Already installed? _Setup > Region > Edition_ switches a machine between the China and global editions, without reinstalling.
+
 ## Google Chrome is the new default browser
 
 New installs now get Google Chrome instead of Chromium. It opens straight to a browser window, with no welcome screens and Omarchy's extensions already in place.
@@ -245,7 +249,7 @@ Eight themes now also have a live background loop that plays in place of the sti
 
 **Displays.** The display panel now shows one monitor at a time, with its own brightness, scale, resolution, and refresh rate. Below that is a map of all your displays at their real relative sizes. Drag one next to another and it snaps into place, right-click to rotate it, or flip the whole setup between Extend and Mirror.
 
-**Power.** The power panel shows your battery's size and health, the last 24 hours, and how long the screen was on, with a battery saver.
+**Power.** The power panel shows your battery's size and health, the last 24 hours, and how long the screen was on, with a battery saver. It also shows how much battery the last sleep used. On supported laptops, it sets a charge limit too, with a top-up to 100% for when you travel.
 
 <div class="pair">
 <img src="omarchy-4-6-display-panel.webp" alt="The display panel in Lumon, with text size and scale for the selected display and a layout map of two displays">
@@ -301,6 +305,7 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 ## More hardware
 
 - NVIDIA machines on the Omarchy kernel now use prebuilt driver modules, so kernel updates no longer stop to compile the driver. NVIDIA laptops get Dynamic Boost.
+- Apple Silicon Macs can now pick the stable channel under _Update > Channel_, and Omarchy ships its own builds of the Mac support packages.
 - Wide-gamut displays like the Pro Display XDR no longer show oversaturated colors on Apple Silicon, and Intel Macs get their FaceTime HD camera.
 - The HP ZBook Ultra G3a gets working speakers, microphones, and fingerprint enrollment, and no longer freezes for 80 seconds waking from sleep.
 - The HP OmniBook Ultra 14 gets working sound.
