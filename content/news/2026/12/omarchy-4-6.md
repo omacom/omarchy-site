@@ -38,9 +38,11 @@ Every model runs in its own locked-down container with no network access, so the
 
 Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line, and every other Omarchy machine on your tailnet offers it under _+ > Use a network model_. Pick one and it pairs over SSH in the background, then shows up in the panel to use as if it were local.
 
-The catalog is tuned for big unified-memory machines like the AMD Ryzen AI Max+ 395, the DGX Spark, and NVIDIA's RTX Spark, and Omarchy only offers what fits yours:
+For most machines, the place to start is Inkling 2 Mini from Thinking Machines. It's a mixture-of-experts model that runs on AMD and Intel graphics as well as on the Spark, it's genuinely capable, and it gets even better with all the Omarchy skills behind it, so it knows how to make you a theme, a plugin, an app, or a game, and how to fix your system when something breaks.
 
-- Qwen3.8 Flash Next, Qwen3.8 27B, NVIDIA's Nemotron 3.5 Bolt, and Thinking Machines' Inkling 2 Mini, all with 256K of context.
+The rest of the catalog is tuned for big unified-memory machines like the AMD Ryzen AI Max+ 395, the DGX Spark, and NVIDIA's RTX Spark, and Omarchy only offers what fits yours:
+
+- Qwen3.8 Flash Next, Qwen3.8 27B, and NVIDIA's Nemotron 3.5 Bolt, all with 256K of context.
 - Qwen3.6 35B-A3B for Intel Arc B390 laptops with 64GB.
 - GLM-5.3 Flash and DeepSeek V4.1 Flash for a pair of cabled DGX Sparks, with up to a million tokens of context.
 
@@ -160,6 +162,8 @@ Theme intros now ship in their own package, with new ones for Gruvbox, Kanagawa,
 ## A new display panel
 
 The display panel now shows one monitor at a time, with its own brightness, scale, resolution, and refresh rate. Below that is a map of all your displays, at their real relative sizes. Drag one next to another and it snaps into place. Right-click to rotate it. Or flip the whole setup between Extend and Mirror.
+
+![The display panel in Lumon, with text size and scale for the selected display and a layout map of two displays](omarchy-4-6-display-panel.webp){: width="394"}
 
 Your choices are now saved per physical monitor, not per port. So when your dock decides your external display is DP-3 today instead of DP-1, it still comes up just the way you left it. The settings that used to live in `~/.config/hypr/monitors.lua` move over to the panel automatically, and that file is now just for any extras the panel doesn't cover.
 
