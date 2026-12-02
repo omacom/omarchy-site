@@ -3,7 +3,7 @@ title: Omarchy 4.6 runs local models, Fortnite, RTX Sparks, Snapdragons, China
 date: 2026-12-02 16:00 -0500
 author: DHH
 author_url: https://dhh.dk
-description: Omarchy 4.6 runs coding agents on local models, makes Fortnite compatible with Secure Boot through systemd-boot, brings a family of Omarchy apps and a dock on every workspace, and speeds up everything from boot to shutdown.
+description: Omarchy 4.6 runs coding agents on local models, makes Fortnite compatible, fully supports NVIDIA RTX Spark laptops, makes more Snapdragon machines just work, and adds a China edition, new Omarchy apps, and a dock on every workspace.
 ---
 
 Omarchy 4.6 brings open models home. Your coding agents can now run on a model that lives entirely on your own machine, or on another machine on your tailnet, set up right from the agents panel.
