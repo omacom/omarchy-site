@@ -58,21 +58,24 @@ We're waiting on Microsoft to sign Omarchy's shim. Once they do, that step goes 
 
 ## NVIDIA RTX Spark and DGX Spark
 
-Omarchy 4.5 shipped the first ARM ISO with preliminary support for NVIDIA's ARM machines. Omarchy 4.6 makes them feel at home.
+Omarchy 4.5 shipped preliminary support for NVIDIA's ARM machines. For 4.6, we've verified everything on the two RTX Spark laptops you can buy: the [ASUS ProArt P14](https://eshop.asus.com/us/31148-us-cnf-auto.html) and the [Dell XPS 16 Creator Edition](https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263).
 
-- The Dell XPS 16 with RTX Spark gets speakers tuned for its woofers, proper stereo, and its haptic touchpad working out of the box.
-- The HP OmniBook X 14 with RTX Spark gets both its speakers and its microphones.
-- Installing Omarchy or a new kernel on an RTX Spark laptop is much quicker, now that the slow rescue boot image from the bring-up days is gone.
+The XPS 16 gets speakers tuned for its woofers and its haptic touchpad working out of the box. And installing Omarchy or a new kernel on either is much quicker, now that the slow rescue boot image from the bring-up days is gone.
 
-These are also the best machines for local models Omarchy knows. The GPU shares one big pool of memory with the rest of the computer, so models that would never fit on a regular graphics card run right on your lap.
+**Models tuned to your memory.** On these machines the GPU shares one big pool of memory with the rest of the computer, so the models Omarchy offers depend on how much RAM you bought. Each pick was measured on the real laptop:
+
+- With 64 GB, Inkling 2 Mini is the recommendation. On the XPS 16 it loads in 33 GiB and writes 78 tokens per second, with 256K of context.
+- With 128 GB, Qwen3.8 Flash Next takes the lead. On the ProArt P14 it loads in 82 GiB and writes 94 tokens per second, with 256K of context.
 
 ![Two local models on offer: DeepSeek V4.1 Flash on the DGX Spark cph-spark1 at 65 tokens per second with a million tokens of context, and Qwen3.8 27B](omarchy-4-6-spark-models.webp){: width="368"}
 
-Inkling 2 Mini is the recommended model on a 64 GB Spark, and Qwen3.8 Flash Next on one with 128 GB. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.
+**What 128 GB gets you.** Omarchy's strongest single-machine coding model, running entirely on your lap at 94 tokens per second. Or the lighter Inkling 2 Mini, which leaves most of the memory free for Fantasi's picture, video, and music models and everything else you have open.
+
+**And the DGX Spark.** Memory a model lets go of now goes straight back to the system. Cable two DGX Sparks together, and the agents panel offers to set them up to run DeepSeek V4.1 Flash across both, with a million tokens of context.
 
 ## A dock on every workspace
 
-The dock used to live only on floating workspaces. Now it's on every one.
+The dock used to live only on floating workspaces, now tiling can do it too. Beautifully integrated with the new icons to fit the backgrounds. And to go glassy automatically when visibility demands it.
 
 By default it sits at the bottom of an empty workspace, its icons standing bare on your background.
 
@@ -108,7 +111,7 @@ App icons now come as an icon set, picked separately from your theme. The theme 
 
 Pick one from previews under _Appearance > Icons_, or install more from git with _Install > Style > Icons_.
 
-![The apps grid in Tokyo Night, with every installed app drawn in the Papercraft icon set](omarchy-4-6-apps-grid.webp)
+![The apps grid in Last Horizon, with every installed app drawn in the Papercraft icon set in the theme's colors](omarchy-4-6-apps-grid.webp)
 
 ## New Omarchy apps
 
@@ -138,23 +141,27 @@ HEIC, AVIF, and JPEG XL open too. Screen recordings and yt-dlp downloads open in
 
 New installs open config and text files in Plain: regular keys like `Ctrl + S`, `Ctrl + Z`, and `Ctrl + F`, your theme's colors, and saves that never damage a file.
 
-![Plain in Tokyo Night, editing ~/.config/hypr/hyprland.lua](omarchy-4-6-plain.webp)
+![Plain in Gruvbox, editing ~/.config/hypr/hyprland.lua with the folder's other config files in the sidebar](omarchy-4-6-plain.webp)
 
 Neovim is still installed, and existing installs keep it as their editor. Whatever editor you pick under _Setup > Defaults > Editor_ now opens text files from every app. And Markdown files now open in Omawrite.
 
-### Fantasi makes pictures
+### Fantasi makes your images, videos, and music ideas come to life
 
-Fantasi makes images, video clips, and songs on your own machine with Omarchy's local models. Describe a picture and watch it come to life. Then change it by saying what should change, start from a picture of your own, or combine up to four.
+Fantasi makes images, video clips, and songs on your own machine with Omarchy's local models. Describe a picture and watch it appear. Then change it by saying what should change, start from a picture of your own, or combine up to four.
 
 ![Fantasi showing a cabin under the northern lights, with a fox and a lighthouse in the history beside it](omarchy-4-6-fantasi.webp)
 
-Everything you make is kept with its prompt in `~/Pictures/Generated` and `~/Music/Generated`. Fantasi is also where you set up, start, stop, update, and remove the image, video, and music models.
+It runs on the same local models as your agents, and Omarchy offers the ones your machine has the memory for:
+
+- Pictures: FLUX.2 Klein 4B needs 12 GiB, and Z-Image Turbo 15 GiB.
+- Video: MiniMax H3 needs 25 GiB, so it's for machines with 64 GB.
+- Music: ACE-Step 1.5 Turbo needs 8 GiB, as does Stable Audio 3 on NVIDIA machines.
 
 ### Flowtunes makes music
 
 Flowtunes plays endless music in the genre you pick, made on your own machine by the local music model. Pick Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, or one of the others, and the music never stops.
 
-![Flowtunes playing a lo-fi tune, its shape drawn in dots over an aurora](omarchy-4-6-flowtunes.webp){: width="560"}
+![Flowtunes playing a lo-fi tune, its shape drawn in dots over an aurora](omarchy-4-6-flowtunes.webp)
 
 The next two tunes are always ready, so a skip never waits. Turn on lyrics and the tunes are sung, in your language.
 

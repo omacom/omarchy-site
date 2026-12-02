@@ -68,23 +68,26 @@
 
 <h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark and DGX Spark</h2>
 
-<p>Omarchy 4.5 shipped the first ARM ISO with preliminary support for NVIDIA’s ARM machines. Omarchy 4.6 makes them feel at home.</p>
+<p>Omarchy 4.5 shipped preliminary support for NVIDIA’s ARM machines. For 4.6, we’ve verified everything on the two RTX Spark laptops you can buy: the <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> and the <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>.</p>
+
+<p>The XPS 16 gets speakers tuned for its woofers and its haptic touchpad working out of the box. And installing Omarchy or a new kernel on either is much quicker, now that the slow rescue boot image from the bring-up days is gone.</p>
+
+<p><strong>Models tuned to your memory.</strong> On these machines the GPU shares one big pool of memory with the rest of the computer, so the models Omarchy offers depend on how much RAM you bought. Each pick was measured on the real laptop:</p>
 
 <ul>
-  <li>The Dell XPS 16 with RTX Spark gets speakers tuned for its woofers, proper stereo, and its haptic touchpad working out of the box.</li>
-  <li>The HP OmniBook X 14 with RTX Spark gets both its speakers and its microphones.</li>
-  <li>Installing Omarchy or a new kernel on an RTX Spark laptop is much quicker, now that the slow rescue boot image from the bring-up days is gone.</li>
+  <li>With 64 GB, Inkling 2 Mini is the recommendation. On the XPS 16 it loads in 33 GiB and writes 78 tokens per second, with 256K of context.</li>
+  <li>With 128 GB, Qwen3.8 Flash Next takes the lead. On the ProArt P14 it loads in 82 GiB and writes 94 tokens per second, with 256K of context.</li>
 </ul>
-
-<p>These are also the best machines for local models Omarchy knows. The GPU shares one big pool of memory with the rest of the computer, so models that would never fit on a regular graphics card run right on your lap.</p>
 
 <p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-spark-models.webp" alt="Two local models on offer: DeepSeek V4.1 Flash on the DGX Spark cph-spark1 at 65 tokens per second with a million tokens of context, and Qwen3.8 27B" width="368" /></p>
 
-<p>Inkling 2 Mini is the recommended model on a 64 GB Spark, and Qwen3.8 Flash Next on one with 128 GB. On the DGX Spark, memory a model lets go of goes straight back to the system. And cable two DGX Sparks together, and the agents panel offers to set them up to run models across both.</p>
+<p><strong>What 128 GB gets you.</strong> Omarchy’s strongest single-machine coding model, running entirely on your lap at 94 tokens per second. Or the lighter Inkling 2 Mini, which leaves most of the memory free for Fantasi’s picture, video, and music models and everything else you have open.</p>
+
+<p><strong>And the DGX Spark.</strong> Memory a model lets go of now goes straight back to the system. Cable two DGX Sparks together, and the agents panel offers to set them up to run DeepSeek V4.1 Flash across both, with a million tokens of context.</p>
 
 <h2 id="a-dock-on-every-workspace">A dock on every workspace</h2>
 
-<p>The dock used to live only on floating workspaces. Now it’s on every one.</p>
+<p>The dock used to live only on floating workspaces, now tiling can do it too. Beautifully integrated with the new icons to fit the backgrounds. And to go glassy automatically when visibility demands it.</p>
 
 <p>By default it sits at the bottom of an empty workspace, its icons standing bare on your background.</p>
 
@@ -124,7 +127,7 @@
 
 <p>Pick one from previews under <em>Appearance &gt; Icons</em>, or install more from git with <em>Install &gt; Style &gt; Icons</em>.</p>
 
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="The apps grid in Tokyo Night, with every installed app drawn in the Papercraft icon set" /></p>
+<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="The apps grid in Last Horizon, with every installed app drawn in the Papercraft icon set in the theme's colors" /></p>
 
 <h2 id="new-omarchy-apps">New Omarchy apps</h2>
 
@@ -154,23 +157,29 @@
 
 <p>New installs open config and text files in Plain: regular keys like <code>Ctrl + S</code>, <code>Ctrl + Z</code>, and <code>Ctrl + F</code>, your theme’s colors, and saves that never damage a file.</p>
 
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain in Tokyo Night, editing ~/.config/hypr/hyprland.lua" /></p>
+<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain in Gruvbox, editing ~/.config/hypr/hyprland.lua with the folder's other config files in the sidebar" /></p>
 
 <p>Neovim is still installed, and existing installs keep it as their editor. Whatever editor you pick under <em>Setup &gt; Defaults &gt; Editor</em> now opens text files from every app. And Markdown files now open in Omawrite.</p>
 
-<h3 id="fantasi-makes-pictures">Fantasi makes pictures</h3>
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi makes your images, videos, and music ideas come to life</h3>
 
-<p>Fantasi makes images, video clips, and songs on your own machine with Omarchy’s local models. Describe a picture and watch it come to life. Then change it by saying what should change, start from a picture of your own, or combine up to four.</p>
+<p>Fantasi makes images, video clips, and songs on your own machine with Omarchy’s local models. Describe a picture and watch it appear. Then change it by saying what should change, start from a picture of your own, or combine up to four.</p>
 
 <p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi showing a cabin under the northern lights, with a fox and a lighthouse in the history beside it" /></p>
 
-<p>Everything you make is kept with its prompt in <code>~/Pictures/Generated</code> and <code>~/Music/Generated</code>. Fantasi is also where you set up, start, stop, update, and remove the image, video, and music models.</p>
+<p>It runs on the same local models as your agents, and Omarchy offers the ones your machine has the memory for:</p>
+
+<ul>
+  <li>Pictures: FLUX.2 Klein 4B needs 12 GiB, and Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 needs 25 GiB, so it’s for machines with 64 GB.</li>
+  <li>Music: ACE-Step 1.5 Turbo needs 8 GiB, as does Stable Audio 3 on NVIDIA machines.</li>
+</ul>
 
 <h3 id="flowtunes-makes-music">Flowtunes makes music</h3>
 
 <p>Flowtunes plays endless music in the genre you pick, made on your own machine by the local music model. Pick Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, or one of the others, and the music never stops.</p>
 
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes playing a lo-fi tune, its shape drawn in dots over an aurora" width="560" /></p>
+<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes playing a lo-fi tune, its shape drawn in dots over an aurora" /></p>
 
 <p>The next two tunes are always ready, so a skip never waits. Turn on lyrics and the tunes are sung, in your language.</p>
 
