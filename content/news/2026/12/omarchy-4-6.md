@@ -211,6 +211,20 @@ The record for a full Omarchy 4.5 install was 7 seconds. On fast hardware, 4.6 d
 
 **Try before you install.** Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.
 
+## Omarchy China
+
+Omarchy now has its own edition for China.
+
+![Jade Horse's default background: horses running across a misty green mountain valley under a full moon](omarchy-4-6-jade-horse.webp)
+
+The China ISO:
+
+- Binds Bilibili, Weibo, Qwen, DeepSeek, and Amap to the keys that open YouTube, X, ChatGPT, Grok, and Maps elsewhere.
+- Hides the services that can't be reached there.
+- Swaps Slack for DingTalk and Cloudflare DNS for AliDNS.
+- Downloads Omarchy's own packages, ARM included, from mirrors in China, and points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors too.
+- Starts on the Jade Horse theme.
+
 ## Google Chrome is the new default browser
 
 New installs now get Google Chrome instead of Chromium. It opens straight to a browser window, with no welcome screens and Omarchy's extensions already in place.
@@ -303,20 +317,6 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - The ASUS Zenbook A16 sleeps reliably again, and the Zenbook 14 gets deep sleep.
 - The Raspberry Pi 4 gets Bluetooth and 1440p, ChromeOS laptops like Googlebooks handle their lid, and FocalTech fingerprint readers now work.
 - Razer keyboards light up in your theme's colors.
-
-## Omarchy China
-
-Omarchy now has its own edition for China.
-
-![Jade Horse's default background: horses running across a misty green mountain valley under a full moon](omarchy-4-6-jade-horse.webp)
-
-The China ISO:
-
-- Binds Bilibili, Weibo, Qwen, DeepSeek, and Amap to the keys that open YouTube, X, ChatGPT, Grok, and Maps elsewhere.
-- Hides the services that can't be reached there.
-- Swaps Slack for DingTalk and Cloudflare DNS for AliDNS.
-- Downloads Omarchy's own packages, ARM included, from mirrors in China, and points npm, Go, Rust, Python, Ruby, Elixir, and PHP packages at local mirrors too.
-- Starts on the Jade Horse theme.
 
 ## Changed defaults and hotkeys
 
