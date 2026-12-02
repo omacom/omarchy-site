@@ -131,6 +131,10 @@ Game Vibes is a little arcade for the games your agent makes, opening full scree
 
 ![Cards in White, with a fresh Klondike deal](omarchy-4-6-cards.webp){: width="400"}
 
+The studio works with a local model too. Ask for a Pong game, and Inkling 2 Mini, running here on a DGX Spark across the tailnet, builds it while the studio counts the time and checks the game as it goes.
+
+![Game Vibes' studio making a Pong game with Inkling 2 Mini on a DGX Spark, the game's making-of screen on the left and the chat on the right](omarchy-4-6-game-vibes-studio.webp)
+
 ## A new login and boot
 
 The boot splash that asks for your disk password is now drawn by Omarchy itself, and the login screen is new too. Shutting down fades to the Omarchy mark in your theme's colors. And if you'd rather not type a password at all, _Setup > Security > Passwordless Login_ skips the login screen for the next boot, the next three, or always, and skips the lock screen when you wake the machine too.
