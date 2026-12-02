@@ -214,8 +214,6 @@ New installs now get Google Chrome instead of Chromium. It opens straight to a b
 
 Already on Chromium? You'll be offered the switch once, after the update. Ladybird is under _Install > Browser_ for the curious.
 
-Spotify and Netflix ship as default web apps on new installs. If you have the native Spotify client installed, `Super + Shift + M` still opens it.
-
 ## Themes that move
 
 Theme intros now ship in their own package, with new ones for Gruvbox, Kanagawa, Lupine, and Solitude. Switching backgrounds plays the new one's intro and slides across every monitor without a black flash.
