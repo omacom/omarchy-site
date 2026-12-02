@@ -63,7 +63,7 @@ We will be submitting our shim to Microsoft for signing shortly, and once that's
 
 Omarchy 4.5 shipped preliminary support for NVIDIA's ARM machines. For 4.6, we've verified everything on the two RTX Spark laptops you can buy: the [ASUS ProArt P14](https://eshop.asus.com/us/31148-us-cnf-auto.html) and the [Dell XPS 16 Creator Edition](https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263).
 
-The XPS 16 gets speakers tuned for its woofers and its haptic touchpad working out of the box. And installing Omarchy or a new kernel on either is much quicker, now that the slow rescue boot image from the bring-up days is gone.
+The XPS 16 gets speakers tuned for its woofers and its haptic touchpad working out of the box. And installing Omarchy or a new kernel on either is much quicker.
 
 **Models tuned to your memory.** On these machines the GPU shares one big pool of memory with the rest of the computer, so the models Omarchy offers depend on how much RAM you bought. Each pick was measured on the real laptop:
 
