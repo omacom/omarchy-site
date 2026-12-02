@@ -16,9 +16,9 @@ Already on Omarchy? Run _Update > Omarchy_. New machine? [Grab it here](/#instal
 
 Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gaming_ to get Epic's native Linux launcher, which sets up Proton for you. Games from Epic, Heroic, and Lutris are now treated as games by the desktop: they float at their own size, keep the screen awake in fullscreen, and keep the touchpad live while you hold WASD.
 
-What makes it possible is the new bootloader. New installs on UEFI machines now boot with systemd-boot, which brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown. Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong.
+What makes it possible is the new bootloader. New installs on UEFI machines now boot with systemd-boot, which brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown. Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
-Turning Secure Boot on still takes one trip into your BIOS, to put it in Setup Mode so Omarchy's keys can be added. We're waiting on Microsoft to sign Omarchy's shim, and once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
+Secure Boot is for x86 machines with a TPM 2.0 chip, and turning it on still takes one trip into your BIOS, to put it in Setup Mode so Omarchy's keys can be added. The [Secure Boot guide](/manual/security/) walks you through it, including suspending BitLocker first if you dual boot Windows. We're waiting on Microsoft to sign Omarchy's shim, and once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
 
 systemd-boot also makes snapshots easier to reach. Hold Space at boot, or pick _System > Snapshots_, to boot an earlier snapshot once. Like it? Make it the system with Restore This Snapshot. Dual booting with Windows works too, with Omarchy's images on their own partition beside Windows.
 
@@ -26,7 +26,7 @@ systemd-boot also makes snapshots easier to reach. Hold Space at boot, or pick _
 
 Omarchy is the agentic OS, and now the agents don't need the cloud. Open the agents panel (`Super + Ctrl + X`), hit +, and pick Use a local model. Omarchy shows the open models from its curated catalog that fit your exact machine, marks the one it recommends, and installs, downloads, and starts it right there on that screen. Prefer the terminal? `omarchy models use best text` does the same. Each recipe has been measured on real hardware, so you know how much memory it takes, how much context you get, and how fast it'll go before you commit.
 
-Every model runs in its own locked-down container with no network access, so nothing you ask it leaves the machine, and at a lower priority than your desktop, so the rest of the computer stays quick while it thinks. You can run several at once. Each one gets its own line in the agents panel next to your subscriptions, showing its memory, speed, and context, with play, pause, and an update button when there's a new version. Each also gets its own entry in the app launcher, with a warm-up screen while it loads.
+Every model runs in its own locked-down container with no network access, so the model itself never talks to the internet, and at a lower priority than your desktop, so the rest of the computer stays quick while it thinks. You can run several at once. Each one gets its own line in the agents panel next to your subscriptions, showing its memory, speed, and context, with play, pause, and an update button when there's a new version. Each also gets its own entry in the app launcher, with a warm-up screen while it loads.
 
 Got one beefy machine and a few lighter ones? Share a model over Tailscale with the button on its line, and every other Omarchy machine on your tailnet offers it under _+ > Use a network model_. Pick one and it pairs over SSH in the background, then shows up in the panel to use as if it were local. And if you cable two DGX Sparks together, the panel offers to set them up to run models across both.
 
@@ -57,7 +57,7 @@ From the same panel you can also:
 - Open `~/.agents/AGENTS.md` from the document icon at the top. It's a single instructions file that Omarchy links into every harness that keeps its own, so Claude Code, Codex, OpenCode, Pi, and the rest all follow the same rules.
 - Add a second Claude or Codex account. The new one becomes active, switching moves running Claude sessions along with it, and you can set an alert for when an account is running low.
 
-Coding agents and command-line tools are now regular packages that update with the system, and the ones that aren't installed by default are under the new _Install > CLI_ menu. `omarchy agent resume` picks up your last agent session where you left it.
+Coding agents and command-line tools are now regular packages that update with the system, and the ones that aren't installed by default are under the new _Install > CLI_ menu. And `omarchy agent resume set` has your agent pick up again on the next login, so it can reboot the machine and carry on.
 
 ## A dock on every workspace
 
@@ -339,4 +339,4 @@ Omarchy also no longer asks what to call your computer. It names it after you an
 - Fix ukify signing and stale boot defaults by [@stphliyz-lgtm](https://github.com/stphliyz-lgtm) in [#21084](https://github.com/omacom/omarchy/pull/21084) and [#21087](https://github.com/omacom/omarchy/pull/21087)
 - Tidy up help, usage, and exit codes across a dozen commands by [@ThePrimeagen](https://github.com/ThePrimeagen) in [#18790](https://github.com/omacom/omarchy/pull/18790), [#18792](https://github.com/omacom/omarchy/pull/18792), [#18794](https://github.com/omacom/omarchy/pull/18794), [#18797](https://github.com/omacom/omarchy/pull/18797), [#18806](https://github.com/omacom/omarchy/pull/18806), [#18815](https://github.com/omacom/omarchy/pull/18815) and [#18819](https://github.com/omacom/omarchy/pull/18819)
 
-**Full Changelog**: https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0
+**Full Changelog**: [v4.5.0 to v4.6.0](https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0)
