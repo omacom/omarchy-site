@@ -53,7 +53,7 @@ Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gami
 
 Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
-**One trip to the BIOS, for now.** Secure Boot is for x86 machines with a TPM 2.0 chip. Turning it on still takes one trip into your BIOS, to put it in Setup Mode so Omarchy's keys can be added. The [Secure Boot guide](/manual/security/) walks you through it, including suspending BitLocker first if you dual boot Windows.
+**Clear the keys once, for now.** Secure Boot is for x86 machines with a TPM 2.0 chip. For now, turning it on means going into your BIOS once to clear its Secure Boot keys, then running `sudo omarchy-boot-secure enable` to add Omarchy's. The [Secure Boot guide](/manual/security/) has the steps for your machine.
 
 We're waiting on Microsoft to sign Omarchy's shim. Once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
 
