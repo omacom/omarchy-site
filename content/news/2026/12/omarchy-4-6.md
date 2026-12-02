@@ -363,7 +363,7 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - Show one progress bar for yt-dlp downloads, and say why one failed by [@dhh](https://github.com/dhh) in [#18648](https://github.com/omacom/omarchy/pull/18648) and [#19883](https://github.com/omacom/omarchy/pull/19883)
 - Set up hibernation on supported ARM machines without an experimental flag by [@birkskyum](https://github.com/birkskyum) in [#20076](https://github.com/omacom/omarchy/pull/20076)
 - Save power on Intel laptops with intel-lpmd on Meteor Lake, Arrow Lake-U, and Wildcat Lake, and Wi-Fi power save on Meteor Lake, by [@dhh](https://github.com/dhh) in [#20393](https://github.com/omacom/omarchy/pull/20393), [#20397](https://github.com/omacom/omarchy/pull/20397) and [#20394](https://github.com/omacom/omarchy/pull/20394)
-- Set a battery charge limit from the power panel on supported laptops by [@dhh](https://github.com/dhh) in [#20379](https://github.com/omacom/omarchy/pull/20379)
+- Get browser updates as soon as they're out: the Omarchy package repository now updates browsers immediately
 
 ## Fixes
 
