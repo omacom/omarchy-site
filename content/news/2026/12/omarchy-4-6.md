@@ -222,13 +222,7 @@ Theme intros now ship in their own package, with new ones for Gruvbox, Kanagawa,
 
 Eight themes now also have a live background loop that plays in place of the still when animations are on: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack, and White. On battery, they show the still to save power.
 
-## A native screensaver
-
-The screensaver used to run in a terminal on each monitor, and only a keypress would close it.
-
-<video src="omarchy-4-6-screensaver.mp4" autoplay muted loop playsinline aria-label="The native screensaver forming the Omarchy logo out of sparks and cycling through effects"></video>
-
-Now it's a native Wayland screensaver from tobi. It draws across every display at once, and disappears the moment you move the mouse, click, scroll, or press a key.
+<video src="omarchy-4-6-catppuccin-loop.mp4" autoplay muted loop playsinline aria-label="Catppuccin's live background loop"></video>
 
 ## New panels
 
