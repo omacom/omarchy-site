@@ -55,7 +55,7 @@ Already installed? _Update > Secure Bootloader_ moves your machine over, with a 
 
 **Clear the keys once, for now.** Secure Boot is for x86 machines with a TPM 2.0 chip. For now, turning it on means going into your BIOS once to clear its Secure Boot keys, then running `sudo omarchy-boot-secure enable` to add Omarchy's. The [Secure Boot guide](/manual/security/) has the steps for your machine.
 
-We're waiting on Microsoft to sign Omarchy's shim. Once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
+We will be submitting our shim to Microsoft for signing shortly, and once that's done, it'll work with secure boot out of the box, no BIOS monkeying required.
 
 **Snapshots at boot.** Hold Space at boot, or pick _System > Snapshots_, to boot an earlier snapshot once. Like it? Make it the system with Restore This Snapshot. Dual booting with Windows works too, with Omarchy's images on their own partition beside Windows.
 
