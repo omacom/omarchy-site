@@ -26,7 +26,12 @@
 
 <p>Open the agents panel (<code>Super + Ctrl + X</code>), hit +, and look under Use a local model. Omarchy lists the open models that fit your exact machine, and marks the one it recommends. Pick one, and it installs, downloads, and starts right there on that screen.</p>
 
-<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice" width="395" /></p>
+<div class="pair">
+<img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice" />
+<img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: three Claude accounts, Gemini, Codex, Fireworks, and OpenRouter, with DeepSeek V4.1 Flash on a DGX Spark starred as the default" />
+</div>
+
+<p>Once it’s running, a local model sits in the agents panel right next to your cloud subscriptions, and you can star it as your default.</p>
 
 <p>Every recipe has been measured on real hardware. You see how much memory it takes, how much context you get, and how fast it’ll go before you commit. Prefer the terminal? <code>omarchy models use best text</code> does the same.</p>
 
@@ -54,9 +59,7 @@
 
 <p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortnite's Battle Royale lobby running in a window on the Omarchy desktop" /></p>
 
-<p>Games from Epic, Heroic, and Lutris are now treated as games by the desktop. They float at their own size, keep the screen awake in fullscreen, and keep the touchpad live while you hold WASD.</p>
-
-<p><strong>A new bootloader.</strong> What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.</p>
+<p><strong>A new bootloader.</strong> What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.</p>
 
 <p>Already installed? <em>Update &gt; Secure Bootloader</em> moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don’t need any of them first.</p>
 
@@ -218,11 +221,15 @@
 
 <p>It walks you through enrolling a finger, then sets it up for sudo, password prompts, and the lock screen in one go. Opening the lid wakes the lock screen and the fingerprint reader together.</p>
 
-<h2 id="try-it-live-and-a-smoother-first-boot">Try it live, and a smoother first boot</h2>
+<h2 id="installations-that-can-match-an-f1-pitstop">Installations that can match an F1 pitstop</h2>
 
-<p>Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine’s hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.</p>
+<p>The record for a full Omarchy 4.5 install was 7 seconds. On fast hardware, 4.6 does it in 2.51.</p>
 
-<p>The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly.</p>
+<p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="The installer's final screen: Installed Omarchy in 2.51s, You can now remove the install medium, and a Reboot Now button" /></p>
+
+<p><strong>Try before you install.</strong> Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine’s hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.</p>
+
+<p><strong>A first boot that matches.</strong> The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly.</p>
 
 <p><img src="https://omarchy.org/news/2026/12/omarchy-4-6/omarchy-4-6-first-boot.webp" alt="The first-boot setup screens under the Omarchy logo: the welcome, the keyboard and language steps, a Japanese account step, and the finish" width="640" /></p>
 

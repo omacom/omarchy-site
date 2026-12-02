@@ -18,7 +18,12 @@ Omarchy is the agentic OS, and now the agents don't need the cloud.
 
 Open the agents panel (`Super + Ctrl + X`), hit +, and look under Use a local model. Omarchy lists the open models that fit your exact machine, and marks the one it recommends. Pick one, and it installs, downloads, and starts right there on that screen.
 
-![The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice](omarchy-4-6-local-models.webp){: width="395"}
+<div class="pair">
+<img src="omarchy-4-6-local-models.webp" alt="The agents panel on a new install, with Inkling 2 Mini marked Recommended under Use a local model at 31 GiB of memory, 62 tokens per second, and 256K of context, and Qwen3.8 27B as another choice">
+<img src="omarchy-4-6-agents-panel.webp" alt="The everyday agents panel mixing cloud and local: three Claude accounts, Gemini, Codex, Fireworks, and OpenRouter, with DeepSeek V4.1 Flash on a DGX Spark starred as the default">
+</div>
+
+Once it's running, a local model sits in the agents panel right next to your cloud subscriptions, and you can star it as your default.
 
 Every recipe has been measured on real hardware. You see how much memory it takes, how much context you get, and how fast it'll go before you commit. Prefer the terminal? `omarchy models use best text` does the same.
 
@@ -44,9 +49,7 @@ Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gami
 
 ![Fortnite's Battle Royale lobby running in a window on the Omarchy desktop](omarchy-4-6-fortnite.webp)
 
-Games from Epic, Heroic, and Lutris are now treated as games by the desktop. They float at their own size, keep the screen awake in fullscreen, and keep the touchpad live while you hold WASD.
-
-**A new bootloader.** What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.
+**A new bootloader.** What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.
 
 Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
@@ -200,11 +203,15 @@ Setting up your fingerprint used to happen in a terminal. Now it's a full-screen
 
 It walks you through enrolling a finger, then sets it up for sudo, password prompts, and the lock screen in one go. Opening the lid wakes the lock screen and the fingerprint reader together.
 
-## Try it live, and a smoother first boot
+## Installations that can match an F1 pitstop
 
-Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.
+The record for a full Omarchy 4.5 install was 7 seconds. On fast hardware, 4.6 does it in 2.51.
 
-The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly.
+![The installer's final screen: Installed Omarchy in 2.51s, You can now remove the install medium, and a Reboot Now button](omarchy-4-6-installed.webp)
+
+**Try before you install.** Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.
+
+**A first boot that matches.** The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly.
 
 ![The first-boot setup screens under the Omarchy logo: the welcome, the keyboard and language steps, a Japanese account step, and the finish](omarchy-4-6-first-boot.webp){: width="640"}
 
