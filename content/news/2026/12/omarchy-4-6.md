@@ -32,8 +32,6 @@ And the China editions:
 - [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso)<br>
   `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`
 
-Building machines that ship with Omarchy? The [OEM ISO (x86)](https://github.com/omacom/omarchy-iso/blob/quattro/docs/oem.md) installs at the factory without a single key press.
-
 Already on Omarchy? Pick _Update > Channel > RC_ to get the release candidate.
 
 ## Local models for your agents
