@@ -16,6 +16,8 @@ Already on Omarchy? Run _Update > Omarchy_. New machine? [Grab it here](/#instal
 
 Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gaming_ to get Epic's native Linux launcher, which sets up Proton for you. Games from Epic, Heroic, and Lutris are now treated as games by the desktop: they float at their own size, keep the screen awake in fullscreen, and keep the touchpad live while you hold WASD.
 
+![Fortnite's Battle Royale lobby running in a window on the Omarchy desktop](omarchy-4-6-fortnite.webp)
+
 What makes it possible is the new bootloader. New installs on UEFI machines now boot with systemd-boot, which brings Secure Boot with kernels and bootloaders signed by Omarchy, so you never have to make or keep signing keys yourself. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown. Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
 Secure Boot is for x86 machines with a TPM 2.0 chip, and turning it on still takes one trip into your BIOS, to put it in Setup Mode so Omarchy's keys can be added. The [Secure Boot guide](/manual/security/) walks you through it, including suspending BitLocker first if you dual boot Windows. We're waiting on Microsoft to sign Omarchy's shim, and once they do, that step goes away: machines will boot Omarchy with Secure Boot on, straight from the factory settings, with no BIOS monkeying at all.
