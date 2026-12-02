@@ -175,6 +175,8 @@ Your choices are now saved per physical monitor, not per port. So when your dock
 - `omarchy network wifi`, `omarchy network ethernet`, and `omarchy bluetooth` for the terminal, and `omarchy rollcall` to check that all your hardware is working.
 - GitHub sign-in from _Setup > Git_, with the token page filled in for you.
 
+![The power panel, with a full battery, its size and health, 24 hours of battery history, screen-on time, and the power profiles](omarchy-4-6-power-panel.webp){: width="392"}
+
 ## Touchpad gestures
 
 Gestures used to be commented-out examples. Now they're on by default:
