@@ -178,8 +178,6 @@ Setting up your fingerprint used to happen in a terminal. Now it's a full-screen
 
 <video src="omarchy-4-6-fingerprint.mp4" autoplay muted loop playsinline aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
 
-It walks you through enrolling a finger, then sets it up for sudo, password prompts, and the lock screen in one go. Opening the lid wakes the lock screen and the fingerprint reader together.
-
 ## Installations that can match an F1 pitstop
 
 The record for a full Omarchy 4.5 install was 7 seconds. On fast hardware, 4.6 does it in 2.51.
