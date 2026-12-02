@@ -10,6 +10,8 @@ Omarchy 4.6 brings open models home. Your coding agents can now run on a model t
 
 Fortnite is now compatible with Omarchy. A new bootloader makes Secure Boot possible. NVIDIA's RTX Spark laptops and the DGX Spark feel right at home. And there are new Omarchy apps for files, media, config, pictures, music, and games, all launched from a new dock on every workspace.
 
+That's over 1,000 pull requests merged from more than 60 contributors, in just the four weeks since 4.5.0.
+
 > **This is release candidate 3.** Help us test it, and please [report any issues](https://github.com/omacom/omarchy/issues) you run into.
 
 Grab an ISO. Each one has its SHA256 below it:
