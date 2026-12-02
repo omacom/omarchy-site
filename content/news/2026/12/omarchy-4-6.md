@@ -295,7 +295,7 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 
 - Touchpad gestures are on by default: three fingers left or right switches workspace, up toggles the agent console, and down opens the Omarchy menu. Four fingers left or right moves the window to the next workspace, and down toggles fullscreen. Already set up your own? The update leaves yours alone. Rather not have any? Set `omarchy_default_gestures = false` in `~/.config/hypr/hyprland.lua`.
 - `Super + Ctrl + X` opens the agents panel. If you still had it bound to dictation from an older install, the update moves that over so the two don't fire together.
-- `Super + Shift + Ctrl + A` opens your default agent. `Super + Shift + A` still opens ChatGPT.
+- `Super + Shift + Ctrl + A` opens your default agent.
 - `Super + Alt + Space` opens the apps grid.
 - `Super + L` now cycles tiling, floating, and scrolling layouts in that order, and `Super + P` is gone.
 - `Super + Shift + Ctrl + Alt + C` records the screen without audio.
