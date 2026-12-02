@@ -188,7 +188,7 @@ Then keep working on it live with your agent in Game Vibes' studio. It works wit
 
 The boot splash that asks for your disk password is now drawn by Omarchy itself, and the login screen is new too. Shutting down fades to the Omarchy mark in your theme's colors.
 
-![The new login screen in Everforest, with the Omarchy logo above the password field](omarchy-4-6-login.webp)
+![The new login screen in three themes, Rosé Pine, Ristretto, and Nord, each with the Omarchy logo above the password field](omarchy-4-6-login.webp)
 
 Rather not type a password at all? _Setup > Security > Passwordless Login_ skips the login screen for the next boot, the next three, or always. It skips the lock screen when you wake the machine too.
 
