@@ -75,7 +75,9 @@ The dock used to live only on floating workspaces. Now it's on every one. By def
 
 New installs pin Folio, the browser, the terminal, your agent, Omacalc, Omawrite, cliamp, and Game Vibes. The apps button opens a grid of every app you have, which `Super + Alt + Space` opens too.
 
-![The default dock three times: Papercraft icons in Tokyo Night and in Catppuccin Latte, and Arcade icons in Gruvbox](omarchy-4-6-docks.webp){: width="459"}
+![The dock on an empty workspace, its icons standing bare on a sunset wallpaper with a deer by a mountain lake](omarchy-4-6-dock.webp)
+
+![The dock on its glassy shelf below Folio and Neovim, once windows are open](omarchy-4-6-dock-windows.webp)
 
 ![The apps grid in Tokyo Night, listing every installed app with a search field on top](omarchy-4-6-apps-grid.webp)
 
