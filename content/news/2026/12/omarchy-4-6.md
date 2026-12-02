@@ -211,12 +211,6 @@ The record for a full Omarchy 4.5 install was 7 seconds. On fast hardware, 4.6 d
 
 **Try before you install.** Boot the ISO and press Space on the welcome screen to try the full Omarchy desktop without touching your disks, on x86 and ARM alike. Your machine's hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.
 
-**A first boot that matches.** The setup you see the first time a machine boots now looks just like the installer, with the same screens, a language step, and a review at the end. It draws Chinese, Japanese, and Korean properly.
-
-![The first-boot setup screens under the Omarchy logo: the welcome, the keyboard and language steps, a Japanese account step, and the finish](omarchy-4-6-first-boot.webp){: width="640"}
-
-Machines that come with Omarchy can show their maker's branding and agreement there. And Omarchy no longer asks what to call your computer. It names it after you and the hardware, like `dhh-dell-xps14`, and _Setup > Network > Hostname_ changes it.
-
 ## Google Chrome is the new default browser
 
 New installs now get Google Chrome instead of Chromium. It opens straight to a browser window, with no welcome screens and Omarchy's extensions already in place.
