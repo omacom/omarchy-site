@@ -304,7 +304,6 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - New installs get a clear menu bar.
 - Notifications stay quiet while a window is fullscreen.
 - A closed laptop on external power no longer suspends.
-- Variable refresh rate, tearing, and direct scanout are off by default again.
 - New installs start the top row of ASUS and Apple-style keyboards on the media keys. Hold Fn for F1 to F12, or run `omarchy device keyboard toprow fnkeys` to make function keys the default. All keyboard settings now live under _Setup > Keyboard_.
 - Hotkeys follow your keyboard layout: bindings on / and . work on layouts that need Shift for them, the keybindings menu names keys as they're printed, and holding Right Alt to dictate works on layouts that use it as AltGr.
 - The display key (on laptops like the Zenbook A16) cycles the workspace layout, like `Super + L`.
