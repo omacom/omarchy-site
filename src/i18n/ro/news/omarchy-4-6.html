@@ -1,0 +1,447 @@
+<p>Omarchy 4.6 aduce modelele deschise acasă. Agenții tăi de programare pot rula acum pe un model care locuiește în întregime pe mașina ta sau pe altă mașină din tailnet-ul tău, configurat chiar din panoul agenților.</p>
+
+<p>Fortnite este acum compatibil cu Omarchy. Un nou bootloader face posibil Secure Boot. Laptopurile NVIDIA RTX Spark și DGX Spark se simt ca acasă. Și există aplicații Omarchy noi pentru fișiere, media, configurare, poze, muzică și jocuri, toate lansate dintr-un nou dock pe fiecare spațiu de lucru.</p>
+
+<p>Asta înseamnă peste 1.000 de pull requesturi integrate, de la peste 60 de contribuitori, în doar cele patru săptămâni de la 4.5.0.</p>
+
+<blockquote>
+  <p><strong>Acesta este candidatul la lansare 3.</strong> Ajută-ne să îl testăm și, te rugăm, <a href="https://github.com/omacom/omarchy/issues">raportează orice probleme</a> întâmpini.</p>
+</blockquote>
+
+<p>Ia un ISO. Fiecare are SHA256-ul său sub el:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso">Omarchy 4.6.0 RC3 pentru x86</a><br />
+<code>e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso">Omarchy 4.6.0 RC3 pentru ARM</a><br />
+<code>bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso">Omarchy 4.6.0 RC3 pentru Snapdragon</a><br />
+<code>34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10</code></li>
+</ul>
+
+<p>Și edițiile China:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso">Omarchy China 4.6.0 RC3 pentru x86</a><br />
+<code>cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso">Omarchy China 4.6.0 RC3 pentru ARM</a><br />
+<code>cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso">Omarchy China 4.6.0 RC3 pentru Snapdragon</a><br />
+<code>d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63</code></li>
+</ul>
+
+<p>Ești deja pe Omarchy? Alege <em>Update &gt; Channel &gt; RC</em> pentru a obține candidatul la lansare.</p>
+
+<h2 id="local-models-for-your-agents">Modele locale pentru agenții tăi</h2>
+
+<p>Omarchy este sistemul de operare agentic, iar acum agenții nu mai au nevoie de cloud.</p>
+
+<p>Deschide panoul agenților (<code>Super + Ctrl + X</code>), apasă +, și caută sub Use a local model. Omarchy listează modelele deschise care se potrivesc exact mașinii tale și îl marchează pe cel pe care îl recomandă. Alege unul, iar acesta se instalează, se descarcă și pornește chiar acolo, pe acel ecran.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Panoul agenților la o instalare nouă, cu Inkling 2 Mini marcat Recommended sub Use a local model, la 31 GiB de memorie, 62 de tokenuri pe secundă și 256K de context, și Qwen3.8 27B ca altă opțiune" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Panoul agenților de zi cu zi, care combină cloudul și localul: Fireworks cu 30 de zile de cheltuieli, Grok și Muse cu limitele lor de sesiune și săptămânale, și Inkling 2 Mini rulând local și marcat cu stea ca implicit" />
+</div>
+
+<p>Odată ce rulează, un model local stă în panoul agenților chiar lângă abonamentele tale cloud și îl poți marca cu stea ca implicit.</p>
+
+<p><strong>Începe cu Inkling 2 Mini.</strong> Inkling 2 Mini de la Thinking Machines este ceea ce recomandă Omarchy pe majoritatea mașinilor, de la un laptop de 32 GB cu grafică AMD sau Intel până la un RTX Spark de 64 GB. Este cu adevărat capabil și rapid.</p>
+
+<p>Devine și mai bun cu toate skill-urile Omarchy în spate. Știe cum să-ți facă o temă, un plugin, o aplicație sau un joc și cum să-ți repare sistemul când se strică ceva.</p>
+
+<p>În catalog sunt mai multe, iar Omarchy oferă doar ce se potrivește mașinii tale:</p>
+
+<ul>
+  <li>Qwen3.8 27B, ca a doua opțiune pe mașinile de 64 GB.</li>
+  <li>Qwen3.8 Flash Next, care conduce pe mașinile cu 128 GB.</li>
+  <li>DeepSeek V4.1 Flash și GLM-5.3 Flash pentru o pereche de DGX Spark-uri conectate prin cablu, cu până la un milion de tokenuri de context.</li>
+</ul>
+
+<p>Ai o mașină puternică și câteva mai ușoare? Partajează un model prin Tailscale cu butonul de pe linia lui. Orice altă mașină Omarchy din tailnet-ul tău îl oferă apoi sub <em>+ &gt; Use a network model</em> și îl folosește ca și cum ar fi local.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot și gata cu BIOS-ul</h2>
+
+<p>Fortnite este acum compatibil cu Omarchy. Instalează Epic Games din <em>Install &gt; Gaming</em> pentru a obține lansatorul nativ Linux de la Epic, care configurează Proton pentru tine.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Lobby-ul Battle Royale din Fortnite rulând într-o fereastră pe desktopul Omarchy" /></p>
+
+<p><strong>Un nou bootloader.</strong> Ceea ce face posibil acest lucru este systemd-boot, cu care pornesc acum instalările noi pe mașinile UEFI. Aduce Secure Boot cu nuclee și bootloader-e semnate de Omarchy. Nucleul Omarchy este construit cu ceea ce verifică sistemele anti-cheat, cum ar fi protecția IOMMU DMA și kernel lockdown.</p>
+
+<p>Ești deja instalat? <em>Update &gt; Secure Bootloader</em> îți mută mașina pe noul sistem, cu o pornire de probă mai întâi, care revine la vechiul bootloader dacă ceva nu merge bine. Trecerea este într-un singur sens și elimină snapshot-urile făcute înaintea ei, așa că asigură-te mai întâi că nu mai ai nevoie de niciunul dintre ele.</p>
+
+<p><strong>Șterge cheile o dată, pentru moment.</strong> Secure Boot este pentru mașinile x86 cu un cip TPM 2.0. Pentru moment, activarea lui înseamnă să intri o dată în BIOS pentru a-i șterge cheile Secure Boot, apoi să rulezi <code>sudo omarchy-boot-secure enable</code> pentru a le adăuga pe cele ale Omarchy. <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Ghidul Secure Boot</a> are pașii pentru mașina ta.</p>
+
+<p>Vom trimite în scurt timp shim-ul nostru la Microsoft pentru semnare, iar odată ce acest lucru este gata, va funcționa cu secure boot din prima, fără să mai fie nevoie să te joci prin BIOS.</p>
+
+<p><strong>Snapshot-uri la pornire.</strong> Ține apăsat Space la pornire sau alege <em>System &gt; Snapshots</em> pentru a porni o dată un snapshot mai vechi. Îți place? Fă-l sistem cu Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark și DGX Spark</h2>
+
+<p>Omarchy 4.6 are acum suport complet și oficial pentru două laptopuri RTX Spark: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> și <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Vom lucra cu ceilalți producători de RTX Spark-uri pentru a oferi o verificare similară.</p>
+
+<p><strong>Modele adaptate memoriei tale.</strong> Pe aceste mașini, GPU-ul împarte un singur pool mare de memorie cu restul computerului, așa că modelele pe care le oferă Omarchy depind de cât RAM ai cumpărat. Fiecare alegere a fost măsurată pe laptopul real:</p>
+
+<ul>
+  <li>Cu 64 GB, Inkling 2 Mini este recomandarea. Pe XPS 16 se încarcă în 33 GiB și scrie 78 de tokenuri pe secundă, cu 256K de context.</li>
+  <li>Cu 128 GB, Qwen3.8 Flash Next preia conducerea. Pe ProArt P14 se încarcă în 82 GiB și scrie 94 de tokenuri pe secundă, cu 256K de context.</li>
+</ul>
+
+<p><strong>Și DGX Spark.</strong> Nu este doar o cutie pentru modele: DGX Spark rulează desktopul Omarchy complet, așa că poate fi și computerul tău de zi cu zi. Memoria pe care un model o eliberează se întoarce acum direct la sistem. Conectează două DGX Spark-uri prin cablu, iar panoul agenților se oferă să le configureze pentru a rula DeepSeek V4.1 Flash pe ambele, cu un milion de tokenuri de context.</p>
+
+<h2 id="a-dock-on-every-workspace">Un dock pe fiecare spațiu de lucru</h2>
+
+<p>Dock-ul locuia înainte doar pe spațiile de lucru plutitoare, acum o poate face și tiling-ul. Frumos integrat cu noile pictograme, pentru a se potrivi fundalurilor. Și pentru a deveni sticlos automat când vizibilitatea o cere.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dock-ul pe un spațiu de lucru gol, cu pictogramele stând goale pe un tapet cu apus, cu un cerb lângă un lac de munte" /></p>
+
+<p>Deschide o fereastră, iar pictogramele se mută pe un raft sticlos.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dock-ul pe raftul său sticlos sub Folio și Neovim, odată ce ferestrele sunt deschise" /></p>
+
+<p>Dă clic dreapta pe butonul de aplicații pentru a schimba poziția, aspectul, vizibilitatea sau fundalul dock-ului sau trage-l pe altă margine a ecranului. Butonul de aplicații deschide o grilă cu fiecare aplicație pe care o ai, pe care o deschide și <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Tiling, rafinat</h2>
+
+<p>Tiling-ul rămâne inima Omarchy, iar acum ferestrele care plutesc deasupra lui sunt mai ușor de mânuit.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Ferestre plutitoare cu bare de titlu: btop, Omawrite, YouTube și Folio, fiecare cu butoane de minimizare, maximizare, tile și închidere" /></p>
+
+<p>Fiecare fereastră plutitoare primește o bară de titlu, pe orice spațiu de lucru. Asta este valabil pentru dialoguri, aplicațiile care se deschid plutitoare și orice scoți cu <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Seturi de pictograme în culorile temei tale</h2>
+
+<p>Pictogramele aplicațiilor vin acum ca un set de pictograme, ales separat de tema ta. Tema furnizează culorile în care este desenat setul.</p>
+
+<p>Alege unul din previzualizări sub <em>Appearance &gt; Icons</em> sau instalează mai multe din git cu <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Grila de aplicații în Last Horizon, cu fiecare aplicație instalată desenată în setul de pictograme Papercraft, în culorile temei" /></p>
+
+<h2 id="new-omarchy-apps">Aplicații Omarchy noi</h2>
+
+<p>Omarchy 4.6 adaugă încă cinci aplicații proprii celor aduse de 4.5. La fel ca Hype, Signed și Omawrite, sunt construite în Qt, gândite mai întâi pentru tastatură, îți urmează tema și limba pe măsură ce le schimbi și fac bine un singur lucru.</p>
+
+<h3 id="folio-for-files">Folio pentru fișiere</h3>
+
+<p>Folio este propriul manager de fișiere al Omarchy. Înlocuiește Nautilus la fiecare instalare, inclusiv la cele existente, iar <code>Super + Shift + F</code> îl deschide ca înainte.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio în Catppuccin Latte, arătând un folder de tapete în vizualizarea pe coloane, cu o previzualizare a pozei selectate" /></p>
+
+<p>Ai vizualizări grilă, listă și coloane, plus o previzualizare la dimensiune completă cu Space pentru poze, video, PDF-uri și Markdown. Dropbox, Taildrop, LocalSend și mașinile din tailnet-ul tău sunt toate la un clic distanță.</p>
+
+<p>Folio se ocupă și de dialogurile Open și Save pentru alte aplicații, așa că browserul și editorul tău beneficiază de aceleași vizualizări, bară laterală și taste.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview pentru poze, video și muzică</h3>
+
+<p>Omaview este propriul vizualizator de poze și player media al Omarchy și înlocuiește imv și mpv. Deschide o poză, un video, o melodie sau un folder întreg într-o singură fereastră.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview în Everforest, arătând un folder cu douăsprezece tapete ca grilă" /></p>
+
+<p>Un folder se deschide ca grilă, unde videoul de sub pointer parcurge cadre din întregul clip. Videourile primesc o linie temporală cu cadre de previzualizare și marcaje de capitole, plus subtitrări și piste audio pe limbi.</p>
+
+<h3 id="plain-for-config-files">Plain pentru fișiere de configurare</h3>
+
+<p>Instalările noi deschid fișierele de configurare și text în Plain: taste obișnuite precum <code>Ctrl + S</code>, <code>Ctrl + Z</code> și <code>Ctrl + F</code>, culorile temei tale și salvări care nu deteriorează niciodată un fișier.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain în Gruvbox, editând ~/.config/hypr/hyprland.lua, cu celelalte fișiere de configurare ale folderului în bara laterală" /></p>
+
+<p>Neovim este încă instalat, iar instalările existente îl păstrează ca editor. Orice editor alegi sub <em>Setup &gt; Defaults &gt; Editor</em> deschide acum fișiere text din fiecare aplicație. Iar fișierele Markdown se deschid acum în Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi dă viață ideilor tale de imagini, videouri și muzică</h3>
+
+<p>Fantasi face imagini, clipuri video și melodii pe mașina ta, cu modelele locale ale Omarchy. Descrie o poză și privește-o cum apare. Apoi schimb-o spunând ce ar trebui să se schimbe, pornește de la o poză de-a ta sau combină până la patru.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi arătând o cabană sub aurora boreală, cu o vulpe și un far în istoricul de lângă ea" /></p>
+
+<p>Rulează pe aceleași modele locale ca agenții tăi, iar Omarchy le oferă pe cele pentru care mașina ta are memorie:</p>
+
+<ul>
+  <li>Poze: FLUX.2 Klein 4B are nevoie de 12 GiB, iar Z-Image Turbo de 15 GiB.</li>
+  <li>Video: MiniMax H3 are nevoie de 25 GiB, așa că este pentru mașini cu 64 GB.</li>
+  <li>Muzică: ACE-Step 1.5 Turbo are nevoie de 8 GiB, la fel ca Stable Audio 3 pe mașinile NVIDIA.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes face muzică</h3>
+
+<p>Flowtunes redă muzică fără sfârșit în genul pe care îl alegi, făcută pe mașina ta de modelul muzical local. Alege Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical sau unul dintre celelalte, iar muzica nu se oprește niciodată.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes redând o melodie lo-fi, cu forma ei desenată în puncte peste o auroră" /></p>
+
+<p>Următoarele două melodii sunt întotdeauna gata, așa că o săritură nu așteaptă niciodată. Activează versurile și melodiile sunt cântate, în limba ta.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes este o mică arcadă pentru jocurile pe care le face agentul tău, care se deschide pe ecran complet cu un cracktro demoscene ca meniu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Meniul cracktro Game Vibes în Hackerman, cu Cards selectat și Checkmate și celelalte jocuri lângă el" /></p>
+
+<p>Vine cu patru jocuri: Checkmate, șah 3D cu patru seturi sculptate; Cards, solitaire Klondike în patru serii de cărți; Neon Swarm; și Death Wish, un platformer cu zece camere.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate în Retro 82, cu piesele Midnight Atelier așezate pe tablă" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards în White, cu o distribuire Klondike proaspătă" />
+</div>
+
+<p>Creează unul nou cu <em>Make something cool &gt; Game</em> în panoul agenților sau instalează jocul altcuiva din git cu <em>Install &gt; Gaming &gt; Game Vibes</em>, la fel ca o temă.</p>
+
+<p>Apoi continuă să lucrezi la el live, cu agentul tău, în studioul Game Vibes. Funcționează și cu un model local: cere un joc Pong, iar Inkling 2 Mini, rulând aici pe un DGX Spark prin tailnet, îl construiește în timp ce studioul cronometrează timpul și verifică jocul pe parcurs.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Studioul Game Vibes făcând un joc Pong cu Inkling 2 Mini pe un DGX Spark, cu ecranul de realizare a jocului în stânga și chatul în dreapta" /></p>
+
+<h2 id="a-new-login-and-boot">Un nou login și o nouă pornire</h2>
+
+<p>Ecranul de pornire care îți cere parola de disc este acum desenat de Omarchy însuși, iar ecranul de login este și el nou. Închiderea se estompează spre marca Omarchy în culorile temei tale.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Noul ecran de login în trei teme, Rosé Pine, Ristretto și Nord, fiecare cu logo-ul Omarchy deasupra câmpului de parolă" /></p>
+
+<p>Rulezi un server sau o mașină într-o locație sigură? <em>Setup &gt; Security &gt; Passwordless Login</em> pornește o mașină criptată direct pe desktop, fără parolă de tastat, pentru următoarea pornire, următoarele trei sau întotdeauna. Înlocuiește instalarea fără criptare: fiecare instalare este criptată acum, iar tu decizi unde este sigur să sari peste solicitare.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Configurarea amprentei într-un singur panou</h2>
+
+<p>Configurarea amprentei se făcea înainte într-un terminal. Acum este un panou pe ecran complet care se acordează ca o transmisie veche când se deschide și se destramă din nou odată ce degetul tău este înregistrat.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instalări care pot egala o oprire la boxe de F1</h2>
+
+<p>Recordul pentru o instalare completă Omarchy 4.5 a fost de 7 secunde. Pe hardware rapid, 4.6 o face în 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Ecranul final al programului de instalare: Installed Omarchy in 2.51s, You can now remove the install medium și un buton Reboot Now" /></p>
+
+<p><strong>Încearcă înainte să instalezi.</strong> Pornește ISO-ul și apasă Space pe ecranul de bun venit pentru a încerca desktopul Omarchy complet fără să atingi discurile, pe x86 și ARM deopotrivă. Hardware-ul și driverele mașinii tale sunt configurate pentru sesiune, așa că poți testa Wi-Fi, sunetul, temele și aplicațiile pe bune.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy are acum propria ediție pentru China.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Fundalul implicit al lui Jade Horse: cai alergând printr-o vale montană verde și cețoasă, sub lună plină" /></p>
+
+<p>ISO-ul pentru China:</p>
+
+<ul>
+  <li>Leagă Bilibili, Weibo, Qwen, DeepSeek și Amap de tastele care deschid YouTube, X, ChatGPT, Grok și Maps în altă parte.</li>
+  <li>Ascunde serviciile care nu pot fi atinse acolo.</li>
+  <li>Înlocuiește Slack cu DingTalk și Cloudflare DNS cu AliDNS.</li>
+  <li>Descarcă pachetele proprii ale Omarchy, inclusiv ARM, de pe oglinzi din China și îndreaptă și pachetele npm, Go, Rust, Python, Ruby, Elixir și PHP spre oglinzi locale.</li>
+  <li>Pornește cu tema Jade Horse.</li>
+</ul>
+
+<p>Ești deja instalat? <em>Setup &gt; Region &gt; Edition</em> comută o mașină între edițiile China și globală, fără reinstalare.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome este noul browser implicit</h2>
+
+<p>Instalările noi primesc acum Google Chrome în loc de Chromium. Se deschide direct într-o fereastră de browser, fără ecrane de bun venit și cu extensiile Omarchy deja la locul lor.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome la o instalare nouă, deschis pe omarchy.org, cu extensiile Omarchy în bara de instrumente" /></p>
+
+<ul>
+  <li>Este mai rapid, deoarece Google îl construiește cu optimizare ghidată de profil: Speedometer 32 față de 25 pe un Ryzen AI Max+.</li>
+  <li>Conectarea pentru a-ți sincroniza marcajele și parolele pur și simplu funcționează.</li>
+  <li>Netflix și alte videouri cu DRM se redau în sfârșit.</li>
+  <li>Ferestrele noi se deschid în mult sub o zecime de secundă.</li>
+  <li>Videourile se redau și se înregistrează cu accelerare hardware.</li>
+</ul>
+
+<p>Ești deja pe Chromium? Ți se va oferi trecerea o singură dată, după actualizare. Ladybird se află sub <em>Install &gt; Browser</em> pentru curioși.</p>
+
+<h2 id="themes-that-move">Teme care se mișcă</h2>
+
+<p>Introducerile temelor vin acum în propriul pachet, cu unele noi pentru Gruvbox, Kanagawa, Lupine și Solitude. Schimbarea fundalurilor redă introducerea celui nou și alunecă pe fiecare monitor fără un flash negru.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Opt teme au acum și o buclă de fundal live care se redă în locul imaginii statice când animațiile sunt activate: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack și White. Pe baterie, arată imaginea statică pentru a economisi energie.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Panouri noi</h2>
+
+<p><strong>Ecrane.</strong> Panoul de ecrane arată acum un monitor o dată, cu luminozitatea, scara, rezoluția și rata de reîmprospătare proprii. Sub el este o hartă a tuturor ecranelor tale, la dimensiunile lor relative reale. Trage unul lângă altul și se lipește la locul lui, dă clic dreapta pentru a-l roti sau inversează întreaga configurație între Extend și Mirror.</p>
+
+<p><strong>Alimentare.</strong> Panoul de alimentare arată dimensiunea și sănătatea bateriei tale, ultimele 24 de ore și cât timp a fost ecranul aprins, cu un economizor de baterie. Arată și câtă baterie a folosit ultimul repaus. Pe laptopurile suportate, setează și o limită de încărcare, cu o completare până la 100% pentru când călătorești.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Panoul de ecrane în Lumon, cu dimensiunea textului și scara pentru ecranul selectat și o hartă a aspectului pentru două ecrane" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Panoul de alimentare, cu o baterie plină, dimensiunea și sănătatea ei, 24 de ore de istoric al bateriei, timpul cu ecranul aprins și profilurile de alimentare" />
+</div>
+
+<p>Alegerile tale de ecran sunt acum salvate per monitor fizic, nu per port. Așa că, atunci când dock-ul tău decide că ecranul extern este astăzi DP-3 în loc de DP-1, tot apare exact cum l-ai lăsat. Setările care locuiau înainte în <code>~/.config/hypr/monitors.lua</code> se mută automat în panou.</p>
+
+<p>Și mai sunt:</p>
+
+<ul>
+  <li>Un panou pentru cameră, pentru a-ți regla imaginea webcam-ului.</li>
+  <li>Un panou pentru microfonul Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> și <code>omarchy bluetooth</code> pentru terminal și <code>omarchy rollcall</code> pentru a verifica dacă tot hardware-ul tău funcționează.</li>
+  <li>Conectare GitHub din <em>Setup &gt; Git</em>, cu pagina de token completată pentru tine.</li>
+</ul>
+
+<h2 id="faster-everywhere">Mai rapid peste tot</h2>
+
+<p>Desktopul rămâne acum fluid sub presiunea memoriei. Hyprland și shell-ul nu sunt niciodată trecute în swap și primesc prioritate față de aplicații, iar zram este limitat la 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Un grafic al celei mai grave blocări de cadru sub presiunea memoriei: 160 ms înainte, 17 ms după" /></p>
+
+<ul>
+  <li>Pornirea nu mai așteaptă rețeaua sau firewall-ul, iar blocările de după o actualizare au dispărut. Asta economisește o secundă sau două la fiecare pornire, iar mașinile NVIDIA pornesc din nou cu aproximativ 1,5 secunde mai repede.</li>
+  <li>Oprirea și repornirea sunt și ele mai rapide, serviciilor utilizatorului li se acordă 2 secunde să se oprească în loc de 5.</li>
+  <li>Terminalele, Bash și sesiunea însăși pornesc mai repede, iar selectorul de fundal se deschide instantaneu.</li>
+  <li>Mașinile cu 8 GB primesc propria reglare a memoriei.</li>
+  <li>GPU-urile integrate AMD și Intel pot folosi acum toată memoria RAM cu excepția a 8 GiB, nu doar jumătate, ceea ce oferă modelelor locale mai mult spațiu.</li>
+  <li>Unitățile se montează cu un automounter nativ, imprimarea pornește doar când imprimi, iar Omarchy îți spune când o aplicație rămâne fără memorie.</li>
+  <li>Instalările sunt mai rapide, cu pachetele hardware într-un singur lot și drivere precompilate în locul compilării lor. Și ISO-ul este mai mic.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Laptopuri Snapdragon</h2>
+
+<p>Laptopurile Snapdragon sunt acum mașini Omarchy excelente și, cu fiecare lansare, tot mai multe dintre ele pur și simplu funcționează.</p>
+
+<p>ASUS Zenbook A14 și Zenbook A16 sunt integrările noastre emblematice. Instalează Omarchy pe oricare dintre ele și totul funcționează de la prima pornire.</p>
+
+<p>Lenovo Yoga Slim 7x este chiar în spatele lor, acum cu repaus și hibernare fiabile.</p>
+
+<p>Și acestea pur și simplu funcționează:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 și S 16 și ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x și IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” și 15”) și Surface Pro 11 (OLED și LCD)</li>
+  <li>HP: OmniBook X 14 și OmniBook 3</li>
+  <li>Acer Aspire 16 AI și Samsung Galaxy Book4 Edge 14</li>
+  <li>Laptopuri Snapdragon X2 precum Lenovo ThinkPad T14s Gen 7 și HP OmniBook X16</li>
+</ul>
+
+<p>Și Anduril BlueChip este suportat.</p>
+
+<p>Și laptopurile mai vechi Snapdragon 8cx, 850, 835 și 7c pornesc.</p>
+
+<p>Omarchy instalează și un pachet firmware pentru fiecare dintre cele 33 de mașini Snapdragon. Așa că o mașină care nu a avut niciodată Windows pe ea primește totuși sunet, citiri ale bateriei și accelerare GPU.</p>
+
+<h2 id="more-hardware">Mai mult hardware</h2>
+
+<ul>
+  <li>Mașinile NVIDIA pe nucleul Omarchy folosesc acum module de driver precompilate, așa că actualizările de nucleu nu se mai opresc să compileze driverul. Laptopurile NVIDIA primesc Dynamic Boost.</li>
+  <li>Mac-urile Apple Silicon pot alege acum canalul stabil sub <em>Update &gt; Channel</em>, iar Omarchy livrează propriile build-uri ale pachetelor de suport Mac.</li>
+  <li>Ecranele cu gamă largă de culori, cum ar fi Pro Display XDR, nu mai afișează culori suprasaturate pe Apple Silicon, iar Mac-urile Intel primesc camera lor FaceTime HD.</li>
+  <li>HP ZBook Ultra G3a primește difuzoare, microfoane și înregistrare a amprentei funcționale și nu mai îngheață 80 de secunde la trezirea din repaus.</li>
+  <li>HP OmniBook Ultra 14 primește sunet funcțional.</li>
+  <li>ASUS Zenbook A16 intră din nou fiabil în repaus, iar Zenbook 14 primește repaus profund.</li>
+  <li>Raspberry Pi 4 primește Bluetooth și 1440p, laptopurile ChromeOS precum Googlebooks își gestionează capacul, iar cititoarele de amprentă FocalTech funcționează acum.</li>
+  <li>Tastaturile Razer se aprind în culorile temei tale.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Valori implicite și taste rapide modificate</h2>
+
+<ul>
+  <li>Gesturile de pe touchpad sunt activate implicit: trei degete la stânga sau la dreapta schimbă spațiul de lucru, în sus comută consola agentului, iar în jos deschide meniul Omarchy. Patru degete la stânga sau la dreapta mută fereastra în următorul spațiu de lucru, iar în jos comută ecranul complet. Ți-ai configurat deja propriile gesturi? Actualizarea le lasă pe ale tale în pace. Mai degrabă nu vrei niciunul? Setează <code>omarchy_default_gestures = false</code> în <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> deschide panoul agenților. Dacă încă îl aveai legat de dictare dintr-o instalare mai veche, actualizarea mută aceea, astfel încât cele două să nu pornească împreună.</li>
+  <li><code>Super + Shift + Ctrl + A</code> deschide agentul tău implicit.</li>
+  <li><code>Super + Alt + Space</code> deschide grila de aplicații.</li>
+  <li><code>Super + L</code> parcurge acum aspectele tiling, plutitor și scrolling, în această ordine, iar <code>Super + P</code> a dispărut.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> înregistrează ecranul fără sunet.</li>
+  <li>Ține Alt în meniul System pentru a transforma Reboot în Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> îți schimbă împreună parolele de login și de disc.</li>
+  <li>Instalările noi primesc o bară de meniu clară.</li>
+  <li>Notificările rămân tăcute cât timp o fereastră este pe ecran complet.</li>
+  <li>Un laptop închis, alimentat extern, nu mai intră în suspendare.</li>
+  <li>Instalările noi pornesc rândul de sus al tastaturilor ASUS și în stil Apple pe tastele media. Ține Fn pentru F1 până la F12 sau rulează <code>omarchy device keyboard toprow fnkeys</code> pentru a face tastele funcționale implicite. Toate setările tastaturii locuiesc acum sub <em>Setup &gt; Keyboard</em>.</li>
+  <li>Tastele rapide urmează aspectul tastaturii tale: legăturile pe / și . funcționează pe aspectele care au nevoie de Shift pentru ele, meniul de legături de taste numește tastele așa cum sunt tipărite, iar ținerea apăsată a tastei Alt din dreapta pentru a dicta funcționează pe aspectele care o folosesc ca AltGr.</li>
+  <li>Tasta de ecran (pe laptopuri precum Zenbook A16) parcurge aspectul spațiului de lucru, la fel ca <code>Super + L</code>.</li>
+  <li>Papers înlocuiește Evince ca vizualizator de documente. Papers nu deschide fișiere PostScript sau DVI.</li>
+  <li>Fonturile iA Writer nu mai sunt instalate. Omawrite folosește acum IBM Plex Mono.</li>
+  <li>Moonlight nu mai este preinstalat. Se află sub <em>Install &gt; Gaming</em>, iar instalările existente îl păstrează.</li>
+</ul>
+
+<h2 id="more-features">Mai multe funcționalități</h2>
+
+<ul>
+  <li>Adaugă <em>Setup &gt; Region</em> cu Language, Timezone și o nouă setare Formats pentru date, numere, bani, unități și dimensiunea hârtiei de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Deschide manualul în limba ta din <em>Learn &gt; Omarchy</em> și traduce ceea ce spune <code>omarchy update</code>, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> și <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Adaugă Hex ca motor local de dictare alături de Superwhisper și Voxtype de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Adaugă aplicația desktop Herdr în <em>Install &gt; AI</em>, cu tema ta și aceleași legături de taste ca herdr din terminal, de <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> și <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> și <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Adaugă Antigravity în <em>Install &gt; AI</em> de <a href="https://github.com/pranavb">@pranavb</a> în <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Adaugă Notion și WeChat în <em>Install &gt; Service</em> de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> și <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Adaugă MangoHud, Gamescope și GameMode ca Gaming Tools, cu suport pentru controllere pentru fiecare lansator, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Adaugă Terminal, Browser și Activity Monitor în lansatorul de aplicații și arată acolo versiunea aplicației focalizate, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> și <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Fă ca ferestrele Glassy să se aplice fiecărei ferestre, inclusiv terminalelor și spațiilor de lucru plutitoare, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Arată progresul de sincronizare Dropbox și viteza de transfer în panoul său de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Arată nivelul microfonului pe indicatorul de înregistrare a ecranului de <a href="https://github.com/jankeesvw">@jankeesvw</a> în <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Redenumește conexiunile Tailscale din panou și etichetează-le după tailnet, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> și <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Arată parola Wi-Fi ca puncte distanțate, cu un comutator pentru a o dezvălui, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Arată prima actualizare ca pictograma de actualizare a barei în loc de o notificare de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Te invită să configurezi un agent și amprenta imediat ce ești online, în loc de după prima actualizare, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Scutură câmpul de parolă al ecranului de blocare la o parolă greșită de <a href="https://github.com/jankeesvw">@jankeesvw</a> în <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Arată de la ce agent vine o solicitare de parolă de <a href="https://github.com/jankeesvw">@jankeesvw</a> în <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Arată tooltip-uri pe pictogramele indicatoare ale barei de <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> în <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Alege regiunea ISO-ului global din fusul tău orar de <a href="https://github.com/xdanger">@xdanger</a> în <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Deschide un terminal în folderul pe care îl vizualizezi în Folio de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Folosește bara de titlu de sistem în Chrome și în alte browsere bazate pe Chromium, astfel încât ferestrele plutitoare ale browserului să primească controalele Omarchy de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> și <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Reglează iluminarea tastaturii cu Ctrl și tastele de luminozitate a ecranului pe tastaturile fără taste de iluminare de <a href="https://github.com/ludagoo">@ludagoo</a> în <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Reglează setările imaginii webcam-ului și efectele integrate ale Shure MV7+ din terminal de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> și <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Arată o singură bară de progres pentru descărcările yt-dlp și spune de ce a eșuat una de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> și <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Configurează hibernarea pe mașinile ARM suportate fără un flag experimental de <a href="https://github.com/birkskyum">@birkskyum</a> în <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Economisește energie pe laptopurile Intel cu intel-lpmd pe Meteor Lake, Arrow Lake-U și Wildcat Lake și cu economisirea de energie Wi-Fi pe Meteor Lake, de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> și <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Primește actualizările browserului imediat ce apar: depozitul de pachete Omarchy actualizează acum browserele imediat</li>
+</ul>
+
+<h2 id="fixes">Remedieri</h2>
+
+<ul>
+  <li>Remediază aplicațiile desktop ucise în tăcere, acordând PipeWire prioritate în timp real prin rtkit de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Fă actualizările mai robuste: preia cheile de semnare fără servere publice de chei, repornește un shell învechit înainte de migrări și sari peste bannerul de eroare de configurare când Hyprland însuși este actualizat, de <a href="https://github.com/emirb">@emirb</a> și <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> și <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Termină <code>omarchy update</code> chiar și când un pachet AUR eșuează de <a href="https://github.com/falkoro">@falkoro</a> în <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Elimină runtime-ul .NET 9 care a stricat actualizările de <a href="https://github.com/jasasonc">@jasasonc</a> în <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Oprește înghețarea pornirilor după o parolă de disc corectă de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Reîncearcă montarea unităților care tocmai au fost deblocate de <a href="https://github.com/jasasonc">@jasasonc</a> în <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Păstrează terminalele în viață când ceva din interiorul lor rămâne fără memorie de <a href="https://github.com/birkskyum">@birkskyum</a> în <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Împiedică actualizarea utilizării agenților să sacadeze jocurile de <a href="https://github.com/itstxl">@itstxl</a> și <a href="https://github.com/eisen0419">@eisen0419</a> în <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> și <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Permite browserelor și Steam să țină ecranul treaz de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Dezactivează clopoțelul de sistem al Hyprland, astfel încât terminalele să nu mai sune de <a href="https://github.com/dhh">@dhh</a> și <a href="https://github.com/alexissan">@alexissan</a> în <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> și <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Dezactivează animațiile când Hyprland randează pe CPU de <a href="https://github.com/scottjones">@scottjones</a> în <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Păstrează hibernarea disponibilă în timp ce Bitwarden rulează pe instalările criptate de <a href="https://github.com/birkskyum">@birkskyum</a> în <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Arată bare de semnal Wi-Fi care se potrivesc între ele de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Reîmprospătează vremea și starea actualizărilor imediat ce rețeaua devine online de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Remediază prognoza meteo refuzată de Open-Meteo de <a href="https://github.com/AnPod">@AnPod</a> în <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Leagă consola Quake de tasta de deasupra lui Tab pe fiecare aspect de <a href="https://github.com/AnPod">@AnPod</a> în <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Păstrează ecranul de blocare întunecat după ce o tastă media îl trezește de <a href="https://github.com/raffsmagic">@raffsmagic</a> în <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Recuperează ecranul de login după repaus când nu există nicio sesiune locală de <a href="https://github.com/Sebo1411">@Sebo1411</a> în <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Avertizează despre bateria scăzută chiar și când un încărcător slab este conectat de <a href="https://github.com/sanjyay">@sanjyay</a> în <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Rearmează cronometrele de inactivitate după modificarea lor de <a href="https://github.com/rookepoole">@rookepoole</a> în <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Lasă microfoanele deconectate în afara panoului audio de <a href="https://github.com/jasasonc">@jasasonc</a> în <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instalează Ghostscript, astfel încât imprimantele fără drivere să imprime din nou de <a href="https://github.com/jasasonc">@jasasonc</a> în <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Prinde un clic pentru captură de ecran pe orice monitor, nu doar pe cel focalizat, de <a href="https://github.com/falkoro">@falkoro</a> în <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Păstrează pictograma de încărcare stabilă imediat după conectare de <a href="https://github.com/fidecastro">@fidecastro</a> în <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Forțează rendererul GL pentru aplicațiile GTK4 pe NVIDIA de <a href="https://github.com/gladimdim">@gladimdim</a> în <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Evită blocările GPU pe plăcile AMD Baffin în timpul înregistrării ecranului de <a href="https://github.com/andrewrbrady">@andrewrbrady</a> în <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Fă ca pictogramele Wine din bara de sistem să răspundă la dublu-clic și clic dreapta de <a href="https://github.com/ryanrhughes">@ryanrhughes</a> în <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Remediază blocările GPU pe MacBookPro16,1 de <a href="https://github.com/jonreyna">@jonreyna</a> în <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Remediază difuzoarele HP OmniBook X 14 de <a href="https://github.com/kk1987">@kk1987</a> în <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Activează Panel Self Refresh pentru Surface Pro 11 OLED de <a href="https://github.com/turbineBMW">@turbineBMW</a> în <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Potolește ventilatoarele pe Mac-urile T2 și reglează difuzoarele Zenbook 14, de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> și <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Remediază semnarea ukify și valorile implicite de pornire învechite de <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> în <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> și <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Pune ordine în ajutor, utilizare și coduri de ieșire pentru o duzină de comenzi de <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> în <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> și <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Termină actualizarea fără un conflict de fișiere între Nautilus și Folio și păstrează Nautilus dacă altă aplicație instalată mai are nevoie de el de <a href="https://github.com/kairosci">@kairosci</a> și <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> și <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Oprește dictarea push-to-talk când eliberezi tasta după o atingere rapidă sau o reîncărcare a ecranului de <a href="https://github.com/ryanrhughes">@ryanrhughes</a> și <a href="https://github.com/seawolf-seno">@seawolf-seno</a> în <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> și <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Recuperează spațiile de lucru lăsate în urmă de un monitor deconectat și deschide suprapunerile desktop pe monitorul focalizat de <a href="https://github.com/omarchybot">@omarchybot</a> și <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> și <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Remediază alăturarea la noi rețele Wi-Fi protejate prin parolă când salvarea conexiunii o bloca de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Oprește liniile orizontale să apară cu erori pe ecranul HP ZBook Ultra G3a de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> și <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Fă ca Battle.net să se potrivească cu scara ecranului de <a href="https://github.com/ryanrhughes">@ryanrhughes</a> în <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> și <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Restaurează extensiile incluse ale Omarchy când treci la alt browser bazat pe Chromium de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Eliberează blocarea actualizării dacă închizi terminalul de actualizare în timp ce așteaptă intrare de <a href="https://github.com/shbernal">@shbernal</a> în <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Permite înregistrărilor de ecran pe ecran complet să folosească selectorul de sistem când l-ai activat de <a href="https://github.com/Literato2">@Literato2</a> în <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Oprește înregistrările de ecran curat pe un ecran nemișcat, cu recorderul de rezervă, de <a href="https://github.com/omarchybot">@omarchybot</a> în <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Păstrează webcam-urile disponibile în browserele bazate pe Chromium pe laptopurile Snapdragon de <a href="https://github.com/birkskyum">@birkskyum</a> în <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Fă ca comutatorul de ecran tactil să controleze intrarea tactilă reală pe dispozitivele Surface de <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> în <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Oprește World Clock să mai prăbușească shell-ul desktop când încarcă avatare de <a href="https://github.com/emirb">@emirb</a> în <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Adaugă un plugin de shell fără a închide panourile deschise sau a goli tapetul de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Adu în față fereastra pe care o deschide o notificare când dai clic pe ea de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Oprește curat Bluetooth-ul MediaTek MT7925 la închidere sau repornire de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Limitează înregistrările mari de ecran la 4K, astfel încât să se redea peste tot, de <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> în <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Arată GPU-ul în btop pe Apple Silicon de <a href="https://github.com/maralcbr">@maralcbr</a> în <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Folosește un chihlimbar cald pentru iluminarea tastaturii Gruvbox de <a href="https://github.com/fldc">@fldc</a> în <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Etichetează modurile ultrawide 5120x2160 drept 5K2K de <a href="https://github.com/JeppeBylov">@JeppeBylov</a> în <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Păstrează ferestrele tiling vizibile la locul lor când comuți un spațiu de lucru la plutitor de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Permite jocurilor Game Vibes incluse să ruleze offline de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Îmbunătățește sunetul difuzoarelor încorporate pe Flower Sakura de <a href="https://github.com/dhh">@dhh</a> în <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Jurnalul complet al modificărilor</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 la v4.6.0</a></p>

@@ -1,4 +1,4 @@
-import { t } from '@/i18n/site'
+import { t, tCountries } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRightIcon } from '@/components/icons'
@@ -6,7 +6,8 @@ import teams from '@/data/teams.json'
 import { cn } from '@/lib/utils'
 
 /** Faces shown per cluster before the rest fold into a "+N" that leads to
- *  the teams page, so a cluster stays one hand wide however the team grows. */
+ *  the teams page, so a cluster stays one hand wide however the team grows.
+ *  A lone overflow is shown as a face instead: "+1" takes the same room. */
 const MAX_FACES = 8
 
 export function TeamClusters({
@@ -49,7 +50,10 @@ export function TeamClusters({
     >
       {groups.map((team) => {
         const isOpen = open === team.id
-        const shown = team.members.slice(0, maxFaces)
+        const shown =
+          team.members.length <= maxFaces + 1
+            ? team.members
+            : team.members.slice(0, maxFaces)
         const named = shown.find((m) =>
           [picked, hovered].includes(`${team.id}/${m.name}`),
         )
@@ -117,8 +121,8 @@ export function TeamClusters({
                       className={
                         'block size-(--team-face) overflow-hidden rounded-full ring-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
                         (isPicked
-                          ? 'ring-bg-deep outline-2 -outline-offset-2 outline-brand'
-                          : 'ring-bg-deep hover:outline-2 hover:-outline-offset-2 hover:outline-brand')
+                          ? 'ring-(--ground) outline-2 -outline-offset-2 outline-brand'
+                          : 'ring-(--ground) hover:outline-2 hover:-outline-offset-2 hover:outline-brand')
                       }
                     >
                       {member.avatar ? (
@@ -147,7 +151,7 @@ export function TeamClusters({
                   <Link
                     to="/teams/"
                     aria-label={`${rest} more on the teams page`}
-                    className="flex size-(--team-face) items-center justify-center rounded-full bg-surface-2 font-mono text-xs text-text-secondary ring-2 ring-bg-deep transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="flex size-(--team-face) items-center justify-center rounded-full bg-surface-2 font-mono text-xs text-text-secondary ring-2 ring-(--ground) transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     +{rest}
                   </Link>
@@ -175,7 +179,7 @@ export function TeamClusters({
                   ) : (
                     <span className="text-text">{named.name}</span>
                   )}
-                  {named.meta ? ` - ${named.meta}` : ''}
+                  {named.meta ? ` - ${tCountries(named.meta)}` : ''}
                 </span>
               ) : null}
             </p>

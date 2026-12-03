@@ -1,0 +1,447 @@
+<p>Omarchy 4.6 donosi otvorene modele kući. Vaši agenti za kodiranje sada mogu raditi na modelu koji u potpunosti živi na vašem vlastitom računalu ili na drugom računalu na vašem tailnetu, postavljenom izravno s ploče agenata.</p>
+
+<p>Fortnite je sada kompatibilan s Omarchyjem. Novi bootloader omogućuje Secure Boot. NVIDIA-ina prijenosna računala RTX Spark i DGX Spark osjećaju se kao kod kuće. A tu su i nove Omarchy aplikacije za datoteke, medije, konfiguraciju, slike, glazbu i igre, sve pokrenute s novog docka na svakom radnom prostoru.</p>
+
+<p>To je više od 1.000 spojenih pull requestova od više od 60 suradnika, u samo četiri tjedna od verzije 4.5.0.</p>
+
+<blockquote>
+  <p><strong>Ovo je kandidat za izdanje 3.</strong> Pomozite nam ga testirati i <a href="https://github.com/omacom/omarchy/issues">prijavite sve probleme</a> na koje naiđete.</p>
+</blockquote>
+
+<p>Uzmite ISO. Svaki ispod sebe ima svoj SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso">Omarchy 4.6.0 RC3 za x86</a><br />
+<code>e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso">Omarchy 4.6.0 RC3 za ARM</a><br />
+<code>bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso">Omarchy 4.6.0 RC3 za Snapdragon</a><br />
+<code>34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10</code></li>
+</ul>
+
+<p>I kineska izdanja:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso">Omarchy Kina 4.6.0 RC3 za x86</a><br />
+<code>cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso">Omarchy Kina 4.6.0 RC3 za ARM</a><br />
+<code>cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso">Omarchy Kina 4.6.0 RC3 za Snapdragon</a><br />
+<code>d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63</code></li>
+</ul>
+
+<p>Već ste na Omarchyju? Odaberite <em>Update &gt; Channel &gt; RC</em> kako biste dobili kandidata za izdanje.</p>
+
+<h2 id="local-models-for-your-agents">Lokalni modeli za vaše agente</h2>
+
+<p>Omarchy je agentski OS, a sada agentima ne treba oblak.</p>
+
+<p>Otvorite ploču agenata (<code>Super + Ctrl + X</code>), pritisnite + i pogledajte pod Use a local model. Omarchy navodi otvorene modele koji odgovaraju vašem točnom računalu i označava onaj koji preporučuje. Odaberite jedan i on će se instalirati, preuzeti i pokrenuti izravno na tom zaslonu.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Ploča agenata na novoj instalaciji, s modelom Inkling 2 Mini označenim kao Recommended pod Use a local model uz 31 GiB memorije, 62 tokena u sekundi i 256K konteksta te Qwen3.8 27B kao drugim izborom" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Svakodnevna ploča agenata koja miješa oblak i lokalno: Fireworks s 30 dana potrošnje, Grok i Muse sa svojim ograničenjima za sesiju i tjednim ograničenjima te Inkling 2 Mini koji radi lokalno i označen je zvjezdicom kao zadani" />
+</div>
+
+<p>Čim se pokrene, lokalni model sjedi na ploči agenata odmah pokraj vaših pretplata na oblak i možete ga označiti zvjezdicom kao svog zadanog.</p>
+
+<p><strong>Počnite s Inkling 2 Mini.</strong> Inkling 2 Mini tvrtke Thinking Machines ono je što Omarchy preporučuje na većini računala, od prijenosnog računala s 32 GB s AMD ili Intel grafikom do RTX Sparka sa 64 GB. Doista je sposoban i brz.</p>
+
+<p>Postaje još bolji sa svim Omarchy vještinama iza sebe. Zna kako vam napraviti temu, dodatak, aplikaciju ili igru i kako popraviti vaš sustav kada se nešto pokvari.</p>
+
+<p>U katalogu ima još toga, a Omarchy nudi samo ono što odgovara vašem računalu:</p>
+
+<ul>
+  <li>Qwen3.8 27B, kao drugi izbor na računalima sa 64 GB.</li>
+  <li>Qwen3.8 Flash Next, koji prednjači na računalima sa 128 GB.</li>
+  <li>DeepSeek V4.1 Flash i GLM-5.3 Flash za par DGX Sparkova povezanih kabelom, s do milijun tokena konteksta.</li>
+</ul>
+
+<p>Imate jedno moćno računalo i nekoliko slabijih? Podijelite model putem Tailscalea gumbom na njegovoj liniji. Svako drugo Omarchy računalo na vašem tailnetu zatim ga nudi pod <em>+ &gt; Use a network model</em> i koristi ga kao da je lokalan.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot i više nema BIOS-a</h2>
+
+<p>Fortnite je sada kompatibilan s Omarchyjem. Instalirajte Epic Games iz <em>Install &gt; Gaming</em> kako biste dobili Epicov izvorni pokretač za Linux, koji za vas postavlja Proton.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Predvorje igre Fortnite Battle Royale koje radi u prozoru na radnoj površini Omarchyja" /></p>
+
+<p><strong>Novi bootloader.</strong> Ono što to omogućuje jest systemd-boot, kojim se nove instalacije na UEFI računalima sada pokreću. Donosi Secure Boot s jezgrama i bootloaderima koje je potpisao Omarchy. Jezgra Omarchyja izrađena je s onim što anti-cheat provjerava, poput IOMMU DMA zaštite i zaključavanja jezgre.</p>
+
+<p>Već ste instalirali? <em>Update &gt; Secure Bootloader</em> premješta vaše računalo, uz probno pokretanje koje se vraća na stari bootloader ako nešto pođe po zlu. Prijelaz je jednosmjeran i uklanja snimke napravljene prije njega, pa se najprije uvjerite da vam nijedna od njih ne treba.</p>
+
+<p><strong>Zasad jednom očistite ključeve.</strong> Secure Boot namijenjen je x86 računalima s čipom TPM 2.0. Zasad njegovo uključivanje znači da jednom morate ući u BIOS kako biste očistili njegove Secure Boot ključeve, a zatim pokrenuti <code>sudo omarchy-boot-secure enable</code> da biste dodali Omarchyjeve. <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Vodič za Secure Boot</a> sadrži korake za vaše računalo.</p>
+
+<p>Uskoro ćemo naš shim poslati Microsoftu na potpisivanje, a kad to bude gotovo, radit će uz Secure Boot odmah po instalaciji, bez potrebnog petljanja po BIOS-u.</p>
+
+<p><strong>Snimke pri pokretanju.</strong> Držite Space pri pokretanju ili odaberite <em>System &gt; Snapshots</em> kako biste jednom pokrenuli raniju snimku. Sviđa vam se? Učinite je sustavom pomoću Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark i DGX Spark</h2>
+
+<p>Omarchy 4.6 sada ima punu i službenu podršku za dva prijenosna računala RTX Spark: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> i <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Radit ćemo s preostalim dobavljačima RTX Sparkova kako bismo ponudili sličnu provjeru.</p>
+
+<p><strong>Modeli prilagođeni vašoj memoriji.</strong> Na tim računalima GPU dijeli jedan veliki skup memorije s ostatkom računala, pa modeli koje Omarchy nudi ovise o tome koliko ste RAM-a kupili. Svaki je izbor izmjeren na pravom prijenosnom računalu:</p>
+
+<ul>
+  <li>Sa 64 GB preporuka je Inkling 2 Mini. Na XPS-u 16 učitava se u 33 GiB i piše 78 tokena u sekundi, uz 256K konteksta.</li>
+  <li>Sa 128 GB vodstvo preuzima Qwen3.8 Flash Next. Na ProArtu P14 učitava se u 82 GiB i piše 94 tokena u sekundi, uz 256K konteksta.</li>
+</ul>
+
+<p><strong>I DGX Spark.</strong> Nije samo kutija za modele: DGX Spark pokreće punu radnu površinu Omarchyja, pa može biti i vaše svakodnevno računalo. Memorija koju model otpusti sada se izravno vraća sustavu. Povežite dva DGX Sparka kabelom i ploča agenata ponudit će da ih postavite za pokretanje modela DeepSeek V4.1 Flash na oba, s milijun tokena konteksta.</p>
+
+<h2 id="a-dock-on-every-workspace">Dock na svakom radnom prostoru</h2>
+
+<p>Dock je prije živio samo na plutajućim radnim prostorima, sada to može i tiling. Prekrasno integriran s novim ikonama kako bi se uklopio u pozadine. I automatski postaje staklast kada vidljivost to zahtijeva.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dock na praznom radnom prostoru, njegove ikone stoje gole na pozadini zalaska sunca s jelenom pokraj planinskog jezera" /></p>
+
+<p>Otvorite prozor i ikone se premještaju na staklastu policu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dock na svojoj staklastoj polici ispod Folia i Neovima, nakon što su prozori otvoreni" /></p>
+
+<p>Kliknite desnom tipkom miša gumb za aplikacije kako biste promijenili položaj, raspored, vidljivost ili pozadinu docka ili ga povucite na drugi rub zaslona. Gumb za aplikacije otvara mrežu svih vaših aplikacija, koju također otvara <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Tiling, dotjeran</h2>
+
+<p>Tiling je i dalje srce Omarchyja, a sada je prozorima koji plutaju na njemu lakše rukovati.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Plutajući prozori s naslovnim trakama: btop, Omawrite, YouTube i Folio, svaki s gumbima za minimiziranje, maksimiziranje, popločavanje i zatvaranje" /></p>
+
+<p>Svaki plutajući prozor dobiva naslovnu traku, na svakom radnom prostoru. To vrijedi za dijaloge, aplikacije koje se otvaraju plutajuće i sve što iskočite pomoću <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Skupovi ikona u bojama vaše teme</h2>
+
+<p>Ikone aplikacija sada dolaze kao skup ikona, odabran odvojeno od vaše teme. Tema daje boje u kojima je skup nacrtan.</p>
+
+<p>Odaberite jedan iz pregleda pod <em>Appearance &gt; Icons</em> ili instalirajte više njih iz gita pomoću <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Mreža aplikacija u Last Horizonu, sa svakom instaliranom aplikacijom nacrtanom u skupu ikona Papercraft u bojama teme" /></p>
+
+<h2 id="new-omarchy-apps">Nove Omarchy aplikacije</h2>
+
+<p>Omarchy 4.6 dodaje pet vlastitih aplikacija onima koje je donio 4.5. Poput Hypea, Signeda i Omawritea, izrađene su u Qtu, prvenstveno za tipkovnicu, slijede vašu temu i jezik dok ih mijenjate i dobro rade jednu stvar.</p>
+
+<h3 id="folio-for-files">Folio za datoteke</h3>
+
+<p>Folio je vlastiti upravitelj datoteka Omarchyja. Zamjenjuje Nautilus na svakoj instalaciji, uključujući postojeće, a <code>Super + Shift + F</code> otvara ga kao i prije.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio u Catppuccin Latte, prikazuje mapu pozadina u prikazu stupaca s pregledom odabrane slike" /></p>
+
+<p>Dobivate prikaz mreže, popisa i stupaca, plus pregled preko cijelog zaslona na Space za slike, video, PDF-ove i Markdown. Dropbox, Taildrop, LocalSend i vaša tailnet računala udaljeni su samo jedan klik.</p>
+
+<p>Folio također obrađuje dijaloge Otvori i Spremi za druge aplikacije, pa vaš preglednik i uređivač dobivaju iste prikaze, bočnu traku i tipke.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview za slike, video i glazbu</h3>
+
+<p>Omaview je vlastiti preglednik slika i reproduktor medija Omarchyja i zamjenjuje imv i mpv. Otvorite fotografiju, video, pjesmu ili cijelu mapu u jednom prozoru.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview u Everforestu, prikazuje mapu od dvanaest pozadina kao mrežu" /></p>
+
+<p>Mapa se otvara kao mreža, u kojoj video pod pokazivačem prelistava sličice iz cijelog isječka. Videozapisi dobivaju vremensku crtu sa sličicama za pregled i oznakama poglavlja, plus titlove i zvučne zapise prema jeziku.</p>
+
+<h3 id="plain-for-config-files">Plain za konfiguracijske datoteke</h3>
+
+<p>Nove instalacije otvaraju konfiguracijske i tekstualne datoteke u Plainu: uobičajene tipke poput <code>Ctrl + S</code>, <code>Ctrl + Z</code> i <code>Ctrl + F</code>, boje vaše teme i spremanja koja nikada ne oštećuju datoteku.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain u Gruvboxu, uređuje ~/.config/hypr/hyprland.lua s ostalim konfiguracijskim datotekama mape u bočnoj traci" /></p>
+
+<p>Neovim je i dalje instaliran, a postojeće instalacije zadržavaju ga kao svoj uređivač. Bilo koji uređivač koji odaberete pod <em>Setup &gt; Defaults &gt; Editor</em> sada otvara tekstualne datoteke iz svake aplikacije. A Markdown datoteke sada se otvaraju u Omawriteu.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi oživljava vaše ideje za slike, videozapise i glazbu</h3>
+
+<p>Fantasi izrađuje slike, videoisječke i pjesme na vašem vlastitom računalu s lokalnim modelima Omarchyja. Opišite sliku i gledajte kako se pojavljuje. Zatim je promijenite rekavši što bi se trebalo promijeniti, počnite od vlastite slike ili kombinirajte do četiri slike.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi prikazuje kolibu pod sjevernim svjetlom, s lisicom i svjetionikom u povijesti pokraj nje" /></p>
+
+<p>Radi na istim lokalnim modelima kao i vaši agenti, a Omarchy nudi one za koje vaše računalo ima dovoljno memorije:</p>
+
+<ul>
+  <li>Slike: FLUX.2 Klein 4B treba 12 GiB, a Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 treba 25 GiB, pa je za računala sa 64 GB.</li>
+  <li>Glazba: ACE-Step 1.5 Turbo treba 8 GiB, kao i Stable Audio 3 na NVIDIA računalima.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes stvara glazbu</h3>
+
+<p>Flowtunes pušta beskonačnu glazbu u žanru koji odaberete, izrađenu na vašem vlastitom računalu lokalnim glazbenim modelom. Odaberite Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical ili neki od ostalih i glazba nikada ne prestaje.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes pušta lo-fi melodiju, njezin oblik nacrtan točkama preko aurore" /></p>
+
+<p>Sljedeće dvije melodije uvijek su spremne, pa preskakanje nikada ne čeka. Uključite stihove i melodije će se pjevati, na vašem jeziku.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes mala je arkada za igre koje vaš agent izrađuje, otvara se preko cijelog zaslona s demoscene cracktrom kao izbornikom.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Izbornik cracktroa Game Vibesa u Hackermanu, s odabranim Cards te Checkmateom i ostalim igrama pokraj njega" /></p>
+
+<p>Dolazi s četiri igre: Checkmate, 3D šah s četiri izvajana kompleta; Cards, Klondike solitaire u četiri serije karata; Neon Swarm; i Death Wish, platformer s deset soba.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate u Retro 82, s figurama Midnight Atelier postavljenima na ploči" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards u White, sa svježom Klondike podjelom" />
+</div>
+
+<p>Napravite novu pomoću <em>Make something cool &gt; Game</em> na ploči agenata ili instalirajte tuđu iz gita pomoću <em>Install &gt; Gaming &gt; Game Vibes</em>, baš kao temu.</p>
+
+<p>Zatim nastavite raditi na njoj uživo sa svojim agentom u studiju Game Vibesa. Radi i s lokalnim modelom: zatražite igru Pong i Inkling 2 Mini, koji ovdje radi na DGX Sparku preko tailneta, izgradit će je dok studio broji vrijeme i provjerava igru u hodu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Studio Game Vibesa izrađuje igru Pong s Inkling 2 Mini na DGX Sparku, zaslon nastajanja igre s lijeve strane i razgovor s desne" /></p>
+
+<h2 id="a-new-login-and-boot">Nova prijava i pokretanje</h2>
+
+<p>Početni zaslon pri pokretanju koji traži lozinku vašeg diska sada crta sam Omarchy, a i zaslon za prijavu je nov. Gašenje blijedi u znak Omarchyja u bojama vaše teme.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Novi zaslon za prijavu u tri teme, Rosé Pine, Ristretto i Nord, svaka s logotipom Omarchyja iznad polja za lozinku" /></p>
+
+<p>Pokrećete poslužitelj ili računalo na sigurnoj lokaciji? <em>Setup &gt; Security &gt; Passwordless Login</em> pokreće šifrirano računalo izravno na radnu površinu, bez lozinke za upisivanje, za sljedeće pokretanje, sljedeća tri ili uvijek. Zamjenjuje instalaciju bez šifriranja: svaka je instalacija sada šifrirana, a vi odlučujete gdje je sigurno preskočiti upit.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Postavljanje otiska prsta na jednoj ploči</h2>
+
+<p>Postavljanje otiska prsta prije se odvijalo u terminalu. Sada je to ploča preko cijelog zaslona koja se pri otvaranju ugađa poput stare transmisije, a ponovno se raspada kad vam prst bude registriran.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instalacije koje mogu parirati zaustavljanju u boksu u F1</h2>
+
+<p>Rekord za punu instalaciju Omarchyja 4.5 bio je 7 sekundi. Na brzom hardveru, 4.6 to radi za 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Završni zaslon instalacijskog programa: Omarchy instaliran za 2,51 s, sada možete ukloniti instalacijski medij, i gumb za ponovno pokretanje" /></p>
+
+<p><strong>Isprobajte prije instalacije.</strong> Pokrenite ISO i pritisnite Space na zaslonu dobrodošlice kako biste isprobali punu radnu površinu Omarchyja bez dodirivanja diskova, na x86 i ARM-u jednako. Hardver i upravljački programi vašeg računala postavljeni su za sesiju, pa možete stvarno testirati Wi-Fi, zvuk, teme i aplikacije.</p>
+
+<h2 id="omarchy-china">Omarchy Kina</h2>
+
+<p>Omarchy sada ima vlastito izdanje za Kinu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Zadana pozadina Jade Horsea: konji trče preko maglovite zelene planinske doline pod punim mjesecom" /></p>
+
+<p>ISO za Kinu:</p>
+
+<ul>
+  <li>Veže Bilibili, Weibo, Qwen, DeepSeek i Amap na tipke koje drugdje otvaraju YouTube, X, ChatGPT, Grok i Maps.</li>
+  <li>Sakriva usluge koje se tamo ne mogu dosegnuti.</li>
+  <li>Zamjenjuje Slack DingTalkom i Cloudflare DNS AliDNS-om.</li>
+  <li>Preuzima vlastite pakete Omarchyja, uključujući ARM, s ogledala u Kini, a pakete za npm, Go, Rust, Python, Ruby, Elixir i PHP također usmjerava na lokalna ogledala.</li>
+  <li>Počinje na temi Jade Horse.</li>
+</ul>
+
+<p>Već ste instalirali? <em>Setup &gt; Region &gt; Edition</em> prebacuje računalo između kineskog i globalnog izdanja, bez ponovne instalacije.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome novi je zadani preglednik</h2>
+
+<p>Nove instalacije sada dobivaju Google Chrome umjesto Chromiuma. Otvara se izravno u prozor preglednika, bez zaslona dobrodošlice i s Omarchyjevim proširenjima već na mjestu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome na novoj instalaciji, otvoren na omarchy.org s Omarchyjevim proširenjima u alatnoj traci" /></p>
+
+<ul>
+  <li>Brži je, jer ga Google izrađuje s optimizacijom vođenom profilom: Speedometer 32 prema 25 na Ryzen AI Max+.</li>
+  <li>Prijava za sinkronizaciju vaših oznaka i lozinki jednostavno radi.</li>
+  <li>Netflix i drugi DRM videozapisi napokon se reproduciraju.</li>
+  <li>Novi prozori otvaraju se za znatno manje od desetinke sekunde.</li>
+  <li>Video se reproducira i snima uz hardversko ubrzanje.</li>
+</ul>
+
+<p>Već ste na Chromiumu? Ponudit će vam se prebacivanje jednom, nakon ažuriranja. Ladybird je pod <em>Install &gt; Browser</em> za znatiželjne.</p>
+
+<h2 id="themes-that-move">Teme koje se kreću</h2>
+
+<p>Uvodni dijelovi tema sada se isporučuju u vlastitom paketu, s novima za Gruvbox, Kanagawu, Lupine i Solitude. Promjena pozadine reproducira uvod nove i klizi preko svakog monitora bez crnog bljeska.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Osam tema sada također ima petlju pozadine uživo koja se reproducira umjesto statične slike kada su animacije uključene: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack i White. Na bateriji prikazuju statičnu sliku kako bi uštedjele energiju.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Nove ploče</h2>
+
+<p><strong>Zasloni.</strong> Ploča zaslona sada prikazuje jedan monitor odjednom, s vlastitom svjetlinom, skalom, razlučivošću i brzinom osvježavanja. Ispod toga je karta svih vaših zaslona u njihovim stvarnim relativnim veličinama. Povucite jedan pokraj drugog i uskočit će na mjesto, kliknite desnom tipkom da biste ga zakrenuli ili okrenite cijelu postavku između Extend i Mirror.</p>
+
+<p><strong>Napajanje.</strong> Ploča napajanja prikazuje veličinu i zdravlje vaše baterije, posljednja 24 sata i koliko je dugo zaslon bio uključen, uz štednju baterije. Također pokazuje koliko je baterije potrošilo posljednje spavanje. Na podržanim prijenosnim računalima postavlja i ograničenje punjenja, uz dopunjavanje do 100 % za putovanja.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Ploča zaslona u Lumonu, s veličinom teksta i skalom za odabrani zaslon te kartom rasporeda dvaju zaslona" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Ploča napajanja, s punom baterijom, njezinom veličinom i zdravljem, 24 sata povijesti baterije, vremenom uključenosti zaslona i profilima napajanja" />
+</div>
+
+<p>Vaši izbori zaslona sada se spremaju po fizičkom monitoru, a ne po priključku. Pa kada vaš dock odluči da je vaš vanjski zaslon danas DP-3 umjesto DP-1, i dalje se pojavljuje točno onako kako ste ga ostavili. Postavke koje su prije živjele u <code>~/.config/hypr/monitors.lua</code> automatski se premještaju na ploču.</p>
+
+<p>Ima još toga:</p>
+
+<ul>
+  <li>Ploča kamere za ugađanje slike vaše web-kamere.</li>
+  <li>Ploča za mikrofon Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> i <code>omarchy bluetooth</code> za terminal te <code>omarchy rollcall</code> za provjeru radi li sav vaš hardver.</li>
+  <li>Prijava na GitHub iz <em>Setup &gt; Git</em>, sa stranicom tokena već ispunjenom za vas.</li>
+</ul>
+
+<h2 id="faster-everywhere">Brže posvuda</h2>
+
+<p>Radna površina sada ostaje glatka pod pritiskom memorije. Hyprland i ljuska nikada se ne izbacuju u swap i dobivaju prednost nad aplikacijama, a zram je ograničen na 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Grafikon najgoreg zastajkivanja sličice pod pritiskom memorije: 160 ms prije, 17 ms poslije" /></p>
+
+<ul>
+  <li>Pokretanje više ne čeka mrežu ni vatrozid, a zastajkivanja nakon ažuriranja su nestala. To štedi sekundu ili dvije pri svakom pokretanju, a NVIDIA računala pokreću se oko 1,5 sekundi brže.</li>
+  <li>Gašenje i ponovno pokretanje također su brži, s korisničkim uslugama kojima se daje 2 sekunde za zaustavljanje umjesto 5.</li>
+  <li>Terminali, Bash i sama sesija pokreću se brže, a birač pozadine otvara se trenutačno.</li>
+  <li>Računala s 8 GB dobivaju vlastito ugađanje memorije.</li>
+  <li>Integrirani AMD i Intel GPU-ovi sada mogu koristiti svu vašu RAM memoriju osim 8 GiB, a ne polovicu, što lokalnim modelima daje više prostora.</li>
+  <li>Pogoni se montiraju izvornim automatskim montiračem, ispis počinje tek kada ispisujete, a Omarchy vam javlja kada aplikaciji ponestane memorije.</li>
+  <li>Instalacije su brže, s hardverskim paketima u jednoj seriji i unaprijed izgrađenim upravljačkim programima umjesto njihova kompiliranja. I ISO je manji.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Prijenosna računala Snapdragon</h2>
+
+<p>Prijenosna računala Snapdragon sada su odlična Omarchy računala, a sa svakim izdanjem ih još više jednostavno radi.</p>
+
+<p>ASUS Zenbook A14 i Zenbook A16 naše su vodeće integracije. Instalirajte Omarchy na bilo koji od njih i sve radi od prvog pokretanja.</p>
+
+<p>Lenovo Yoga Slim 7x odmah je iza njih, sada s pouzdanim spavanjem i hibernacijom.</p>
+
+<p>I ova jednostavno rade:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 i S 16 te ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x i IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” i 15”) te Surface Pro 11 (OLED i LCD)</li>
+  <li>HP: OmniBook X 14 i OmniBook 3</li>
+  <li>Acer Aspire 16 AI i Samsung Galaxy Book4 Edge 14</li>
+  <li>Prijenosna računala Snapdragon X2 poput Lenovo ThinkPad T14s Gen 7 i HP OmniBook X16</li>
+</ul>
+
+<p>Podržan je i Anduril BlueChip.</p>
+
+<p>Starija prijenosna računala Snapdragon 8cx, 850, 835 i 7c također se pokreću.</p>
+
+<p>Omarchy također instalira paket firmvera za svako od 33 Snapdragon računala. Pa računalo koje nikada nije imalo Windows i dalje dobiva zvuk, očitanja baterije i GPU ubrzanje.</p>
+
+<h2 id="more-hardware">Više hardvera</h2>
+
+<ul>
+  <li>NVIDIA računala na jezgri Omarchyja sada koriste unaprijed izgrađene module upravljačkih programa, pa ažuriranja jezgre više ne zastaju radi kompiliranja upravljačkog programa. NVIDIA prijenosna računala dobivaju Dynamic Boost.</li>
+  <li>Apple Silicon Macovi sada mogu odabrati stabilni kanal pod <em>Update &gt; Channel</em>, a Omarchy isporučuje vlastite verzije paketa za podršku Macovima.</li>
+  <li>Zasloni širokog raspona boja poput Pro Display XDR više ne prikazuju prezasićene boje na Apple Siliconu, a Intel Macovi dobivaju svoju FaceTime HD kameru.</li>
+  <li>HP ZBook Ultra G3a dobiva radeće zvučnike, mikrofone i upis otiska prsta i više se ne smrzava na 80 sekundi pri buđenju iz spavanja.</li>
+  <li>HP OmniBook Ultra 14 dobiva radeći zvuk.</li>
+  <li>ASUS Zenbook A16 ponovno pouzdano spava, a Zenbook 14 dobiva duboko spavanje.</li>
+  <li>Raspberry Pi 4 dobiva Bluetooth i 1440p, prijenosna računala ChromeOS poput Googlebooksa rukuju svojim poklopcem, a čitači otiska prsta FocalTech sada rade.</li>
+  <li>Razer tipkovnice svijetle u bojama vaše teme.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Promijenjene zadane postavke i prečaci</h2>
+
+<ul>
+  <li>Geste dodirne plohe uključene su prema zadanim postavkama: tri prsta lijevo ili desno mijenjaju radni prostor, gore prebacuje konzolu agenta, a dolje otvara izbornik Omarchy. Četiri prsta lijevo ili desno premještaju prozor na sljedeći radni prostor, a dolje prebacuje prikaz preko cijelog zaslona. Već ste postavili vlastite? Ažuriranje vaše ostavlja na miru. Radije ne biste nijednu? Postavite <code>omarchy_default_gestures = false</code> u <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> otvara ploču agenata. Ako ste ga iz starije instalacije još imali vezanog za diktiranje, ažuriranje to premješta kako se njih dvoje ne bi aktivirali zajedno.</li>
+  <li><code>Super + Shift + Ctrl + A</code> otvara vašeg zadanog agenta.</li>
+  <li><code>Super + Alt + Space</code> otvara mrežu aplikacija.</li>
+  <li><code>Super + L</code> sada kruži kroz rasporede popločavanja, plutajuće i pomične tim redoslijedom, a <code>Super + P</code> je nestao.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> snima zaslon bez zvuka.</li>
+  <li>Držite Alt u izborniku System kako biste Reboot pretvorili u Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> mijenja vašu lozinku za prijavu i lozinku diska zajedno.</li>
+  <li>Nove instalacije dobivaju čistu traku izbornika.</li>
+  <li>Obavijesti ostaju tihe dok je prozor preko cijelog zaslona.</li>
+  <li>Zatvoreno prijenosno računalo na vanjskom napajanju više se ne suspendira.</li>
+  <li>Nove instalacije počinju s gornjim redom tipkovnica ASUS i u stilu Applea na medijskim tipkama. Držite Fn za F1 do F12 ili pokrenite <code>omarchy device keyboard toprow fnkeys</code> kako bi funkcijske tipke postale zadane. Sve postavke tipkovnice sada žive pod <em>Setup &gt; Keyboard</em>.</li>
+  <li>Prečaci slijede raspored vaše tipkovnice: vezanja na / i . rade na rasporedima kojima za njih treba Shift, izbornik vezanja tipki imenuje tipke onako kako su otisnute, a držanje desnog Alta za diktiranje radi na rasporedima koji ga koriste kao AltGr.</li>
+  <li>Tipka zaslona (na prijenosnim računalima poput Zenbooka A16) kruži kroz raspored radnog prostora, poput <code>Super + L</code>.</li>
+  <li>Papers zamjenjuje Evince kao preglednik dokumenata. Papers ne otvara datoteke PostScript ni DVI.</li>
+  <li>Fontovi iA Writer više se ne instaliraju. Omawrite sada koristi IBM Plex Mono.</li>
+  <li>Moonlight više nije unaprijed instaliran. Nalazi se pod <em>Install &gt; Gaming</em>, a postojeće instalacije ga zadržavaju.</li>
+</ul>
+
+<h2 id="more-features">Više značajki</h2>
+
+<ul>
+  <li>Dodano <em>Setup &gt; Region</em> s postavkama Language, Timezone i novom postavkom Formats za datume, brojeve, novac, jedinice i veličinu papira od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Otvaranje Priručnika na vašem jeziku iz <em>Learn &gt; Omarchy</em> i prevođenje onoga što kaže <code>omarchy update</code>, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> i <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Dodan Hex kao lokalni mehanizam za diktiranje uz Superwhisper i Voxtype od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Dodana aplikacija Herdr za radnu površinu u <em>Install &gt; AI</em>, s vašom temom i istim vezanjima tipki kao terminalski herdr, od <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> i <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> i <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Dodan Antigravity u <em>Install &gt; AI</em> od <a href="https://github.com/pranavb">@pranavb</a> u <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Dodani Notion i WeChat u <em>Install &gt; Service</em> od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> i <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Dodani MangoHud, Gamescope i GameMode kao Gaming Tools, s podrškom za kontroler za svaki pokretač, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Dodani Terminal, Browser i Activity Monitor u pokretač aplikacija i prikaz verzije fokusirane aplikacije ondje, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> i <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Glassy prozori sada vrijede za svaki prozor, uključujući terminale i plutajuće radne prostore, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Prikaz napretka sinkronizacije Dropboxa i brzine prijenosa na njegovoj ploči od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Prikaz razine mikrofona na indikatoru snimanja zaslona od <a href="https://github.com/jankeesvw">@jankeesvw</a> u <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Preimenovanje Tailscale veza s ploče i njihovo označavanje prema tailnetu, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> i <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Prikaz Wi-Fi lozinke kao razmaknutih točaka, s prekidačem za njezino otkrivanje, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Prikaz prvog ažuriranja kao ikone ažuriranja na traci umjesto obavijesti od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Poziv da postavite agenta i otisak prsta čim ste na mreži, umjesto nakon prvog ažuriranja, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Tresenje polja za lozinku na zaključanom zaslonu pri pogrešnoj lozinci od <a href="https://github.com/jankeesvw">@jankeesvw</a> u <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Prikaz od kojeg agenta dolazi upit za lozinku od <a href="https://github.com/jankeesvw">@jankeesvw</a> u <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Prikaz savjeta na ikonama indikatora na traci od <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> u <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Odabir regije globalnog ISO-a iz vaše vremenske zone od <a href="https://github.com/xdanger">@xdanger</a> u <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Otvaranje terminala u mapi koju gledate u Foliju od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Korištenje sistemske naslovne trake u Chromeu i drugim preglednicima temeljenima na Chromiumu, pa plutajući prozori preglednika dobivaju Omarchyjeve kontrole, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> i <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Podešavanje pozadinskog osvjetljenja tipkovnice pomoću Ctrl i tipki za svjetlinu zaslona na tipkovnicama bez tipki za pozadinsko osvjetljenje od <a href="https://github.com/ludagoo">@ludagoo</a> u <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Podešavanje postavki slike web-kamere i ugrađenih efekata Shure MV7+ iz terminala od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> i <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Prikaz jedne trake napretka za preuzimanja yt-dlp i navođenje razloga zašto je jedno preuzimanje nije uspjelo, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> i <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Postavljanje hibernacije na podržanim ARM računalima bez eksperimentalne zastavice od <a href="https://github.com/birkskyum">@birkskyum</a> u <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Ušteda energije na Intel prijenosnim računalima s intel-lpmd na Meteor Lake, Arrow Lake-U i Wildcat Lake te ušteda energije Wi-Fi-ja na Meteor Lake, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> i <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Dobivanje ažuriranja preglednika čim izađu: repozitorij paketa Omarchy sada odmah ažurira preglednike</li>
+</ul>
+
+<h2 id="fixes">Popravci</h2>
+
+<ul>
+  <li>Popravak desktop aplikacija koje su se tiho zatvarale, davanjem PipeWireu prioriteta u stvarnom vremenu putem rtkita, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Otpornija ažuriranja: dohvaćanje ključeva za potpisivanje bez javnih poslužitelja ključeva, ponovno pokretanje zastarjele ljuske prije migracija i preskakanje natpisa o pogrešci konfiguracije kada se sam Hyprland nadograđuje, od <a href="https://github.com/emirb">@emirb</a> i <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> i <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Završavanje <code>omarchy update</code> čak i kada AUR paket ne uspije, od <a href="https://github.com/falkoro">@falkoro</a> u <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Uklanjanje runtimea .NET 9 koji je kvario ažuriranja, od <a href="https://github.com/jasasonc">@jasasonc</a> u <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Zaustavljanje smrzavanja pokretanja nakon ispravne lozinke diska, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Ponovni pokušaj montiranja pogona koji su upravo otključani, od <a href="https://github.com/jasasonc">@jasasonc</a> u <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Održavanje terminala na životu kada nečemu unutar njih ponestane memorije, od <a href="https://github.com/birkskyum">@birkskyum</a> u <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Sprječavanje da osvježavanje potrošnje agenta zastajkuje igre, od <a href="https://github.com/itstxl">@itstxl</a> i <a href="https://github.com/eisen0419">@eisen0419</a> u <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> i <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Omogućivanje preglednicima i Steamu da zaslon drže budnim, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Utišavanje sistemskog zvona Hyprlanda kako bi terminali prestali zvoniti, od <a href="https://github.com/dhh">@dhh</a> i <a href="https://github.com/alexissan">@alexissan</a> u <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> i <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Isključivanje animacija kada Hyprland renderira na CPU-u, od <a href="https://github.com/scottjones">@scottjones</a> u <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Održavanje hibernacije dostupnom dok Bitwarden radi na šifriranim instalacijama, od <a href="https://github.com/birkskyum">@birkskyum</a> u <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Prikaz crtica Wi-Fi signala koje se međusobno slažu, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Osvježavanje vremenske prognoze i statusa ažuriranja čim mreža dođe na mrežu, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Popravak vremenske prognoze koju je Open-Meteo odbijao, od <a href="https://github.com/AnPod">@AnPod</a> u <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Vezanje Quake konzole na tipku iznad Tab na svakom rasporedu, od <a href="https://github.com/AnPod">@AnPod</a> u <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Održavanje zaključanog zaslona tamnim nakon što ga medijska tipka probudi, od <a href="https://github.com/raffsmagic">@raffsmagic</a> u <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Oporavak zaslona za prijavu nakon spavanja kada ne postoji lokalna sesija, od <a href="https://github.com/Sebo1411">@Sebo1411</a> u <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Upozorenje o niskoj bateriji čak i kada je priključen slab punjač, od <a href="https://github.com/sanjyay">@sanjyay</a> u <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Ponovno naoružavanje timera mirovanja nakon njihove promjene, od <a href="https://github.com/rookepoole">@rookepoole</a> u <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Izostavljanje isključenih mikrofona s ploče zvuka, od <a href="https://github.com/jasasonc">@jasasonc</a> u <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instaliranje Ghostscripta kako bi pisači bez upravljačkih programa ponovno ispisivali, od <a href="https://github.com/jasasonc">@jasasonc</a> u <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Hvatanje klika snimke zaslona na bilo kojem monitoru, ne samo na fokusiranom, od <a href="https://github.com/falkoro">@falkoro</a> u <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Održavanje ikone punjenja stabilnom odmah nakon priključivanja, od <a href="https://github.com/fidecastro">@fidecastro</a> u <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Prisiljavanje GL renderera za GTK4 aplikacije na NVIDIA-i, od <a href="https://github.com/gladimdim">@gladimdim</a> u <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Izbjegavanje zastoja GPU-a na AMD Baffin karticama tijekom snimanja zaslona, od <a href="https://github.com/andrewrbrady">@andrewrbrady</a> u <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Omogućivanje da ikone Winea u ladici reagiraju na dvoklik i desni klik, od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> u <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Popravak zastoja GPU-a na MacBookPro16,1, od <a href="https://github.com/jonreyna">@jonreyna</a> u <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Popravak zvučnika HP OmniBook X 14, od <a href="https://github.com/kk1987">@kk1987</a> u <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Uključivanje Panel Self Refresh za Surface Pro 11 OLED, od <a href="https://github.com/turbineBMW">@turbineBMW</a> u <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Utišavanje ventilatora na T2 Macovima i ugađanje zvučnika Zenbooka 14, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> i <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Popravak potpisivanja ukify i zastarjelih zadanih postavki pokretanja, od <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> u <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> i <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Uređivanje pomoći, korištenja i izlaznih kodova u desetak naredbi, od <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> u <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> i <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Završavanje nadogradnje bez sukoba datoteka između Nautilusa i Folia i zadržavanje Nautilusa ako ga druga instalirana aplikacija još treba, od <a href="https://github.com/kairosci">@kairosci</a> i <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> i <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Zaustavljanje diktiranja pritiskom za govor kada otpustite tipku nakon brzog dodira ili ponovnog učitavanja zaslona, od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> i <a href="https://github.com/seawolf-seno">@seawolf-seno</a> u <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> i <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Oporavak radnih prostora koje je ostavio isključeni monitor i otvaranje prekrivanja radne površine na fokusiranom monitoru, od <a href="https://github.com/omarchybot">@omarchybot</a> i <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> i <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Popravak pridruživanja novim Wi-Fi mrežama zaštićenima lozinkom kada ga je spremanje veze blokiralo, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Zaustavljanje vodoravnih linija koje su treperile preko zaslona HP ZBook Ultra G3a, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> i <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Usklađivanje Battle.neta sa skalom zaslona, od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> u <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> i <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Vraćanje Omarchyjevih uključenih proširenja pri prelasku na drugi preglednik temeljen na Chromiumu, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Otpuštanje brave ažuriranja ako zatvorite terminal ažuriranja dok čeka unos, od <a href="https://github.com/shbernal">@shbernal</a> u <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Omogućivanje snimkama zaslona preko cijelog zaslona da koriste sistemski birač kada ste ga omogućili, od <a href="https://github.com/Literato2">@Literato2</a> u <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Čisto zaustavljanje snimki zaslona na mirnom zaslonu pomoću zamjenskog snimača, od <a href="https://github.com/omarchybot">@omarchybot</a> u <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Održavanje web-kamera dostupnima u preglednicima temeljenima na Chromiumu na Snapdragon prijenosnim računalima, od <a href="https://github.com/birkskyum">@birkskyum</a> u <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Omogućivanje da prekidač dodirnog zaslona upravlja stvarnim dodirnim unosom na Surface uređajima, od <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> u <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Zaustavljanje World Clocka da ruši ljusku radne površine kada učitava avatare, od <a href="https://github.com/emirb">@emirb</a> u <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Dodavanje dodatka ljuske bez zatvaranja otvorenih ploča ili zatamnjivanja pozadine, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Dovođenje prozora koji obavijest otvara u prvi plan kada ga kliknete, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Čisto gašenje MediaTek MT7925 Bluetootha pri isključivanju ili ponovnom pokretanju, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Ograničavanje velikih snimki zaslona na 4K kako bi se reproducirale posvuda, od <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> u <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Prikaz GPU-a u btopu na Apple Siliconu, od <a href="https://github.com/maralcbr">@maralcbr</a> u <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Korištenje tople jantarne boje za pozadinsko osvjetljenje tipkovnice Gruvbox, od <a href="https://github.com/fldc">@fldc</a> u <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Označavanje ultraširokih načina 5120x2160 kao 5K2K, od <a href="https://github.com/JeppeBylov">@JeppeBylov</a> u <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Održavanje vidljivih popločenih prozora na mjestu kada radni prostor prebacite na plutajući, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Omogućivanje da uključene igre Game Vibes rade izvan mreže, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Poboljšanje zvuka ugrađenog zvučnika na Flower Sakura, od <a href="https://github.com/dhh">@dhh</a> u <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Potpuni popis promjena</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 do v4.6.0</a></p>

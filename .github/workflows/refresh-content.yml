@@ -3,8 +3,9 @@
 # files and needs no refreshing: the news the Ruby build renders, the manual
 # the bot regenerates, the themes page contributors edit, the assets. The
 # catalogue and the similarity map derived from it come from the marketplace
-# repository, and the release version from the OS repository's releases, so
-# they are fetched here on a schedule and committed.
+# repository, the release version from the OS repository's releases and the
+# Mac installer from its signed stable catalog, so they are fetched here on a
+# schedule and committed.
 #
 # A commit pushed with the workflow's own token does not trigger other
 # workflows - GitHub stops workflows from setting each other off by
@@ -29,7 +30,7 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 20
 
     steps:
@@ -62,7 +63,7 @@ jobs:
 
       - name: Commit what changed
         run: |
-          git add src/data public/data public/images/meetups
+          git add src/data public/data public/images/meetups public/images/plugins patrons
           if git diff --cached --quiet; then
             echo "Nothing changed upstream."
             exit 0
