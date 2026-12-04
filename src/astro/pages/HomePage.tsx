@@ -841,11 +841,11 @@ export function HomePage({ data }: { data: HomeData }) {
                   lead={
                     arch === 'snapdragon'
                       ? t(
-                          'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more. Write the ISO to a USB stick and answer five questions.',
+                          'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more.',
                         )
                       : arch === 'aarch64'
                         ? t(
-                            'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4. Write the ISO to a USB stick and answer five questions.',
+                            'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4.',
                           )
                         : t(
                             'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
