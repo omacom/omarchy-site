@@ -363,6 +363,21 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - Save power on Intel laptops with intel-lpmd on Meteor Lake, Arrow Lake-U, and Wildcat Lake, and Wi-Fi power save on Meteor Lake, by [@dhh](https://github.com/dhh) in [#20393](https://github.com/omacom/omarchy/pull/20393), [#20397](https://github.com/omacom/omarchy/pull/20397) and [#20394](https://github.com/omacom/omarchy/pull/20394)
 - Get browser updates as soon as they're out: the Omarchy package repository now updates browsers immediately
 
+## Apple Silicon improvements
+
+Apple Silicon Macs move to Linux 7.3 on a new foundation, and existing installs upgrade in place.
+
+- Every M1, M2, and M3 Mac, along with the MacBook Neo, is tested with native display and GPU support on by default.
+- Steam and x86 apps run directly, with no virtual machine to start first.
+- Wide-gamut screens like the Pro Display XDR and the MacBook's Liquid Retina XDR show colors as intended instead of oversaturated.
+- The bar clears the notch on the 14-inch and 16-inch MacBook Pro, and external displays work from the first boot.
+- Touch ID re-arms after a password prompt, in the terminal, in system prompts, and on the login screen.
+- Headset microphones work on supported MacBooks.
+- btop shows GPU usage and temperatures.
+- Macs start faster.
+- Get the macOS installer with `brew install omacom/mac/omarchy`.
+- The installer downloads over hotspots and metered networks, and no longer fails at "Writing boot files". A partial install can always be removed under _Installation > Remove Omarchy_.
+
 ## Fixes
 
 - Fix desktop apps getting silently killed by giving PipeWire realtime priority through rtkit by [@emirb](https://github.com/emirb) in [#16824](https://github.com/omacom/omarchy/pull/16824)
