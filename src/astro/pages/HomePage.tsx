@@ -199,9 +199,22 @@ function OptionCard({
   )
 }
 
-function OptionGrid({ children }: { children: React.ReactNode }) {
+function OptionGrid({
+  columns = 3,
+  children,
+}: {
+  columns?: 3 | 4
+  children: React.ReactNode
+}) {
   return (
-    <div className="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-3">{children}</div>
+    <div
+      className={cn(
+        'mt-6 grid gap-4 lg:mt-8',
+        columns === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3',
+      )}
+    >
+      {children}
+    </div>
   )
 }
 
@@ -810,19 +823,21 @@ export function HomePage({ data }: { data: HomeData }) {
           {/* Each way in as a card, the visitor's own architecture first,
               with the ways to try it first in the same cards beneath. */}
           <TooltipProvider delay={300}>
-            <OptionGrid>
+            <OptionGrid
+              columns={isos.length + (release.mac ? 1 : 0) > 3 ? 4 : 3}
+            >
               {isos.map(([arch, iso]) => (
                 <OptionCard
                   key={arch}
                   icon={UsbIcon}
                   title={
                     arch === 'snapdragon'
-                      ? t('Snapdragon laptops')
+                      ? t('Snapdragon PCs')
                       : arch === 'aarch64'
                         ? t('ARM PCs')
                         : t('x86 PCs')
                   }
-                  platform={`${arch === 'snapdragon' ? 'aarch64' : arch} · ISO`}
+                  platform={release.version}
                   lead={
                     arch === 'snapdragon'
                       ? t(
@@ -843,10 +858,7 @@ export function HomePage({ data }: { data: HomeData }) {
                       className="w-full"
                     >
                       <DownloadIcon data-icon="inline-start" />
-                      Omarchy {release.version}{' '}
-                      {ideographic
-                        ? `（${ISO_LABEL[arch] ?? arch}）`
-                        : `(${ISO_LABEL[arch] ?? arch})`}
+                      Omarchy {ISO_LABEL[arch] ?? arch}
                     </Button>
                   }
                   footer={
@@ -860,10 +872,10 @@ export function HomePage({ data }: { data: HomeData }) {
               {release.mac ? (
                 <OptionCard
                   icon={AppleIcon}
-                  title={t('Apple Silicon Macs')}
-                  platform={t('M1, M2, M3, Neo')}
+                  title={t('Apple Silicon')}
+                  platform={release.mac.version}
                   lead={t(
-                    'The native Omarchy M installer puts Omarchy right next to macOS. No USB stick needed.',
+                    'For M1, M2, M3, and Neo Macs. The native Omarchy M installer puts Omarchy right next to macOS. No USB stick needed.',
                   )}
                   action={
                     <Button
