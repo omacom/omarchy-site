@@ -14,7 +14,9 @@ set -euo pipefail
 PIN_RELEASE="v4.6.0"
 PIN_COMMIT="9c08e99ed6bb8b8670d35798a996dada61d92118"
 
-latest=${1:-$(curl -fsSL ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} https://api.github.com/repos/omacom/omarchy/releases/latest | sed -n 's/^ *"tag_name": *"\([^"]*\)".*/\1/p')}
+# The releases/latest page redirects to the release's tag, and isn't rate
+# limited like the API is.
+latest=${1:-$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/omacom/omarchy/releases/latest | sed -n 's|.*/releases/tag/||p')}
 [[ -n $latest ]] || { echo "Couldn't read omarchy's latest release" >&2; exit 1; }
 
 newest=$(printf '%s\n' "$latest" "$PIN_RELEASE" | sort -V | tail -1)
