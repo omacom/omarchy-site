@@ -63,7 +63,7 @@ Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gami
 
 **A new bootloader.** What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.
 
-Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
+Already installed? _Setup > Security > Secure Boot_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
 **Clear the keys once, for now.** Secure Boot is for x86 machines with a TPM 2.0 chip. For now, turning it on means going into your BIOS once to clear its Secure Boot keys, then running `sudo omarchy-boot-secure enable` to add Omarchy's. The [Secure Boot guide](https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot) has the steps for your machine.
 
