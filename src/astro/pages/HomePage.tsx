@@ -177,7 +177,7 @@ function OptionCard({
   icon: React.ComponentType<{ className?: string }>
   title: string
   platform: string
-  lead: string
+  lead: React.ReactNode
   action: React.ReactNode
   footer: React.ReactNode
 }) {
@@ -845,17 +845,27 @@ export function HomePage({ data }: { data: HomeData }) {
                   }
                   platform={release.version}
                   lead={
-                    arch === 'snapdragon'
-                      ? t(
+                    arch === 'snapdragon' ? (
+                      <>
+                        {t(
                           'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more.',
-                        )
-                      : arch === 'aarch64'
-                        ? t(
-                            'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4.',
-                          )
-                        : t(
-                            'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
-                          )
+                        )}{' '}
+                        <a
+                          className={smallLink}
+                          href="https://arewearmyet.com/"
+                        >
+                          {t('Check your machine.')}
+                        </a>
+                      </>
+                    ) : arch === 'aarch64' ? (
+                      t(
+                        'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4.',
+                      )
+                    ) : (
+                      t(
+                        'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
+                      )
+                    )
                   }
                   action={
                     <Button
