@@ -1,6 +1,6 @@
 ---
 title: The second plugin competition winners
-date: 2026-12-03 20:33 +0100
+date: 2026-12-04 09:21 +0100
 author: HANCORE
 author_url: https://github.com/HANCORE-linux
 description: Station, Glance Face Unlock, and Omalauncher take the podium in the second Omarchy plugin competition.
