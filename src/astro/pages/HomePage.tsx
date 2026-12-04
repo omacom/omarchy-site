@@ -60,16 +60,29 @@ export interface HomeData {
 }
 import releaseData from '@/data/version.json'
 
-/** The release and its ISOs by architecture. The refresh lists an
- *  architecture once its ISO is served, and its button appears with it. */
+/** The release and its ISOs by architecture, for the global edition and
+ *  the China edition. The refresh lists an architecture once its ISO is
+ *  served, and its button appears with it. */
 type Download = { url: string; sha256?: string | null }
 const release: {
   version: string
   isos: Record<string, Download>
+  cn?: Record<string, Download>
   mac?: Download & { version: string }
 } = releaseData
-const ISOS = isoLinks(release.isos, import.meta.env?.PUBLIC_ISO_ORIGIN)
-const ISO_LABEL: Record<string, string> = { x86_64: 'x86', aarch64: 'ARM' }
+// omarchy.cn's build names its own ISO host, and offers the China edition
+// once its ISOs are served.
+const ISO_ORIGIN = import.meta.env?.PUBLIC_ISO_ORIGIN
+const RELEASE_ISOS =
+  ISO_ORIGIN && release.cn && Object.keys(release.cn).length
+    ? release.cn
+    : release.isos
+const ISOS = isoLinks(RELEASE_ISOS, ISO_ORIGIN)
+const ISO_LABEL: Record<string, string> = {
+  x86_64: 'x86',
+  aarch64: 'ARM',
+  snapdragon: 'Snapdragon',
+}
 
 type TryOption = {
   key: string
@@ -243,8 +256,8 @@ function TryOmarchy() {
   )
 }
 
-/** The release's ISOs with the visitor's own architecture first, read after
- *  mount; x86_64 first until then. */
+/** The release's ISOs with the visitor's own first, then the other ISO for
+ *  the same kind of CPU, read after mount; x86_64 first until then. */
 function useIsos() {
   const [arch, setArch] = useState<IsoArch>('x86_64')
   useEffect(() => {
@@ -263,7 +276,10 @@ function useIsos() {
       () => {},
     )
   }, [])
-  return [...ISOS].sort(([a], [b]) => Number(b === arch) - Number(a === arch))
+  const isArm = (key: string) => key !== 'x86_64'
+  const rank = (key: string) =>
+    key === arch ? 2 : isArm(key) === isArm(arch) ? 1 : 0
+  return [...ISOS].sort(([a], [b]) => rank(b) - rank(a))
 }
 
 const FIXES = [
@@ -799,16 +815,26 @@ export function HomePage({ data }: { data: HomeData }) {
                 <OptionCard
                   key={arch}
                   icon={UsbIcon}
-                  title={arch === 'aarch64' ? t('ARM PCs') : t('x86 PCs')}
-                  platform={`${arch} · ISO`}
+                  title={
+                    arch === 'snapdragon'
+                      ? t('Snapdragon laptops')
+                      : arch === 'aarch64'
+                        ? t('ARM PCs')
+                        : t('x86 PCs')
+                  }
+                  platform={`${arch === 'snapdragon' ? 'aarch64' : arch} · ISO`}
                   lead={
-                    arch === 'aarch64'
+                    arch === 'snapdragon'
                       ? t(
-                          'Preliminary support for NVIDIA DGX Spark and RTX Spark. Write the ISO to a USB stick and answer five questions.',
+                          'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more. Write the ISO to a USB stick and answer five questions.',
                         )
-                      : t(
-                          'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
-                        )
+                      : arch === 'aarch64'
+                        ? t(
+                            'For NVIDIA DGX Spark, RTX Spark, and Raspberry Pi 4. Write the ISO to a USB stick and answer five questions.',
+                          )
+                        : t(
+                            'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
+                          )
                   }
                   action={
                     <Button
@@ -825,7 +851,7 @@ export function HomePage({ data }: { data: HomeData }) {
                   }
                   footer={
                     <Verify
-                      sha256={release.isos[arch]?.sha256}
+                      sha256={RELEASE_ISOS[arch]?.sha256}
                       sig={`${iso.url}.sig`}
                     />
                   }
