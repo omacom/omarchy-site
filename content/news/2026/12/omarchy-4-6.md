@@ -12,27 +12,23 @@ Fortnite is now compatible with Omarchy. A new bootloader makes Secure Boot poss
 
 That's over 1,000 pull requests merged from more than 60 contributors, in just the four weeks since 4.5.0.
 
-> **This is release candidate 3.** Help us test it, and please [report any issues](https://github.com/omacom/omarchy/issues) you run into.
+Already on Omarchy? Run _Update > Omarchy_. New machine? Grab an ISO. Each one has its SHA256 below it:
 
-Grab an ISO. Each one has its SHA256 below it:
-
-- [Omarchy 4.6.0 RC3 for x86](https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso)<br>
-  `e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42`
-- [Omarchy 4.6.0 RC3 for ARM](https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso)<br>
-  `bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a`
-- [Omarchy 4.6.0 RC3 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso)<br>
-  `34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10`
+- [Omarchy 4.6.0 for x86](https://iso.omarchy.org/omarchy-4.6.0-x86.iso)<br>
+  `SHA256:omarchy-4.6.0-x86.iso`
+- [Omarchy 4.6.0 for ARM](https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso) (NVIDIA DGX Spark, RTX Spark, and Raspberry Pi 4)<br>
+  `SHA256:omarchy-4.6.0-aarch64.iso`
+- [Omarchy 4.6.0 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso)<br>
+  `SHA256:omarchy-4.6.0-snapdragon.iso`
 
 And the China editions:
 
-- [Omarchy China 4.6.0 RC3 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso)<br>
-  `cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588`
-- [Omarchy China 4.6.0 RC3 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso)<br>
-  `cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41`
-- [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso)<br>
-  `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`
-
-Already on Omarchy? Pick _Update > Channel > RC_ to get the release candidate.
+- [Omarchy China 4.6.0 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso)<br>
+  `SHA256:omarchy-cn-4.6.0-x86.iso`
+- [Omarchy China 4.6.0 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso)<br>
+  `SHA256:omarchy-cn-4.6.0-aarch64.iso`
+- [Omarchy China 4.6.0 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso)<br>
+  `SHA256:omarchy-cn-4.6.0-snapdragon.iso`
 
 ## Local models for your agents
 
