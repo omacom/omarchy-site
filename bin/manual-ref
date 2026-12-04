@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prints the omarchy ref the manual is built from: the latest public release
+# (GitHub's "latest", which leaves out drafts and release candidates), so the
+# manual never describes what has not shipped.
+#
+# A release can be tagged before its manual is finished. PIN_COMMIT is then
+# built in place of PIN_RELEASE's own tag, for as long as that release is the
+# latest. The next release takes over by itself, and the pin can be cleared.
+#
+#   bin/manual-ref            # ask GitHub for the latest release
+#   bin/manual-ref v4.6.0     # say which release is the latest
+set -euo pipefail
+
+PIN_RELEASE="v4.6.0"
+PIN_COMMIT="9c08e99ed6bb8b8670d35798a996dada61d92118"
+
+# The releases/latest page redirects to the release's tag, and isn't rate
+# limited like the API is.
+latest=${1:-$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/omacom/omarchy/releases/latest | sed -n 's|.*/releases/tag/||p')}
+[[ -n $latest ]] || { echo "Couldn't read omarchy's latest release" >&2; exit 1; }
+
+if [[ $latest == "$PIN_RELEASE" ]]; then
+  echo "$PIN_COMMIT"
+else
+  echo "$latest"
+fi

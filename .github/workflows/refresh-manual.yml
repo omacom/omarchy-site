@@ -48,9 +48,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ref=$(gh api repos/omacom/omarchy/releases/latest --jq .tag_name)
-          git clone --quiet --depth 1 --branch "$ref" --filter=blob:none --sparse https://github.com/omacom/omarchy "$RUNNER_TEMP/omarchy"
-          git -C "$RUNNER_TEMP/omarchy" sparse-checkout set --no-cone '/manual/' '/themes/*/preview*.png'
+          # The latest release's tag, or the commit pinned for that release.
+          # A commit can't be cloned by name, so it is fetched instead.
+          ref=$(bin/manual-ref "$(gh api repos/omacom/omarchy/releases/latest --jq .tag_name)")
+          git init --quiet "$RUNNER_TEMP/omarchy"
+          cd "$RUNNER_TEMP/omarchy"
+          git remote add origin https://github.com/omacom/omarchy
+          git sparse-checkout set --no-cone '/manual/' '/themes/*/preview*.png'
+          git fetch --quiet --depth 1 --filter=blob:none origin "$ref"
+          git checkout --quiet FETCH_HEAD
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Render the manual
@@ -63,9 +69,12 @@ jobs:
               ruby bin/build-manual /omarchy/manual
               chown -R "$OWNER" manual
             '
-          removed=$(git ls-files --deleted -- manual)
+          # A chapter that goes away breaks the links to it. An image goes
+          # away with the chapter text that showed it, and nothing else links
+          # the manual's images.
+          removed=$(git ls-files --deleted -- manual ':!manual/images')
           if [ -n "$removed" ]; then
-            echo "::error::omarchy removed or renamed manual files; refresh by hand and update what links to them:"
+            echo "::error::omarchy removed or renamed manual chapters; refresh by hand and update what links to them:"
             echo "$removed"
             exit 1
           fi

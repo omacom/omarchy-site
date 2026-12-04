@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 讓開放模型回到自己手邊。你的程式代理現在可以執行完全位於你自己機器上的模型，或位於你的 tailnet 上另一台機器上的模型，全部直接從代理面板設定。</p>
+
+<p>Fortnite 現在與 Omarchy 相容。新的開機載入程式讓 Secure Boot 成為可能。NVIDIA 的 RTX Spark 筆電與 DGX Spark 都能如魚得水。還有全新的 Omarchy 應用程式，涵蓋檔案、媒體、設定、圖片、音樂與遊戲，全部從每個工作區上的新 dock 啟動。</p>
+
+<p>自 4.5.0 以來僅僅四週，就合併了來自 60 多位貢獻者的 1,000 多個 pull request。</p>
+
+<p>已經在用 Omarchy？執行 <em>Update &gt; Omarchy</em>。新機器？下載 ISO。每個 ISO 下方都有其 SHA256：</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 x86 版</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 ARM 版</a> (NVIDIA DGX Spark、RTX Spark 與 Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 Snapdragon 版</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>還有中國版：</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 x86 版</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 ARM 版</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 Snapdragon 版</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">為你的代理準備的本地模型</h2>
+
+<p>Omarchy 是代理式作業系統，而現在這些代理不再需要雲端。</p>
+
+<p>開啟代理面板 (<code>Super + Ctrl + X</code>)，按下 +，然後查看 Use a local model 底下。Omarchy 會列出適合你這台確切機器的開放模型，並標記它推薦的那一個。選一個，它就會直接在那個畫面上安裝、下載並啟動。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="新安裝上的代理面板，Use a local model 底下將 Inkling 2 Mini 標記為推薦，記憶體 31 GiB、每秒 62 個 token、256K 上下文，Qwen3.8 27B 則是另一個選擇" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="日常使用的代理面板，混用雲端與本地：Fireworks 顯示 30 天花費，Grok 與 Muse 顯示其工作階段與每週限制，以及在本地執行並被標星號設為預設的 Inkling 2 Mini" />
+</div>
+
+<p>一旦它開始執行，本地模型就會出現在代理面板中，緊挨著你的雲端訂閱，你還可以將它標星號設為預設值。</p>
+
+<p><strong>從 Inkling 2 Mini 開始。</strong> Thinking Machines 的 Inkling 2 Mini 是 Omarchy 在大多數機器上推薦的模型，從配備 AMD 或 Intel 圖形的 32 GB 筆電，一直到 64 GB RTX Spark。它真的很能幹，而且很快。</p>
+
+<p>有了背後所有 Omarchy 技能的支援，它會變得更加出色。它知道如何為你製作佈景主題、外掛、應用程式或遊戲，也知道在系統出問題時如何修復。</p>
+
+<p>目錄中還有更多模型，而 Omarchy 只會提供適合你的機器的模型：</p>
+
+<ul>
+  <li>Qwen3.8 27B，作為 64 GB 機器上的第二選擇。</li>
+  <li>Qwen3.8 Flash Next，在配備 128 GB 的機器上領先。</li>
+  <li>DeepSeek V4.1 Flash 與 GLM-5.3 Flash，適用於一對以纜線連接的 DGX Spark，上下文最高可達 100 萬個 token。</li>
+</ul>
+
+<p>有一台強大的機器和幾台較輕量的機器嗎？使用其所在行上的按鈕，透過 Tailscale 分享模型。你 tailnet 上的每一台其他 Omarchy 機器接著都會在 <em>+ &gt; Use a network model</em> 底下提供它，並像使用本地模型一樣使用它。</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite、Secure Boot 與不再有 BIOS</h2>
+
+<p>Fortnite 現在與 Omarchy 相容。從 <em>Install &gt; Gaming</em> 安裝 Epic Games，即可取得 Epic 原生的 Linux 啟動器，它會為你設定好 Proton。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortnite 的 Battle Royale 大廳在 Omarchy 桌面上的視窗中執行" /></p>
+
+<p><strong>新的開機載入程式。</strong> 讓這一切成為可能的是 systemd-boot，UEFI 機器上的全新安裝現在會用它開機。它帶來 Secure Boot，核心與開機載入程式均由 Omarchy 簽署。Omarchy 核心的建構包含了反作弊會檢查的內容，例如 IOMMU DMA 保護和核心鎖定。</p>
+
+<p>已經安裝了？ <em>Setup &gt; Security &gt; Secure Boot</em> 會將你的機器轉換過去，並先進行一次試驗開機；若有任何問題，會回復到舊的開機載入程式。切換是單向的，並且會移除在切換前拍攝的快照，所以請先確認你不需要其中任何一個。</p>
+
+<p><strong>暫時先清除一次金鑰。</strong> Secure Boot 適用於配備 TPM 2.0 晶片的 x86 機器。目前，開啟它意味著要進入你的 BIOS 一次以清除其 Secure Boot 金鑰，然後執行 <code>sudo omarchy-boot-secure enable</code> 來加入 Omarchy 的金鑰。<a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Secure Boot 指南</a>中有適用於你的機器的步驟。</p>
+
+<p>我們很快就會將我們的 shim 提交給 Microsoft 簽署，一旦完成，它開箱即可搭配 secure boot 運作，不再需要折騰 BIOS。</p>
+
+<p><strong>在開機時使用快照。</strong> 在開機時按住 Space，或選擇 <em>System &gt; Snapshots</em>，即可使用較早的快照開機一次。喜歡它嗎？使用 Restore This Snapshot 將它設為系統。</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark 與 DGX Spark</h2>
+
+<p>Omarchy 4.6 現在完整且正式支援兩款 RTX Spark 筆電：<a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> 與 <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>。我們會與其餘 RTX Spark 廠商合作，提供類似的驗證。</p>
+
+<p><strong>針對你的記憶體調整的模型。</strong> 在這些機器上，GPU 與電腦其餘部分共用一個大型記憶體池，因此 Omarchy 提供的模型取決於你購買了多少 RAM。每個選擇都在真正的筆電上測量過：</p>
+
+<ul>
+  <li>配備 64 GB 時，推薦 Inkling 2 Mini。在 XPS 16 上，它以 33 GiB 載入，每秒寫入 78 個 token，並擁有 256K 上下文。</li>
+  <li>配備 128 GB 時，Qwen3.8 Flash Next 領先。在 ProArt P14 上，它以 82 GiB 載入，每秒寫入 94 個 token，並擁有 256K 上下文。</li>
+</ul>
+
+<p><strong>還有 DGX Spark。</strong> 它不只是一台用來跑模型的盒子：DGX Spark 能執行完整的 Omarchy 桌面，因此它也可以是你的日常電腦。模型釋放的記憶體現在會直接回到系統。把兩台 DGX Spark 以纜線連接起來，代理面板就會提供設定，讓它們一起在兩台機器上執行 DeepSeek V4.1 Flash，並擁有 100 萬個 token 的上下文。</p>
+
+<h2 id="a-dock-on-every-workspace">每個工作區上都有 dock</h2>
+
+<p>dock 以前只存在於浮動工作區上，現在平鋪模式也能用了。與新圖示精美整合，以配合背景。並在能見度需要時自動變成玻璃質感。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="空工作區上的 dock，其圖示赤裸地立在日落桌布上，桌布中有一隻鹿在山湖旁" /></p>
+
+<p>開啟一個視窗，圖示就會移到玻璃質感的架子上。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="視窗開啟後，dock 位於其玻璃質感架子上，下方是 Folio 與 Neovim" /></p>
+
+<p>以右鍵按一下應用程式按鈕，即可變更 dock 的位置、版面、能見度或背景，或將它拖曳到螢幕的另一側邊緣。應用程式按鈕會開啟你所有應用程式的格狀檢視，<code>Super + Alt + Space</code> 也能開啟它。</p>
+
+<h2 id="tiling-refined">平鋪，更加精煉</h2>
+
+<p>平鋪仍然是 Omarchy 的核心，而現在浮在其上的視窗變得更容易處理。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="帶有標題列的浮動視窗：btop、Omawrite、YouTube 與 Folio，每個都有最小化、最大化、平鋪與關閉按鈕" /></p>
+
+<p>每個浮動視窗在任何工作區上都有標題列。對話框、以浮動開啟的應用程式，以及任何你用 <code>Super + T</code> 彈出的視窗都是如此。</p>
+
+<h2 id="icon-sets-in-your-themes-colors">以你的佈景主題色彩呈現的圖示集</h2>
+
+<p>應用程式圖示現在以圖示集形式提供，與你的佈景主題分開選擇。佈景主題提供繪製該圖示集所用的色彩。</p>
+
+<p>從 <em>Appearance &gt; Icons</em> 底下的預覽選擇一個，或從 <em>Install &gt; Style &gt; Icons</em> 以 git 安裝更多。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Last Horizon 中的應用程式格狀檢視，每個已安裝的應用程式都以 Papercraft 圖示集、依佈景主題色彩繪製" /></p>
+
+<h2 id="new-omarchy-apps">全新的 Omarchy 應用程式</h2>
+
+<p>Omarchy 4.6 在 4.5 帶來的應用程式之外，再新增了五個自家應用程式。就像 Hype、Signed 與 Omawrite，它們以 Qt 建構、以鍵盤為優先、隨著你切換而跟隨你的佈景主題與語言，並且把一件事做好。</p>
+
+<h3 id="folio-for-files">用於檔案的 Folio</h3>
+
+<p>Folio 是 Omarchy 自家的檔案管理器。它在每一個安裝中取代 Nautilus，包括現有安裝，並且 <code>Super + Shift + F</code> 會像以前一樣開啟它。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio 採用 Catppuccin Latte，顯示一個桌布資料夾的欄位檢視，並預覽所選圖片" /></p>
+
+<p>你可使用格狀、清單與欄位檢視，還可以按 Space 全尺寸預覽圖片、影片、PDF 與 Markdown。Dropbox、Taildrop、LocalSend 以及你的 tailnet 機器都只需點一下即可使用。</p>
+
+<p>Folio 也處理其他應用程式的 Open 與 Save 對話框，所以你的瀏覽器與編輯器能獲得相同的檢視、側邊欄與按鍵。</p>
+
+<h3 id="omaview-for-pictures-video-and-music">用於圖片、影片與音樂的 Omaview</h3>
+
+<p>Omaview 是 Omarchy 自家的圖片檢視器與媒體播放器，它取代了 imv 與 mpv。在單一視窗中開啟一張照片、一部影片、一首歌或整個資料夾。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview 採用 Everforest，將一個包含十二張桌布的資料夾顯示為格狀檢視" /></p>
+
+<p>資料夾會以格狀檢視開啟，其中指標下方的影片會翻閱整段剪輯中的影格。影片擁有帶有預覽影格與章節刻度的時間軸，以及依語言區分的字幕與音軌。</p>
+
+<h3 id="plain-for-config-files">用於設定檔的 Plain</h3>
+
+<p>全新安裝會在 Plain 中開啟設定與文字檔案：像 <code>Ctrl + S</code>、<code>Ctrl + Z</code> 與 <code>Ctrl + F</code> 這樣的常規按鍵、你的佈景主題色彩，以及永遠不會損壞檔案的儲存。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain 採用 Gruvbox，正在編輯 ~/.config/hypr/hyprland.lua，側邊欄中有該資料夾的其他設定檔" /></p>
+
+<p>Neovim 仍然有安裝，現有安裝也會保留它作為編輯器。無論你在 <em>Setup &gt; Defaults &gt; Editor</em> 底下選擇哪個編輯器，現在每個應用程式開啟文字檔案時都會用它。而 Markdown 檔案現在會在 Omawrite 中開啟。</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi 讓你的圖片、影片與音樂想法成真</h3>
+
+<p>Fantasi 使用 Omarchy 的本地模型，在你自己的機器上製作圖片、影片剪輯與歌曲。描述一張圖片，看著它出現。接著，藉由說明應該改變什麼來改變它，從你自己的圖片開始，或合併最多四張圖片。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi 顯示北極光下的小木屋，旁邊的歷史記錄中有一隻狐狸和燈塔" /></p>
+
+<p>它在與你的代理相同的本地模型上執行，Omarchy 會提供你的機器有足夠記憶體的模型：</p>
+
+<ul>
+  <li>圖片：FLUX.2 Klein 4B 需要 12 GiB，Z-Image Turbo 則需要 15 GiB。</li>
+  <li>影片：MiniMax H3 需要 25 GiB，因此適用於配備 64 GB 的機器。</li>
+  <li>音樂：ACE-Step 1.5 Turbo 需要 8 GiB，NVIDIA 機器上的 Stable Audio 3 也是如此。</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes 製作音樂</h3>
+
+<p>Flowtunes 播放你選擇的類型、無止盡的音樂，由本地音樂模型在你自己的機器上製作。選擇 Lo-fi、Ambient、Synthwave、Deep House、Techno、Jazz、Classical 或其他類型之一，音樂永遠不會停止。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes 正在播放一首 lo-fi 曲子，其形狀以圓點繪製在極光之上" /></p>
+
+<p>接下來的兩首曲子永遠準備好，所以跳過時永遠不需要等待。開啟歌詞，這些曲子就會用你的語言演唱。</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes 是為你的代理製作的遊戲準備的小型電動遊樂場，會以 demoscene cracktro 作為選單全螢幕開啟。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Hackerman 中的 Game Vibes cracktro 選單，已選擇 Cards，旁邊有 Checkmate 與其他遊戲" /></p>
+
+<p>它附有四款遊戲：Checkmate，帶有四組雕刻棋子組的 3D 西洋棋；Cards，四個紙牌系列的 Klondike 接龍；Neon Swarm；以及 Death Wish，一款有十個房間的平台遊戲。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate 採用 Retro 82，Midnight Atelier 棋子組已排列在棋盤上" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards 採用 White，一次全新的 Klondike 發牌" />
+</div>
+
+<p>使用代理面板中的 <em>Make something cool &gt; Game</em> 製作新遊戲，或像佈景主題一樣，使用 <em>Install &gt; Gaming &gt; Game Vibes</em> 從 git 安裝別人製作的遊戲。</p>
+
+<p>接著在 Game Vibes 的工作室中與你的代理即時繼續開發它。它也能與本地模型配合使用：要求一款 Pong 遊戲，Inkling 2 Mini——此處在一台跨 tailnet 的 DGX Spark 上執行——會一邊計時、一邊在過程中檢查遊戲，同時將它建構出來。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Game Vibes 的工作室正使用一台 DGX Spark 上的 Inkling 2 Mini 製作 Pong 遊戲，左側是遊戲的製作畫面，右側是聊天" /></p>
+
+<h2 id="a-new-login-and-boot">全新的登入與開機</h2>
+
+<p>向你詢問磁碟密碼的開機啟動畫面現在由 Omarchy 本身繪製，登入畫面也是全新的。關機時會淡出為你佈景主題色彩的 Omarchy 標記。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="三種佈景主題下的全新登入畫面，Rosé Pine、Ristretto 與 Nord，每一個都在密碼欄位上方有 Omarchy 標誌" /></p>
+
+<p>正在執行伺服器，或位於安全位置的機器？ <em>Setup &gt; Security &gt; Passwordless Login</em> 會讓加密的機器直接開機到桌面，無需輸入密碼，適用於下一次開機、接下來三次，或永遠。它取代了不安裝加密的做法：每個安裝現在都會加密，而你決定在何處跳過提示是安全的。</p>
+
+<h2 id="fingerprint-setup-in-one-panel">在一個面板中設定指紋</h2>
+
+<p>以前設定指紋需要在終端機中進行。現在它是一個全螢幕面板，開啟時像舊式傳輸訊號一樣調諧進入，一旦你的手指註冊完成，就再次分解消散。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">可與 F1 進站匹敵的安裝速度</h2>
+
+<p>完整的 Omarchy 4.5 安裝紀錄是 7 秒。在快速硬體上，4.6 只需 2.51 秒就能完成。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="安裝程式的最終畫面：Installed Omarchy in 2.51s、You can now remove the install medium，以及 Reboot Now 按鈕" /></p>
+
+<p><strong>在安裝前試用。</strong> 啟動 ISO，並在歡迎畫面上按 Space，即可在不觸碰你的磁碟的情況下試用完整的 Omarchy 桌面，x86 與 ARM 皆然。你的機器硬體與驅動程式會為該工作階段設定好，因此你可以真實測試 Wi-Fi、音效、佈景主題與應用程式。</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy 現在有了自己的中國版。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horse 的預設背景：在滿月下，馬匹奔跑穿過霧氣瀰漫的綠色山谷" /></p>
+
+<p>中國版 ISO：</p>
+
+<ul>
+  <li>將 Bilibili、Weibo、Qwen、DeepSeek 與 Amap 綁定到在其他地方分別開啟 YouTube、X、ChatGPT、Grok 與 Maps 的按鍵。</li>
+  <li>隱藏在那裡無法連線的服務。</li>
+  <li>將 Slack 換為 DingTalk，將 Cloudflare DNS 換為 AliDNS。</li>
+  <li>從中國的鏡像站下載 Omarchy 自家的套件，包括 ARM，並亦將 npm、Go、Rust、Python、Ruby、Elixir 與 PHP 套件指向本地鏡像站。</li>
+  <li>以 Jade Horse 佈景主題開始。</li>
+</ul>
+
+<p>已經安裝了？ <em>Setup &gt; Region &gt; Edition</em> 可讓機器在中國版與全球版之間切換，無需重新安裝。</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome 是新的預設瀏覽器</h2>
+
+<p>全新安裝現在會取得 Google Chrome，而不是 Chromium。它會直接開啟為瀏覽器視窗，沒有歡迎畫面，且 Omarchy 的擴充功能已經就位。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="全新安裝上的 Google Chrome，開啟在 omarchy.org，工具列中有 Omarchy 的擴充功能" /></p>
+
+<ul>
+  <li>它更快，因為 Google 使用設定檔引導最佳化來建構它：在 Ryzen AI Max+ 上，Speedometer 為 32 對 25。</li>
+  <li>登入以同步你的書籤與密碼，開箱即能運作。</li>
+  <li>Netflix 與其他 DRM 影片終於可以播放了。</li>
+  <li>新視窗在不到十分之一秒內開啟。</li>
+  <li>影片播放與錄影具有硬體加速。</li>
+</ul>
+
+<p>已經在用 Chromium？你將在更新後被提供一次切換機會。Ladybird 位於 <em>Install &gt; Browser</em>，供好奇者使用。</p>
+
+<h2 id="themes-that-move">會動的佈景主題</h2>
+
+<p>佈景主題的開場動畫現在以自己的套件形式提供，並為 Gruvbox、Kanagawa、Lupine 與 Solitude 推出新款。切換背景時會播放新佈景主題的開場動畫，並在每一台監視器上滑動，沒有黑色閃爍。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>現在也有八個佈景主題擁有即時背景循環，當動畫開啟時會取代靜止畫面播放：Catppuccin、Catppuccin Latte、Hackerman、Lumon、Ristretto、Rosé Pine、Vantablack 與 White。在使用電池時，它們會顯示靜止畫面以節省電力。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">全新面板</h2>
+
+<p><strong>顯示器。</strong> 顯示器面板現在一次顯示一台監視器，帶有其自身的亮度、縮放、解析度與更新率。下方是一張以真實相對大小顯示你所有顯示器的地圖。將一台拖曳到另一台旁邊，它就會吸附到位，以右鍵按一下來旋轉它，或在 Extend 與 Mirror 之間翻轉整個設定。</p>
+
+<p><strong>電源。</strong> 電源面板會顯示你電池的大小與健康狀況、過去 24 小時，以及螢幕開啟了多久，並帶有省電模式。它也會顯示上一次睡眠使用了多少電量。在受支援的筆電上，它還會設定充電上限，並可為旅行時補充至 100%。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Lumon 中的顯示器面板，顯示所選顯示器的文字大小與縮放，以及兩台顯示器的版面地圖" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="電源面板，顯示充滿的電池、其大小與健康狀況、24 小時電池歷史、螢幕開啟時間與電源設定檔" />
+</div>
+
+<p>你的顯示器選擇現在會依實體監視器儲存，而不是依連接埠。因此，當你的 dock 今天決定你的外接顯示器是 DP-3 而不是 DP-1 時，它仍會以你離開時的方式出現。過去位於 <code>~/.config/hypr/monitors.lua</code> 的設定會自動轉移到面板。</p>
+
+<p>還有更多：</p>
+
+<ul>
+  <li>一個用於調整網路攝影機畫面的攝影機面板。</li>
+  <li>一個用於 Shure MV7+ 麥克風的面板。</li>
+  <li>終端機用的 <code>omarchy network wifi</code>、<code>omarchy network ethernet</code> 與 <code>omarchy bluetooth</code>，以及用於檢查你所有硬體是否正常運作的 <code>omarchy rollcall</code>。</li>
+  <li>從 <em>Setup &gt; Git</em> 進行 GitHub 登入，token 頁面已為你填好。</li>
+</ul>
+
+<h2 id="faster-everywhere">處處更快</h2>
+
+<p>桌面現在在記憶體壓力下仍保持流暢。Hyprland 與 shell 永遠不會被交換出去，並優先於應用程式，zram 上限為 8 GiB。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="記憶體壓力下最差影格停頓的圖表：以前 160 ms，之後 17 ms" /></p>
+
+<ul>
+  <li>開機不再等待網路或防火牆，更新後的停頓也消失了。這在每次開機時節省一到兩秒，而 NVIDIA 機器開機再快約 1.5 秒。</li>
+  <li>關機與重新開機也更快，使用者服務有 2 秒而非 5 秒來停止。</li>
+  <li>終端機、Bash 與工作階段本身啟動更快，背景選擇器即時開啟。</li>
+  <li>配備 8 GB 的機器有自己的記憶體調整。</li>
+  <li>整合式 AMD 與 Intel GPU 現在可以使用除了 8 GiB 以外的所有 RAM，而不是一半，這給本地模型更多空間。</li>
+  <li>磁碟機以原生自動掛載器掛載，列印僅在你列印時啟動，且 Omarchy 會在應用程式記憶體不足時告訴你。</li>
+  <li>安裝更快，硬體套件以一批處理，並以預先建構的驅動程式取代編譯它們。ISO 也更小。</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon 筆電</h2>
+
+<p>Snapdragon 筆電現在是出色的 Omarchy 機器，而且每次發行都有更多機器直接能運作。</p>
+
+<p>ASUS Zenbook A14 與 Zenbook A16 是我們的旗艦整合。在任一台上安裝 Omarchy，一切從第一次開機就能運作。</p>
+
+<p>Lenovo Yoga Slim 7x 緊隨其後，現在擁有可靠的睡眠與休眠。</p>
+
+<p>這些也直接能運作：</p>
+
+<ul>
+  <li>ASUS：Zenbook 14、Vivobook S 15 與 S 16，以及 ProArt PZ13</li>
+  <li>Lenovo：IdeaPad Slim 5x 與 IdeaCentre Mini</li>
+  <li>Microsoft：Surface Laptop 8、Surface Laptop 7 (13.8” 與 15”），以及 Surface Pro 11 (OLED 與 LCD)</li>
+  <li>HP：OmniBook X 14 與 OmniBook 3</li>
+  <li>Acer Aspire 16 AI 與 Samsung Galaxy Book4 Edge 14</li>
+  <li>像 Lenovo ThinkPad T14s Gen 7 與 HP OmniBook X16 這樣的 Snapdragon X2 筆電</li>
+</ul>
+
+<p>Anduril BlueChip 也受支援。</p>
+
+<p>較舊的 Snapdragon 8cx、850、835 與 7c 筆電也能開機。</p>
+
+<p>Omarchy 還會為 33 台 Snapdragon 機器中的每一台安裝韌體套件。因此，一台從未安裝過 Windows 的機器仍然能獲得音效、電池讀數與 GPU 加速。</p>
+
+<h2 id="more-hardware">更多硬體</h2>
+
+<ul>
+  <li>使用 Omarchy 核心的 NVIDIA 機器現在使用預先建構的驅動程式模組，因此核心更新不再停下來編譯驅動程式。NVIDIA 筆電獲得 Dynamic Boost。</li>
+  <li>Apple Silicon Mac 現在可以在 <em>Update &gt; Channel</em> 底下選擇穩定頻道，Omarchy 提供其自家建構的 Mac 支援套件。</li>
+  <li>像 Pro Display XDR 這樣的寬色域顯示器在 Apple Silicon 上不再顯示過度飽和的色彩，Intel Mac 則獲得其 FaceTime HD 攝影機。</li>
+  <li>HP ZBook Ultra G3a 獲得可運作的喇叭、麥克風與指紋註冊，且從睡眠喚醒時不再凍結 80 秒。</li>
+  <li>HP OmniBook Ultra 14 獲得可運作的音效。</li>
+  <li>ASUS Zenbook A16 再次可靠睡眠，Zenbook 14 則獲得深度睡眠。</li>
+  <li>Raspberry Pi 4 獲得 Bluetooth 與 1440p，像 Googlebooks 這樣的 ChromeOS 筆電能處理其蓋子，FocalTech 指紋讀取器現在能運作。</li>
+  <li>Razer 鍵盤以你的佈景主題色彩發光。</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">變更的預設值與快速鍵</h2>
+
+<ul>
+  <li>觸控板手勢預設開啟：三指向左或向右切換工作區，向上切換代理控制台，向下開啟 Omarchy 選單。四指向左或向右將視窗移到下一個工作區，向下切換全螢幕。已設定自己的？更新會保留你的設定。不想要任何手勢？在 <code>~/.config/hypr/hyprland.lua</code> 中設定 <code>omarchy_default_gestures = false</code>。</li>
+  <li><code>Super + Ctrl + X</code> 開啟代理面板。如果你還將它綁定到來自較舊安裝的聽寫，更新會將其移開，以免兩者同時觸發。</li>
+  <li><code>Super + Shift + Ctrl + A</code> 開啟你的預設代理。</li>
+  <li><code>Super + Alt + Space</code> 開啟應用程式格狀檢視。</li>
+  <li><code>Super + L</code> 現在依序循環平鋪、浮動與捲動版面，<code>Super + P</code> 已移除。</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> 在沒有音訊的情況下錄製螢幕。</li>
+  <li>在 System 選單中按住 Alt，將 Reboot 變成 Reboot to BIOS。</li>
+  <li><em>Update &gt; Password</em> 會一起變更你的登入與磁碟密碼。</li>
+  <li>全新安裝獲得清晰的選單列。</li>
+  <li>當視窗處於全螢幕時，通知保持安靜。</li>
+  <li>蓋上蓋子的筆電接上外部電源時不再暫停。</li>
+  <li>全新安裝會讓 ASUS 與 Apple 風格鍵盤的最上排從媒體鍵開始。按住 Fn 以使用 F1 到 F12，或執行 <code>omarchy device keyboard toprow fnkeys</code> 將功能鍵設為預設。所有鍵盤設定現在都位於 <em>Setup &gt; Keyboard</em> 底下。</li>
+  <li>快速鍵會跟隨你的鍵盤版面：在需要 Shift 才能輸入 / 與 . 的版面上，綁定仍能運作，按鍵綁定選單會以鍵上印刷的方式命名按鍵，而按住 Right Alt 進行聽寫在將其用作 AltGr 的版面上也能運作。</li>
+  <li>顯示鍵（在像 Zenbook A16 這樣的筆電上）會循環工作區版面，就像 <code>Super + L</code> 一樣。</li>
+  <li>Papers 取代 Evince 成為文件檢視器。Papers 不開啟 PostScript 或 DVI 檔案。</li>
+  <li>iA Writer 字體不再安裝。Omawrite 現在使用 IBM Plex Mono。</li>
+  <li>Moonlight 不再預先安裝。它位於 <em>Install &gt; Gaming</em> 底下，現有安裝會保留它。</li>
+</ul>
+
+<h2 id="more-features">更多功能</h2>
+
+<ul>
+  <li>新增 <em>Setup &gt; Region</em>，其中包含 Language、Timezone，以及用於日期、數字、金錢、單位與紙張大小的全新 Formats 設定，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>從 <em>Learn &gt; Omarchy</em> 以你的語言開啟手冊，並翻譯 <code>omarchy update</code> 所說的內容，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> 與 <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>在 Superwhisper 與 Voxtype 旁邊新增 Hex 作為本地聽寫引擎，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>將 Herdr 桌面應用程式新增至 <em>Install &gt; AI</em>，帶有你的佈景主題與和終端機 herdr 相同的按鍵綁定，由 <a href="https://github.com/jankeesvw">@jankeesvw</a>、<a href="https://github.com/claytonfaria">@claytonfaria</a> 與 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>、<a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> 與 <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>將 Antigravity 新增至 <em>Install &gt; AI</em>，由 <a href="https://github.com/pranavb">@pranavb</a> 於 <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>將 Notion 與 WeChat 新增至 <em>Install &gt; Service</em>，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> 與 <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>將 MangoHud、Gamescope 與 GameMode 作為 Gaming Tools 新增，為每個啟動器提供控制器支援，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>將 Terminal、Browser 與 Activity Monitor 新增至應用程式啟動器，並在那裡顯示焦點應用程式的版本，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>、<a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> 與 <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>讓 Glassy 視窗套用於每個視窗，包括終端機與浮動工作區，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>在其面板中顯示 Dropbox 同步進度與傳輸速度，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>在螢幕錄影指示器上顯示麥克風位準，由 <a href="https://github.com/jankeesvw">@jankeesvw</a> 於 <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>從面板重新命名 Tailscale 連線，並以 tailnet 標記它們，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> 與 <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>以間隔圓點顯示 Wi-Fi 密碼，並帶有顯示它的切換開關，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>顯示第一個更新作為列上的更新圖示，而不是通知，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>邀請你在上線後立即設定代理與指紋，而不是在第一次更新後，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>在密碼錯誤時搖晃鎖定畫面的密碼欄位，由 <a href="https://github.com/jankeesvw">@jankeesvw</a> 於 <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>顯示密碼提示來自哪個代理，由 <a href="https://github.com/jankeesvw">@jankeesvw</a> 於 <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>在列的指示器圖示上顯示工具提示，由 <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> 於 <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>從你的時區選擇全球 ISO 的區域，由 <a href="https://github.com/xdanger">@xdanger</a> 於 <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>在你正在 Folio 中檢視的資料夾中開啟終端機，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>在 Chrome 及其他 Chromium 瀏覽器中使用系統標題列，以便浮動瀏覽器視窗能獲得 Omarchy 的控制項，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>、<a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> 與 <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>在沒有背光鍵的鍵盤上，使用 Ctrl 與顯示亮度鍵調整鍵盤背光，由 <a href="https://github.com/ludagoo">@ludagoo</a> 於 <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>從終端機調整網路攝影機畫面設定與 Shure MV7+ 的機載效果，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> 與 <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>為 yt-dlp 下載顯示一個進度列，並說明失敗原因，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> 與 <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>在受支援的 ARM 機器上，無需實驗性旗標即可設定休眠，由 <a href="https://github.com/birkskyum">@birkskyum</a> 於 <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>在 Meteor Lake、Arrow Lake-U 與 Wildcat Lake 上，使用 intel-lpmd 為 Intel 筆電省電，並在 Meteor Lake 上使用 Wi-Fi 省電，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>、<a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> 與 <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>在瀏覽器推出後立即取得更新：Omarchy 套件儲存庫現在會立即更新瀏覽器</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon 的改進</h2>
+
+<p>Apple Silicon Mac 轉移到建立在全新基礎上的 Linux 7.3，現有安裝會就地升級。</p>
+
+<ul>
+  <li>每台 M1、M2 與 M3 Mac，以及 MacBook Neo，都經過測試，原生顯示與 GPU 支援預設開啟。</li>
+  <li>Steam 與 x86 應用程式直接執行，無需先啟動虛擬機器。</li>
+  <li>寬色域螢幕如 Pro Display XDR 與 MacBook 的 Liquid Retina XDR 會如預期顯示色彩，而不是過度飽和。</li>
+  <li>工具列會避開 14 吋與 16 吋 MacBook Pro 上的瀏海，外接顯示器從第一次開機就能運作。</li>
+  <li>Touch ID 在密碼提示後會重新啟用，在終端機、系統提示與登入畫面上皆然。</li>
+  <li>耳機麥克風在受支援的 MacBook 上能運作。</li>
+  <li>btop 顯示 GPU 使用量與溫度。</li>
+  <li>Mac 啟動更快。</li>
+  <li>使用 <code>brew install omacom/mac/omarchy</code> 取得 macOS 安裝程式。</li>
+  <li>安裝程式可透過熱點與計量網路下載，且不再在「Writing boot files」時失敗。部分安裝永遠可以在 <em>Installation &gt; Remove Omarchy</em> 底下移除。</li>
+</ul>
+
+<h2 id="fixes">修復</h2>
+
+<ul>
+  <li>透過 rtkit 給予 PipeWire 即時優先權，修復桌面應用程式被無聲終止的問題，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>讓更新更穩健：無需公開金鑰伺服器即可取得簽署金鑰、在遷移前重新啟動陳舊的 shell，並在 Hyprland 本身升級時跳過設定錯誤橫幅，由 <a href="https://github.com/emirb">@emirb</a> 與 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>、<a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> 與 <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>即使 AUR 套件失敗，也能完成 <code>omarchy update</code>，由 <a href="https://github.com/falkoro">@falkoro</a> 於 <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>移除破壞更新的 .NET 9 執行環境，由 <a href="https://github.com/jasasonc">@jasasonc</a> 於 <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>修復在輸入正確磁碟密碼後開機凍結的問題，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>重試掛載剛解除鎖定的磁碟機，由 <a href="https://github.com/jasasonc">@jasasonc</a> 於 <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>當終端機內部有東西記憶體不足時，保持終端機存活，由 <a href="https://github.com/birkskyum">@birkskyum</a> 於 <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>修復代理使用量重新整理導致遊戲卡頓的問題，由 <a href="https://github.com/itstxl">@itstxl</a> 與 <a href="https://github.com/eisen0419">@eisen0419</a> 於 <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> 與 <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>讓瀏覽器與 Steam 保持螢幕喚醒，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>將 Hyprland 的系統鈴聲靜音，使終端機不再發出鐘聲，由 <a href="https://github.com/dhh">@dhh</a> 與 <a href="https://github.com/alexissan">@alexissan</a> 於 <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> 與 <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>當 Hyprland 在 CPU 上渲染時，關閉動畫，由 <a href="https://github.com/scottjones">@scottjones</a> 於 <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>在加密安裝上 Bitwarden 執行時，保持休眠可用，由 <a href="https://github.com/birkskyum">@birkskyum</a> 於 <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>顯示彼此一致的 Wi-Fi 訊號格，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>網路一上線就重新整理天氣與更新狀態，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>修復天氣預報被 Open-Meteo 拒絕的問題，由 <a href="https://github.com/AnPod">@AnPod</a> 於 <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>將 Quake 主控台綁定到每個版面中 Tab 上方的按鍵，由 <a href="https://github.com/AnPod">@AnPod</a> 於 <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>修復媒體鍵喚醒鎖定畫面後，仍保持黑暗，由 <a href="https://github.com/raffsmagic">@raffsmagic</a> 於 <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>修復睡眠後不存在本地工作階段時，復原登入畫面的問題，由 <a href="https://github.com/Sebo1411">@Sebo1411</a> 於 <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>即使接上弱充電器，也會警告低電量，由 <a href="https://github.com/sanjyay">@sanjyay</a> 於 <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>變更閒置計時器後，重新啟用它們，由 <a href="https://github.com/rookepoole">@rookepoole</a> 於 <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>將未接上的麥克風排除在音訊面板之外，由 <a href="https://github.com/jasasonc">@jasasonc</a> 於 <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>安裝 Ghostscript，使無驅動程式印表機再次能列印，由 <a href="https://github.com/jasasonc">@jasasonc</a> 於 <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>讓螢幕截圖點擊可作用於任何監視器，而不僅是焦點監視器，由 <a href="https://github.com/falkoro">@falkoro</a> 於 <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>接上電源後，立即保持充電圖示穩定，由 <a href="https://github.com/fidecastro">@fidecastro</a> 於 <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>在 NVIDIA 上強制 GTK4 應用程式使用 GL 渲染器，由 <a href="https://github.com/gladimdim">@gladimdim</a> 於 <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>避免在螢幕錄影期間 AMD Baffin 卡的 GPU 停滯，由 <a href="https://github.com/andrewrbrady">@andrewrbrady</a> 於 <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>讓 Wine 托盤圖示能回應雙擊與右鍵點擊，由 <a href="https://github.com/ryanrhughes">@ryanrhughes</a> 於 <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>修復 MacBookPro16,1 上的 GPU 停滯，由 <a href="https://github.com/jonreyna">@jonreyna</a> 於 <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>修復 HP OmniBook X 14 的喇叭，由 <a href="https://github.com/kk1987">@kk1987</a> 於 <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>為 Surface Pro 11 OLED 開啟 Panel Self Refresh，由 <a href="https://github.com/turbineBMW">@turbineBMW</a> 於 <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>讓 T2 Mac 的風扇更安靜，並調整 Zenbook 14 的喇叭，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> 與 <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>修復 ukify 簽署與陳舊的開機預設值，由 <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> 於 <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> 與 <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>整理十幾個命令的說明、使用方式與結束代碼，由 <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> 於 <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>、<a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>、<a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>、<a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>、<a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>、<a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> 與 <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>在不發生 Nautilus 與 Folio 之間檔案衝突的情況下完成升級，並在另一個已安裝應用程式仍需要 Nautilus 時保留它，由 <a href="https://github.com/kairosci">@kairosci</a> 與 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> 與 <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>在快速輕點或顯示重新載入後放開按鍵時，停止按住說話聽寫，由 <a href="https://github.com/ryanrhughes">@ryanrhughes</a> 與 <a href="https://github.com/seawolf-seno">@seawolf-seno</a> 於 <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> 與 <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>復原被中斷連線的監視器留下的工作區，並在焦點監視器上開啟桌面覆蓋層，由 <a href="https://github.com/omarchybot">@omarchybot</a> 與 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> 與 <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>修復儲存連線阻擋加入新的受密碼保護 Wi-Fi 網路的問題，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>修復水平線在 HP ZBook Ultra G3a 的顯示器上出現故障的問題，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> 與 <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>讓 Battle.net 符合顯示器的縮放比例，由 <a href="https://github.com/ryanrhughes">@ryanrhughes</a> 於 <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> 與 <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>切換到另一款基於 Chromium 的瀏覽器時，復原 Omarchy 隨附的擴充功能，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>若你在更新終端機等待輸入時將其關閉，釋放更新鎖定，由 <a href="https://github.com/shbernal">@shbernal</a> 於 <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>當你已啟用系統選擇器時，讓全螢幕錄影使用它，由 <a href="https://github.com/Literato2">@Literato2</a> 於 <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>使用備援錄影器在靜止畫面上乾淨地停止螢幕錄影，由 <a href="https://github.com/omarchybot">@omarchybot</a> 於 <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>在 Snapdragon 筆電上，讓網路攝影機在基於 Chromium 的瀏覽器中保持可用，由 <a href="https://github.com/birkskyum">@birkskyum</a> 於 <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>讓觸控螢幕切換開關控制 Surface 裝置上的真實觸控輸入，由 <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> 於 <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>修復 World Clock 載入頭像時使桌面 shell 崩潰的問題，由 <a href="https://github.com/emirb">@emirb</a> 於 <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>新增 shell 外掛時不關閉開啟的面板或讓桌布變空白，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>當你按一下通知時，將它開啟的視窗帶到最前面，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>關機或重新啟動時，乾淨地關閉 MediaTek MT7925 Bluetooth，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>將大型螢幕錄影上限設為 4K，使其能在任何地方播放，由 <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> 於 <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>在 Apple Silicon 上於 btop 中顯示 GPU，由 <a href="https://github.com/maralcbr">@maralcbr</a> 於 <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>為 Gruvbox 鍵盤背光使用暖琥珀色，由 <a href="https://github.com/fldc">@fldc</a> 於 <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>將 5120x2160 超寬模式標記為 5K2K，由 <a href="https://github.com/JeppeBylov">@JeppeBylov</a> 於 <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>當你將工作區切換為浮動時，保持可見的平鋪視窗位置不變，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>讓隨附的 Game Vibes 遊戲能離線執行，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>改善 Flower Sakura 內建喇叭的音效，由 <a href="https://github.com/dhh">@dhh</a> 於 <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>完整變更紀錄</strong>：<a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 至 v4.6.0</a></p>

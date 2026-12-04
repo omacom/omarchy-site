@@ -12,27 +12,23 @@ Fortnite is now compatible with Omarchy. A new bootloader makes Secure Boot poss
 
 That's over 1,000 pull requests merged from more than 60 contributors, in just the four weeks since 4.5.0.
 
-> **This is release candidate 3.** Help us test it, and please [report any issues](https://github.com/omacom/omarchy/issues) you run into.
+Already on Omarchy? Run _Update > Omarchy_. New machine? Grab an ISO. Each one has its SHA256 below it:
 
-Grab an ISO. Each one has its SHA256 below it:
-
-- [Omarchy 4.6.0 RC3 for x86](https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso)<br>
-  `e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42`
-- [Omarchy 4.6.0 RC3 for ARM](https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso)<br>
-  `bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a`
-- [Omarchy 4.6.0 RC3 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso)<br>
-  `34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10`
+- [Omarchy 4.6.0 for x86](https://iso.omarchy.org/omarchy-4.6.0-x86.iso)<br>
+  `84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55`
+- [Omarchy 4.6.0 for ARM](https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso) (NVIDIA DGX Spark, RTX Spark, and Raspberry Pi 4)<br>
+  `c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272`
+- [Omarchy 4.6.0 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso)<br>
+  `02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf`
 
 And the China editions:
 
-- [Omarchy China 4.6.0 RC3 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso)<br>
-  `cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588`
-- [Omarchy China 4.6.0 RC3 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso)<br>
-  `cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41`
-- [Omarchy China 4.6.0 RC3 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso)<br>
-  `d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63`
-
-Already on Omarchy? Pick _Update > Channel > RC_ to get the release candidate.
+- [Omarchy China 4.6.0 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso)<br>
+  `742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784`
+- [Omarchy China 4.6.0 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso)<br>
+  `2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd`
+- [Omarchy China 4.6.0 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso)<br>
+  `b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7`
 
 ## Local models for your agents
 
@@ -67,7 +63,7 @@ Fortnite is now compatible with Omarchy. Install Epic Games from _Install > Gami
 
 **A new bootloader.** What makes it possible is systemd-boot, which new installs on UEFI machines now boot with. It brings Secure Boot with kernels and bootloaders signed by Omarchy. The Omarchy kernel is built with what anti-cheat checks for, like IOMMU DMA protection and kernel lockdown.
 
-Already installed? _Update > Secure Bootloader_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
+Already installed? _Setup > Security > Secure Boot_ moves your machine over, with a trial boot first that falls back to the old bootloader if anything goes wrong. The switch is one-way, and it removes the snapshots taken before it, so make sure you don't need any of them first.
 
 **Clear the keys once, for now.** Secure Boot is for x86 machines with a TPM 2.0 chip. For now, turning it on means going into your BIOS once to clear its Secure Boot keys, then running `sudo omarchy-boot-secure enable` to add Omarchy's. The [Secure Boot guide](https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot) has the steps for your machine.
 
@@ -362,6 +358,21 @@ Omarchy also installs a firmware package for each of 33 Snapdragon machines. So 
 - Set up hibernation on supported ARM machines without an experimental flag by [@birkskyum](https://github.com/birkskyum) in [#20076](https://github.com/omacom/omarchy/pull/20076)
 - Save power on Intel laptops with intel-lpmd on Meteor Lake, Arrow Lake-U, and Wildcat Lake, and Wi-Fi power save on Meteor Lake, by [@dhh](https://github.com/dhh) in [#20393](https://github.com/omacom/omarchy/pull/20393), [#20397](https://github.com/omacom/omarchy/pull/20397) and [#20394](https://github.com/omacom/omarchy/pull/20394)
 - Get browser updates as soon as they're out: the Omarchy package repository now updates browsers immediately
+
+## Apple Silicon improvements
+
+Apple Silicon Macs move to Linux 7.3 on a new foundation, and existing installs upgrade in place.
+
+- Every M1, M2, and M3 Mac, along with the MacBook Neo, is tested with native display and GPU support on by default.
+- Steam and x86 apps run directly, with no virtual machine to start first.
+- Wide-gamut screens like the Pro Display XDR and the MacBook's Liquid Retina XDR show colors as intended instead of oversaturated.
+- The bar clears the notch on the 14-inch and 16-inch MacBook Pro, and external displays work from the first boot.
+- Touch ID re-arms after a password prompt, in the terminal, in system prompts, and on the login screen.
+- Headset microphones work on supported MacBooks.
+- btop shows GPU usage and temperatures.
+- Macs start faster.
+- Get the macOS installer with `brew install omacom/mac/omarchy`.
+- The installer downloads over hotspots and metered networks, and no longer fails at "Writing boot files". A partial install can always be removed under _Installation > Remove Omarchy_.
 
 ## Fixes
 
