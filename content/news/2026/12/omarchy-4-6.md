@@ -15,20 +15,20 @@ That's over 1,000 pull requests merged from more than 60 contributors, in just t
 Already on Omarchy? Run _Update > Omarchy_. New machine? Grab an ISO. Each one has its SHA256 below it:
 
 - [Omarchy 4.6.0 for x86](https://iso.omarchy.org/omarchy-4.6.0-x86.iso)<br>
-  `SHA256:omarchy-4.6.0-x86.iso`
+  `84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55`
 - [Omarchy 4.6.0 for ARM](https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso) (NVIDIA DGX Spark, RTX Spark, and Raspberry Pi 4)<br>
-  `SHA256:omarchy-4.6.0-aarch64.iso`
+  `c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272`
 - [Omarchy 4.6.0 for Snapdragon](https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso)<br>
-  `SHA256:omarchy-4.6.0-snapdragon.iso`
+  `02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf`
 
 And the China editions:
 
 - [Omarchy China 4.6.0 for x86](https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso)<br>
-  `SHA256:omarchy-cn-4.6.0-x86.iso`
+  `742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784`
 - [Omarchy China 4.6.0 for ARM](https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso)<br>
-  `SHA256:omarchy-cn-4.6.0-aarch64.iso`
+  `2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd`
 - [Omarchy China 4.6.0 for Snapdragon](https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso)<br>
-  `SHA256:omarchy-cn-4.6.0-snapdragon.iso`
+  `b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7`
 
 ## Local models for your agents
 
