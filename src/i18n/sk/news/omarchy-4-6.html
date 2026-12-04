@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 prináša otvorené modely domov. Vaši kódovací agenti teraz môžu bežať na modeli, ktorý žije výlučne na vašom vlastnom počítači, alebo na inom počítači vo vašej tailnet sieti, a to nastavené priamo z panela agentov.</p>
+
+<p>Fortnite je teraz kompatibilný s Omarchy. Nový bootloader umožňuje Secure Boot. Notebooky NVIDIA RTX Spark a DGX Spark sa tu cítia ako doma. A pribudli nové aplikácie Omarchy pre súbory, médiá, konfiguráciu, obrázky, hudbu a hry, všetky spúšťané z nového docku na každom pracovnom priestore.</p>
+
+<p>To je viac než 1 000 pull requestov zlúčených od viac než 60 prispievateľov, a to len za štyri týždne od verzie 4.5.0.</p>
+
+<p>Už používate Omarchy? Spustite <em>Update &gt; Omarchy</em>. Nový počítač? Stiahnite si ISO. Pri každom je nižšie uvedený jeho SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 pre x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 pre ARM</a> (NVIDIA DGX Spark, RTX Spark a Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 pre Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>A čínske vydania:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 pre x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 pre ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 pre Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Lokálne modely pre vašich agentov</h2>
+
+<p>Omarchy je agentný OS a agenti teraz nepotrebujú cloud.</p>
+
+<p>Otvorte panel agentov (<code>Super + Ctrl + X</code>), stlačte + a pozrite sa pod Use a local model. Omarchy zobrazí otvorené modely, ktoré sa hodia presne pre váš počítač, a označí ten, ktorý odporúča. Vyberte si jeden a on sa nainštaluje, stiahne a spustí priamo na tej obrazovke.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Panel agentov na novej inštalácii, s Inkling 2 Mini označeným ako Recommended pod Use a local model pri 31 GiB pamäte, 62 tokenoch za sekundu a 256K kontexte, a Qwen3.8 27B ako ďalšou možnosťou" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Každodenný panel agentov miešajúci cloud a lokálne riešenia: Fireworks s výdavkami za 30 dní, Grok a Muse s limitmi na relácie a týždennými limitmi a Inkling 2 Mini bežiaci lokálne a označený hviezdičkou ako predvolený" />
+</div>
+
+<p>Keď už beží, lokálny model sedí v paneli agentov hneď vedľa vašich cloudových predplatných a môžete si ho označiť hviezdičkou ako predvolený.</p>
+
+<p><strong>Začnite s Inkling 2 Mini.</strong> Inkling 2 Mini od Thinking Machines je to, čo Omarchy odporúča na väčšine počítačov, od 32 GB notebooku s grafikou AMD alebo Intel až po 64 GB RTX Spark. Je skutočne schopný a rýchly.</p>
+
+<p>Ešte lepší je so všetkými schopnosťami Omarchy za ním. Vie, ako vám vytvoriť tému, plugin, aplikáciu alebo hru a ako opraviť váš systém, keď sa niečo pokazí.</p>
+
+<p>V katalógu je toho viac a Omarchy ponúka len to, čo sa hodí na váš počítač:</p>
+
+<ul>
+  <li>Qwen3.8 27B ako druhá možnosť na 64 GB počítačoch.</li>
+  <li>Qwen3.8 Flash Next, ktorý vedie na počítačoch so 128 GB.</li>
+  <li>DeepSeek V4.1 Flash a GLM-5.3 Flash pre dvojicu prepojených DGX Sparkov, s kontextom až do milióna tokenov.</li>
+</ul>
+
+<p>Máte jeden výkonný počítač a pár slabších? Zdieľajte model cez Tailscale tlačidlom na jeho riadku. Každý ďalší počítač s Omarchy vo vašej tailnet sieti ho potom ponúkne pod <em>+ &gt; Use a network model</em> a bude ho používať, akoby bol lokálny.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot a už žiadny BIOS</h2>
+
+<p>Fortnite je teraz kompatibilný s Omarchy. Nainštalujte si Epic Games z <em>Install &gt; Gaming</em> a získate natívny linuxový launcher od Epicu, ktorý za vás nastaví Proton.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Lobby Fortnite Battle Royale bežiace v okne na pracovnej ploche Omarchy" /></p>
+
+<p><strong>Nový bootloader.</strong> To, čo to umožňuje, je systemd-boot, s ktorým sa teraz na počítačoch s UEFI spúšťajú nové inštalácie. Prináša Secure Boot s jadrami a bootloadermi podpísanými Omarchy. Jadro Omarchy je zostavené s tým, čo kontroluje anti-cheat, napríklad s ochranou IOMMU DMA a uzamknutím jadra.</p>
+
+<p>Už máte nainštalované? <em>Setup &gt; Security &gt; Secure Boot</em> presunie váš počítač na nový systém, najprv so skúšobným bootom, ktorý sa vráti k starému bootloaderu, ak sa niečo pokazí. Prepnutie je jednosmerné a odstráni snímky vytvorené pred ním, takže sa najprv uistite, že žiadnu z nich nepotrebujete.</p>
+
+<p><strong>Zatiaľ raz vymažte kľúče.</strong> Secure Boot je pre počítače x86 s čipom TPM 2.0. Zatiaľ jeho zapnutie znamená raz vojsť do BIOSu a vymazať jeho kľúče Secure Boot, potom spustiť <code>sudo omarchy-boot-secure enable</code> a pridať tie od Omarchy. <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Sprievodca Secure Boot</a> má kroky pre váš počítač.</p>
+
+<p>Čoskoro odošleme náš shim spoločnosti Microsoft na podpísanie a keď to bude hotové, bude fungovať so secure boot hneď po vybalení, bez potreby robiť opičky v BIOSe.</p>
+
+<p><strong>Snímky pri boote.</strong> Pri boote podržte medzerník alebo vyberte <em>System &gt; Snapshots</em>, ak chcete raz nabootovať staršiu snímku. Páči sa vám? Urobte z nej systém pomocou Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark a DGX Spark</h2>
+
+<p>Omarchy 4.6 teraz plne a oficiálne podporuje dva notebooky RTX Spark: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> a <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Budeme spolupracovať so zvyšnými výrobcami RTX Sparkov, aby sme ponúkli podobné overenie.</p>
+
+<p><strong>Modely prispôsobené vašej pamäti.</strong> Na týchto počítačoch GPU zdieľa jeden veľký fond pamäte so zvyškom počítača, takže modely, ktoré Omarchy ponúka, závisia od toho, koľko RAM ste si kúpili. Každý výber bol nameraný na skutočnom notebooku:</p>
+
+<ul>
+  <li>Pri 64 GB je odporúčaním Inkling 2 Mini. Na XPS 16 sa načíta do 33 GiB a píše 78 tokenov za sekundu, s 256K kontextom.</li>
+  <li>Pri 128 GB preberá vedenie Qwen3.8 Flash Next. Na ProArt P14 sa načíta do 82 GiB a píše 94 tokenov za sekundu, s 256K kontextom.</li>
+</ul>
+
+<p><strong>A DGX Spark.</strong> Nie je to len krabica na modely: DGX Spark prevádzkuje plnú pracovnú plochu Omarchy, takže môže byť aj vaším každodenným počítačom. Pamäť, ktorú model uvoľní, sa teraz vracia rovno späť systému. Prepojte dva DGX Sparky káblom a panel agentov ponúkne, že ich nastaví tak, aby na oboch bežal DeepSeek V4.1 Flash, s miliónom tokenov kontextu.</p>
+
+<h2 id="a-dock-on-every-workspace">Dock na každom pracovnom priestore</h2>
+
+<p>Dock predtým žil len na plávajúcich pracovných priestoroch, teraz to dokáže aj tiling. Krásne integrovaný s novými ikonami tak, aby ladil s pozadiami. A aby sa automaticky stal skleneným, keď si to viditeľnosť vyžaduje.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dock na prázdnom pracovnom priestore, jeho ikony stoja holé na tapete so západom slnka s jeleňom pri horskom jazere" /></p>
+
+<p>Otvorte okno a ikony sa presunú na sklenenú poličku.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dock na svojej sklenenej poličke pod Folio a Neovim, keď sú otvorené okná" /></p>
+
+<p>Kliknite pravým tlačidlom na tlačidlo aplikácií, ak chcete zmeniť polohu, rozloženie, viditeľnosť alebo pozadie docku, alebo ho potiahnite na iný okraj obrazovky. Tlačidlo aplikácií otvorí mriežku všetkých vašich aplikácií, ktorú otvorí aj <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Tiling, vylepšený</h2>
+
+<p>Tiling je stále srdcom Omarchy a teraz sa s oknami, ktoré nad ním plávajú, ľahšie manipuluje.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Plávajúce okná s titulnými lištami: btop, Omawrite, YouTube a Folio, každé s tlačidlami na minimalizáciu, maximalizáciu, dlaždicové usporiadanie a zatvorenie" /></p>
+
+<p>Každé plávajúce okno dostane titulnú lištu, na každom pracovnom priestore. Platí to pre dialógy, aplikácie, ktoré sa otvárajú ako plávajúce, aj pre čokoľvek, čo vysuniete pomocou <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Sady ikon vo farbách vašej témy</h2>
+
+<p>Ikony aplikácií teraz prichádzajú ako sada ikon, ktorá sa vyberá oddelene od vašej témy. Téma dodáva farby, v ktorých je sada nakreslená.</p>
+
+<p>Vyberte si jednu z ukážok pod <em>Appearance &gt; Icons</em> alebo si nainštalujte ďalšie z gitu cez <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Mriežka aplikácií v Last Horizon, so všetkými nainštalovanými aplikáciami nakreslenými v sade ikon Papercraft vo farbách témy" /></p>
+
+<h2 id="new-omarchy-apps">Nové aplikácie Omarchy</h2>
+
+<p>Omarchy 4.6 pridáva ďalších päť vlastných aplikácií k tým, ktoré priniesla verzia 4.5. Rovnako ako Hype, Signed a Omawrite sú vytvorené v Qt, primárne ovládané klávesnicou, riadia sa vašou témou a jazykom, ako ich prepínate, a robia jednu vec dobre.</p>
+
+<h3 id="folio-for-files">Folio na súbory</h3>
+
+<p>Folio je vlastný správca súborov Omarchy. Nahrádza Nautilus na každej inštalácii, vrátane existujúcich, a <code>Super + Shift + F</code> ho otvorí ako predtým.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio v Catppuccin Latte, zobrazujúce priečinok tapiet v stĺpcovom zobrazení s ukážkou vybraného obrázka" /></p>
+
+<p>Získate zobrazenie v mriežke, zozname a stĺpcoch, plus ukážku na celú obrazovku po stlačení medzerníka pre obrázky, video, PDF a Markdown. Dropbox, Taildrop, LocalSend a vaše počítače v tailnet sieti sú všetky na jedno kliknutie.</p>
+
+<p>Folio tiež obsluhuje dialógy Otvoriť a Uložiť pre iné aplikácie, takže váš prehliadač a editor dostanú rovnaké zobrazenia, bočný panel a klávesy.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview na obrázky, video a hudbu</h3>
+
+<p>Omaview je vlastný prehliadač obrázkov a prehrávač médií Omarchy a nahrádza imv a mpv. Otvorte fotografiu, video, skladbu alebo celý priečinok v jednom okne.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview v Everforest, zobrazujúci priečinok dvanástich tapiet ako mriežku" /></p>
+
+<p>Priečinok sa otvorí ako mriežka, kde video pod ukazovateľom prechádza snímkami z celého klipu. Videá dostanú časovú os s ukážkovými snímkami a značkami kapitol, plus titulky a zvukové stopy podľa jazyka.</p>
+
+<h3 id="plain-for-config-files">Plain na konfiguračné súbory</h3>
+
+<p>Nové inštalácie otvárajú konfiguračné a textové súbory v Plain: bežné klávesy ako <code>Ctrl + S</code>, <code>Ctrl + Z</code> a <code>Ctrl + F</code>, farby vašej témy a ukladanie, ktoré nikdy nepoškodí súbor.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain v Gruvbox, upravujúci ~/.config/hypr/hyprland.lua s ďalšími konfiguračnými súbormi priečinka v bočnom paneli" /></p>
+
+<p>Neovim je stále nainštalovaný a existujúce inštalácie si ho ponechajú ako svoj editor. Nech si pod <em>Setup &gt; Defaults &gt; Editor</em> vyberiete akýkoľvek editor, teraz bude otvárať textové súbory z každej aplikácie. A súbory Markdown sa teraz otvárajú v Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi oživí vaše nápady na obrázky, videá a hudbu</h3>
+
+<p>Fantasi vytvára obrázky, videoklipy a skladby na vašom vlastnom počítači pomocou lokálnych modelov Omarchy. Opíšte obrázok a sledujte, ako sa objaví. Potom ho zmeňte tým, že poviete, čo sa má zmeniť, začnite z vlastného obrázka alebo skombinujte až štyri.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi zobrazujúci chatu pod polárnou žiarou, s líškou a majákom v histórii vedľa neho" /></p>
+
+<p>Beží na rovnakých lokálnych modeloch ako vaši agenti a Omarchy ponúka tie, na ktoré má váš počítač pamäť:</p>
+
+<ul>
+  <li>Obrázky: FLUX.2 Klein 4B potrebuje 12 GiB a Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 potrebuje 25 GiB, takže je pre počítače so 64 GB.</li>
+  <li>Hudba: ACE-Step 1.5 Turbo potrebuje 8 GiB, rovnako ako Stable Audio 3 na počítačoch NVIDIA.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes tvorí hudbu</h3>
+
+<p>Flowtunes prehráva nekonečnú hudbu v žánri, ktorý si vyberiete, vytvorenú na vašom vlastnom počítači lokálnym hudobným modelom. Vyberte si Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical alebo jeden z ďalších a hudba nikdy neprestane.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes prehrávajúci lo-fi skladbu, jej tvar nakreslený bodkami nad polárnou žiarou" /></p>
+
+<p>Ďalšie dve skladby sú vždy pripravené, takže preskočenie nikdy nečaká. Zapnite texty a skladby sa spievajú, vo vašom jazyku.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes je malá arkáda pre hry, ktoré vytvorí váš agent, otvára sa na celú obrazovku s demoscénovým cracktrom ako menu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Menu cracktra Game Vibes v Hackerman, s vybranou hrou Cards a hrou Checkmate a ďalšími hrami vedľa nej" /></p>
+
+<p>Prichádza so štyrmi hrami: Checkmate, 3D šach so štyrmi vyrezávanými sadami; Cards, Klondike solitaire v štyroch sériách kariet; Neon Swarm; a Death Wish, plošinovka s desiatimi miestnosťami.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate v Retro 82, s figúrkami Midnight Atelier rozostavenými na šachovnici" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards v White, s čerstvo rozdanou hrou Klondike" />
+</div>
+
+<p>Vytvorte novú pomocou <em>Make something cool &gt; Game</em> v paneli agentov alebo si nainštalujte hru niekoho iného z gitu cez <em>Install &gt; Gaming &gt; Game Vibes</em>, rovnako ako tému.</p>
+
+<p>Potom na nej naživo pracujte so svojím agentom v štúdiu Game Vibes. Funguje to aj s lokálnym modelom: požiadajte o hru Pong a Inkling 2 Mini, ktorý tu beží na DGX Sparku cez tailnet, ju vytvorí, zatiaľ čo štúdio počíta čas a priebežne hru kontroluje.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Štúdio Game Vibes vytvárajúce hru Pong s Inkling 2 Mini na DGX Sparku, obrazovka vzniku hry vľavo a chat vpravo" /></p>
+
+<h2 id="a-new-login-and-boot">Nové prihlásenie a boot</h2>
+
+<p>Úvodná obrazovka pri boote, ktorá žiada heslo k disku, je teraz kreslená samotnou Omarchy a prihlasovacia obrazovka je tiež nová. Vypínanie prechádza do značky Omarchy vo farbách vašej témy.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Nová prihlasovacia obrazovka v troch témach, Rosé Pine, Ristretto a Nord, každá s logom Omarchy nad poľom hesla" /></p>
+
+<p>Prevádzkujete server alebo počítač na bezpečnom mieste? <em>Setup &gt; Security &gt; Passwordless Login</em> nabootuje šifrovaný počítač rovno na pracovnú plochu, bez zadávania hesla, pri najbližšom boote, najbližších troch alebo vždy. Nahrádza inštaláciu bez šifrovania: každá inštalácia je teraz šifrovaná a vy rozhodujete, kde je bezpečné výzvu preskočiť.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Nastavenie odtlačku prsta v jednom paneli</h2>
+
+<p>Nastavenie odtlačku prsta sa predtým dialo v termináli. Teraz je to panel na celú obrazovku, ktorý sa pri otvorení naladí ako starý prenos, a keď je váš prst zaregistrovaný, opäť sa rozpadne.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Inštalácie, ktoré sa vyrovnajú zastávke v boxoch F1</h2>
+
+<p>Rekord pre plnú inštaláciu Omarchy 4.5 bol 7 sekúnd. Na rýchlom hardvéri to 4.6 zvládne za 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Záverečná obrazovka inštalátora: Installed Omarchy in 2.51s, You can now remove the install medium a tlačidlo Reboot Now" /></p>
+
+<p><strong>Vyskúšajte pred inštaláciou.</strong> Nabootujte ISO a na uvítacej obrazovke stlačte medzerník, ak si chcete vyskúšať plnú pracovnú plochu Omarchy bez toho, aby ste sa dotkli svojich diskov, na x86 aj ARM. Hardvér a ovládače vášho počítača sú pre reláciu nastavené, takže si môžete naozaj vyskúšať Wi-Fi, zvuk, témy a aplikácie.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy má teraz vlastné vydanie pre Čínu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Predvolené pozadie Jade Horse: kone bežiace cez hmlisté zelené horské údolie pod splnom mesiaca" /></p>
+
+<p>Čínske ISO:</p>
+
+<ul>
+  <li>Viaže Bilibili, Weibo, Qwen, DeepSeek a Amap na klávesy, ktoré inde otvárajú YouTube, X, ChatGPT, Grok a Maps.</li>
+  <li>Skrýva služby, ktoré tam nie sú dostupné.</li>
+  <li>Zamieňa Slack za DingTalk a Cloudflare DNS za AliDNS.</li>
+  <li>Sťahuje vlastné balíky Omarchy, vrátane ARM, zo zrkadiel v Číne a balíky npm, Go, Rust, Python, Ruby, Elixir a PHP tiež smeruje na lokálne zrkadlá.</li>
+  <li>Začína s témou Jade Horse.</li>
+</ul>
+
+<p>Už máte nainštalované? <em>Setup &gt; Region &gt; Edition</em> prepne počítač medzi čínskym a globálnym vydaním, bez preinštalovania.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome je nový predvolený prehliadač</h2>
+
+<p>Nové inštalácie teraz dostanú Google Chrome namiesto Chromia. Otvorí sa rovno do okna prehliadača, bez uvítacích obrazoviek a s rozšíreniami Omarchy už na svojom mieste.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome na novej inštalácii, otvorený na omarchy.org s rozšíreniami Omarchy na paneli nástrojov" /></p>
+
+<ul>
+  <li>Je rýchlejší, pretože ho Google zostavuje s optimalizáciou riadenou profilom: Speedometer 32 oproti 25 na Ryzen AI Max+.</li>
+  <li>Prihlásenie na synchronizáciu záložiek a hesiel jednoducho funguje.</li>
+  <li>Netflix a iné videá chránené DRM sa konečne prehrávajú.</li>
+  <li>Nové okná sa otvárajú za výrazne menej než desatinu sekundy.</li>
+  <li>Video sa prehráva a nahráva s hardvérovou akceleráciou.</li>
+</ul>
+
+<p>Už používate Chromium? Prepnutie vám bude ponúknuté raz, po aktualizácii. Ladybird je pod <em>Install &gt; Browser</em> pre zvedavých.</p>
+
+<h2 id="themes-that-move">Témy, ktoré sa hýbu</h2>
+
+<p>Úvodné animácie tém sa teraz dodávajú vo vlastnom balíku, s novými pre Gruvbox, Kanagawa, Lupine a Solitude. Prepnutie pozadí prehrá úvodnú animáciu nového a posunie sa cez každý monitor bez čierneho záblesku.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Osem tém má teraz aj živú slučku pozadia, ktorá sa prehráva namiesto statického obrázka, keď sú zapnuté animácie: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack a White. Na batériu zobrazujú statický obrázok, aby šetrili energiu.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Nové panely</h2>
+
+<p><strong>Displeje.</strong> Panel displejov teraz zobrazuje jeden monitor naraz, s jeho vlastným jasom, mierkou, rozlíšením a obnovovacou frekvenciou. Pod tým je mapa všetkých vašich displejov v ich skutočných relatívnych veľkostiach. Potiahnite jeden vedľa druhého a prichytí sa na miesto, kliknutím pravým tlačidlom ho otočíte, alebo preklopíte celú zostavu medzi Extend a Mirror.</p>
+
+<p><strong>Napájanie.</strong> Panel napájania zobrazuje veľkosť a zdravie vašej batérie, posledných 24 hodín a ako dlho bola obrazovka zapnutá, spolu so šetričom batérie. Zobrazuje aj to, koľko batérie spotreboval posledný spánok. Na podporovaných notebookoch nastavuje aj limit nabíjania, s dobitím na 100 % pre prípad, keď cestujete.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Panel displejov v Lumon, s veľkosťou textu a mierkou pre vybraný displej a mapou rozloženia dvoch displejov" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Panel napájania, s plnou batériou, jej veľkosťou a zdravím, 24 hodinami histórie batérie, časom zapnutej obrazovky a profilmi napájania" />
+</div>
+
+<p>Vaše voľby displeja sa teraz ukladajú podľa fyzického monitora, nie podľa portu. Takže keď váš dock rozhodne, že váš externý displej je dnes DP-3 namiesto DP-1, stále sa zobrazí presne tak, ako ste ho nechali. Nastavenia, ktoré predtým žili v <code>~/.config/hypr/monitors.lua</code>, sa automaticky presunú do panela.</p>
+
+<p>Je toho viac:</p>
+
+<ul>
+  <li>Panel kamery na ladenie obrazu vašej webkamery.</li>
+  <li>Panel pre mikrofón Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> a <code>omarchy bluetooth</code> pre terminál a <code>omarchy rollcall</code> na kontrolu, či všetok váš hardvér funguje.</li>
+  <li>Prihlásenie do GitHubu z <em>Setup &gt; Git</em>, so stránkou tokenu vyplnenou za vás.</li>
+</ul>
+
+<h2 id="faster-everywhere">Rýchlejšie všade</h2>
+
+<p>Pracovná plocha teraz zostáva plynulá aj pod tlakom na pamäť. Hyprland a shell sa nikdy neodkladajú do swapu a majú prednosť pred aplikáciami, a zram je obmedzený na 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Graf najhoršieho zaseknutia snímky pod tlakom na pamäť: predtým 160 ms, potom 17 ms" /></p>
+
+<ul>
+  <li>Bootovanie už nečaká na sieť ani firewall a zaseknutia po aktualizácii sú preč. To ušetrí sekundu alebo dve pri každom boote a počítače NVIDIA bootujú opäť približne o 1,5 sekundy rýchlejšie.</li>
+  <li>Vypnutie a reštart sú tiež rýchlejšie, pričom používateľské služby majú na zastavenie 2 sekundy namiesto 5.</li>
+  <li>Terminály, Bash a samotná relácia sa spúšťajú rýchlejšie a výber pozadia sa otvorí okamžite.</li>
+  <li>Počítače s 8 GB majú vlastné ladenie pamäte.</li>
+  <li>Integrované grafiky AMD a Intel teraz môžu používať celú vašu RAM okrem 8 GiB, nie polovicu, čo dáva lokálnym modelom viac priestoru.</li>
+  <li>Disky sa pripájajú natívnym automatickým pripájaním, tlač sa spustí len vtedy, keď tlačíte, a Omarchy vám povie, keď aplikácii dôjde pamäť.</li>
+  <li>Inštalácie sú rýchlejšie, s hardvérovými balíkmi v jednej dávke a predpripravenými ovládačmi namiesto ich kompilovania. ISO je tiež menšie.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Notebooky Snapdragon</h2>
+
+<p>Notebooky Snapdragon sú teraz skvelé počítače pre Omarchy a s každým vydaním ich jednoducho funguje viac.</p>
+
+<p>ASUS Zenbook A14 a Zenbook A16 sú naše vlajkové integrácie. Nainštalujte Omarchy na ktorýkoľvek z nich a všetko funguje od prvého bootu.</p>
+
+<p>Lenovo Yoga Slim 7x je hneď za nimi, teraz so spoľahlivým spánkom a hibernáciou.</p>
+
+<p>Tieto jednoducho fungujú tiež:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 a S 16 a ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x a IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” a 15”) a Surface Pro 11 (OLED a LCD)</li>
+  <li>HP: OmniBook X 14 a OmniBook 3</li>
+  <li>Acer Aspire 16 AI a Samsung Galaxy Book4 Edge 14</li>
+  <li>Notebooky Snapdragon X2 ako Lenovo ThinkPad T14s Gen 7 a HP OmniBook X16</li>
+</ul>
+
+<p>Podporovaný je aj Anduril BlueChip.</p>
+
+<p>Staršie notebooky Snapdragon 8cx, 850, 835 a 7c bootujú tiež.</p>
+
+<p>Omarchy tiež inštaluje balík firmvéru pre každý z 33 počítačov Snapdragon. Takže počítač, na ktorom nikdy nebol Windows, stále získa zvuk, údaje o batérii a akceleráciu GPU.</p>
+
+<h2 id="more-hardware">Ďalší hardvér</h2>
+
+<ul>
+  <li>Počítače NVIDIA na jadre Omarchy teraz používajú predpripravené moduly ovládačov, takže aktualizácie jadra sa už nezastavujú kvôli kompilovaniu ovládača. Notebooky NVIDIA získavajú Dynamic Boost.</li>
+  <li>Počítače Apple Silicon Mac teraz môžu vybrať stabilný kanál pod <em>Update &gt; Channel</em> a Omarchy dodáva vlastné zostavenia balíkov podpory pre Mac.</li>
+  <li>Displeje so širokým gamutom ako Pro Display XDR už na Apple Silicon nezobrazujú presýtené farby a Intel Macy získavajú svoju kameru FaceTime HD.</li>
+  <li>HP ZBook Ultra G3a získava fungujúce reproduktory, mikrofóny a registráciu odtlačku prsta a už nezamŕza na 80 sekúnd pri prebúdzaní zo spánku.</li>
+  <li>HP OmniBook Ultra 14 získava fungujúci zvuk.</li>
+  <li>ASUS Zenbook A16 opäť spoľahlivo spí a Zenbook 14 získava hlboký spánok.</li>
+  <li>Raspberry Pi 4 získava Bluetooth a 1440p, notebooky ChromeOS ako Googlebooks zvládajú svoje veko a čítačky odtlačkov FocalTech teraz fungujú.</li>
+  <li>Klávesnice Razer svietia vo farbách vašej témy.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Zmenené predvolené nastavenia a klávesové skratky</h2>
+
+<ul>
+  <li>Gestá touchpadu sú predvolene zapnuté: tri prsty doľava alebo doprava prepínajú pracovný priestor, nahor prepína konzolu agenta a nadol otvára menu Omarchy. Štyri prsty doľava alebo doprava presúvajú okno na ďalší pracovný priestor a nadol prepínajú celú obrazovku. Už máte nastavené vlastné? Aktualizácia nechá vaše na pokoji. Radšej žiadne nemáte? Nastavte <code>omarchy_default_gestures = false</code> v <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> otvára panel agentov. Ak ste to ešte mali naviazané na diktovanie zo staršej inštalácie, aktualizácia to presunie, aby sa obe nespúšťali spolu.</li>
+  <li><code>Super + Shift + Ctrl + A</code> otvára vášho predvoleného agenta.</li>
+  <li><code>Super + Alt + Space</code> otvára mriežku aplikácií.</li>
+  <li><code>Super + L</code> teraz cykluje dlaždicové, plávajúce a posúvacie rozloženia v tomto poradí a <code>Super + P</code> je preč.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> nahráva obrazovku bez zvuku.</li>
+  <li>Podržte Alt v menu System, ak chcete zmeniť Reboot na Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> mení vaše prihlasovacie heslo a heslo k disku spolu.</li>
+  <li>Nové inštalácie získajú čistú lištu menu.</li>
+  <li>Upozornenia zostávajú tiché, zatiaľ čo je okno na celú obrazovku.</li>
+  <li>Zatvorený notebook na externom napájaní sa už neuspáva.</li>
+  <li>Nové inštalácie začínajú horný rad klávesníc ASUS a v štýle Apple na mediálnych klávesoch. Podržte Fn pre F1 až F12 alebo spustite <code>omarchy device keyboard toprow fnkeys</code>, ak chcete, aby boli predvolené funkčné klávesy. Všetky nastavenia klávesnice teraz žijú pod <em>Setup &gt; Keyboard</em>.</li>
+  <li>Klávesové skratky sledujú rozloženie vašej klávesnice: väzby na / a . fungujú na rozloženiach, ktoré pre ne potrebujú Shift, menu klávesových väzieb pomenuváva klávesy tak, ako sú vytlačené, a podržanie pravého Alt na diktovanie funguje na rozloženiach, ktoré ho používajú ako AltGr.</li>
+  <li>Kláves displeja (na notebookoch ako Zenbook A16) cykluje rozloženie pracovného priestoru, ako <code>Super + L</code>.</li>
+  <li>Papers nahrádza Evince ako prehliadač dokumentov. Papers neotvára súbory PostScript ani DVI.</li>
+  <li>Písma iA Writer sa už neinštalujú. Omawrite teraz používa IBM Plex Mono.</li>
+  <li>Moonlight už nie je predinštalovaný. Je pod <em>Install &gt; Gaming</em> a existujúce inštalácie si ho ponechajú.</li>
+</ul>
+
+<h2 id="more-features">Ďalšie funkcie</h2>
+
+<ul>
+  <li>Pridať <em>Setup &gt; Region</em> s Language, Timezone a novým nastavením Formats pre dátumy, čísla, peniaze, jednotky a veľkosť papiera od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Otvoriť manuál vo vašom jazyku z <em>Learn &gt; Omarchy</em> a preložiť to, čo hovorí <code>omarchy update</code>, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> a <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Pridať Hex ako lokálny diktačný nástroj vedľa Superwhisper a Voxtype od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Pridať desktopovú aplikáciu Herdr do <em>Install &gt; AI</em>, s vašou témou a rovnakými klávesovými skratkami ako terminálový herdr, od <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> a <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> a <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Pridať Antigravity do <em>Install &gt; AI</em> od <a href="https://github.com/pranavb">@pranavb</a> v <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Pridať Notion a WeChat do <em>Install &gt; Service</em> od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> a <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Pridať MangoHud, Gamescope a GameMode ako Gaming Tools, s podporou ovládačov pre každý launcher, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Pridať Terminal, Browser a Activity Monitor do spúšťača aplikácií a zobraziť tam verziu zameranej aplikácie, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> a <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Rozšíriť sklenené okná na každé okno, vrátane terminálov a plávajúcich pracovných priestorov, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Zobraziť priebeh synchronizácie Dropboxu a rýchlosť prenosu v jeho paneli od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Zobraziť úroveň mikrofónu na indikátore nahrávania obrazovky od <a href="https://github.com/jankeesvw">@jankeesvw</a> v <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Premenovať pripojenia Tailscale z panela a označovať ich podľa tailnet siete, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> a <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Zobraziť heslo k Wi-Fi ako bodky s medzerami, s prepínačom na jeho odhalenie, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Zobraziť prvú aktualizáciu ako ikonu aktualizácie na lište namiesto upozornenia od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Pozvať vás, aby ste si nastavili agenta a odtlačok prsta hneď, ako budete online, namiesto po prvej aktualizácii, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Zatriasť poľom hesla na uzamknutej obrazovke pri nesprávnom hesle od <a href="https://github.com/jankeesvw">@jankeesvw</a> v <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Zobraziť, od ktorého agenta pochádza výzva na zadanie hesla, od <a href="https://github.com/jankeesvw">@jankeesvw</a> v <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Zobraziť popisky na ikonách indikátorov na lište od <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> v <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Vybrať región globálneho ISO podľa vášho časového pásma od <a href="https://github.com/xdanger">@xdanger</a> v <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Otvoriť terminál v priečinku, ktorý si prezeráte vo Folio, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Používať systémovú titulnú lištu v Chrome a iných prehliadačoch založených na Chromiu, aby plávajúce okná prehliadača dostali ovládacie prvky Omarchy, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> a <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Upraviť podsvietenie klávesnice pomocou Ctrl a klávesov jasu displeja na klávesniciach bez klávesov podsvietenia od <a href="https://github.com/ludagoo">@ludagoo</a> v <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Upraviť nastavenia obrazu webkamery a palubné efekty Shure MV7+ z terminálu od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> a <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Zobraziť jeden ukazovateľ priebehu pre sťahovania yt-dlp a povedať, prečo jedno zlyhalo, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> a <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Nastaviť hibernáciu na podporovaných počítačoch ARM bez experimentálneho príznaku od <a href="https://github.com/birkskyum">@birkskyum</a> v <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Šetriť energiu na notebookoch Intel s intel-lpmd na Meteor Lake, Arrow Lake-U a Wildcat Lake a úsporu energie Wi-Fi na Meteor Lake, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> a <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Získavať aktualizácie prehliadača hneď, ako vyjdú: repozitár balíkov Omarchy teraz aktualizuje prehliadače okamžite</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Vylepšenia pre Apple Silicon</h2>
+
+<p>Počítače Apple Silicon Mac prechádzajú na Linux 7.3 na novom základe a existujúce inštalácie sa aktualizujú na mieste.</p>
+
+<ul>
+  <li>Každý Mac s M1, M2 a M3, spolu s MacBook Neo, je testovaný s natívnou podporou displeja a GPU predvolene zapnutou.</li>
+  <li>Steam a aplikácie x86 bežia priamo, bez toho, aby ste najprv museli spúšťať virtuálny počítač.</li>
+  <li>Obrazovky so širokým gamutom ako Pro Display XDR a Liquid Retina XDR MacBooku zobrazujú farby tak, ako bolo zamýšľané, namiesto presýtených.</li>
+  <li>Lišta obchádza výrez na 14-palcovom a 16-palcovom MacBook Pro a externé displeje fungujú od prvého bootu.</li>
+  <li>Touch ID sa po výzve na zadanie hesla znovu aktivuje, v termináli, v systémových výzvach aj na prihlasovacej obrazovke.</li>
+  <li>Mikrofóny headsetov fungujú na podporovaných MacBookoch.</li>
+  <li>btop zobrazuje využitie GPU a teploty.</li>
+  <li>Macy sa spúšťajú rýchlejšie.</li>
+  <li>Získajte inštalátor pre macOS pomocou <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Inštalátor sťahuje cez hotspoty a merané siete a už nezlyháva pri „Writing boot files“. Čiastočnú inštaláciu možno vždy odstrániť pod <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Opravy</h2>
+
+<ul>
+  <li>Opraviť tiché zabíjanie desktopových aplikácií tým, že sa PipeWire poskytne realtime priorita cez rtkit, od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Urobiť aktualizácie odolnejšími: získavať podpisové kľúče bez verejných keyserverov, reštartovať zastaraný shell pred migráciami a preskočiť banner s chybou konfigurácie, keď sa aktualizuje samotný Hyprland, od <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> a <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Dokončiť <code>omarchy update</code> aj vtedy, keď balík AUR zlyhá, od <a href="https://github.com/falkoro">@falkoro</a> v <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Odstrániť runtime .NET 9, ktorý rozbíjal aktualizácie, od <a href="https://github.com/jasasonc">@jasasonc</a> v <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Zastaviť zamŕzanie bootov po správnom hesle k disku od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Skúsiť znova pripojiť disky, ktoré boli práve odomknuté, od <a href="https://github.com/jasasonc">@jasasonc</a> v <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Ponechať terminály nažive, keď niečomu v nich dôjde pamäť, od <a href="https://github.com/birkskyum">@birkskyum</a> v <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Zabrániť tomu, aby obnovovanie využitia agentov sekalo hry, od <a href="https://github.com/itstxl">@itstxl</a> a <a href="https://github.com/eisen0419">@eisen0419</a> v <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> a <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Umožniť prehliadačom a Steamu udržať obrazovku prebudenú od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Stlmiť systémový zvonček Hyprlandu, aby terminály prestali cinkať, od <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/alexissan">@alexissan</a> v <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> a <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Vypnúť animácie, keď Hyprland vykresľuje na CPU, od <a href="https://github.com/scottjones">@scottjones</a> v <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Ponechať hibernáciu dostupnú, zatiaľ čo Bitwarden beží na šifrovaných inštaláciách, od <a href="https://github.com/birkskyum">@birkskyum</a> v <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Zobraziť prúžky signálu Wi-Fi, ktoré navzájom súhlasia, od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Obnoviť počasie a stav aktualizácií hneď, ako sa sieť pripojí, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Opraviť odmietanie predpovede počasia službou Open-Meteo od <a href="https://github.com/AnPod">@AnPod</a> v <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Naviazať konzolu Quake na kláves nad Tab na každom rozložení od <a href="https://github.com/AnPod">@AnPod</a> v <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Ponechať uzamknutú obrazovku tmavú po tom, ako ju prebudí mediálny kláves, od <a href="https://github.com/raffsmagic">@raffsmagic</a> v <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Obnoviť prihlasovaciu obrazovku po spánku, keď neexistuje žiadna lokálna relácia, od <a href="https://github.com/Sebo1411">@Sebo1411</a> v <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Varovať pred nízkou batériou aj vtedy, keď je zapojená slabá nabíjačka, od <a href="https://github.com/sanjyay">@sanjyay</a> v <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Znovu aktivovať časovače nečinnosti po ich zmene od <a href="https://github.com/rookepoole">@rookepoole</a> v <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Vynechať odpojené mikrofóny z panela zvuku od <a href="https://github.com/jasasonc">@jasasonc</a> v <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Nainštalovať Ghostscript, aby tlačiarne bez ovládača opäť tlačili, od <a href="https://github.com/jasasonc">@jasasonc</a> v <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Zachytiť kliknutie snímky obrazovky na ktoromkoľvek monitore, nielen na zameranom, od <a href="https://github.com/falkoro">@falkoro</a> v <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Udržať ikonu nabíjania stabilnú hneď po zapojení od <a href="https://github.com/fidecastro">@fidecastro</a> v <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Vynútiť vykresľovač GL pre aplikácie GTK4 na NVIDIA od <a href="https://github.com/gladimdim">@gladimdim</a> v <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Vyhnúť sa zaseknutiam GPU na kartách AMD Baffin počas nahrávania obrazovky od <a href="https://github.com/andrewrbrady">@andrewrbrady</a> v <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Urobiť, aby ikony Wine v oznamovacej oblasti reagovali na dvojklik a kliknutie pravým tlačidlom, od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> v <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Opraviť zaseknutia GPU na MacBookPro16,1 od <a href="https://github.com/jonreyna">@jonreyna</a> v <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Opraviť reproduktory HP OmniBook X 14 od <a href="https://github.com/kk1987">@kk1987</a> v <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Zapnúť Panel Self Refresh pre Surface Pro 11 OLED od <a href="https://github.com/turbineBMW">@turbineBMW</a> v <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Stíšiť ventilátory na Macoch T2 a vyladiť reproduktory Zenbook 14, od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> a <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Opraviť podpisovanie ukify a zastarané predvolené hodnoty bootu od <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> v <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> a <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Uporiadať nápovedu, použitie a kódy ukončenia v tucte príkazov od <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> v <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> a <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Dokončiť aktualizáciu bez konfliktu súborov medzi Nautilus a Folio a ponechať Nautilus, ak ho iná nainštalovaná aplikácia stále potrebuje, od <a href="https://github.com/kairosci">@kairosci</a> a <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> a <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Zastaviť diktovanie push-to-talk, keď pustíte kláves po rýchlom ťuknutí alebo opätovnom načítaní displeja, od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> a <a href="https://github.com/seawolf-seno">@seawolf-seno</a> v <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> a <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Obnoviť pracovné priestory ponechané odpojeným monitorom a otvárať prekrývania pracovnej plochy na zameranom monitore, od <a href="https://github.com/omarchybot">@omarchybot</a> a <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> a <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Opraviť pripájanie k novým sieťam Wi-Fi chráneným heslom, keď uloženie pripojenia tomu bránilo, od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Zastaviť glitchovanie vodorovných čiar na displeji HP ZBook Ultra G3a od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> a <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Prispôsobiť Battle.net mierke displeja od <a href="https://github.com/ryanrhughes">@ryanrhughes</a> v <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> a <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Obnoviť pribalené rozšírenia Omarchy pri prepnutí na iný prehliadač založený na Chromiu od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Uvoľniť zámok aktualizácie, ak zatvoríte terminál aktualizácie, zatiaľ čo čaká na vstup, od <a href="https://github.com/shbernal">@shbernal</a> v <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Umožniť nahrávaniu obrazovky na celú obrazovku používať systémový výber, keď ste ho zapli, od <a href="https://github.com/Literato2">@Literato2</a> v <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Čisto zastaviť nahrávanie obrazovky na nehybnej obrazovke pomocou záložného rekordéra od <a href="https://github.com/omarchybot">@omarchybot</a> v <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Ponechať webkamery dostupné v prehliadačoch založených na Chromiu na notebookoch Snapdragon od <a href="https://github.com/birkskyum">@birkskyum</a> v <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Urobiť, aby prepínač dotykovej obrazovky ovládal skutočný dotykový vstup na zariadeniach Surface, od <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> v <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Zabrániť World Clock, aby pri načítavaní avatarov zrútil desktopový shell, od <a href="https://github.com/emirb">@emirb</a> v <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Pridať plugin shellu bez zatvárania otvorených panelov alebo vyprázdnenia tapety od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Priviesť okno, ktoré upozornenie otvorí, dopredu, keď naň kliknete, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Čisto vypnúť Bluetooth MediaTek MT7925 pri vypínaní alebo reštartovaní od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Obmedziť veľké nahrávky obrazovky na 4K, aby sa prehrávali všade, od <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> v <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Zobraziť GPU v btop na Apple Silicon od <a href="https://github.com/maralcbr">@maralcbr</a> v <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Použiť teplú jantárovú farbu pre podsvietenie klávesnice Gruvbox od <a href="https://github.com/fldc">@fldc</a> v <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Označiť ultrawide režimy 5120x2160 ako 5K2K od <a href="https://github.com/JeppeBylov">@JeppeBylov</a> v <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Ponechať viditeľné dlaždicové okná na mieste, keď prepnete pracovný priestor na plávajúci, od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Umožniť pribaleným hrám Game Vibes bežať offline od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Zlepšiť zvuk vstavaného reproduktora na Flower Sakura od <a href="https://github.com/dhh">@dhh</a> v <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Kompletný zoznam zmien</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 až v4.6.0</a></p>

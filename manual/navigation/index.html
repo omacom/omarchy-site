@@ -63,7 +63,7 @@
 
     <article class="manual__content">
       <h1>Navigation</h1>
-<p>Everything in Omarchy happens via the keyboard — <em>EVERYTHING!</em> When the system first starts, you literally can’t do a thing with the mouse alone. But you can hit <code>Super + Space</code> to reveal the Omarchy Menu and from here you can do just about everything.</p>
+<p>Everything in Omarchy happens via the keyboard — <em>EVERYTHING!</em> When the system first starts, you get an empty workspace with the top bar and the dock, and you can click an app in the dock or the Omarchy logo in the bar. But the fast way is to hit <code>Super + Space</code> to reveal the Omarchy Menu, and from here you can do just about everything.</p>
 
 <p>But the Omarchy menu is not even intended to be the main way to operate the system most of the time. We can get faster than that! All the most important applications are bound directly to individual hotkeys. You start the terminal with <code>Super + Return</code> and a browser with <code>Super + Shift + Return</code>. Try doing one after the other, and you’ll see the magic of Hyprland’s tiling in action:</p>
 
@@ -75,7 +75,7 @@
 
 <p>Hit <code>Super + J</code> again to return them to their side-by-side positions. Then try <code>Super + Shift + Arrow Right</code> while in the browser to swap the windows.</p>
 
-<p>Now try <code>Super + Shift + T</code> to start the Activity monitor. That will appear as a floating window. You can tile it using <code>Super + T</code> (and hit that again to make it floating again). Now press <code>Super + Shift + F</code> to open the file manager. You’ll have a neat four-way setup:</p>
+<p>Now try <code>Super + Shift + T</code> to start the Activity monitor. That will appear as a floating window, with a titlebar to drag it by and buttons to minimize, maximize, tile, and close it. Every floating window gets one, wherever it is. You can tile it using its tile button or <code>Super + T</code> (and hit that again to make it floating again, since a tiled window has no titlebar). Now press <code>Super + Shift + F</code> to open the file manager. You’ll have a neat four-way setup:</p>
 
 <p><img src="/manual/images/navigation-fourway-tiling.webp" alt="navigation-fourway-tiling" /></p>
 
@@ -97,9 +97,9 @@
 
 <p><img src="/manual/images/navigation-dwindle-layout.webp" alt="navigation-dwindle-layout" /></p>
 
-<p>But you can also choose to turn a workspace into the scrolling layout where windows are lined up side-by-side, beyond the visible edge of the display. You turn a single workspace into this layout via <code>Super + L</code>.</p>
+<p>But you can also choose to turn a workspace into the scrolling layout where windows are lined up side-by-side, beyond the visible edge of the display. Or you can make it floating, where windows overlap freely and you place them yourself.</p>
 
-<p>Pressing <code>Super + L</code> again turns the workspace floating, where windows overlap freely and you place them yourself, and a third press returns it to dwindle. <code>Super + Alt + L</code> goes through them the other way. A window that floats anyway — one you popped out with <code>Super + T</code>, or an app that always opens floating — keeps floating when the workspace goes back to tiling. The top bar marks the workspace you’re on with its layout: a square for dwindle, a circle for scrolling, and a triangle for floating. Clicking that mark cycles the layout too.</p>
+<p>Pressing <code>Super + L</code> turns a single workspace floating, pressing it again turns it scrolling, and a third press returns it to dwindle. <code>Super + Alt + L</code> goes through them the other way. A window that floats anyway — one you popped out with <code>Super + T</code>, or an app that always opens floating — keeps floating when the workspace goes back to tiling. The top bar marks the workspace you’re on with its layout: a square for dwindle, a triangle for floating, and a circle for scrolling. Clicking that mark cycles the layout too, and so does the display key on laptops that have one.</p>
 
 <p><img src="/manual/images/navigation-scrolling-layout.webp" alt="navigation-scrolling-layout" /></p>
 
@@ -116,11 +116,11 @@
 
 <h3 id="floating-workspaces">Floating workspaces <a class="manual__heading-link" href="#floating-workspaces" aria-label="Link to this section">#</a></h3>
 
-<p>A floating workspace works like a traditional desktop: windows overlap, and you move and size them yourself. Each window gets a titlebar in your theme’s colors, with buttons to minimize, maximize, and close. <code>Super + M</code> minimizes the focused window too. A minimized window waits in the dock; click its app to bring it back. Click a window to bring it forward. Resize it from any edge or corner. Double-click a titlebar to maximize the window while keeping the top bar in view, and again to get its old size back.</p>
+<p>A floating workspace works like a traditional desktop: windows overlap, and you move and size them yourself. Each window gets a titlebar in your theme’s colors, with buttons to minimize, maximize, tile, and close. <code>Super + M</code> minimizes the focused window too. A minimized window waits in the dock; click its app to bring it back. Click a window to bring it forward. Resize it from any edge or corner. Double-click a titlebar to maximize the window while keeping the top bar in view, and again to get its old size back. Chrome and other Chromium-based browsers get the same titlebar, because Omarchy sets them to use the system title bar. A browser you’ve switched back to its own frame skips the titlebar and uses its own header instead; <code>Super + Alt + F</code> maximizes it, and <code>Super + M</code> minimizes it.</p>
 
-<p>A floating workspace also shows a dock, with your pinned apps, everything that’s running, and a grid of every app behind the apps button, which <code>Super + Alt + Space</code> and <em>Apps</em> in the Omarchy menu open too. Right-click an app on the grid, or press <code>Delete</code>, to uninstall it. Click an app to open it, or to bring its window forward; click again to cycle through its windows. Middle-click opens a new window. Drag an icon along the dock to move it; dragging a running app in among the others keeps it there. Right-click to keep an app in the dock, take it out, or quit it. The dock gets out of the way of a fullscreen window. Right-click the apps button to move the dock to another edge or have it hide until the pointer reaches its edge. The position is also under <em>Appearance &gt; Dock &gt; Dock Position</em>, and <code>omarchy dock position left</code> and <code>omarchy dock autohide on</code> set both from a terminal. Apps you keep in the dock are faded while they aren’t running.</p>
+<p>Every workspace has a dock, with your pinned apps, everything that’s running, and a grid of every app behind the apps button, which <code>Super + Alt + Space</code> and <em>Apps</em> in the Omarchy menu open too. Right-click an app on the grid, or press <code>Delete</code>, to uninstall it. Click an app to open it, or to bring its window forward; click again to cycle through its windows. Files only brings back a window from the workspace you’re on and otherwise opens a new one, and Terminal and Agent always start another, though a minimized window comes back first. Middle-click opens a new window. Drag an icon along the dock to move it; dragging a running app in among the others keeps it there. Right-click to keep an app in the dock, take it out, or quit it. The dock stays out while a workspace is empty, and once the workspace has a window it hides until the pointer reaches its edge. A fullscreen window hides it altogether. Drag the apps button toward another edge of the screen to move the dock there. Right-click it for <em>Position</em>, to pick an edge, <em>Layout</em>, to set the default layout as <em>Appearance &gt; Workspace Layout</em> does, and <em>Visibility</em>, to keep the dock always on, have the first app hide it, or keep it always hidden. <code>omarchy dock visibility always</code> sets that from a terminal. The icons stand bare on an empty workspace, and on a glassy shelf that blurs whatever is behind them once the workspace has a window; <em>Background</em> in the same menu keeps them <em>Glassy</em> or <em>Clear</em> always instead, as <em>Appearance &gt; Dock &gt; Dock Background</em> and <code>omarchy dock background glassy</code> do. The position is also under <em>Appearance &gt; Dock &gt; Dock Position</em>, and <code>omarchy dock position left</code> sets it from a terminal. Apps you keep in the dock are faded while they aren’t running. To turn the dock off, use <em>Appearance &gt; Dock &gt; Dock Visibility &gt; Disable Dock</em> or <code>omarchy dock visibility off</code>.</p>
 
-<p>New workspaces, and any you haven’t given a layout of their own with <code>Super + L</code>, use the default layout. Changing the default resets every workspace without windows to it, while one with windows on it keeps the layout it has. A window minimized to the dock still counts as a window on the workspace it left. Pick it under <em>Appearance &gt; Workspace Layout</em>: Tiling, Scrolling, or Floating. <code>omarchy-hyprland-workspace-layout-default scrolling</code> sets it from a terminal.</p>
+<p>New workspaces, and any you haven’t given a layout of their own with <code>Super + L</code>, use the default layout. Changing the default resets every workspace without windows to it, while one with windows on it keeps the layout it has. A window minimized to the dock still counts as a window on the workspace it left. Pick it under <em>Appearance &gt; Workspace Layout</em>: Tiling, Floating, or Scrolling. <code>omarchy hyprland workspace layout default scrolling</code> sets it from a terminal.</p>
 
 <h3 id="grouping-windows">Grouping windows <a class="manual__heading-link" href="#grouping-windows" aria-label="Link to this section">#</a></h3>
 
@@ -142,9 +142,9 @@
 
 <h3 id="quake-console">Quake console <a class="manual__heading-link" href="#quake-console" aria-label="Link to this section">#</a></h3>
 
-<p>Finally, there’s a half-height Quake console that drops down over whatever workspace you’re currently on. Toggle it with <code>Super + Grave</code>, and place a window there using <code>Super + Shift + Grave</code>.</p>
+<p>Finally, there’s a half-height Quake console that drops down over whatever workspace you’re currently on. Toggle it with <code>Super + the key above Tab</code> (grave on US layouts), and place a window there using <code>Super + Shift + the key above Tab</code>.</p>
 
-<p>It opens with your default agent ready to go. While the console holds a single window, it drops down as a centered panel rather than spanning the screen. Put a second app on it and it goes back to the full width, so the two have room to sit side by side.</p>
+<p>The first time it opens, it starts your default agent, or asks you to pick one if you haven’t chosen one yet. While the console holds a single window, it drops down as a centered panel rather than spanning the screen. Put a second app on it and it goes back to the full width, so the two have room to sit side by side.</p>
 
 <p>To move a window off either the scratchpad or the console, send it directly to another workspace with something like <code>Super + Shift + 1</code>.</p>
 

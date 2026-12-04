@@ -23,15 +23,15 @@ end
 require "cgi"
 require "erb"
 require "fileutils"
-require "json"
 require "tmpdir"
 
 SITE_ROOT = File.expand_path("..", __dir__)
 THEME_PREVIEW_REF = %r{\]\(\.\./themes/([\w-]+)/(preview(?:-unlock)?)\.png\)}
 TEMPLATE_DIR = File.join(SITE_ROOT, "templates")
-# The manual matches the latest public release (GitHub's "latest", which leaves
-# out drafts and release candidates), not the development branch.
-LATEST_RELEASE = "https://api.github.com/repos/omacom/omarchy/releases/latest"
+# The manual matches the latest public release, not the development branch.
+# bin/manual-ref says which ref that is, and holds the pin for a release whose
+# manual was finished after it was tagged.
+MANUAL_REF = File.join(SITE_ROOT, "bin", "manual-ref")
 
 # Rendered headings, which carry the anchor links and split chapters into search entries
 HEADING = %r{<h([2-6]) id="([^"]+)">(.*?)</h\1>}m
@@ -55,9 +55,10 @@ def load_chapters(dir)
 end
 
 def fetch_source
-  tag = JSON.parse(`curl -fsSL #{LATEST_RELEASE}`).fetch("tag_name")
+  ref = `#{MANUAL_REF}`.strip
+  abort "Couldn't tell which omarchy ref to build the manual from" unless $?.success?
   Dir.mktmpdir do |tmp|
-    system "curl -fsSL https://github.com/omacom/omarchy/archive/refs/tags/#{tag}.tar.gz | tar xz -C #{tmp} --strip-components=1 --wildcards '*/manual' '*/themes/*/preview*.png'", exception: true
+    system "curl -fsSL https://github.com/omacom/omarchy/archive/#{ref}.tar.gz | tar xz -C #{tmp} --strip-components=1 --wildcards '*/manual' '*/themes/*/preview*.png'", exception: true
     yield File.join(tmp, "manual")
   end
 end

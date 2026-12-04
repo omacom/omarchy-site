@@ -1,0 +1,447 @@
+<p>Omarchy 4.6 đưa các mô hình mở về nhà. Các agent lập trình của bạn giờ đây có thể chạy trên một mô hình sống hoàn toàn trên máy của chính bạn, hoặc trên một máy khác trong tailnet của bạn, được thiết lập ngay từ bảng agent.</p>
+
+<p>Fortnite giờ đã tương thích với Omarchy. Một bootloader mới giúp Secure Boot trở nên khả thi. Laptop NVIDIA RTX Spark và DGX Spark cảm thấy như ở nhà. Và có các ứng dụng Omarchy mới cho tệp, phương tiện, cấu hình, hình ảnh, nhạc và trò chơi, tất cả đều được khởi chạy từ một dock mới trên mọi workspace.</p>
+
+<p>Đó là hơn 1.000 pull request được hợp nhất từ hơn 60 người đóng góp, chỉ trong bốn tuần kể từ 4.5.0.</p>
+
+<blockquote>
+  <p><strong>Đây là bản release candidate 3.</strong> Hãy giúp chúng tôi kiểm thử nó, và vui lòng <a href="https://github.com/omacom/omarchy/issues">báo cáo bất kỳ vấn đề nào</a> bạn gặp phải.</p>
+</blockquote>
+
+<p>Hãy lấy một bản ISO. Mỗi bản có mã SHA256 của nó ở ngay bên dưới:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso">Omarchy 4.6.0 RC3 cho x86</a><br />
+<code>e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso">Omarchy 4.6.0 RC3 cho ARM</a><br />
+<code>bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso">Omarchy 4.6.0 RC3 cho Snapdragon</a><br />
+<code>34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10</code></li>
+</ul>
+
+<p>Và các phiên bản dành cho Trung Quốc:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso">Omarchy China 4.6.0 RC3 cho x86</a><br />
+<code>cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso">Omarchy China 4.6.0 RC3 cho ARM</a><br />
+<code>cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso">Omarchy China 4.6.0 RC3 cho Snapdragon</a><br />
+<code>d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63</code></li>
+</ul>
+
+<p>Bạn đã dùng Omarchy rồi? Hãy chọn <em>Update &gt; Channel &gt; RC</em> để nhận bản release candidate.</p>
+
+<h2 id="local-models-for-your-agents">Mô hình cục bộ cho agent của bạn</h2>
+
+<p>Omarchy là hệ điều hành agentic, và giờ đây các agent không cần đến đám mây nữa.</p>
+
+<p>Mở bảng agent (<code>Super + Ctrl + X</code>), nhấn +, và nhìn xuống phần Use a local model. Omarchy liệt kê các mô hình mở vừa với đúng máy của bạn, và đánh dấu mô hình nó khuyên dùng. Chọn một mô hình, và nó sẽ cài đặt, tải xuống, và khởi chạy ngay tại màn hình đó.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Bảng agent trên một bản cài đặt mới, với Inkling 2 Mini được đánh dấu Recommended trong phần Use a local model ở mức 31 GiB bộ nhớ, 62 token mỗi giây, và 256K ngữ cảnh, và Qwen3.8 27B là một lựa chọn khác" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Bảng agent hằng ngày kết hợp đám mây và cục bộ: Fireworks với 30 ngày chi tiêu, Grok và Muse với giới hạn theo phiên và theo tuần của chúng, và Inkling 2 Mini chạy cục bộ và được gắn sao làm mặc định" />
+</div>
+
+<p>Khi đã chạy, một mô hình cục bộ sẽ nằm trong bảng agent ngay bên cạnh các gói đăng ký đám mây của bạn, và bạn có thể gắn sao cho nó làm mặc định.</p>
+
+<p><strong>Hãy bắt đầu với Inkling 2 Mini.</strong> Inkling 2 Mini của Thinking Machines là mô hình Omarchy khuyên dùng trên hầu hết máy, từ laptop 32 GB với đồ họa AMD hoặc Intel cho đến RTX Spark 64 GB. Nó thực sự có năng lực, và nhanh.</p>
+
+<p>Nó còn trở nên tốt hơn nữa với tất cả các skill của Omarchy phía sau. Nó biết cách tạo cho bạn một giao diện, một plugin, một ứng dụng, hoặc một trò chơi, và cách sửa hệ thống của bạn khi có gì đó hỏng.</p>
+
+<p>Có thêm nhiều mô hình trong danh mục, và Omarchy chỉ cung cấp những gì vừa với máy của bạn:</p>
+
+<ul>
+  <li>Qwen3.8 27B, là lựa chọn thứ hai trên các máy 64 GB.</li>
+  <li>Qwen3.8 Flash Next, dẫn đầu trên các máy có 128 GB.</li>
+  <li>DeepSeek V4.1 Flash và GLM-5.3 Flash cho một cặp DGX Spark nối cáp với nhau, với tối đa một triệu token ngữ cảnh.</li>
+</ul>
+
+<p>Bạn có một máy mạnh và vài máy nhẹ hơn? Hãy chia sẻ một mô hình qua Tailscale bằng nút trên dòng của nó. Mọi máy Omarchy khác trên tailnet của bạn sau đó sẽ cung cấp nó trong phần <em>+ &gt; Use a network model</em>, và dùng nó như thể nó ở cục bộ.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot, và không còn BIOS</h2>
+
+<p>Fortnite giờ đã tương thích với Omarchy. Hãy cài đặt Epic Games từ <em>Install &gt; Gaming</em> để nhận launcher Linux gốc của Epic, launcher này sẽ thiết lập Proton cho bạn.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Sảnh Battle Royale của Fortnite đang chạy trong một cửa sổ trên desktop Omarchy" /></p>
+
+<p><strong>Một bootloader mới.</strong> Thứ giúp điều này trở nên khả thi là systemd-boot, mà các bản cài đặt mới trên máy UEFI giờ đây dùng để khởi động. Nó mang đến Secure Boot với các kernel và bootloader được ký bởi Omarchy. Kernel của Omarchy được xây dựng với những gì anti-cheat kiểm tra, như bảo vệ IOMMU DMA và kernel lockdown.</p>
+
+<p>Bạn đã cài đặt rồi? <em>Update &gt; Secure Bootloader</em> chuyển máy của bạn sang, với một lần khởi động thử trước mà sẽ quay lại bootloader cũ nếu có gì sai. Việc chuyển đổi là một chiều, và nó xóa các snapshot được chụp trước đó, vì vậy hãy chắc chắn bạn không cần bất kỳ snapshot nào trong số chúng trước đã.</p>
+
+<p><strong>Xóa các khóa một lần, tạm thời là vậy.</strong> Secure Boot dành cho máy x86 có chip TPM 2.0. Tạm thời, bật nó có nghĩa là vào BIOS của bạn một lần để xóa các khóa Secure Boot của nó, rồi chạy <code>sudo omarchy-boot-secure enable</code> để thêm khóa của Omarchy. <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Hướng dẫn Secure Boot</a> có các bước cho máy của bạn.</p>
+
+<p>Chúng tôi sẽ sớm gửi shim của mình tới Microsoft để ký, và khi việc đó xong, nó sẽ hoạt động với secure boot ngay từ đầu, không cần loay hoay với BIOS nữa.</p>
+
+<p><strong>Snapshot khi khởi động.</strong> Giữ phím Space khi khởi động, hoặc chọn <em>System &gt; Snapshots</em>, để khởi động một snapshot cũ hơn một lần. Thích nó? Hãy biến nó thành hệ thống với Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark và DGX Spark</h2>
+
+<p>Omarchy 4.6 giờ đây hỗ trợ đầy đủ và chính thức cho hai laptop RTX Spark: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> và <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Chúng tôi sẽ làm việc với các nhà sản xuất RTX Spark còn lại để cung cấp khả năng xác thực tương tự.</p>
+
+<p><strong>Các mô hình được tinh chỉnh theo bộ nhớ của bạn.</strong> Trên những máy này GPU dùng chung một vùng bộ nhớ lớn với phần còn lại của máy tính, vì vậy các mô hình Omarchy cung cấp phụ thuộc vào lượng RAM bạn đã mua. Mỗi lựa chọn đều được đo trên laptop thật:</p>
+
+<ul>
+  <li>Với 64 GB, Inkling 2 Mini là lựa chọn được khuyên dùng. Trên XPS 16 nó tải trong 33 GiB và viết 78 token mỗi giây, với 256K ngữ cảnh.</li>
+  <li>Với 128 GB, Qwen3.8 Flash Next dẫn đầu. Trên ProArt P14 nó tải trong 82 GiB và viết 94 token mỗi giây, với 256K ngữ cảnh.</li>
+</ul>
+
+<p><strong>Và DGX Spark.</strong> Nó không chỉ là một hộp cho các mô hình: DGX Spark chạy toàn bộ desktop Omarchy, vì vậy nó cũng có thể là máy tính hằng ngày của bạn. Bộ nhớ mà một mô hình giải phóng giờ đây quay thẳng lại cho hệ thống. Nối hai DGX Spark với nhau bằng cáp, và bảng agent sẽ đề nghị thiết lập chúng để chạy DeepSeek V4.1 Flash trên cả hai, với một triệu token ngữ cảnh.</p>
+
+<h2 id="a-dock-on-every-workspace">Một dock trên mọi workspace</h2>
+
+<p>Dock trước đây chỉ sống trên các workspace nổi, giờ đây tiling cũng có thể làm điều đó. Tích hợp đẹp mắt với các biểu tượng mới để phù hợp với hình nền. Và tự động trở nên trong suốt như kính khi khả năng hiển thị đòi hỏi.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dock trên một workspace trống, các biểu tượng của nó đứng trơ trên một hình nền hoàng hôn với một con nai bên hồ núi" /></p>
+
+<p>Mở một cửa sổ, và các biểu tượng di chuyển lên một kệ kính trong suốt.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dock trên kệ kính của nó bên dưới Folio và Neovim, khi các cửa sổ đã mở" /></p>
+
+<p>Nhấp chuột phải vào nút apps để thay đổi vị trí, bố cục, khả năng hiển thị, hoặc hình nền của dock, hoặc kéo nó sang một cạnh khác của màn hình. Nút apps mở một lưới mọi ứng dụng bạn có, mà <code>Super + Alt + Space</code> cũng mở.</p>
+
+<h2 id="tiling-refined">Tiling, được tinh chỉnh lại</h2>
+
+<p>Tiling vẫn là trái tim của Omarchy, và giờ đây các cửa sổ nổi trên nó dễ xử lý hơn.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Các cửa sổ nổi có thanh tiêu đề: btop, Omawrite, YouTube, và Folio, mỗi cửa sổ có nút thu nhỏ, phóng to, xếp tile, và đóng" /></p>
+
+<p>Mọi cửa sổ nổi đều có thanh tiêu đề, trên mọi workspace. Điều đó áp dụng cho hộp thoại, ứng dụng mở ở chế độ nổi, và bất cứ thứ gì bạn bật ra bằng <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Bộ biểu tượng trong màu sắc của giao diện của bạn</h2>
+
+<p>Biểu tượng ứng dụng giờ đây đến dưới dạng một bộ biểu tượng, được chọn riêng khỏi giao diện của bạn. Giao diện cung cấp các màu mà bộ biểu tượng được vẽ theo.</p>
+
+<p>Chọn một bộ từ các bản xem trước trong <em>Appearance &gt; Icons</em>, hoặc cài thêm từ git bằng <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Lưới ứng dụng trong Last Horizon, với mọi ứng dụng đã cài được vẽ trong bộ biểu tượng Papercraft theo màu sắc của giao diện" /></p>
+
+<h2 id="new-omarchy-apps">Các ứng dụng Omarchy mới</h2>
+
+<p>Omarchy 4.6 thêm năm ứng dụng của riêng mình nữa vào những ứng dụng 4.5 đã mang đến. Như Hype, Signed, và Omawrite, chúng được xây dựng bằng Qt, ưu tiên bàn phím, theo giao diện và ngôn ngữ của bạn khi bạn chuyển đổi, và làm tốt một việc.</p>
+
+<h3 id="folio-for-files">Folio cho tệp</h3>
+
+<p>Folio là trình quản lý tệp của riêng Omarchy. Nó thay thế Nautilus trên mọi bản cài đặt, kể cả các bản hiện có, và <code>Super + Shift + F</code> mở nó như trước.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio trong Catppuccin Latte, hiển thị một thư mục hình nền trong chế độ xem cột với bản xem trước của hình đã chọn" /></p>
+
+<p>Bạn có các chế độ xem lưới, danh sách, và cột, cộng với bản xem trước toàn kích thước bằng phím Space cho hình ảnh, video, PDF, và Markdown. Dropbox, Taildrop, LocalSend, và các máy trong tailnet của bạn đều chỉ cách một cú nhấp.</p>
+
+<p>Folio cũng xử lý các hộp thoại Open và Save cho các ứng dụng khác, vì vậy trình duyệt và trình soạn thảo của bạn có cùng chế độ xem, thanh bên, và phím.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview cho hình ảnh, video, và nhạc</h3>
+
+<p>Omaview là trình xem hình ảnh và trình phát phương tiện của riêng Omarchy, và nó thay thế imv và mpv. Mở một bức ảnh, một video, một bài hát, hoặc cả một thư mục trong một cửa sổ.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview trong Everforest, hiển thị một thư mục mười hai hình nền dưới dạng lưới" /></p>
+
+<p>Một thư mục mở dưới dạng lưới, nơi video dưới con trỏ lật qua các khung hình từ khắp toàn bộ clip. Video có dòng thời gian với các khung hình xem trước và dấu chương, cộng với phụ đề và bản âm thanh theo ngôn ngữ.</p>
+
+<h3 id="plain-for-config-files">Plain cho các tệp cấu hình</h3>
+
+<p>Các bản cài đặt mới mở các tệp cấu hình và văn bản trong Plain: các phím thông thường như <code>Ctrl + S</code>, <code>Ctrl + Z</code>, và <code>Ctrl + F</code>, màu sắc của giao diện của bạn, và việc lưu không bao giờ làm hỏng tệp.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain trong Gruvbox, đang chỉnh sửa ~/.config/hypr/hyprland.lua với các tệp cấu hình khác của thư mục trong thanh bên" /></p>
+
+<p>Neovim vẫn được cài đặt, và các bản cài đặt hiện có giữ nó làm trình soạn thảo của chúng. Bất kỳ trình soạn thảo nào bạn chọn trong <em>Setup &gt; Defaults &gt; Editor</em> giờ đây đều mở các tệp văn bản từ mọi ứng dụng. Và các tệp Markdown giờ đây mở trong Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi biến ý tưởng hình ảnh, video, và nhạc của bạn thành hiện thực</h3>
+
+<p>Fantasi tạo hình ảnh, clip video, và bài hát trên chính máy của bạn bằng các mô hình cục bộ của Omarchy. Mô tả một bức tranh và xem nó xuất hiện. Sau đó thay đổi nó bằng cách nói điều gì nên thay đổi, bắt đầu từ một bức tranh của riêng bạn, hoặc kết hợp tối đa bốn bức.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi hiển thị một cabin dưới ánh bắc cực quang, với một con cáo và một ngọn hải đăng trong lịch sử bên cạnh nó" /></p>
+
+<p>Nó chạy trên cùng các mô hình cục bộ như agent của bạn, và Omarchy cung cấp những mô hình mà máy của bạn có đủ bộ nhớ cho:</p>
+
+<ul>
+  <li>Hình ảnh: FLUX.2 Klein 4B cần 12 GiB, và Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 cần 25 GiB, vì vậy nó dành cho máy có 64 GB.</li>
+  <li>Nhạc: ACE-Step 1.5 Turbo cần 8 GiB, Stable Audio 3 trên máy NVIDIA cũng vậy.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes tạo nhạc</h3>
+
+<p>Flowtunes phát nhạc vô tận trong thể loại bạn chọn, được tạo trên chính máy của bạn bởi mô hình nhạc cục bộ. Chọn Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, hoặc một trong các thể loại khác, và nhạc không bao giờ dừng lại.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes đang phát một giai điệu lo-fi, hình dạng của nó được vẽ bằng các chấm trên một cực quang" /></p>
+
+<p>Hai giai điệu tiếp theo luôn sẵn sàng, vì vậy một lần bỏ qua không bao giờ phải chờ. Bật lời bài hát và các giai điệu sẽ được hát, bằng ngôn ngữ của bạn.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes là một arcade nhỏ cho các trò chơi agent của bạn tạo ra, mở toàn màn hình với một cracktro demoscene làm menu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Menu cracktro của Game Vibes trong Hackerman, với Cards được chọn và Checkmate và các trò chơi khác bên cạnh nó" /></p>
+
+<p>Nó đi kèm với bốn trò chơi: Checkmate, cờ vua 3D với bốn bộ tượng được điêu khắc; Cards, Klondike solitaire trong bốn bộ bài; Neon Swarm; và Death Wish, một platformer mười phòng.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate trong Retro 82, với các quân Midnight Atelier được bày trên bàn cờ" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards trong White, với một ván Klondike mới được chia" />
+</div>
+
+<p>Tạo một trò chơi mới bằng <em>Make something cool &gt; Game</em> trong bảng agent, hoặc cài đặt trò chơi của người khác từ git bằng <em>Install &gt; Gaming &gt; Game Vibes</em>, giống như một giao diện.</p>
+
+<p>Sau đó tiếp tục làm việc trên nó trực tiếp với agent của bạn trong studio của Game Vibes. Nó cũng hoạt động với mô hình cục bộ: yêu cầu một trò chơi Pong, và Inkling 2 Mini, đang chạy ở đây trên một DGX Spark qua tailnet, xây dựng nó trong khi studio đếm thời gian và kiểm tra trò chơi trong quá trình.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Studio của Game Vibes đang tạo một trò chơi Pong với Inkling 2 Mini trên một DGX Spark, màn hình quá trình tạo trò chơi ở bên trái và cuộc trò chuyện ở bên phải" /></p>
+
+<h2 id="a-new-login-and-boot">Một lần đăng nhập và khởi động mới</h2>
+
+<p>Màn hình khởi động yêu cầu mật khẩu đĩa của bạn giờ đây được vẽ bởi chính Omarchy, và màn hình đăng nhập cũng mới. Việc tắt máy mờ dần thành dấu Omarchy trong màu sắc của giao diện của bạn.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Màn hình đăng nhập mới trong ba giao diện, Rosé Pine, Ristretto, và Nord, mỗi giao diện có logo Omarchy phía trên trường mật khẩu" /></p>
+
+<p>Đang chạy một máy chủ, hoặc một máy ở vị trí an toàn? <em>Setup &gt; Security &gt; Passwordless Login</em> khởi động một máy đã mã hóa thẳng tới desktop, không cần nhập mật khẩu, cho lần khởi động tiếp theo, ba lần tiếp theo, hoặc luôn luôn. Nó thay thế việc cài đặt mà không mã hóa: mọi bản cài đặt giờ đây đều được mã hóa, và bạn quyết định nơi nào an toàn để bỏ qua lời nhắc.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Thiết lập vân tay trong một bảng</h2>
+
+<p>Thiết lập vân tay của bạn trước đây diễn ra trong terminal. Giờ đây nó là một bảng toàn màn hình bắt sóng như một buổi truyền hình cũ khi nó mở, và vỡ ra nữa khi ngón tay của bạn đã được đăng ký.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Cài đặt có thể sánh với một điểm dừng pitstop F1</h2>
+
+<p>Kỷ lục cho một lần cài đặt Omarchy 4.5 đầy đủ là 7 giây. Trên phần cứng nhanh, 4.6 làm điều đó trong 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Màn hình cuối của trình cài đặt: Đã cài Omarchy trong 2,51 giây, Bạn giờ có thể tháo phương tiện cài đặt, và một nút Reboot Now" /></p>
+
+<p><strong>Thử trước khi cài đặt.</strong> Khởi động ISO và nhấn Space trên màn hình chào mừng để thử toàn bộ desktop Omarchy mà không chạm vào đĩa của bạn, trên cả x86 và ARM. Phần cứng và driver của máy bạn được thiết lập cho phiên, vì vậy bạn có thể kiểm tra Wi-Fi, âm thanh, giao diện, và ứng dụng thật sự.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy giờ đây có phiên bản riêng cho Trung Quốc.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Hình nền mặc định của Jade Horse: những con ngựa chạy qua một thung lũng núi xanh mù sương dưới trăng tròn" /></p>
+
+<p>ISO Trung Quốc:</p>
+
+<ul>
+  <li>Gắn Bilibili, Weibo, Qwen, DeepSeek, và Amap vào các phím mở YouTube, X, ChatGPT, Grok, và Maps ở nơi khác.</li>
+  <li>Ẩn các dịch vụ không thể truy cập được ở đó.</li>
+  <li>Thay Slack bằng DingTalk và Cloudflare DNS bằng AliDNS.</li>
+  <li>Tải các gói của riêng Omarchy, bao gồm ARM, từ các mirror ở Trung Quốc, và cũng trỏ các gói npm, Go, Rust, Python, Ruby, Elixir, và PHP tới các mirror cục bộ.</li>
+  <li>Bắt đầu trên giao diện Jade Horse.</li>
+</ul>
+
+<p>Bạn đã cài đặt rồi? <em>Setup &gt; Region &gt; Edition</em> chuyển một máy giữa phiên bản Trung Quốc và phiên bản toàn cầu, mà không cần cài đặt lại.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome là trình duyệt mặc định mới</h2>
+
+<p>Các bản cài đặt mới giờ đây nhận Google Chrome thay vì Chromium. Nó mở thẳng tới một cửa sổ trình duyệt, không có màn hình chào mừng và các tiện ích mở rộng của Omarchy đã sẵn sàng.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome trên một bản cài đặt mới, mở trên omarchy.org với các tiện ích mở rộng của Omarchy trong thanh công cụ" /></p>
+
+<ul>
+  <li>Nó nhanh hơn, vì Google xây dựng nó với tối ưu hóa dựa trên hồ sơ: Speedometer 32 so với 25 trên một Ryzen AI Max+.</li>
+  <li>Việc đăng nhập để đồng bộ dấu trang và mật khẩu của bạn chỉ hoạt động.</li>
+  <li>Netflix và các video DRM khác cuối cùng cũng phát được.</li>
+  <li>Cửa sổ mới mở trong chưa đầy một phần mười giây.</li>
+  <li>Video phát và ghi với tăng tốc phần cứng.</li>
+</ul>
+
+<p>Bạn đã dùng Chromium rồi? Bạn sẽ được đề nghị chuyển đổi một lần, sau bản cập nhật. Ladybird nằm trong <em>Install &gt; Browser</em> cho những người tò mò.</p>
+
+<h2 id="themes-that-move">Giao diện biết chuyển động</h2>
+
+<p>Các đoạn intro của giao diện giờ đây được đóng gói trong gói riêng của chúng, với các đoạn mới cho Gruvbox, Kanagawa, Lupine, và Solitude. Việc chuyển hình nền phát đoạn intro của hình nền mới và trượt qua mọi màn hình mà không có tia đen.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Tám giao diện giờ đây cũng có một vòng lặp hình nền trực tiếp phát thay cho hình tĩnh khi hoạt ảnh bật: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack, và White. Khi dùng pin, chúng hiển thị hình tĩnh để tiết kiệm điện.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Các bảng mới</h2>
+
+<p><strong>Màn hình.</strong> Bảng màn hình giờ đây hiển thị một màn hình tại một thời điểm, với độ sáng, tỷ lệ, độ phân giải, và tốc độ làm mới riêng của nó. Bên dưới đó là một bản đồ của tất cả màn hình của bạn ở kích thước tương đối thật của chúng. Kéo một màn hình bên cạnh một màn hình khác và nó sẽ khớp vào vị trí, nhấp chuột phải để xoay nó, hoặc lật toàn bộ thiết lập giữa Extend và Mirror.</p>
+
+<p><strong>Nguồn.</strong> Bảng nguồn hiển thị kích thước và sức khỏe của pin của bạn, 24 giờ qua, và thời gian màn hình bật, với một trình tiết kiệm pin. Nó cũng hiển thị lượng pin lần ngủ trước đã dùng. Trên laptop được hỗ trợ, nó cũng đặt giới hạn sạc, với nạp đầy tới 100% cho khi bạn đi du lịch.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Bảng màn hình trong Lumon, với kích thước văn bản và tỷ lệ cho màn hình đã chọn và một bản đồ bố cục của hai màn hình" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Bảng nguồn, với pin đầy, kích thước và sức khỏe của nó, 24 giờ lịch sử pin, thời gian màn hình bật, và các hồ sơ nguồn" />
+</div>
+
+<p>Các lựa chọn màn hình của bạn giờ đây được lưu theo từng màn hình vật lý, không theo cổng. Vì vậy khi dock của bạn quyết định màn hình ngoài của bạn hôm nay là DP-3 thay vì DP-1, nó vẫn hiện lên đúng như cách bạn đã để nó. Các cài đặt trước đây sống trong <code>~/.config/hypr/monitors.lua</code> tự động chuyển sang bảng.</p>
+
+<p>Có thêm nữa:</p>
+
+<ul>
+  <li>Một bảng camera để tinh chỉnh hình ảnh webcam của bạn.</li>
+  <li>Một bảng cho microphone Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code>, và <code>omarchy bluetooth</code> cho terminal, và <code>omarchy rollcall</code> để kiểm tra tất cả phần cứng của bạn đang hoạt động.</li>
+  <li>Đăng nhập GitHub từ <em>Setup &gt; Git</em>, với trang token được điền sẵn cho bạn.</li>
+</ul>
+
+<h2 id="faster-everywhere">Nhanh hơn ở mọi nơi</h2>
+
+<p>Desktop giờ đây vẫn mượt mà dưới áp lực bộ nhớ. Hyprland và shell không bao giờ bị swap ra và được ưu tiên hơn các ứng dụng, và zram bị giới hạn ở 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Một biểu đồ về tình trạng khựng khung hình tệ nhất dưới áp lực bộ nhớ: 160 ms trước đây, 17 ms sau" /></p>
+
+<ul>
+  <li>Khởi động không còn chờ mạng hoặc tường lửa, và các lần khựng sau cập nhật đã biến mất. Điều đó tiết kiệm một hoặc hai giây mỗi lần khởi động, và máy NVIDIA khởi động nhanh hơn khoảng 1,5 giây nữa.</li>
+  <li>Tắt máy và khởi động lại cũng nhanh hơn, với các dịch vụ người dùng được cho 2 giây để dừng thay vì 5.</li>
+  <li>Terminal, Bash, và chính phiên khởi động nhanh hơn, và trình chọn hình nền mở ngay lập tức.</li>
+  <li>Máy có 8 GB nhận được tinh chỉnh bộ nhớ riêng.</li>
+  <li>GPU tích hợp AMD và Intel giờ đây có thể dùng tất cả trừ 8 GiB RAM của bạn, không phải một nửa, điều này cho mô hình cục bộ nhiều không gian hơn.</li>
+  <li>Ổ đĩa gắn với trình tự động gắn gốc, in ấn chỉ bắt đầu khi bạn in, và Omarchy cho bạn biết khi một ứng dụng hết bộ nhớ.</li>
+  <li>Cài đặt nhanh hơn, với các gói phần cứng trong một đợt và driver xây sẵn thay vì biên dịch chúng. ISO cũng nhỏ hơn.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Laptop Snapdragon</h2>
+
+<p>Laptop Snapdragon giờ đây là những máy Omarchy tuyệt vời, và nhiều máy hơn cứ thế hoạt động với mỗi bản phát hành.</p>
+
+<p>ASUS Zenbook A14 và Zenbook A16 là các tích hợp hàng đầu của chúng tôi. Cài Omarchy trên bất kỳ máy nào, và mọi thứ hoạt động ngay từ lần khởi động đầu tiên.</p>
+
+<p>Lenovo Yoga Slim 7x ngay phía sau chúng, giờ đây với chế độ ngủ và ngủ đông đáng tin cậy.</p>
+
+<p>Những máy này cũng chỉ hoạt động:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 và S 16, và ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x và IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” và 15”), và Surface Pro 11 (OLED và LCD)</li>
+  <li>HP: OmniBook X 14 và OmniBook 3</li>
+  <li>Acer Aspire 16 AI và Samsung Galaxy Book4 Edge 14</li>
+  <li>Laptop Snapdragon X2 như Lenovo ThinkPad T14s Gen 7 và HP OmniBook X16</li>
+</ul>
+
+<p>Anduril BlueChip cũng được hỗ trợ.</p>
+
+<p>Laptop Snapdragon 8cx, 850, 835, và 7c cũ hơn cũng khởi động.</p>
+
+<p>Omarchy cũng cài một gói firmware cho mỗi máy trong 33 máy Snapdragon. Vì vậy một máy chưa bao giờ có Windows trên đó vẫn nhận được âm thanh, chỉ số pin, và tăng tốc GPU.</p>
+
+<h2 id="more-hardware">Thêm phần cứng</h2>
+
+<ul>
+  <li>Máy NVIDIA trên kernel Omarchy giờ đây dùng các module driver xây sẵn, vì vậy cập nhật kernel không còn dừng lại để biên dịch driver. Laptop NVIDIA nhận Dynamic Boost.</li>
+  <li>Máy Mac Apple Silicon giờ đây có thể chọn kênh stable trong <em>Update &gt; Channel</em>, và Omarchy cung cấp các bản xây dựng riêng của các gói hỗ trợ Mac.</li>
+  <li>Màn hình gam màu rộng như Pro Display XDR không còn hiển thị màu quá bão hòa trên Apple Silicon, và máy Mac Intel nhận camera FaceTime HD của chúng.</li>
+  <li>HP ZBook Ultra G3a có loa, microphone hoạt động, và đăng ký vân tay, và không còn đóng băng trong 80 giây khi thức dậy từ chế độ ngủ.</li>
+  <li>HP OmniBook Ultra 14 có âm thanh hoạt động.</li>
+  <li>ASUS Zenbook A16 ngủ đáng tin cậy trở lại, và Zenbook 14 có chế độ ngủ sâu.</li>
+  <li>Raspberry Pi 4 có Bluetooth và 1440p, laptop ChromeOS như Googlebooks xử lý nắp của chúng, và đầu đọc vân tay FocalTech giờ đây hoạt động.</li>
+  <li>Bàn phím Razer sáng lên trong màu sắc của giao diện của bạn.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Các mặc định và phím tắt đã thay đổi</h2>
+
+<ul>
+  <li>Cử chỉ touchpad bật mặc định: ba ngón tay sang trái hoặc phải chuyển workspace, lên bật/tắt bảng điều khiển agent, và xuống mở menu Omarchy. Bốn ngón tay sang trái hoặc phải di chuyển cửa sổ tới workspace tiếp theo, và xuống bật/tắt toàn màn hình. Bạn đã thiết lập của riêng mình rồi? Bản cập nhật sẽ giữ nguyên của bạn. Không muốn có cử chỉ nào? Đặt <code>omarchy_default_gestures = false</code> trong <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> mở bảng agent. Nếu bạn vẫn gắn nó với đọc chính tả từ một bản cài cũ hơn, bản cập nhật sẽ chuyển cái đó sang để hai thứ không kích hoạt cùng nhau.</li>
+  <li><code>Super + Shift + Ctrl + A</code> mở agent mặc định của bạn.</li>
+  <li><code>Super + Alt + Space</code> mở lưới ứng dụng.</li>
+  <li><code>Super + L</code> giờ đây luân chuyển các bố cục tiling, nổi, và cuộn theo thứ tự đó, và <code>Super + P</code> đã biến mất.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> ghi màn hình mà không có âm thanh.</li>
+  <li>Giữ Alt trong menu System để biến Reboot thành Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> thay đổi mật khẩu đăng nhập và mật khẩu đĩa của bạn cùng nhau.</li>
+  <li>Các bản cài đặt mới có thanh menu rõ ràng.</li>
+  <li>Thông báo giữ im lặng trong khi một cửa sổ ở chế độ toàn màn hình.</li>
+  <li>Laptop đóng nắp đang dùng nguồn ngoài không còn tạm dừng nữa.</li>
+  <li>Các bản cài đặt mới bắt đầu hàng trên cùng của bàn phím ASUS và kiểu Apple trên các phím phương tiện. Giữ Fn để dùng F1 tới F12, hoặc chạy <code>omarchy device keyboard toprow fnkeys</code> để biến phím chức năng thành mặc định. Tất cả cài đặt bàn phím giờ đây sống trong <em>Setup &gt; Keyboard</em>.</li>
+  <li>Phím tắt tuân theo bố cục bàn phím của bạn: các gắn kết trên / và . hoạt động trên các bố cục cần Shift cho chúng, menu gắn phím đặt tên các phím như chúng được in, và việc giữ Right Alt để đọc chính tả hoạt động trên các bố cục dùng nó làm AltGr.</li>
+  <li>Phím màn hình (trên laptop như Zenbook A16) luân chuyển bố cục workspace, giống như <code>Super + L</code>.</li>
+  <li>Papers thay thế Evince làm trình xem tài liệu. Papers không mở các tệp PostScript hoặc DVI.</li>
+  <li>Các phông chữ iA Writer không còn được cài đặt. Omawrite giờ đây dùng IBM Plex Mono.</li>
+  <li>Moonlight không còn được cài sẵn. Nó nằm trong <em>Install &gt; Gaming</em>, và các bản cài đặt hiện có giữ nó.</li>
+</ul>
+
+<h2 id="more-features">Thêm tính năng</h2>
+
+<ul>
+  <li>Thêm <em>Setup &gt; Region</em> với Language, Timezone, và một cài đặt Formats mới cho ngày tháng, số, tiền, đơn vị, và kích thước giấy bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Mở hướng dẫn bằng ngôn ngữ của bạn từ <em>Learn &gt; Omarchy</em>, và dịch những gì <code>omarchy update</code> nói, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> và <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Thêm Hex làm một công cụ đọc chính tả cục bộ bên cạnh Superwhisper và Voxtype bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Thêm ứng dụng desktop Herdr vào <em>Install &gt; AI</em>, với giao diện của bạn và cùng các gắn phím như herdr trong terminal, bởi <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> và <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> và <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Thêm Antigravity vào <em>Install &gt; AI</em> bởi <a href="https://github.com/pranavb">@pranavb</a> trong <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Thêm Notion và WeChat vào <em>Install &gt; Service</em> bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> và <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Thêm MangoHud, Gamescope, và GameMode làm Gaming Tools, với hỗ trợ controller cho mọi launcher, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Thêm Terminal, Browser, và Activity Monitor vào trình khởi chạy ứng dụng, và hiển thị phiên bản của ứng dụng được tập trung ở đó, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> và <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Biến các cửa sổ Glassy áp dụng cho mọi cửa sổ, bao gồm terminal và workspace nổi, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Hiển thị tiến trình đồng bộ Dropbox và tốc độ truyền trong bảng của nó bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Hiển thị mức microphone trên chỉ báo ghi màn hình bởi <a href="https://github.com/jankeesvw">@jankeesvw</a> trong <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Đổi tên các kết nối Tailscale từ bảng, và gắn nhãn chúng theo tailnet, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> và <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Hiển thị mật khẩu Wi-Fi dưới dạng các chấm cách nhau, với một nút bật/tắt để tiết lộ nó, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Hiển thị bản cập nhật đầu tiên dưới dạng biểu tượng cập nhật của thanh thay vì một thông báo bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Mời bạn thiết lập một agent và vân tay ngay khi bạn trực tuyến, thay vì sau bản cập nhật đầu tiên, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Lắc trường mật khẩu của màn hình khóa khi nhập sai mật khẩu bởi <a href="https://github.com/jankeesvw">@jankeesvw</a> trong <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Hiển thị lời nhắc mật khẩu đến từ agent nào bởi <a href="https://github.com/jankeesvw">@jankeesvw</a> trong <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Hiển thị tooltip trên các biểu tượng chỉ báo của thanh bởi <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> trong <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Chọn khu vực của ISO toàn cầu từ múi giờ của bạn bởi <a href="https://github.com/xdanger">@xdanger</a> trong <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Mở một terminal trong thư mục bạn đang xem trong Folio bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Dùng thanh tiêu đề hệ thống trong Chrome và các trình duyệt Chromium khác, để các cửa sổ trình duyệt nổi nhận các điều khiển của Omarchy bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> và <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Điều chỉnh đèn nền bàn phím bằng Ctrl và các phím độ sáng màn hình trên bàn phím không có phím đèn nền bởi <a href="https://github.com/ludagoo">@ludagoo</a> trong <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Điều chỉnh cài đặt hình ảnh webcam và hiệu ứng tích hợp của Shure MV7+ từ terminal bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> và <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Hiển thị một thanh tiến trình cho các lượt tải yt-dlp, và nói lý do một lượt thất bại bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> và <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Thiết lập ngủ đông trên các máy ARM được hỗ trợ mà không cần cờ thử nghiệm bởi <a href="https://github.com/birkskyum">@birkskyum</a> trong <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Tiết kiệm điện trên laptop Intel với intel-lpmd trên Meteor Lake, Arrow Lake-U, và Wildcat Lake, và tiết kiệm điện Wi-Fi trên Meteor Lake, bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> và <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Nhận cập nhật trình duyệt ngay khi chúng ra mắt: kho gói của Omarchy giờ đây cập nhật trình duyệt ngay lập tức</li>
+</ul>
+
+<h2 id="fixes">Các bản sửa lỗi</h2>
+
+<ul>
+  <li>Sửa các ứng dụng desktop bị âm thầm giết bằng cách cho PipeWire ưu tiên thời gian thực qua rtkit bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Làm cho các bản cập nhật vững chắc hơn: lấy các khóa ký mà không cần public keyserver, khởi động lại shell cũ trước khi di chuyển, và bỏ qua banner lỗi cấu hình khi chính Hyprland được nâng cấp, bởi <a href="https://github.com/emirb">@emirb</a> và <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> và <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Hoàn thành <code>omarchy update</code> ngay cả khi một gói AUR thất bại bởi <a href="https://github.com/falkoro">@falkoro</a> trong <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Xóa runtime .NET 9 đã làm hỏng các bản cập nhật bởi <a href="https://github.com/jasasonc">@jasasonc</a> trong <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Ngăn khởi động đóng băng sau khi nhập đúng mật khẩu đĩa bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Thử lại việc gắn các ổ đĩa vừa được mở khóa bởi <a href="https://github.com/jasasonc">@jasasonc</a> trong <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Giữ terminal sống khi thứ gì đó bên trong chúng hết bộ nhớ bởi <a href="https://github.com/birkskyum">@birkskyum</a> trong <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Ngăn việc làm mới mức dùng agent làm giật trò chơi bởi <a href="https://github.com/itstxl">@itstxl</a> và <a href="https://github.com/eisen0419">@eisen0419</a> trong <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> và <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Cho phép trình duyệt và Steam giữ màn hình thức bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Tắt tiếng chuông hệ thống của Hyprland để terminal ngừng kêu bởi <a href="https://github.com/dhh">@dhh</a> và <a href="https://github.com/alexissan">@alexissan</a> trong <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> và <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Tắt hoạt ảnh khi Hyprland kết xuất trên CPU bởi <a href="https://github.com/scottjones">@scottjones</a> trong <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Giữ ngủ đông khả dụng trong khi Bitwarden chạy trên các bản cài đã mã hóa bởi <a href="https://github.com/birkskyum">@birkskyum</a> trong <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Hiển thị các vạch tín hiệu Wi-Fi nhất quán với nhau bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Làm mới thời tiết và trạng thái cập nhật ngay khi mạng trực tuyến bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Sửa dự báo thời tiết bị Open-Meteo từ chối bởi <a href="https://github.com/AnPod">@AnPod</a> trong <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Gắn bảng điều khiển Quake vào phím phía trên Tab trên mọi bố cục bởi <a href="https://github.com/AnPod">@AnPod</a> trong <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Giữ màn hình khóa tối sau khi một phím phương tiện đánh thức nó bởi <a href="https://github.com/raffsmagic">@raffsmagic</a> trong <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Khôi phục màn hình đăng nhập sau khi ngủ khi không tồn tại phiên cục bộ bởi <a href="https://github.com/Sebo1411">@Sebo1411</a> trong <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Cảnh báo về pin yếu ngay cả khi một bộ sạc yếu được cắm bởi <a href="https://github.com/sanjyay">@sanjyay</a> trong <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Kích hoạt lại bộ hẹn giờ nhàn rỗi sau khi thay đổi chúng bởi <a href="https://github.com/rookepoole">@rookepoole</a> trong <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Để các microphone chưa cắm ra khỏi bảng âm thanh bởi <a href="https://github.com/jasasonc">@jasasonc</a> trong <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Cài đặt Ghostscript để các máy in không cần driver in lại bởi <a href="https://github.com/jasasonc">@jasasonc</a> trong <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Bắt một cú nhấp chụp màn hình trên bất kỳ màn hình nào, không chỉ màn hình được tập trung, bởi <a href="https://github.com/falkoro">@falkoro</a> trong <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Giữ biểu tượng sạc ổn định ngay sau khi cắm bởi <a href="https://github.com/fidecastro">@fidecastro</a> trong <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Buộc trình kết xuất GL cho các ứng dụng GTK4 trên NVIDIA bởi <a href="https://github.com/gladimdim">@gladimdim</a> trong <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Tránh treo GPU trên card AMD Baffin trong khi ghi màn hình bởi <a href="https://github.com/andrewrbrady">@andrewrbrady</a> trong <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Biến các biểu tượng khay Wine phản hồi với nhấp đúp và nhấp chuột phải bởi <a href="https://github.com/ryanrhughes">@ryanrhughes</a> trong <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Sửa treo GPU trên MacBookPro16,1 bởi <a href="https://github.com/jonreyna">@jonreyna</a> trong <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Sửa loa của HP OmniBook X 14 bởi <a href="https://github.com/kk1987">@kk1987</a> trong <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Bật Panel Self Refresh cho Surface Pro 11 OLED bởi <a href="https://github.com/turbineBMW">@turbineBMW</a> trong <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Làm quạt trên máy Mac T2 yên tĩnh hơn, và tinh chỉnh loa của Zenbook 14, bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> và <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Sửa việc ký ukify và các mặc định khởi động cũ bởi <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> trong <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> và <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Dọn dẹp trợ giúp, cách dùng, và mã thoát trên một tá lệnh bởi <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> trong <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> và <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Hoàn thành nâng cấp mà không có xung đột tệp giữa Nautilus và Folio, và giữ Nautilus nếu một ứng dụng đã cài khác vẫn cần nó bởi <a href="https://github.com/kairosci">@kairosci</a> và <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> và <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Dừng đọc chính tả push-to-talk khi bạn thả phím sau một lần chạm nhanh hoặc tải lại màn hình bởi <a href="https://github.com/ryanrhughes">@ryanrhughes</a> và <a href="https://github.com/seawolf-seno">@seawolf-seno</a> trong <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> và <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Khôi phục các workspace bị để lại bởi một màn hình đã ngắt kết nối, và mở các lớp phủ desktop trên màn hình được tập trung bởi <a href="https://github.com/omarchybot">@omarchybot</a> và <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> và <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Sửa việc tham gia các mạng Wi-Fi mới được bảo vệ bằng mật khẩu khi việc lưu kết nối chặn nó bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Ngăn các đường ngang bị lỗi hiển thị trên màn hình của HP ZBook Ultra G3a bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> và <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Biến Battle.net khớp với tỷ lệ của màn hình bởi <a href="https://github.com/ryanrhughes">@ryanrhughes</a> trong <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> và <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Khôi phục các tiện ích mở rộng đi kèm của Omarchy khi chuyển sang một trình duyệt dựa trên Chromium khác bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Giải phóng khóa cập nhật nếu bạn đóng terminal cập nhật trong khi nó đang chờ nhập liệu bởi <a href="https://github.com/shbernal">@shbernal</a> trong <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Cho phép các bản ghi màn hình toàn màn hình dùng trình chọn hệ thống khi bạn đã bật nó bởi <a href="https://github.com/Literato2">@Literato2</a> trong <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Dừng các bản ghi màn hình gọn gàng trên một màn hình tĩnh với trình ghi dự phòng bởi <a href="https://github.com/omarchybot">@omarchybot</a> trong <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Giữ webcam khả dụng trong các trình duyệt dựa trên Chromium trên laptop Snapdragon bởi <a href="https://github.com/birkskyum">@birkskyum</a> trong <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Biến nút bật/tắt màn hình cảm ứng điều khiển đầu vào cảm ứng thật trên thiết bị Surface bởi <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> trong <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Ngăn World Clock làm sập shell desktop khi nó tải avatar bởi <a href="https://github.com/emirb">@emirb</a> trong <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Thêm một plugin shell mà không đóng các bảng đang mở hoặc làm trống hình nền bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Đưa cửa sổ một thông báo mở ra phía trước khi bạn nhấp vào nó bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Tắt MediaTek MT7925 Bluetooth gọn gàng khi tắt nguồn hoặc khởi động lại bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Giới hạn các bản ghi màn hình lớn ở 4K để chúng phát ở mọi nơi bởi <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> trong <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Hiển thị GPU trong btop trên Apple Silicon bởi <a href="https://github.com/maralcbr">@maralcbr</a> trong <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Dùng màu hổ phách ấm cho đèn nền bàn phím Gruvbox bởi <a href="https://github.com/fldc">@fldc</a> trong <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Gắn nhãn các chế độ ultrawide 5120x2160 là 5K2K bởi <a href="https://github.com/JeppeBylov">@JeppeBylov</a> trong <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Giữ các cửa sổ xếp tile đang hiển thị tại chỗ khi bạn chuyển một workspace sang nổi bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Cho phép các trò chơi Game Vibes đi kèm chạy ngoại tuyến bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Cải thiện âm thanh loa tích hợp trên Flower Sakura bởi <a href="https://github.com/dhh">@dhh</a> trong <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Nhật ký thay đổi đầy đủ</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 đến v4.6.0</a></p>
