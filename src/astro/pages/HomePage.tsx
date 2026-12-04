@@ -199,6 +199,12 @@ function OptionCard({
   )
 }
 
+/** An install card's button. Four cards share a row on wide screens, so it
+ *  is set a little tighter than a default button to keep the longest label,
+ *  Omarchy Snapdragon ISO, inside its card. */
+const installButton =
+  'w-full px-2 text-[13px] has-data-[icon=inline-start]:pl-2'
+
 function OptionGrid({
   columns = 3,
   children,
@@ -855,10 +861,10 @@ export function HomePage({ data }: { data: HomeData }) {
                     <Button
                       nativeButton={false}
                       render={<a href={iso.url} />}
-                      className="w-full"
+                      className={installButton}
                     >
                       <DownloadIcon data-icon="inline-start" />
-                      Omarchy {ISO_LABEL[arch] ?? arch}
+                      Omarchy {ISO_LABEL[arch] ?? arch} ISO
                     </Button>
                   }
                   footer={
@@ -881,7 +887,7 @@ export function HomePage({ data }: { data: HomeData }) {
                     <Button
                       nativeButton={false}
                       render={<a href={release.mac.url} />}
-                      className="w-full"
+                      className={installButton}
                     >
                       <DownloadIcon data-icon="inline-start" />
                       {t('Omarchy M Installer')}
