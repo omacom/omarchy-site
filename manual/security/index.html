@@ -66,22 +66,22 @@
 <p>Omarchy takes security extremely seriously. This is meant to be an operating system that you can use to do <em>Real Work</em> in the <em>Real World</em>. Where losing a laptop can’t lead to a security emergency. So here’s what we do:</p>
 
 <ol>
-  <li><em>Full-disk encryption is on by default</em>: This is the most important step to securing the physical protection of your data. If your computer is lost or stolen, the data is fully encrypted using standard LUKS (Linux Unified Key Setup). The installer lets you opt out for throw-away machines (see <a href="../getting-started/">Getting started</a>); an install without encryption has none of this protection, and anyone holding the drive can read it.</li>
-  <li><em>Firewall is enabled by default</em>: All incoming traffic is blocked by default, with a few exceptions: port 53317 for <a href="https://localsend.org/">LocalSend</a>; DNS queries to the computer’s own resolver at the Docker bridge address (172.17.0.1), accepted from the private address ranges Docker gives its containers; and multicast DNS (port 5353), which lets printers and other devices on your network find each other and also announces your computer’s name there. On top of those, the firewall keeps UFW’s standard allowances for ping, getting an address from your router (DHCP), and UPnP discovery. Even ssh is off until you turn it on via <em>Setup &gt; Security &gt; SSHD</em>, which opens port 22 (rate limited against brute force) as part of the setup. We even lock down Docker access using the <a href="https://github.com/chaifeng/ufw-docker">ufw-docker</a> setup to prevent your containers from accidentally being exposed to the world.</li>
+  <li><em>Full-disk encryption is always on</em>: This is the most important step to securing the physical protection of your data. If your computer is lost or stolen, the data is fully encrypted using standard LUKS (Linux Unified Key Setup).</li>
+  <li><em>Firewall is enabled by default</em>: All incoming traffic is blocked by default, with a few exceptions: port 53317 for <a href="https://localsend.org/">LocalSend</a>; DNS queries to the computer’s own resolver at the Docker bridge address (172.17.0.1), accepted from the private address ranges Docker gives its containers; and multicast DNS (port 5353), which lets printers and other devices on your network find each other and also announces your computer’s name there. On top of those, the firewall keeps UFW’s standard allowances for ping, getting an address from your router (DHCP), and UPnP discovery. Even ssh is off until you turn it on via <em>Setup &gt; Security &gt; SSHD</em>, which authorizes your SSH key, turns off password logins, and only then opens port 22 (rate limited against brute force). We even lock down Docker access using the <a href="https://github.com/chaifeng/ufw-docker">ufw-docker</a> setup to prevent your containers from accidentally being exposed to the world.</li>
   <li><em>Arch always has the latest updates</em>: Arch, the underlying distro that Omarchy is built on, is a rolling distribution. This means that any security vulnerability that’s discovered and patched in any package is quickly available for install using <code>omarchy-update</code>. You’re always running the latest, most secure versions of everything that way.</li>
-  <li><em>Omarchy maintains its own packages and mirror</em>: Omarchy only relies on packages from Arch’s own core/extra/multilib repositories and its own Omarchy Package Repository by default. You can install software directly from AUR, but the base install doesn’t — only a few optional installs, like the third-party browsers, pull from the AUR.</li>
+  <li><em>Omarchy maintains its own packages and mirror</em>: Omarchy only relies on packages from Arch’s own core/extra/multilib repositories (Arch Linux ARM’s on ARM machines) and its own Omarchy Package Repository by default. You can install software directly from AUR, but the base install doesn’t — only a few optional installs, like the third-party browsers, pull from the AUR.</li>
   <li><em>Cloudflare protects us from DDoS</em>: Omarchy distribution infrastructure — the ISOs, the Omarchy packages, the Arch mirror — is protected behind Cloudflare’s formidable DDoS shield and hosted on their CDN. This provides superb availability.</li>
 </ol>
 
 <h2 id="changing-your-passwords">Changing your passwords <a class="manual__heading-link" href="#changing-your-passwords" aria-label="Link to this section">#</a></h2>
 
-<p>You have two passwords on an encrypted install: the one that unlocks the drive at boot, and the one you log in and <code>sudo</code> with. Setup makes them the same. Both can be changed under <em>Update &gt; Password</em> in the Omarchy menu — <em>Drive Encryption</em> for the first, <em>User</em> for the second. Changing the drive password asks for the current one first, so have it handy. If a change is interrupted, run <em>Drive Encryption</em> again: it asks for the password that unlocks the drive now and finishes the change.</p>
+<p>You have two passwords on an encrypted install: the one that unlocks the drive at boot, and the one you log in and <code>sudo</code> with. Setup makes them the same. <em>Update &gt; Password</em> in the Omarchy menu changes both at once, so they stay the same: it asks for the current drive password, then the new one, changes the drive’s and then sets your login password to match. Without drive encryption it changes just your login password. If a change is interrupted, run <em>Update &gt; Password</em> again: it asks for the password that unlocks the drive now, finishes the change, and sets your login password to it. To change the password of another encrypted drive, run <code>omarchy-drive-password</code> in a terminal.</p>
 
 <h2 id="passing-on-a-machine-youve-already-used">Passing on a machine you’ve already used <a class="manual__heading-link" href="#passing-on-a-machine-youve-already-used" aria-label="Link to this section">#</a></h2>
 
-<p>If you’re handing your machine over to someone else, you don’t have to reinstall it. Run <em>Setup &gt; Reset Computer</em> in the Omarchy menu, type <code>reset</code> to confirm, and reboot. That wipes every user account and everything in <code>/home</code>, throws away all the packages and system changes you made since installation, and clears the machine’s identity — network connections, host keys, and all. What comes back up is the setup wizard from the first boot, ready for its new owner to enter their own name, password, and encryption password.</p>
+<p>If you’re handing your machine over to someone else, you don’t have to reinstall it. Run <em>Remove &gt; Factory Reset</em> in the Omarchy menu, type <code>reset</code> to confirm, enter your drive encryption password if asked, and reboot. That wipes every user account and everything in <code>/home</code>, throws away all the packages and system changes you made since installation, and clears the machine’s identity — network connections, host keys, and all. What comes back up is the setup wizard from the first boot, ready for its new owner to enter their own name and a password, which also unlocks the drive if it’s encrypted.</p>
 
-<p>It works by restoring the baseline snapshot the installer takes, so it’s only available on machines installed from the Omarchy ISO. And on a drive without encryption, a reset is deletion rather than a secure erase, so if the data was sensitive, do a fresh install instead.</p>
+<p>It works by restoring the baseline snapshot the installer takes, so it’s only available on machines installed from the Omarchy ISO. And on a drive installed without encryption, as older installers allowed, a reset is deletion rather than a secure erase, so if the data was sensitive, do a fresh install instead. If you turned on Secure Boot, <a href="#turn-off-secure-boot">turn it off</a> before the reset. A machine that was moved to systemd-boot for Secure Boot goes back to its original boot loader, so its next owner sets Secure Boot up from the start.</p>
 
 <h2 id="passwordless-sudo">Passwordless sudo <a class="manual__heading-link" href="#passwordless-sudo" aria-label="Link to this section">#</a></h2>
 
@@ -93,11 +93,185 @@
 
 <p>Be clear-eyed about this one: while it’s on, anything running as your user can do anything as root without being asked. That’s the whole point, and it’s also the whole risk.</p>
 
+<h2 id="passwordless-login">Passwordless login <a class="manual__heading-link" href="#passwordless-login" aria-label="Link to this section">#</a></h2>
+
+<p>Some machines have to start with nobody there to type the disk password: a remote machine, a home server, or one you’ve handed to an agent. <em>Setup &gt; Security &gt; Passwordless Login</em> puts a key that unlocks the disk into the boot image, so the machine boots straight to your desktop, for the <strong>Next boot</strong>, the <strong>Next 3 boots</strong>, or <strong>Always</strong>. Waking from sleep stops asking for your password too. Run it again to turn it off, which removes the key from the disk.</p>
+
+<p>While it’s on, the encryption no longer protects the machine against someone who takes it: the key travels with it. Turn it on only for as long as you need it.</p>
+
+<h2 id="secure-boot">Secure Boot <a class="manual__heading-link" href="#secure-boot" aria-label="Link to this section">#</a></h2>
+
+<p>Secure Boot makes your computer check that the bootloader and kernel are signed before it starts them. Some games need it, like <a href="../gaming/#fortnite">Fortnite</a>. It works on most Intel and AMD PCs. It isn’t available on ARM machines (RTX Spark laptops, the DGX Spark, Snapdragon laptops, the Raspberry Pi), Macs, the Steam Deck, or the HP ZBook Ultra G3a 16. The ZBook needs a sleep workaround that conflicts with Secure Boot.</p>
+
+<h3 id="before-you-start">Before you start <a class="manual__heading-link" href="#before-you-start" aria-label="Link to this section">#</a></h3>
+
+<ul>
+  <li>If you also use Windows with BitLocker, <a href="#windows-and-bitlocker">suspend BitLocker</a> before changing anything in your UEFI settings.</li>
+  <li>Run <code>omarchy update</code> and reboot if it asks you to.</li>
+  <li>In your UEFI settings, turn on <strong>TPM 2.0</strong> (often called Intel PTT or AMD fTPM) and <strong>IOMMU</strong> (Intel VT-d or AMD-Vi).</li>
+  <li>Your UEFI settings must let you clear the Secure Boot keys. Some laptops, like many Razer Blades, don’t, and can’t use Secure Boot yet.</li>
+  <li>The easiest way is <em>Setup &gt; Security &gt; Secure Boot</em> in the Omarchy menu (<code>Super + Space</code>), which walks you through everything below and reopens after each reboot. If that menu item isn’t there, Secure Boot isn’t available on this install.</li>
+  <li>Run <code>omarchy-boot-backend</code> first. If it says <code>limine</code>, you have to use the menu, because it first moves your computer to systemd-boot, the boot loader Secure Boot needs. That takes two reboots and can’t be undone. The move deletes your older snapshots, and Windows may drop off the boot menu, so make sure your computer’s own boot menu can start Windows before you begin.</li>
+  <li>Hibernation doesn’t work while Secure Boot is on, and some older snapshots can’t be restored.</li>
+</ul>
+
+<h3 id="turn-on-secure-boot">Turn on Secure Boot <a class="manual__heading-link" href="#turn-on-secure-boot" aria-label="Link to this section">#</a></h3>
+
+<ol>
+  <li>
+    <p>Check whether your computer is ready.</p>
+
+    <pre><code class="language-bash">sudo omarchy boot secure --check
+</code></pre>
+
+    <p>If it prints nothing, you’re ready. If it reports a problem, fix it (see <a href="#troubleshooting">Troubleshooting</a>) and run the check again.</p>
+  </li>
+  <li>
+    <p>If you’ve already set up Omarchy Secure Boot and kept its keys, or you manage your keys with <code>sbctl</code>, skip to step 3. If you rely on other custom Secure Boot keys, stop here and check with whoever manages those keys. Clearing them can stop another operating system from booting. Otherwise, reboot into your UEFI settings with <code>systemctl reboot --firmware-setup</code>, clear all Secure Boot keys as shown in the table below, then save and exit.</p>
+  </li>
+  <li>
+    <p>Back in Omarchy, turn on Secure Boot and reboot:</p>
+
+    <pre><code class="language-bash">sudo omarchy boot secure enable
+</code></pre>
+  </li>
+  <li>
+    <p>Most computers switch Secure Boot on by themselves after this. If yours doesn’t, turn it on in your UEFI settings. On ASUS boards, also set <strong>OS Type</strong> to <strong>Windows UEFI Mode</strong>.</p>
+  </li>
+  <li>
+    <p>Check that it’s working. Every line should say <code>PASS</code>:</p>
+
+    <pre><code class="language-bash">sudo omarchy boot secure status
+</code></pre>
+  </li>
+  <li>
+    <p>If you suspended BitLocker, boot into Windows and <a href="#windows-and-bitlocker">turn it back on</a>.</p>
+  </li>
+</ol>
+
+<h3 id="clearing-secure-boot-keys">Clearing Secure Boot keys <a class="manual__heading-link" href="#clearing-secure-boot-keys" aria-label="Link to this section">#</a></h3>
+
+<p>Choose the option that clears <strong>all</strong> keys. Don’t choose <strong>Restore Factory Keys</strong>, <strong>Reset All Keys</strong>, or <strong>Reset BIOS Defaults</strong>. Menu names vary between models, so check your computer’s manual if you can’t find it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Brand</th>
+      <th>Where to find it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Dell / Alienware</strong></td>
+      <td><em>Boot Configuration &gt; Secure Boot &gt; Expert Key Management</em>: enable <strong>Custom Mode</strong>, then <strong>Delete All Keys</strong>. Leave Custom Mode on. If the screen stays black at startup afterwards on a desktop with a graphics card, plug the monitor into the motherboard instead.</td>
+    </tr>
+    <tr>
+      <td><strong>Lenovo / ThinkPad</strong></td>
+      <td><em>Security &gt; Secure Boot</em>: <strong>Clear All Secure Boot Keys</strong>. On some models, <strong>Reset to Setup Mode</strong> doesn’t clear them all.</td>
+    </tr>
+    <tr>
+      <td><strong>ASUS</strong></td>
+      <td><em>Boot &gt; Secure Boot</em>: set <strong>Secure Boot Mode</strong> to <strong>Custom</strong>, then <em>Key Management &gt; Clear Secure Boot Keys</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>MSI</strong></td>
+      <td><em>Settings &gt; Security &gt; Secure Boot</em>: set <strong>Secure Boot Mode</strong> to <strong>Custom</strong>, turn off <strong>Provision Factory Default Keys</strong>, then <em>Key Management &gt; Delete All Secure Boot Variables</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Gigabyte / AORUS</strong></td>
+      <td><em>Boot &gt; Secure Boot</em>: set <strong>Secure Boot Mode</strong> to <strong>Custom</strong>, then <em>Key Management &gt; Reset to Setup Mode</em>. Answer no if it offers to <strong>Reset without saving</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>ASRock</strong></td>
+      <td><em>Security &gt; Secure Boot</em>: set <strong>Secure Boot Mode</strong> to <strong>Custom</strong>, then <em>Key Management &gt; Clear Secure Boot Keys</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>HP / OMEN</strong></td>
+      <td><em>Security &gt; Secure Boot Configuration</em>: <strong>Clear All Secure Boot Keys</strong>, then confirm when you reboot.</td>
+    </tr>
+    <tr>
+      <td><strong>Framework</strong></td>
+      <td><em>Security &gt; Secure Boot &gt; Erase all Secure Boot Settings</em>. Leave <strong>Enforce Secure Boot</strong> on.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="windows-and-bitlocker">Windows and BitLocker <a class="manual__heading-link" href="#windows-and-bitlocker" aria-label="Link to this section">#</a></h3>
+
+<p>If you also use Windows with BitLocker, save your 48-digit recovery key somewhere other than this computer. Before changing any UEFI settings, open a terminal as administrator in Windows and run:</p>
+
+<pre><code class="language-powershell">manage-bde -protectors -disable C: -RebootCount 0
+</code></pre>
+
+<p>When you’re ready to turn BitLocker back on, start Windows from your computer’s own boot menu and run this in an administrator terminal.</p>
+
+<pre><code class="language-powershell">manage-bde -protectors -enable C:
+</code></pre>
+
+<h3 id="turn-off-secure-boot">Turn off Secure Boot <a class="manual__heading-link" href="#turn-off-secure-boot" aria-label="Link to this section">#</a></h3>
+
+<ol>
+  <li>If you use Windows with BitLocker, <a href="#windows-and-bitlocker">suspend it</a> first.</li>
+  <li>Reboot into your UEFI settings with <code>systemctl reboot --firmware-setup</code> and set <strong>Secure Boot</strong> to <strong>Disabled</strong>.</li>
+  <li>
+    <p>Back in Omarchy, run:</p>
+
+    <pre><code class="language-bash">sudo omarchy boot secure disable
+</code></pre>
+  </li>
+  <li>If you suspended BitLocker, boot into Windows and <a href="#windows-and-bitlocker">turn it back on</a>.</li>
+</ol>
+
+<h3 id="troubleshooting">Troubleshooting <a class="manual__heading-link" href="#troubleshooting" aria-label="Link to this section">#</a></h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Problem</th>
+      <th>Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The check mentions DKMS modules</td>
+      <td>Secure Boot can’t load drivers your computer built itself. Remove the <code>-dkms</code> package it names and its leftover folder in <code>/var/lib/dkms</code>, or replace it with Omarchy’s signed version, such as <code>linux-omarchy-nvidia-open</code> for <code>nvidia-open-dkms</code>. For Xbox controllers, run <code>omarchy install gaming xbox-controllers</code>. Signed drivers need <code>linux-omarchy</code> to be your only kernel, and not held back from updates.</td>
+    </tr>
+    <tr>
+      <td>TPM 2.0 is missing</td>
+      <td>Turn on <strong>TPM 2.0</strong> (Intel PTT or AMD fTPM) in your UEFI settings. If there’s a PCR bank setting, choose <strong>SHA-256</strong>.</td>
+    </tr>
+    <tr>
+      <td>IOMMU is unavailable</td>
+      <td>Turn on <strong>Intel VT-d</strong> or <strong>AMD-Vi</strong> in your UEFI settings.</td>
+    </tr>
+    <tr>
+      <td><code>iommu.passthrough=0 missing or overridden</code></td>
+      <td>Run <code>sudo omarchy-boot-rebuild</code> and reboot.</td>
+    </tr>
+    <tr>
+      <td>An <code>immutable</code> key error during enrollment</td>
+      <td>Your firmware may have cleared only one key. If you’re setting up with new keys, use the option that clears <strong>all</strong> Secure Boot keys.</td>
+    </tr>
+    <tr>
+      <td><code>SecureBoot=0</code> after rebooting</td>
+      <td>Turn on <strong>Secure Boot</strong> in your UEFI settings. On ASUS boards, also set <strong>OS Type</strong> to <strong>Windows UEFI Mode</strong>.</td>
+    </tr>
+    <tr>
+      <td>An <code>extra signature</code> error</td>
+      <td>Another tool, such as <code>sbctl sign</code>, re-signed Omarchy’s boot files. Run <code>sudo omarchy boot secure status</code> and use <code>sudo sbctl remove-file &lt;path&gt;</code> for each path listed on the <code>sbctl tracking</code> line. If the error names the kernel, reinstall it with <code>sudo pacman -S linux-omarchy</code>. If it names the loader, run <code>sudo pacman -S systemd-boot-omarchy-signed</code>. Then run <code>sudo omarchy-boot-rebuild</code>. Don’t use <code>sbctl sign</code> on Omarchy’s files.</td>
+    </tr>
+    <tr>
+      <td>Factory reset or snapshot restore refuses to run</td>
+      <td><a href="#turn-off-secure-boot">Turn off Secure Boot</a> first.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h2 id="signing-keys">Signing Keys <a class="manual__heading-link" href="#signing-keys" aria-label="Link to this section">#</a></h2>
 
 <p>The public key for all ISO signatures and Omarchy repo package is <code>40DFB630FF42BCFFB047046CF0134EE680CAC571</code> (<a href="https://keys.openpgp.org/search?q=pkgs%40omarchy.org">verify at openpgp.org</a>). The <code>omarchy/omarchy-keyring</code> package contains this as well and will be used to rollout any potential updates seamlessly.</p>
 
-<p>You can find the signature for any ISO release by adding <code>.sig</code> to its URL, like <code>https://iso.omarchy.org/omarchy-x.x.x.iso.sig</code>.</p>
+<p>You can find the signature for any ISO release by adding <code>.sig</code> to its URL, like <code>https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig</code>, <code>https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig</code>, or <code>https://iso.omarchy.org/omarchy-x.x.x-snapdragon.iso.sig</code>. The China edition’s ISOs start with <code>omarchy-cn</code> instead, like <code>https://iso.omarchy.cn/omarchy-cn-x.x.x-x86.iso.sig</code>.</p>
 
     </article>
   </div>

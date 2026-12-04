@@ -71,9 +71,9 @@
 
 <p>Cards offer what they carry: <em>Copy code</em> for verification codes (kept out of <a href="../unified-clipboard-history/">clipboard history</a> and cleared after a minute), plus any buttons the app provides. Links in a notification’s text open when clicked.</p>
 
-<p>To use them without the mouse, press <code>Super + Ctrl + ,</code>. The newest notification is selected and its buttons numbered: press a number to use one, <code>Enter</code> to click the notification, <code>↑</code> and <code>↓</code> to move between notifications, <code>Delete</code> to dismiss one, and <code>Esc</code> to give the keyboard back. It also lets go on its own after a few idle seconds.</p>
+<p><code>Super + ,</code> dismisses the newest notification, or opens what it points to when it offers that, <code>Super + Alt + ,</code> dismisses only the last one, <code>Super + Shift + ,</code> dismisses them all, and <code>Super + Shift + Alt + ,</code> opens the history. To use them without the mouse, press <code>Super + Ctrl + ,</code>. The newest notification is selected and its buttons numbered: press a number to use one, <code>Enter</code> to click the notification, <code>↑</code> and <code>↓</code> to move between notifications, <code>Delete</code> to dismiss one, and <code>Esc</code> to give the keyboard back. It also lets go on its own after a few idle seconds.</p>
 
-<p>Silencing notifications holds them back, except Omarchy’s own confirmations, emergency alerts, and verification codes, which you asked for a moment ago. Put the last few back on screen, held back or not, with <code>Super + Shift + Alt + ,</code>. History is kept for a day.</p>
+<p>Silencing notifications holds them back, except Omarchy’s own confirmations, emergency alerts, and verification codes, which you asked for a moment ago. Notifications are held back the same way while a window is fullscreen on that display, so a game or a video isn’t interrupted. Put the last few back on screen, held back or not, with <code>Super + Shift + Alt + ,</code>. History is kept for a day.</p>
 
 <h2 id="hotkey-notices">Hotkey notices <a class="manual__heading-link" href="#hotkey-notices" aria-label="Link to this section">#</a></h2>
 
@@ -90,6 +90,8 @@
 <p><img src="/manual/images/notice-weather.webp" alt="notice-weather" /></p>
 
 <p>The location is detected from your IP address, which is usually close enough, but not always. You can pin it down with <code>omarchy weather location --set Malibu</code>, or be exact about it by adding coordinates: <code>omarchy weather location --set Malibu 34.0259,-118.7798</code>. Run <code>omarchy weather location</code> on its own to see where it thinks you are, and <code>--clear</code> to go back to auto-detection.</p>
+
+<p>Units follow the pinned place’s country when one is saved, and picking a search suggestion saves its country for you. From the CLI, pass a two-letter code: <code>omarchy weather location --set Melbourne -37.8136,144.9631 --country AU</code> keeps Melbourne in °C on an <code>en_US</code> session even when wttr.in is unavailable. Without a saved country, units follow wttr.in’s reported country, then the session’s locale.</p>
 
 <h3 id="battery">Battery <a class="manual__heading-link" href="#battery" aria-label="Link to this section">#</a></h3>
 
