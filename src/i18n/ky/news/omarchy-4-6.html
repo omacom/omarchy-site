@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 ачык моделдерди үйгө алып келет. Код жазган агенттериңиз эми толугу менен өз машинаңызда же tailnet'иңиздеги башка машинада жашаган моделде иштей алат, жана мунун баары түз эле агенттер панелинен орнотулат.</p>
+
+<p>Fortnite эми Omarchy менен шайкеш. Жаңы жүктөгүч Secure Boot'ту мүмкүн кылат. NVIDIA’нын RTX Spark ноутбуктары жана DGX Spark өз үйүндөгүдөй сезилет. Ошондой эле файлдар, медиа, конфигурация, сүрөттөр, музыка жана оюндар үчүн жаңы Omarchy тиркемелери бар, алардын баары ар бир жумушчу мейкиндиктеги жаңы Доктон ачылат.</p>
+
+<p>Бул 4.5.0'дөн бери болгону төрт жумада 60тан ашык салымчыдан 1,000ден ашык pull request кошулду дегенди билдирет.</p>
+
+<p>Omarchy'ңиз барбы? <em>Update &gt; Omarchy</em> иштетиңиз. Жаңы машинабы? ISO жүктөп алыңыз. Ар биринин астында анын SHA256 суммасы бар:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">x86 үчүн Omarchy 4.6.0</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">ARM үчүн Omarchy 4.6.0</a> (NVIDIA DGX Spark, RTX Spark жана Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Snapdragon үчүн Omarchy 4.6.0</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Жана Кытай чыгарылыштары:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">x86 үчүн Omarchy China 4.6.0</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">ARM үчүн Omarchy China 4.6.0</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Snapdragon үчүн Omarchy China 4.6.0</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Агенттериңиз үчүн локалдык моделдер</h2>
+
+<p>Omarchy — агенттик ОС, жана эми агенттерге булут керек эмес.</p>
+
+<p>Агенттер панелин ачыңыз (<code>Super + Ctrl + X</code>), + басыңыз жана Use a local model бөлүмүн караңыз. Omarchy так ушул машинаңызга батчу ачык моделдерди тизмелеп, сунуштаганын белгилейт. Бирөөнү тандаңыз, ошондо ал ошол эле экранда орнотулуп, жүктөлүп, иштей баштайт.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Жаңы орнотуудагы агенттер панели: Use a local model астында Inkling 2 Mini Recommended деп белгиленген, 31 GiB эстутум, секундасына 62 токен жана 256K контекст, ошондой эле дагы бир тандоо катары Qwen3.8 27B" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Булут жана локалдык моделдер аралаш күнүмдүк агенттер панели: 30 күндүк чыгымы менен Fireworks, сеанс жана апталык лимиттери менен Grok жана Muse, ошондой эле локалдык иштеп, демейки катары жылдызча коюлган Inkling 2 Mini" />
+</div>
+
+<p>Иштей баштагандан кийин локалдык модель агенттер панелинде булуттагы жазылууларыңыздын дал жанында турат, жана ага жылдызча коюп, аны демейки кылсаңыз болот.</p>
+
+<p><strong>Inkling 2 Mini'ден баштаңыз.</strong> Thinking Machines’тин Inkling 2 Mini модели — Omarchy көпчүлүк машиналарда сунуштаган модель: AMD же Intel графикасы бар 32 GB ноутбуктан 64 GB RTX Spark'ка чейин. Ал чындап эле күчтүү жана ылдам.</p>
+
+<p>Анын артында Omarchy'нин бардык skills турганда ал андан да жакшы иштейт. Ал сизге тема, плагин, тиркеме же оюн жасаганды, ошондой эле бир нерсе бузулганда тутумуңузду оңдогонду билет.</p>
+
+<p>Каталогдо дагы бар, жана Omarchy машинаңызга батканын гана сунуштайт:</p>
+
+<ul>
+  <li>Qwen3.8 27B, 64 GB машиналарда экинчи тандоо катары.</li>
+  <li>Qwen3.8 Flash Next, 128 GB машиналарда биринчи орунда.</li>
+  <li>DeepSeek V4.1 Flash жана GLM-5.3 Flash кабель менен туташтырылган эки DGX Spark үчүн, миллион токенге чейинки контекст менен.</li>
+</ul>
+
+<p>Бир күчтүү машинаңыз жана бир нече жеңилирээгиңиз барбы? Моделди анын сабындагы баскыч менен Tailscale аркылуу бөлүшүңүз. Андан кийин tailnet'иңиздеги башка ар бир Omarchy машинасы аны <em>+ &gt; Use a network model</em> астында сунуштап, локалдык моделдей колдонот.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot жана BIOS менен алектенүүнүн аягы</h2>
+
+<p>Fortnite эми Omarchy менен шайкеш. Epic’тин Proton'ду сиз үчүн орнотуп берген түпнуска Linux ишке киргизгичин алуу үчүн Epic Games'ти <em>Install &gt; Gaming</em> астынан орнотуңуз.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Omarchy иш столундагы терезеде иштеп жаткан Fortnite'тун Battle Royale лоббиси" /></p>
+
+<p><strong>Жаңы жүктөгүч.</strong> Муну мүмкүн кылган — systemd-boot, UEFI машиналарындагы жаңы орнотуулар эми аны менен жүктөлөт. Ал Omarchy кол тамга койгон ядролор жана жүктөгүчтөр менен Secure Boot'ту алып келет. Omarchy ядросу анти-чит текшерген нерселер менен курулган, мисалы IOMMU DMA коргоосу жана ядро lockdown'у.</p>
+
+<p>Орнотулуп калганбы? <em>Setup &gt; Security &gt; Secure Boot</em> машинаңызды жаңы жүктөгүчкө өткөрөт: адегенде сыноо жүктөөсү болот, эгер бир нерсе туура эмес кетсе, эски жүктөгүчкө кайтат. Бул өтүү бир тараптуу жана андан мурун алынган снапшотторду өчүрөт, ошондуктан алардын бири да керек эмес экенин алдын ала текшериңиз.</p>
+
+<p><strong>Ачкычтарды бир жолу тазалаңыз, азырынча.</strong> Secure Boot TPM 2.0 чиби бар x86 машиналары үчүн. Азырынча аны күйгүзүү үчүн BIOS'уңузга бир жолу кирип, анын Secure Boot ачкычтарын тазалап, андан соң Omarchy'дикин кошуу үчүн <code>sudo omarchy-boot-secure enable</code> иштетишиңиз керек. Машинаңыз үчүн кадамдар <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Secure Boot колдонмосунда</a> бар.</p>
+
+<p>Жакында shim'ибизди кол тамга коюу үчүн Microsoft'ко жөнөтөбүз, ал бүткөндөн кийин бул secure boot менен куту ачылары менен эле иштейт, BIOS'ту чукулоонун кереги болбойт.</p>
+
+<p><strong>Жүктөөдө снапшоттор.</strong> Мурунку снапшоттон бир жолу жүктөлүү үчүн жүктөөдө Space'ти кармап туруңуз же <em>System &gt; Snapshots</em> тандаңыз. Жактыбы? Restore This Snapshot менен аны тутумга айлантыңыз.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark жана DGX Spark</h2>
+
+<p>Omarchy 4.6 эми эки RTX Spark ноутбугун толук жана расмий колдойт: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> жана <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Ушундай текшерүүнү сунуштоо үчүн RTX Spark'тардын калган өндүрүүчүлөрү менен иштешебиз.</p>
+
+<p><strong>Эстутумуңузга ылайыкталган моделдер.</strong> Бул машиналарда GPU компьютердин калган бөлүгү менен бир чоң эстутум пулун бөлүшөт, ошондуктан Omarchy сунуштаган моделдер канча RAM сатып алганыңызга жараша болот. Ар бир тандоо чыныгы ноутбукта өлчөнгөн:</p>
+
+<ul>
+  <li>64 GB менен Inkling 2 Mini сунушталат. XPS 16'да ал 33 GiB ээлеп жүктөлөт жана 256K контекст менен секундасына 78 токен жазат.</li>
+  <li>128 GB менен Qwen3.8 Flash Next алдыга чыгат. ProArt P14'тө ал 82 GiB ээлеп жүктөлөт жана 256K контекст менен секундасына 94 токен жазат.</li>
+</ul>
+
+<p><strong>Жана DGX Spark.</strong> Бул моделдер үчүн жөн гана куту эмес: DGX Spark толук Omarchy иш столун иштетет, ошондуктан ал сиздин күнүмдүк компьютериңиз да боло алат. Модель бошоткон эстутум эми дароо тутумга кайтат. Эки DGX Spark'ты кабель менен туташтырыңыз, ошондо агенттер панели аларды DeepSeek V4.1 Flash'ты экөөндө тең миллион токен контекст менен иштетүүгө орнотууну сунуштайт.</p>
+
+<h2 id="a-dock-on-every-workspace">Ар бир жумушчу мейкиндикте Док</h2>
+
+<p>Док мурда эркин жумушчу мейкиндиктерде гана жашачу, эми тизүү режиминде да бар. Ал фондорго ылайыкталган жаңы сөлөкөттөр менен кооз интеграцияланган. Ал эми көрүнүү талап кылганда өзү эле айнектей тунук болуп калат.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Бош жумушчу мейкиндиктеги Док: анын сөлөкөттөрү тоо көлүнүн жээгиндеги бугусу бар күн батыш фонунда ачык турат" /></p>
+
+<p>Терезе ачыңыз, ошондо сөлөкөттөр айнектей текчеге көчөт.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Терезелер ачылгандан кийин Folio жана Neovim'дин астындагы айнектей текчесиндеги Док" /></p>
+
+<p>Доктун ордун, жайгашуусун, көрүнүшүн же фонун өзгөртүү үчүн тиркемелер баскычын оң баскыч менен чыкылдатыңыз, же аны экрандын башка четине сүйрөңүз. Тиркемелер баскычы бардык тиркемелериңиздин тордугун ачат, аны <code>Super + Alt + Space</code> да ачат.</p>
+
+<h2 id="tiling-refined">Тизүү, жакшыртылды</h2>
+
+<p>Тизүү дагы эле Omarchy'нин жүрөгү, жана эми анын үстүндө калкып турган терезелерди башкаруу оңойураак.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Аталыш тилкелери бар эркин терезелер: btop, Omawrite, YouTube жана Folio, ар биринде жыйыштыруу, чоңойтуу, тизүү жана жабуу баскычтары" /></p>
+
+<p>Ар бир эркин терезе каалаган жумушчу мейкиндикте аталыш тилкесин алат. Бул диалогдорго, эркин ачылган тиркемелерге жана <code>Super + T</code> менен бөлүп чыгарган бардык нерсеге тиешелүү.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Темаңыздын түстөрүндөгү сөлөкөт топтомдору</h2>
+
+<p>Тиркеме сөлөкөттөрү эми темаңыздан өзүнчө тандалган сөлөкөт топтому катары келет. Топтом кайсы түстөрдө тартыларын тема аныктайт.</p>
+
+<p>Алдын ала көрүүлөрдөн <em>Appearance &gt; Icons</em> астынан тандаңыз, же <em>Install &gt; Style &gt; Icons</em> менен git'тен дагы орнотуңуз.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Last Horizon темасындагы тиркемелер тордугу: ар бир орнотулган тиркеме теманын түстөрүндөгү Papercraft сөлөкөт топтому менен тартылган" /></p>
+
+<h2 id="new-omarchy-apps">Жаңы Omarchy тиркемелери</h2>
+
+<p>Omarchy 4.6 4.5 алып келген тиркемелерге өзүнүн дагы беш тиркемесин кошот. Hype, Signed жана Omawrite сыяктуу эле, алар Qt'де курулган, биринчи кезекте баскычтоп үчүн жасалган, темаңызды жана тилиңизди алмаштырганыңызда ээрчишет жана бир ишти жакшы аткарышат.</p>
+
+<h3 id="folio-for-files">Файлдар үчүн Folio</h3>
+
+<p>Folio — Omarchy'нин өзүнүн файл менеджери. Ал ар бир орнотууда, анын ичинде учурдагыларда да Nautilus'ту алмаштырат, жана <code>Super + Shift + F</code> аны мурдагыдай ачат.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Catppuccin Latte темасындагы Folio: мамыча көрүнүшүндөгү фондор папкасы жана тандалган сүрөттүн алдын ала көрүнүшү" /></p>
+
+<p>Тор, тизме жана мамыча көрүнүштөрү, ошондой эле сүрөттөр, видео, PDF жана Markdown үчүн Space басканда толук өлчөмдүү алдын ала көрүү бар. Dropbox, Taildrop, LocalSend жана tailnet машиналарыңыз — баары бир чыкылдатуу аралыгында.</p>
+
+<p>Folio башка тиркемелер үчүн Open жана Save диалогдорун да башкарат, ошондуктан браузериңиз жана редакторуңуз ошол эле көрүнүштөрдү, каптал тилкени жана баскычтарды алат.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Сүрөттөр, видео жана музыка үчүн Omaview</h3>
+
+<p>Omaview — Omarchy'нин өзүнүн сүрөт көрүүчүсү жана медиа ойноткучу, ал imv менен mpv'ни алмаштырат. Сүрөттү, видеону, ырды же бүтүндөй папканы бир терезеде ачыңыз.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Everforest темасындагы Omaview: он эки фону бар папка тор түрүндө" /></p>
+
+<p>Папка тор болуп ачылат, анда көрсөткүчтүн астындагы видео бүт клиптин кадрларын тез-тез алмаштырып көрсөтөт. Видеолордо алдын ала көрүү кадрлары жана бөлүм белгилери бар убакыт тилкеси, ошондой эле тил боюнча субтитрлер жана аудио тректер бар.</p>
+
+<h3 id="plain-for-config-files">Конфиг файлдары үчүн Plain</h3>
+
+<p>Жаңы орнотуулар конфиг жана текст файлдарын Plain'де ачат: <code>Ctrl + S</code>, <code>Ctrl + Z</code> жана <code>Ctrl + F</code> сыяктуу кадимки баскычтар, темаңыздын түстөрү жана файлды эч качан бузбаган сактоо.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Gruvbox темасындагы Plain: ~/.config/hypr/hyprland.lua түзөтүлүп жатат, каптал тилкеде папканын башка конфиг файлдары" /></p>
+
+<p>Neovim дагы эле орнотулган, жана учурдагы орнотуулар аны редактор катары сактап калат. <em>Setup &gt; Defaults &gt; Editor</em> астында кайсы редакторду тандасаңыз, эми ал бардык тиркемелерден текст файлдарын ачат. Ал эми Markdown файлдары эми Omawrite'та ачылат.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi сүрөт, видео жана музыка идеяларыңызды жандандырат</h3>
+
+<p>Fantasi Omarchy'нин локалдык моделдери менен өз машинаңызда сүрөттөрдү, видео клиптерди жана ырларды жасайт. Сүрөттү сөз менен сүрөттөп бериңиз да, анын пайда болушун көрүңүз. Андан соң эмнени өзгөртүү керектигин айтып аны өзгөртүңүз, өз сүрөтүңүздөн баштаңыз же төрткө чейин сүрөттү бириктириңиз.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Түндүк жаркылдын астындагы алачыкты көрсөткөн Fantasi, жанындагы тарыхта түлкү жана маяк" /></p>
+
+<p>Ал агенттериңиз менен бирдей локалдык моделдерде иштейт, жана Omarchy машинаңыздын эстутуму жеткен моделдерди сунуштайт:</p>
+
+<ul>
+  <li>Сүрөттөр: FLUX.2 Klein 4B үчүн 12 GiB, Z-Image Turbo үчүн 15 GiB керек.</li>
+  <li>Видео: MiniMax H3 үчүн 25 GiB керек, ошондуктан ал 64 GB машиналар үчүн.</li>
+  <li>Музыка: ACE-Step 1.5 Turbo үчүн 8 GiB керек, NVIDIA машиналарындагы Stable Audio 3 үчүн да ушунча.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes музыка жасайт</h3>
+
+<p>Flowtunes сиз тандаган жанрда түгөнгүс музыка ойнотот, аны өз машинаңызда локалдык музыка модели жасайт. Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical же башкалардын бирин тандаңыз, ошондо музыка эч качан токтобойт.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Lo-fi обон ойнотуп жаткан Flowtunes, анын формасы түндүк жаркылдын үстүндө чекиттер менен тартылган" /></p>
+
+<p>Кийинки эки обон дайыма даяр, ошондуктан өткөрүп жибергенде күтпөйсүз. Ыр саптарын күйгүзсөңүз, обондор сиздин тилиңизде ырдалат.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes — агентиңиз жасаган оюндар үчүн кичинекей аркада. Ал толук экранда ачылат, ал эми менюсу демосцена стилиндеги cracktro.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Hackerman темасындагы Game Vibes cracktro менюсу: Cards тандалган, жанында Checkmate жана башка оюндар" /></p>
+
+<p>Анда төрт оюн бар: Checkmate — төрт скульптуралык топтому бар 3D шахмат; Cards — төрт карта сериясындагы Klondike пасьянсы; Neon Swarm; жана Death Wish — он бөлмөлүү платформер.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Retro 82 темасындагы Checkmate, тактада Midnight Atelier фигуралары тизилген" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="White темасындагы Cards, жаңы таратылган Klondike" />
+</div>
+
+<p>Агенттер панелинде <em>Make something cool &gt; Game</em> менен жаңысын жасаңыз, же башка бирөөнүкүн тема сыяктуу эле <em>Install &gt; Gaming &gt; Game Vibes</em> менен git'тен орнотуңуз.</p>
+
+<p>Андан соң Game Vibes студиясында агентиңиз менен аны түз режимде иштеп чыгууну улантыңыз. Ал локалдык модель менен да иштейт: Pong оюнун сураңыз, ошондо tailnet аркылуу DGX Spark'та иштеп жаткан Inkling 2 Mini аны курат, ал эми студия убакытты эсептеп, оюнду жол-жолой текшерет.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="DGX Spark'тагы Inkling 2 Mini менен Pong оюнун жасап жаткан Game Vibes студиясы: сол жакта оюндун жасалышы экраны, оң жакта чат" /></p>
+
+<h2 id="a-new-login-and-boot">Жаңы кирүү жана жүктөө</h2>
+
+<p>Дисктин паролун сураган жүктөө экранын эми Omarchy өзү тартат, кирүү экраны да жаңы. Өчүрүүдө экран темаңыздын түстөрүндөгү Omarchy белгисине акырындап өтөт.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Үч темадагы жаңы кирүү экраны — Rosé Pine, Ristretto жана Nord, ар биринде пароль талаасынын үстүндө Omarchy логотиби" /></p>
+
+<p>Сервериңиз же коопсуз жерде турган машинаңыз барбы? <em>Setup &gt; Security &gt; Passwordless Login</em> шифрленген машинаны пароль тердирбей түз иш столуна жүктөйт: кийинки жүктөөдө, кийинки үч жүктөөдө же дайыма. Бул шифрлөөсүз орнотуунун ордун басат: эми ар бир орнотуу шифрленген, ал эми суроону кайсы жерде өткөрүп жиберүү коопсуз экенин өзүңүз чечесиз.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Манжа изин бир панелде орнотуу</h2>
+
+<p>Манжа изиңизди орнотуу мурда терминалда болчу. Эми бул толук экрандуу панель: ал ачылганда эски телеберүүдөй толкунга түшүп келет, ал эми манжаңыз катталгандан кийин кайра бузулуп жоголот.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">F1 пит-стобуна тең келе турган орнотуулар</h2>
+
+<p>Omarchy 4.5'ти толук орнотуу рекорду 7 секунд болчу. Ылдам жабдыкта 4.6 муну 2.51 секундада аткарат.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Орноткучтун акыркы экраны: Installed Omarchy in 2.51s, You can now remove the install medium жана Reboot Now баскычы" /></p>
+
+<p><strong>Орнотуудан мурун сынап көрүңүз.</strong> ISO'дон жүктөлүп, тосуп алуу экранында Space басыңыз, ошондо дисктериңизге тийбестен толук Omarchy иш столун сынап көрөсүз, x86'да да, ARM'да да. Машинаңыздын жабдыктары жана драйверлери сеанс үчүн орнотулат, ошондуктан Wi-Fi'ды, үндү, темаларды жана тиркемелерди чындап сынай аласыз.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy'нин эми Кытай үчүн өзүнчө чыгарылышы бар.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horse'тун демейки фону: толук айдын астында тумандуу жашыл тоо өрөөнү аркылуу чуркаган жылкылар" /></p>
+
+<p>Кытай ISO'су:</p>
+
+<ul>
+  <li>Башка жерлерде YouTube, X, ChatGPT, Grok жана Maps ачкан баскычтарга Bilibili, Weibo, Qwen, DeepSeek жана Amap'ты байлайт.</li>
+  <li>Ал жерден жетүү мүмкүн болбогон кызматтарды жашырат.</li>
+  <li>Slack'ты DingTalk'ка, Cloudflare DNS'ти AliDNS'ке алмаштырат.</li>
+  <li>Omarchy'нин өз пакеттерин, ARM пакеттерин кошо, Кытайдагы күзгүлөрдөн жүктөйт, ошондой эле npm, Go, Rust, Python, Ruby, Elixir жана PHP пакеттерин да жергиликтүү күзгүлөргө багыттайт.</li>
+  <li>Jade Horse темасы менен башталат.</li>
+</ul>
+
+<p>Орнотулуп калганбы? <em>Setup &gt; Region &gt; Edition</em> машинаны кайра орнотпостон Кытай жана глобалдык чыгарылыштардын ортосунда алмаштырат.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome — жаңы демейки браузер</h2>
+
+<p>Жаңы орнотуулар эми Chromium'дун ордуна Google Chrome алат. Ал тосуп алуу экрандарысыз түз браузер терезесине ачылат, Omarchy'нин кеңейтүүлөрү да ордунда турат.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Жаңы орнотуудагы Google Chrome: omarchy.org ачык, куралдар тилкесинде Omarchy'нин кеңейтүүлөрү" /></p>
+
+<ul>
+  <li>Ал ылдамыраак, анткени Google аны профилге негизделген оптималдаштыруу менен курат: Ryzen AI Max+'та Speedometer 32 vs 25.</li>
+  <li>Кыстармаларыңызды жана паролдоруңузду синхрондоо үчүн кирүү жөн эле иштейт.</li>
+  <li>Netflix жана башка DRM видеолору акыры ойнойт.</li>
+  <li>Жаңы терезелер секунданын ондон биринен алда канча тез ачылат.</li>
+  <li>Видео аппараттык ылдамдатуу менен ойнотулат жана жазылат.</li>
+</ul>
+
+<p>Chromium колдонуп жатасызбы? Жаңыртуудан кийин сизге бир жолу өтүү сунушталат. Кызыккандар үчүн Ladybird <em>Install &gt; Browser</em> астында.</p>
+
+<h2 id="themes-that-move">Кыймылдаган темалар</h2>
+
+<p>Темалардын киришүүлөрү эми өз пакетинде келет, Gruvbox, Kanagawa, Lupine жана Solitude үчүн жаңылары кошулду. Фонду алмаштырганда жаңысынын киришүүсү ойнотулат жана ал кара жарк этүүсүз бардык мониторлор боюнча жылып өтөт.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Сегиз теманын эми анимациялар күйгүзүлгөндө кыймылсыз сүрөттүн ордуна ойногон жандуу фон цикли да бар: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack жана White. Батареяда кубатты үнөмдөө үчүн алар кыймылсыз сүрөттү көрсөтөт.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Жаңы панелдер</h2>
+
+<p><strong>Дисплейлер.</strong> Дисплей панели эми бир убакта бир мониторду өзүнүн жарыктыгы, масштабы, чечилиши жана жаңылануу жыштыгы менен көрсөтөт. Анын астында бардык дисплейлериңиздин чыныгы салыштырмалуу өлчөмүндөгү картасы бар. Бирин экинчисинин жанына сүйрөңүз, ошондо ал ордуна жабышат; буруу үчүн оң баскыч менен чыкылдатыңыз, же бүт орнотууну Extend жана Mirror ортосунда алмаштырыңыз.</p>
+
+<p><strong>Кубат.</strong> Кубат панели батареяңыздын көлөмүн жана абалын, акыркы 24 саатты жана экран канча убакыт күйүп турганын көрсөтөт, батареяны үнөмдөгүч да бар. Ал акыркы уйку канча батарея короткондугун да көрсөтөт. Колдоого алынган ноутбуктарда ал заряддын чегин да коёт, саякатка чыкканда 100%га чейин толуктоо мүмкүнчүлүгү менен.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Lumon темасындагы дисплей панели: тандалган дисплейдин текст өлчөмү жана масштабы, эки дисплейдин жайгашуу картасы" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Толук батарея, анын көлөмү жана абалы, 24 сааттык батарея тарыхы, экрандын күйүү убактысы жана кубат профилдери бар кубат панели" />
+</div>
+
+<p>Дисплей тандоолоруңуз эми порт боюнча эмес, ар бир физикалык монитор боюнча сакталат. Ошондуктан док-станцияңыз бүгүн тышкы дисплейиңизди DP-1 эмес, DP-3 деп чечсе да, ал сиз калтыргандай эле ачылат. Мурда <code>~/.config/hypr/monitors.lua</code> ичинде жашаган жөндөөлөр панелге өзү эле көчөт.</p>
+
+<p>Дагы бар:</p>
+
+<ul>
+  <li>Веб-камераңыздын сүрөтүн тууралоо үчүн камера панели.</li>
+  <li>Shure MV7+ микрофону үчүн панель.</li>
+  <li>Терминал үчүн <code>omarchy network wifi</code>, <code>omarchy network ethernet</code> жана <code>omarchy bluetooth</code>, ошондой эле бардык жабдыктарыңыз иштеп жатканын текшерүү үчүн <code>omarchy rollcall</code>.</li>
+  <li><em>Setup &gt; Git</em> астынан GitHub аркылуу кирүү, токен баракчасы сиз үчүн толтурулат.</li>
+</ul>
+
+<h2 id="faster-everywhere">Бардык жерде ылдамыраак</h2>
+
+<p>Иш столу эми эстутумга басым болгондо да жылмакай иштейт. Hyprland жана shell эч качан swap'ка чыгарылбайт жана тиркемелерден артыкчылыкка ээ, ал эми zram 8 GiB менен чектелген.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Эстутумга басым учурундагы эң узак кадр тыгылуусунун диаграммасы: мурда 160 ms, кийин 17 ms" /></p>
+
+<ul>
+  <li>Жүктөө эми тармакты же брандмауэрди күтпөйт, жаңыртуудан кийинки тыгылуулар да жок болду. Бул ар бир жүктөөдө бир-эки секунд үнөмдөйт, ал эми NVIDIA машиналары дагы болжол менен 1.5 секунд тезирээк жүктөлөт.</li>
+  <li>Өчүрүү жана кайра жүктөө да тезирээк: колдонуучу кызматтарына токтоо үчүн 5 эмес, 2 секунд берилет.</li>
+  <li>Терминалдар, Bash жана сеанстын өзү тезирээк башталат, ал эми фон тандагыч дароо ачылат.</li>
+  <li>8 GB машиналар өздөрүнүн эстутум жөндөөлөрүн алышат.</li>
+  <li>Кыналган AMD жана Intel GPU'лары эми RAM'ыңыздын жарымын эмес, 8 GiB'тан башкасынын баарын колдоно алат, бул локалдык моделдерге көбүрөөк орун берет.</li>
+  <li>Дисктер түпнуска автомаунтер менен туташтырылат, басып чыгаруу кызматы сиз басып чыгарганда гана башталат, ал эми тиркеменин эстутуму түгөнгөндө Omarchy сизге билдирет.</li>
+  <li>Орнотуулар тезирээк: жабдык пакеттери бир топтомдо орнотулат, драйверлер компиляцияланбай, даяр курулган түрүндө келет. ISO да кичирээк.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon ноутбуктары</h2>
+
+<p>Snapdragon ноутбуктары эми Omarchy үчүн сонун машиналар, жана ар бир релиз сайын алардын көбүрөөгү жөн эле иштейт.</p>
+
+<p>ASUS Zenbook A14 жана Zenbook A16 — биздин флагмандык интеграцияларыбыз. Omarchy'ни алардын бирине орнотсоңуз, баары биринчи жүктөөдөн эле иштейт.</p>
+
+<p>Lenovo Yoga Slim 7x алардын дал артында, эми ишенимдүү уйку жана гибернация менен.</p>
+
+<p>Булар да жөн эле иштейт:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 жана S 16, ошондой эле ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x жана IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” жана 15”) жана Surface Pro 11 (OLED жана LCD)</li>
+  <li>HP: OmniBook X 14 жана OmniBook 3</li>
+  <li>Acer Aspire 16 AI жана Samsung Galaxy Book4 Edge 14</li>
+  <li>Lenovo ThinkPad T14s Gen 7 жана HP OmniBook X16 сыяктуу Snapdragon X2 ноутбуктары</li>
+</ul>
+
+<p>Anduril BlueChip да колдоого алынат.</p>
+
+<p>Эски Snapdragon 8cx, 850, 835 жана 7c ноутбуктары да жүктөлөт.</p>
+
+<p>Omarchy ошондой эле 33 Snapdragon машинасынын ар бири үчүн firmware пакетин орнотот. Ошондуктан эч качан Windows орнотулбаган машина да үндү, батарея көрсөткүчтөрүн жана GPU ылдамдатуусун алат.</p>
+
+<h2 id="more-hardware">Дагы жабдыктар</h2>
+
+<ul>
+  <li>Omarchy ядросундагы NVIDIA машиналары эми даяр курулган драйвер модулдарын колдонот, ошондуктан ядро жаңыртуулары драйверди компиляциялоо үчүн токтоп калбайт. NVIDIA ноутбуктары Dynamic Boost алышат.</li>
+  <li>Apple Silicon Mac'тары эми <em>Update &gt; Channel</em> астынан stable каналын тандай алат, жана Omarchy Mac колдоо пакеттеринин өз курамаларын чыгарат.</li>
+  <li>Pro Display XDR сыяктуу кеңири гаммалуу дисплейлер Apple Silicon'до мындан ары ашыкча каныккан түстөрдү көрсөтпөйт, ал эми Intel Mac'тарында FaceTime HD камерасы иштейт.</li>
+  <li>HP ZBook Ultra G3a'да динамиктер, микрофондор жана манжа изин каттоо иштейт, жана ал уйкудан ойгонгондо мындан ары 80 секундга катып калбайт.</li>
+  <li>HP OmniBook Ultra 14'тө үн иштейт.</li>
+  <li>ASUS Zenbook A16 кайра ишенимдүү уктайт, ал эми Zenbook 14 терең уйкуну алат.</li>
+  <li>Raspberry Pi 4 Bluetooth жана 1440p алат, Googlebooks сыяктуу ChromeOS ноутбуктары капкагын туура иштетет, ал эми FocalTech манжа изи окугучтары эми иштейт.</li>
+  <li>Razer баскычтоптору темаңыздын түстөрүндө жанат.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Өзгөргөн демейкилер жана ысык баскычтар</h2>
+
+<ul>
+  <li>Сенсордук панелдин жаңсоолору демейки боюнча күйгүзүлгөн: үч манжа менен солго же оңго жумушчу мейкиндикти алмаштырат, өйдө агент консолун күйгүзүп-өчүрөт, ылдый Omarchy менюсун ачат. Төрт манжа менен солго же оңго терезени кийинки жумушчу мейкиндикке жылдырат, ылдый толук экранды күйгүзүп-өчүрөт. Өзүңүздүкүн орнотуп алгансызбы? Жаңыртуу аларга тийбейт. Такыр кереги жокпу? <code>omarchy_default_gestures = false</code> маанисин <code>~/.config/hypr/hyprland.lua</code> ичинде коюңуз.</li>
+  <li><code>Super + Ctrl + X</code> агенттер панелин ачат. Эгер эски орнотуудан бери бул айкалыш үн менен терүүгө байланган болсо, жаңыртуу аны башка баскычка көчүрөт, ошондо экөө бирге иштеп кетпейт.</li>
+  <li><code>Super + Shift + Ctrl + A</code> демейки агентиңизди ачат.</li>
+  <li><code>Super + Alt + Space</code> тиркемелер тордугун ачат.</li>
+  <li><code>Super + L</code> эми тизүү, эркин жана жылдыруу жайгашууларын ушул тартипте алмаштырат, ал эми <code>Super + P</code> алынып салынды.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> экранды үнсүз жазат.</li>
+  <li>System менюсунда Alt'ты кармап турсаңыз, Reboot Reboot to BIOS болуп өзгөрөт.</li>
+  <li><em>Update &gt; Password</em> кирүү жана диск паролдоруңузду чогуу өзгөртөт.</li>
+  <li>Жаңы орнотууларда меню тилкеси тунук.</li>
+  <li>Терезе толук экранда турганда билдирмелер үнсүз калат.</li>
+  <li>Тышкы кубатка туташкан жабык ноутбук мындан ары уйку режимине өтпөйт.</li>
+  <li>Жаңы орнотууларда ASUS жана Apple стилиндеги баскычтоптордун үстүңкү катары медиа баскычтары катары иштейт. F1–F12 үчүн Fn'ди кармаңыз, же функция баскычтарын демейки кылуу үчүн <code>omarchy device keyboard toprow fnkeys</code> иштетиңиз. Баскычтоптун бардык жөндөөлөрү эми <em>Setup &gt; Keyboard</em> астында.</li>
+  <li>Ысык баскычтар баскычтоп жайгашууңузду ээрчийт: / жана . баскычтарындагы байланыштар алар үчүн Shift керек болгон жайгашууларда да иштейт, баскыч байланыштары менюсу баскычтарды алардын үстүндө басылгандай атайт, ал эми үн менен терүү үчүн Right Alt'ты кармоо аны AltGr катары колдонгон жайгашууларда да иштейт.</li>
+  <li>Дисплей баскычы (Zenbook A16 сыяктуу ноутбуктарда) жумушчу мейкиндиктин жайгашуусун <code>Super + L</code> сыяктуу алмаштырат.</li>
+  <li>Документ көрүүчү катары Papers Evince'ти алмаштырат. Papers PostScript же DVI файлдарын ача албайт.</li>
+  <li>iA Writer шрифттери мындан ары орнотулбайт. Omawrite эми IBM Plex Mono колдонот.</li>
+  <li>Moonlight мындан ары алдын ала орнотулбайт. Ал <em>Install &gt; Gaming</em> астында, ал эми учурдагы орнотуулар аны сактап калат.</li>
+</ul>
+
+<h2 id="more-features">Дагы функциялар</h2>
+
+<ul>
+  <li>Language, Timezone жана даталар, сандар, акча, бирдиктер жана кагаз өлчөмү үчүн жаңы Formats жөндөөсү бар <em>Setup &gt; Region</em> кошулду, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a> ичинде</li>
+  <li>Колдонмону <em>Learn &gt; Omarchy</em> астынан өз тилиңизде ачууга болот, ал эми <code>omarchy update</code> чыгарган билдирүүлөр которулду, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> жана <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a> ичинде</li>
+  <li>Superwhisper жана Voxtype жанына локалдык үн менен терүү кыймылдаткычы катары Hex кошулду, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a> ичинде</li>
+  <li>Темаңыз жана терминалдагы herdr менен бирдей баскыч байланыштары бар Herdr иш столу тиркемеси <em>Install &gt; AI</em> ичине кошулду, <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> жана <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> жана <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a> ичинде</li>
+  <li>Antigravity <em>Install &gt; AI</em> ичине кошулду, <a href="https://github.com/pranavb">@pranavb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a> ичинде</li>
+  <li>Notion жана WeChat <em>Install &gt; Service</em> ичине кошулду, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> жана <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a> ичинде</li>
+  <li>MangoHud, Gamescope жана GameMode Gaming Tools катары кошулду, ар бир ишке киргизгич үчүн контроллер колдоосу менен, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a> ичинде</li>
+  <li>Тиркемелерди ишке киргизгичке Terminal, Browser жана Activity Monitor кошулду, ошондой эле ал жерде фокустагы тиркеменин версиясы көрсөтүлөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> жана <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a> ичинде</li>
+  <li>Glassy терезелер эми ар бир терезеге, анын ичинде терминалдарга жана эркин жумушчу мейкиндиктерге колдонулат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a> ичинде</li>
+  <li>Dropbox синхрондоосунун жүрүшү жана өткөрүү ылдамдыгы анын панелинде көрсөтүлөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a> ичинде</li>
+  <li>Экран жазуу индикаторунда микрофондун деңгээли көрсөтүлөт, <a href="https://github.com/jankeesvw">@jankeesvw</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a> ичинде</li>
+  <li>Tailscale туташууларынын атын панелден өзгөртүүгө болот жана алар tailnet боюнча белгиленет, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> жана <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a> ичинде</li>
+  <li>Wi-Fi паролу аралыктуу чекиттер менен көрсөтүлөт, аны ачып көрсөтүүчү которгуч да бар, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a> ичинде</li>
+  <li>Биринчи жаңыртуу билдирменин ордуна тилкедеги жаңыртуу сөлөкөтү катары көрсөтүлөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a> ичинде</li>
+  <li>Агентти жана манжа изин орнотуу сунушу биринчи жаңыртуудан кийин эмес, интернетке туташаарыңыз менен чыгат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a> ичинде</li>
+  <li>Туура эмес пароль терилгенде кулпу экранынын пароль талаасы силкинет, <a href="https://github.com/jankeesvw">@jankeesvw</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a> ичинде</li>
+  <li>Пароль суроосу кайсы агенттен келгени көрсөтүлөт, <a href="https://github.com/jankeesvw">@jankeesvw</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a> ичинде</li>
+  <li>Тилкедеги индикатор сөлөкөттөрүндө калкып чыкма кеңештер көрсөтүлөт, <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a> ичинде</li>
+  <li>Глобалдык ISO'нун аймагы убакыт алкагыңыз боюнча тандалат, <a href="https://github.com/xdanger">@xdanger</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a> ичинде</li>
+  <li>Folio'до карап жаткан папкаңызда терминал ачууга болот, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a> ичинде</li>
+  <li>Chrome жана башка Chromium браузерлеринде тутумдун аталыш тилкеси колдонулат, ошондо эркин браузер терезелери Omarchy'нин башкаруу баскычтарын алат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> жана <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a> ичинде</li>
+  <li>Арткы жарык баскычтары жок баскычтоптордо баскычтоптун арткы жарыгын Ctrl жана дисплейдин жарыктык баскычтары менен тууралоого болот, <a href="https://github.com/ludagoo">@ludagoo</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a> ичинде</li>
+  <li>Веб-камеранын сүрөт жөндөөлөрүн жана Shure MV7+’тын кыналган эффекттерин терминалдан тууралоого болот, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> жана <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a> ичинде</li>
+  <li>yt-dlp жүктөөлөрү үчүн бир прогресс тилкеси көрсөтүлөт, ал эми жүктөө ишке ашпай калса, себеби айтылат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> жана <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a> ичинде</li>
+  <li>Колдоого алынган ARM машиналарында гибернация эксперименталдык желексиз орнотулат, <a href="https://github.com/birkskyum">@birkskyum</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a> ичинде</li>
+  <li>Intel ноутбуктарында Meteor Lake, Arrow Lake-U жана Wildcat Lake үчүн intel-lpmd, ошондой эле Meteor Lake'те Wi-Fi кубатын үнөмдөө менен кубат үнөмдөлөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> жана <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a> ичинде</li>
+  <li>Браузер жаңыртуулары чыгаары менен келет: Omarchy пакет репозиторийи эми браузерлерди дароо жаңыртат</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon жакшыртуулары</h2>
+
+<p>Apple Silicon Mac'тары жаңы негизде Linux 7.3'кө өтөт, ал эми учурдагы орнотуулар ордунда жаңыртылат.</p>
+
+<ul>
+  <li>Ар бир M1, M2 жана M3 Mac, ошондой эле MacBook Neo демейки боюнча күйгүзүлгөн түпкү дисплей жана GPU колдоосу менен сыналган.</li>
+  <li>Steam жана x86 тиркемелери адегенде виртуалдык машинаны иштетпей эле түз иштейт.</li>
+  <li>Pro Display XDR жана MacBook'тун Liquid Retina XDR сыяктуу кеңири гаммалуу экрандары түстөрдү ашыкча каныккан эмес, болушу керектей көрсөтөт.</li>
+  <li>14 дюймдук жана 16 дюймдук MacBook Pro'до тилке кесиндини айланып өтөт, ал эми тышкы дисплейлер биринчи жүктөөдөн тартып иштейт.</li>
+  <li>Touch ID пароль суроосунан кийин кайра даяр болот: терминалда, тутум сурамдарында жана кирүү экранында.</li>
+  <li>Колдоого алынган MacBook'тарда гарнитура микрофондору иштейт.</li>
+  <li>btop GPU жүктөмүн жана температураларды көрсөтөт.</li>
+  <li>Mac'тар тезирээк жүктөлөт.</li>
+  <li>macOS орноткучун <code>brew install omacom/mac/omarchy</code> менен алыңыз.</li>
+  <li>Орноткуч хотспоттор жана трафиги чектелген тармактар аркылуу да жүктөп алат, жана мындан ары «Writing boot files» кадамында токтоп калбайт. Толук эмес орнотууну ар дайым <em>Installation &gt; Remove Omarchy</em> астынан өчүрүүгө болот.</li>
+</ul>
+
+<h2 id="fixes">Оңдоолор</h2>
+
+<ul>
+  <li>PipeWire'га rtkit аркылуу реалдуу убакыт артыкчылыгы берилип, иш столу тиркемелеринин үнсүз өлтүрүлүшү оңдолду, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a> ичинде</li>
+  <li>Жаңыртуулар бекемделди: кол тамга ачкычтары ачык ачкыч серверлерисиз алынат, миграциялардан мурун эскирген shell кайра башталат, ал эми Hyprland өзү жаңыртылганда конфиг катасынын баннери көрсөтүлбөйт, <a href="https://github.com/emirb">@emirb</a> жана <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> жана <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a> ичинде</li>
+  <li>AUR пакети ишке ашпай калса да <code>omarchy update</code> аягына чыгат, <a href="https://github.com/falkoro">@falkoro</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a> ичинде</li>
+  <li>Жаңыртууларды бузган .NET 9 runtime алынып салынды, <a href="https://github.com/jasasonc">@jasasonc</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a> ичинде</li>
+  <li>Диск паролу туура терилгенден кийин жүктөөнүн катып калышы токтотулду, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a> ичинде</li>
+  <li>Кулпусу жаңы эле ачылган дисктерди туташтыруу кайра аракет кылынат, <a href="https://github.com/jasasonc">@jasasonc</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a> ичинде</li>
+  <li>Ичиндеги бир нерсенин эстутуму түгөнгөндө терминалдар жабылбай калат, <a href="https://github.com/birkskyum">@birkskyum</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a> ичинде</li>
+  <li>Агенттин колдонуу маалыматын жаңылоо оюндарды мындан ары тыгылтпайт, <a href="https://github.com/itstxl">@itstxl</a> жана <a href="https://github.com/eisen0419">@eisen0419</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> жана <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a> ичинде</li>
+  <li>Браузерлер жана Steam экранды өчүрбөй кармап тура алат, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a> ичинде</li>
+  <li>Терминалдар шыңгырабашы үчүн Hyprland’дын тутумдук коңгуроосу үнсүздөлдү, <a href="https://github.com/dhh">@dhh</a> жана <a href="https://github.com/alexissan">@alexissan</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> жана <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a> ичинде</li>
+  <li>Hyprland CPU'да рендерлегенде анимациялар өчүрүлөт, <a href="https://github.com/scottjones">@scottjones</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a> ичинде</li>
+  <li>Шифрленген орнотууларда Bitwarden иштеп турганда гибернация жеткиликтүү бойдон калат, <a href="https://github.com/birkskyum">@birkskyum</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a> ичинде</li>
+  <li>Wi-Fi сигналынын тилкелери бири-бирине дал келет, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a> ичинде</li>
+  <li>Тармак туташаары менен аба ырайы жана жаңыртуу абалы дароо жаңыланат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a> ичинде</li>
+  <li>Open-Meteo аба ырайы прогнозун четке кагышы оңдолду, <a href="https://github.com/AnPod">@AnPod</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a> ичинде</li>
+  <li>Quake консолу ар бир жайгашууда Tab'тын үстүндөгү баскычка байланды, <a href="https://github.com/AnPod">@AnPod</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a> ичинде</li>
+  <li>Медиа баскычы ойготкондон кийин кулпу экраны караңгы бойдон калат, <a href="https://github.com/raffsmagic">@raffsmagic</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a> ичинде</li>
+  <li>Локалдык сеанс жок болгондо уйкудан кийин кирүү экраны калыбына келет, <a href="https://github.com/Sebo1411">@Sebo1411</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a> ичинде</li>
+  <li>Алсыз заряддагыч туташып турса да батареянын азайганы тууралуу эскертилет, <a href="https://github.com/sanjyay">@sanjyay</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a> ичинде</li>
+  <li>Бош туруу таймерлери өзгөртүлгөндөн кийин кайра иштетилет, <a href="https://github.com/rookepoole">@rookepoole</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a> ичинде</li>
+  <li>Сууруп алынган микрофондор аудио панелинде көрсөтүлбөйт, <a href="https://github.com/jasasonc">@jasasonc</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a> ичинде</li>
+  <li>Драйверсиз принтерлер кайра басып чыгарышы үчүн Ghostscript орнотулат, <a href="https://github.com/jasasonc">@jasasonc</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a> ичинде</li>
+  <li>Скриншот чыкылдатуусу фокустагы монитордо гана эмес, каалаган монитордо иштейт, <a href="https://github.com/falkoro">@falkoro</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a> ичинде</li>
+  <li>Туташтыргандан кийин дароо заряддоо сөлөкөтү туруктуу көрсөтүлөт, <a href="https://github.com/fidecastro">@fidecastro</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a> ичинде</li>
+  <li>NVIDIA'да GTK4 тиркемелери үчүн GL рендерер мажбурлап колдонулат, <a href="https://github.com/gladimdim">@gladimdim</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a> ичинде</li>
+  <li>Экран жазуу учурунда AMD Baffin карталарында GPU катып калуусунун алды алынды, <a href="https://github.com/andrewrbrady">@andrewrbrady</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a> ичинде</li>
+  <li>Wine трей сөлөкөттөрү эки жолу чыкылдатууга жана оң баскычка жооп берет, <a href="https://github.com/ryanrhughes">@ryanrhughes</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a> ичинде</li>
+  <li>MacBookPro16,1'де GPU катып калуулары оңдолду, <a href="https://github.com/jonreyna">@jonreyna</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a> ичинде</li>
+  <li>HP OmniBook X 14’түн динамиктери оңдолду, <a href="https://github.com/kk1987">@kk1987</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a> ичинде</li>
+  <li>Surface Pro 11 OLED үчүн Panel Self Refresh күйгүзүлдү, <a href="https://github.com/turbineBMW">@turbineBMW</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a> ичинде</li>
+  <li>T2 Mac'тарынын желдеткичтери тынчыраак болду, Zenbook 14’түн динамиктери жөндөлдү, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> жана <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a> ичинде</li>
+  <li>ukify кол тамгасы жана эскирген жүктөө демейкилери оңдолду, <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> жана <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a> ичинде</li>
+  <li>Он чакты буйрукта жардам, колдонуу маалыматы жана чыгуу коддору иретке келтирилди, <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> жана <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a> ичинде</li>
+  <li>Жаңыртуу Nautilus менен Folio ортосундагы файл кагылышуусуз аягына чыгат, ал эми башка орнотулган тиркемеге дагы эле керек болсо Nautilus сакталат, <a href="https://github.com/kairosci">@kairosci</a> жана <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> жана <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a> ичинде</li>
+  <li>Тез басуудан же дисплей кайра жүктөлгөндөн кийин баскычты коё бергенде push-to-talk үн менен терүү токтойт, <a href="https://github.com/ryanrhughes">@ryanrhughes</a> жана <a href="https://github.com/seawolf-seno">@seawolf-seno</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> жана <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a> ичинде</li>
+  <li>Ажыратылган монитор калтырган жумушчу мейкиндиктер калыбына келтирилет, ал эми иш столунун катмарлары фокустагы мониторда ачылат, <a href="https://github.com/omarchybot">@omarchybot</a> жана <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> жана <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a> ичинде</li>
+  <li>Туташууну сактоо бөгөт койгондо паролу бар жаңы Wi-Fi тармактарына кошулуу оңдолду, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a> ичинде</li>
+  <li>HP ZBook Ultra G3a’нын дисплейинде горизонталдуу сызыктардын жылтылдашы токтотулду, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> жана <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a> ичинде</li>
+  <li>Battle.net дисплейдин масштабына ылайыкташат, <a href="https://github.com/ryanrhughes">@ryanrhughes</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> жана <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a> ичинде</li>
+  <li>Башка Chromium негизиндеги браузерге өткөндө Omarchy’нин топтомдогу кеңейтүүлөрү калыбына келтирилет, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a> ичинде</li>
+  <li>Жаңыртуу терминалы киргизүүнү күтүп турганда аны жапсаңыз, жаңыртуу кулпусу бошотулат, <a href="https://github.com/shbernal">@shbernal</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a> ичинде</li>
+  <li>Тутумдук тандагычты күйгүзгөн болсоңуз, толук экрандуу экран жазуулары аны колдоно алат, <a href="https://github.com/Literato2">@Literato2</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a> ичинде</li>
+  <li>Запастагы жазгыч менен кыймылсыз экранда экран жазуу таза токтойт, <a href="https://github.com/omarchybot">@omarchybot</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a> ичинде</li>
+  <li>Snapdragon ноутбуктарында Chromium негизиндеги браузерлерде веб-камералар жеткиликтүү бойдон калат, <a href="https://github.com/birkskyum">@birkskyum</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a> ичинде</li>
+  <li>Surface түзмөктөрүндө сенсордук экран которгучу чыныгы сенсордук киргизүүнү башкарат, <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a> ичинде</li>
+  <li>World Clock аватарларды жүктөгөндө иш столунун shell'ин кыйратышы токтотулду, <a href="https://github.com/emirb">@emirb</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a> ичинде</li>
+  <li>Shell плагинин кошкондо ачык панелдер жабылбайт жана фон өчүп калбайт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a> ичинде</li>
+  <li>Билдирмени чыкылдатканда ал ачкан терезе алдыга чыгат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a> ичинде</li>
+  <li>MediaTek MT7925 Bluetooth өчүрүүдө же кайра жүктөөдө таза өчөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a> ичинде</li>
+  <li>Чоң экран жазуулары бардык жерде ойношу үчүн 4K менен чектелет, <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a> ичинде</li>
+  <li>Apple Silicon'до btop'та GPU көрсөтүлөт, <a href="https://github.com/maralcbr">@maralcbr</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a> ичинде</li>
+  <li>Gruvbox баскычтопунун арткы жарыгы үчүн жылуу янтарь түсү колдонулат, <a href="https://github.com/fldc">@fldc</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a> ичинде</li>
+  <li>5120x2160 ультра кең режимдери 5K2K деп белгиленет, <a href="https://github.com/JeppeBylov">@JeppeBylov</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a> ичинде</li>
+  <li>Жумушчу мейкиндикти эркин режимге алмаштырганда көрүнүп турган тизилген терезелер ордунда калат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a> ичинде</li>
+  <li>Топтомдогу Game Vibes оюндары офлайн иштей алат, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a> ичинде</li>
+  <li>Flower Sakura'да кыналган динамиктин үнү жакшыртылды, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a> ичинде</li>
+</ul>
+
+<p><strong>Толук өзгөрүүлөр тизмеси</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0'дөн v4.6.0'го чейин</a></p>
