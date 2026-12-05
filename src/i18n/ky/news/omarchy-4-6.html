@@ -4,33 +4,27 @@
 
 <p>Бул 4.5.0'дөн бери болгону төрт жумада 60тан ашык салымчыдан 1,000ден ашык pull request кошулду дегенди билдирет.</p>
 
-<blockquote>
-  <p><strong>Бул 3-релиз-кандидат.</strong> Аны сынап көрүүгө жардам бериңиз, жана кезиккен <a href="https://github.com/omacom/omarchy/issues">көйгөйлөр тууралуу билдириңиз</a>.</p>
-</blockquote>
-
-<p>ISO жүктөп алыңыз. Ар биринин астында анын SHA256 суммасы бар:</p>
+<p>Omarchy'ңиз барбы? <em>Update &gt; Omarchy</em> иштетиңиз. Жаңы машинабы? ISO жүктөп алыңыз. Ар биринин астында анын SHA256 суммасы бар:</p>
 
 <ul>
-  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-x86.iso">x86 үчүн Omarchy 4.6.0 RC3</a><br />
-<code>e130b4283a66de76da2bfc2afb2e91cd056d32af310f3dbdd553899fc03aee42</code></li>
-  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-aarch64.iso">ARM үчүн Omarchy 4.6.0 RC3</a><br />
-<code>bf2e5d090e3667e7d9ff90ed507062f59ae54751fb3b5751dbd02722022d4e1a</code></li>
-  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-rc3-snapdragon.iso">Snapdragon үчүн Omarchy 4.6.0 RC3</a><br />
-<code>34ed7b19d67711c27636358a7bc7d1c5eee3a3c1571616809b7225b767b15c10</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">x86 үчүн Omarchy 4.6.0</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">ARM үчүн Omarchy 4.6.0</a> (NVIDIA DGX Spark, RTX Spark жана Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Snapdragon үчүн Omarchy 4.6.0</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
 </ul>
 
 <p>Жана Кытай чыгарылыштары:</p>
 
 <ul>
-  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-x86.iso">x86 үчүн Omarchy China 4.6.0 RC3</a><br />
-<code>cdc6b11bcb16bd97f586684ce5b3c4ba6018353f2aadac069362f0b13a7f1588</code></li>
-  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-aarch64.iso">ARM үчүн Omarchy China 4.6.0 RC3</a><br />
-<code>cc02915509872143d3f59716f4e6f966eed9ed84699945f44b7e6ef6eeb6eb41</code></li>
-  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-rc3-snapdragon.iso">Snapdragon үчүн Omarchy China 4.6.0 RC3</a><br />
-<code>d0d160742acabd504b1d3e3e5ab9f2fda8de9ddaeb5ff7fa08e0537ac3eccf63</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">x86 үчүн Omarchy China 4.6.0</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">ARM үчүн Omarchy China 4.6.0</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Snapdragon үчүн Omarchy China 4.6.0</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
 </ul>
-
-<p>Omarchy'ңиз барбы? Релиз-кандидатты алуу үчүн <em>Update &gt; Channel &gt; RC</em> тандаңыз.</p>
 
 <h2 id="local-models-for-your-agents">Агенттериңиз үчүн локалдык моделдер</h2>
 
@@ -67,7 +61,7 @@
 
 <p><strong>Жаңы жүктөгүч.</strong> Муну мүмкүн кылган — systemd-boot, UEFI машиналарындагы жаңы орнотуулар эми аны менен жүктөлөт. Ал Omarchy кол тамга койгон ядролор жана жүктөгүчтөр менен Secure Boot'ту алып келет. Omarchy ядросу анти-чит текшерген нерселер менен курулган, мисалы IOMMU DMA коргоосу жана ядро lockdown'у.</p>
 
-<p>Орнотулуп калганбы? <em>Update &gt; Secure Bootloader</em> машинаңызды жаңы жүктөгүчкө өткөрөт: адегенде сыноо жүктөөсү болот, эгер бир нерсе туура эмес кетсе, эски жүктөгүчкө кайтат. Бул өтүү бир тараптуу жана андан мурун алынган снапшотторду өчүрөт, ошондуктан алардын бири да керек эмес экенин алдын ала текшериңиз.</p>
+<p>Орнотулуп калганбы? <em>Setup &gt; Security &gt; Secure Boot</em> машинаңызды жаңы жүктөгүчкө өткөрөт: адегенде сыноо жүктөөсү болот, эгер бир нерсе туура эмес кетсе, эски жүктөгүчкө кайтат. Бул өтүү бир тараптуу жана андан мурун алынган снапшотторду өчүрөт, ошондуктан алардын бири да керек эмес экенин алдын ала текшериңиз.</p>
 
 <p><strong>Ачкычтарды бир жолу тазалаңыз, азырынча.</strong> Secure Boot TPM 2.0 чиби бар x86 машиналары үчүн. Азырынча аны күйгүзүү үчүн BIOS'уңузга бир жолу кирип, анын Secure Boot ачкычтарын тазалап, андан соң Omarchy'дикин кошуу үчүн <code>sudo omarchy-boot-secure enable</code> иштетишиңиз керек. Машинаңыз үчүн кадамдар <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Secure Boot колдонмосунда</a> бар.</p>
 
@@ -381,6 +375,23 @@
   <li>Колдоого алынган ARM машиналарында гибернация эксперименталдык желексиз орнотулат, <a href="https://github.com/birkskyum">@birkskyum</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a> ичинде</li>
   <li>Intel ноутбуктарында Meteor Lake, Arrow Lake-U жана Wildcat Lake үчүн intel-lpmd, ошондой эле Meteor Lake'те Wi-Fi кубатын үнөмдөө менен кубат үнөмдөлөт, <a href="https://github.com/dhh">@dhh</a> тарабынан <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> жана <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a> ичинде</li>
   <li>Браузер жаңыртуулары чыгаары менен келет: Omarchy пакет репозиторийи эми браузерлерди дароо жаңыртат</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon жакшыртуулары</h2>
+
+<p>Apple Silicon Mac'тары жаңы негизде Linux 7.3'кө өтөт, ал эми учурдагы орнотуулар ордунда жаңыртылат.</p>
+
+<ul>
+  <li>Ар бир M1, M2 жана M3 Mac, ошондой эле MacBook Neo демейки боюнча күйгүзүлгөн түпкү дисплей жана GPU колдоосу менен сыналган.</li>
+  <li>Steam жана x86 тиркемелери адегенде виртуалдык машинаны иштетпей эле түз иштейт.</li>
+  <li>Pro Display XDR жана MacBook'тун Liquid Retina XDR сыяктуу кеңири гаммалуу экрандары түстөрдү ашыкча каныккан эмес, болушу керектей көрсөтөт.</li>
+  <li>14 дюймдук жана 16 дюймдук MacBook Pro'до тилке кесиндини айланып өтөт, ал эми тышкы дисплейлер биринчи жүктөөдөн тартып иштейт.</li>
+  <li>Touch ID пароль суроосунан кийин кайра даяр болот: терминалда, тутум сурамдарында жана кирүү экранында.</li>
+  <li>Колдоого алынган MacBook'тарда гарнитура микрофондору иштейт.</li>
+  <li>btop GPU жүктөмүн жана температураларды көрсөтөт.</li>
+  <li>Mac'тар тезирээк жүктөлөт.</li>
+  <li>macOS орноткучун <code>brew install omacom/mac/omarchy</code> менен алыңыз.</li>
+  <li>Орноткуч хотспоттор жана трафиги чектелген тармактар аркылуу да жүктөп алат, жана мындан ары «Writing boot files» кадамында токтоп калбайт. Толук эмес орнотууну ар дайым <em>Installation &gt; Remove Omarchy</em> астынан өчүрүүгө болот.</li>
 </ul>
 
 <h2 id="fixes">Оңдоолор</h2>
