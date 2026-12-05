@@ -1410,6 +1410,10 @@ h6 {
   padding: 0.15em 0.4em;
   color: var(--color-text);
 }
+/* A long command or path wraps instead of pushing the page sideways. */
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
 .prose pre {
   background: var(--color-bg-deep);
   box-shadow: var(--t-elevation);
@@ -1447,6 +1451,13 @@ h6 {
   width: 100%;
   margin: 1.25em 0;
   font-size: 14px;
+}
+/* On a phone, a table too wide for the page scrolls by itself. */
+@media (max-width: 640px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 .prose th,
 .prose td {
