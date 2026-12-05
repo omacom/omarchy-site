@@ -63,11 +63,13 @@
 
     <article class="manual__content">
       <h1>Gaming</h1>
-<p>Omarchy isn’t just for <em>pRoDUcTiVItY</em>, it’s also for having fun, and what’s more fun than gaming? Omarchy ships with a whole suite of gaming options — Steam and RetroArch for native and retro play, Battle.net, Lutris, and Heroic for non-Steam stores, Moonlight for PC streaming, Xbox Cloud Gaming + NVIDIA GeForce NOW for cloud, plus the evergreen Minecraft.</p>
+<p>Omarchy isn’t just for <em>pRoDUcTiVItY</em>, it’s also for having fun, and what’s more fun than gaming? Omarchy ships with a whole suite of gaming options — Steam and RetroArch for native and retro play, the Epic Games Launcher, Battle.net, Lutris, and Heroic for non-Steam stores, Moonlight for PC streaming, Xbox Cloud Gaming + NVIDIA GeForce NOW for cloud, plus the evergreen Minecraft.</p>
 
 <p>Thanks to Valve’s incredible work on <a href="https://en.wikipedia.org/wiki/Proton_(software)">the proton compatibility layer</a>, there are now tens of thousands of playable modern games on Linux. Oh, and did you know that the <a href="https://store.steampowered.com/steamdeck/">Steam Deck</a> actually runs Arch!</p>
 
-<p>All gaming installers live under <em>Install &gt; Gaming</em> in the Omarchy menu (<code>Super + Space</code>). If you ever want to undo one, use <em>Remove &gt; Gaming</em>.</p>
+<p>All gaming installers live under <em>Install &gt; Gaming</em> in the Omarchy menu (<code>Super + Space</code>). If you ever want to undo one, use <em>Remove &gt; Gaming</em>. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris, and Heroic are offered on x86 machines only.</p>
+
+<p>While a game has focus, the mouse cursor gets out of the way: it hides after a couple of seconds of sitting still, and comes back when you move the mouse. Handy when you play with a controller.</p>
 
 <h2 id="steam">Steam <a class="manual__heading-link" href="#steam" aria-label="Link to this section">#</a></h2>
 
@@ -79,11 +81,27 @@
 
 <p><img src="/manual/images/gaming-steam.webp" alt="gaming-steam" /></p>
 
+<h2 id="epic-games">Epic Games <a class="manual__heading-link" href="#epic-games" aria-label="Link to this section">#</a></h2>
+
+<p>Install the <a href="https://launcher.epicgames.com/">Epic Games Launcher</a> by selecting <em>Install &gt; Gaming &gt; Epic Games</em> from the Omarchy menu (<code>Super + Space</code>).</p>
+
+<h3 id="fortnite">Fortnite <a class="manual__heading-link" href="#fortnite" aria-label="Link to this section">#</a></h3>
+
+<p>Fortnite runs on Omarchy in Epic’s Linux beta, on Intel and AMD PCs with Secure Boot set up:</p>
+
+<ol>
+  <li>Set up <a href="../security/#secure-boot">Secure Boot</a>.</li>
+  <li>Install the Epic Games Launcher, sign in, and install Fortnite.</li>
+  <li>Start Fortnite and follow any Easy Anti-Cheat prompts.</li>
+</ol>
+
+<p>Tournaments aren’t available in the Linux beta yet. See <a href="https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta">Epic’s Linux beta FAQ</a>.</p>
+
 <h2 id="retroarch">RetroArch <a class="manual__heading-link" href="#retroarch" aria-label="Link to this section">#</a></h2>
 
 <p>Install <a href="https://www.retroarch.com/">RetroArch</a> by selecting <em>Install &gt; Gaming &gt; RetroArch</em> from the Omarchy menu (<code>Super + Space</code>). It comes with the full set of libretro cores, so all the classic systems are covered.</p>
 
-<p>RetroArch is fully preconfigured with the beautiful CRT Royale shader for that perfect retro look.</p>
+<p>RetroArch is fully preconfigured with the beautiful CRT Royale shader for that perfect retro look. Its menu is a pixel-art sunset over a neon grid, drawn in the colors of your current theme, with box art next to each game once you’ve scanned your ROMs. Switch themes and the menu follows the next time you start RetroArch.</p>
 
 <p>To get going:</p>
 
@@ -101,7 +119,7 @@
 
 <p>Install the Xbox Cloud Gaming web app by selecting <em>Install &gt; Gaming &gt; Xbox Cloud Gaming</em> from the Omarchy menu (<code>Super + Space</code>). It’s “just” a web app for the service, but it’s quick to start and runs great at 1080p.</p>
 
-<p>If you already have Xbox Game Pass, this is a solid way to play Fortnite and other titles you can’t run natively on Linux.</p>
+<p>Where the service is available, Fortnite streams for free with a Microsoft account, and Game Pass plans with cloud play open up the rest of the catalog.</p>
 
 <p><img src="/manual/images/gaming-xbox-cloud.webp" alt="gaming-xbox-cloud" /></p>
 
@@ -121,13 +139,21 @@
 
 <h2 id="xbox-controllers">Xbox Controllers <a class="manual__heading-link" href="#xbox-controllers" aria-label="Link to this section">#</a></h2>
 
-<p>Install support for Bluetooth Xbox controllers by selecting <em>Install &gt; Gaming &gt; Xbox Controllers</em> from the Omarchy menu (<code>Super + Space</code>). Pair the controllers via Bluetooth (<code>Super + Ctrl + B</code>) and they’ll work in all your games. You don’t need this if you’re just hardwiring your controller with a USB-C cable.</p>
+<p>Xbox controllers just work. Plug one in with a USB cable, or pair it over Bluetooth (<code>Super + Ctrl + B</code>).</p>
+
+<p>If a wireless controller keeps flashing after pairing, run <em>Install &gt; Gaming &gt; Xbox Controllers</em> from the Omarchy menu (<code>Super + Space</code>) if it’s there, then forget the controller and pair it again. Other Bluetooth devices may need pairing again too.</p>
+
+<p>If you’ve installed another kernel or held Omarchy’s kernel back from updates, <em>Install &gt; Gaming &gt; Xbox Controllers</em> adds Bluetooth support for use with Secure Boot off. To switch to the signed driver, go back to just Omarchy’s kernel, let it update, then run <code>omarchy install gaming xbox-controllers</code>.</p>
+
+<h2 id="gaming-tools">Gaming Tools <a class="manual__heading-link" href="#gaming-tools" aria-label="Link to this section">#</a></h2>
+
+<p>Install MangoHud, Gamescope, and GameMode in one go by selecting <em>Install &gt; Gaming &gt; Gaming Tools</em> from the Omarchy menu (<code>Super + Space</code>). Use them from a game’s launch options in Steam or another launcher: <code>MANGOHUD=1 %command%</code> shows an overlay with FPS and frame times, <code>gamemoderun %command%</code> gives the game CPU priority, and <code>gamescope -f -- %command%</code> runs it in its own micro-compositor. Log out and back in after installing so GameMode can apply its priority boosts.</p>
 
 <h2 id="moonlight-game-streaming-from-a-pc">Moonlight (Game streaming from a PC) <a class="manual__heading-link" href="#moonlight-game-streaming-from-a-pc" aria-label="Link to this section">#</a></h2>
 
-<p>The <a href="https://github.com/moonlight-stream/moonlight-qt">Moonlight client</a> comes preinstalled with Omarchy, so you can stream games from a Windows PC running <a href="https://app.lizardbyte.dev/Sunshine/">Sunshine</a> right away. Launch Moonlight via <code>Super + Space</code>.</p>
+<p>Install the <a href="https://github.com/moonlight-stream/moonlight-qt">Moonlight client</a> by selecting <em>Install &gt; Gaming &gt; Moonlight</em> from the Omarchy menu (<code>Super + Space</code>), and you can stream games from a Windows PC running <a href="https://app.lizardbyte.dev/Sunshine/">Sunshine</a>.</p>
 
-<p>If both your Omarchy machine and the remote gaming PC are hardwired, the experience is indistinguishable from playing locally. Crank the resolution up to native, set the refresh to 120Hz, and max the bitrate — this is the best way to play competitive shooters like Fortnite on Linux.</p>
+<p>If both machines are wired, the stream feels local. Set native resolution, 120Hz, and maximum bitrate, and you can play Windows-only games like Valorant or Call of Duty from your Omarchy desktop.</p>
 
 <p>You can also turn an Omarchy machine into the host by running <code>omarchy install service sunshine</code>, which installs Sunshine and opens the Moonlight streaming ports for your LAN and Tailscale.</p>
 
@@ -143,9 +169,9 @@
 
 <p>Installation is a little janky and looks like nothing is happening at times — just be patient, it’s working in the background.</p>
 
-<h2 id="heroic-launcher-epic-games">Heroic Launcher (Epic Games) <a class="manual__heading-link" href="#heroic-launcher-epic-games" aria-label="Link to this section">#</a></h2>
+<h2 id="heroic-launcher">Heroic Launcher <a class="manual__heading-link" href="#heroic-launcher" aria-label="Link to this section">#</a></h2>
 
-<p>Install the <a href="https://heroicgameslauncher.com/">Heroic Launcher</a> by selecting <em>Install &gt; Gaming &gt; Heroic (Epic Games)</em> from the Omarchy menu (<code>Super + Space</code>). Heroic lets you run Epic Games titles, like OddSparks, that don’t rely on anti-cheat — plus games from GOG and Amazon Prime Gaming. Sadly, that means no Fortnite and no Rocket League — until Tim Sweeney comes to Linux, this is as close as it gets.</p>
+<p>Install the <a href="https://heroicgameslauncher.com/">Heroic Launcher</a> by selecting <em>Install &gt; Gaming &gt; Heroic Launcher</em> from the Omarchy menu (<code>Super + Space</code>). Heroic is an open-source launcher for games from GOG and Amazon Prime Gaming, and it can run your Epic Games library too.</p>
 
 <p>Like Lutris, it can feel slow and janky while installing games. Give it time.</p>
 

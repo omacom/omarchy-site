@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 toob avatud mudelid koju. Sinu kodeerimisagendid saavad nüüd töötada mudelil, mis elab täielikult sinu enda masinas või mõnes teises sinu tailnet'i masinas, seadistatud otse agentide paneelilt.</p>
+
+<p>Fortnite ühildub nüüd Omarchyga. Uus alglaadur teeb Secure Boot'i võimalikuks. NVIDIA RTX Spark sülearvutid ja DGX Spark tunnevad end siin nagu kodus. Ja Omarchy uued rakendused failide, meedia, seadistuste, piltide, muusika ja mängude jaoks, kõik käivitatuna igal tööalal olevalt uuelt dokilt.</p>
+
+<p>See tähendab üle 1 000 ühendatud pull request'i enam kui 60 kaastööliselt vaid nelja nädala jooksul pärast versiooni 4.5.0.</p>
+
+<p>Juba kasutad Omarchyt? Käivita <em>Update &gt; Omarchy</em>. Uus masin? Haara ISO. Igaühe all on selle SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 x86 jaoks</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 ARM jaoks</a> (NVIDIA DGX Spark, RTX Spark ja Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 Snapdragonile</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Ja Hiina väljaanded:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy Hiina 4.6.0 x86 jaoks</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy Hiina 4.6.0 ARM jaoks</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy Hiina 4.6.0 Snapdragonile</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Kohalikud mudelid sinu agentidele</h2>
+
+<p>Omarchy on agendiline OS ja nüüd ei vaja agendid pilve.</p>
+
+<p>Ava agentide paneel (<code>Super + Ctrl + X</code>), vajuta + ja vaata jaotise Use a local model alla. Omarchy loetleb avatud mudelid, mis sobivad täpselt sinu masinale, ja märgib ära selle, mida soovitab. Vali üks ja see installitakse, laaditakse alla ja käivitub sealsamas sel ekraanil.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Agentide paneel uuel installil, kus Inkling 2 Mini on jaotises Use a local model märgitud soovitatuks 31 GiB mälu, 62 tokenit sekundis ja 256K konteksti juures ning Qwen3.8 27B on teine valik" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Igapäevane agentide paneel, kus on segamini pilv ja kohalik: Fireworks 30 päeva kuludega, Grok ja Muse oma seansi- ja nädalapiirangutega ning Inkling 2 Mini, mis töötab kohalikult ja on tärniga vaikeseadeks märgitud" />
+</div>
+
+<p>Kui see töötab, istub kohalik mudel agentide paneelis otse sinu pilvetellimuste kõrval ja saad selle tärniga vaikeseadeks märkida.</p>
+
+<p><strong>Alusta Inkling 2 Miniga.</strong> Thinking Machinesi Inkling 2 Mini on see, mida Omarchy soovitab enamikul masinatel, alates 32 GB AMD või Inteli graafikaga sülearvutist kuni 64 GB RTX Sparkini. See on tõeliselt võimekas ja kiire.</p>
+
+<p>Kõigi Omarchy oskustega taga läheb see veel paremaks. See oskab sulle teha teema, plugina, rakenduse või mängu ning parandada sinu süsteemi, kui midagi katki läheb.</p>
+
+<p>Kataloogis on veel, ja Omarchy pakub ainult seda, mis sinu masinale mahub:</p>
+
+<ul>
+  <li>Qwen3.8 27B teiseks valikuks 64 GB masinatel.</li>
+  <li>Qwen3.8 Flash Next, mis juhib 128 GB masinatel.</li>
+  <li>DeepSeek V4.1 Flash ja GLM-5.3 Flash kahe kaabliga ühendatud DGX Sparki jaoks, kuni miljoni tokeni kontekstiga.</li>
+</ul>
+
+<p>On sul üks võimas masin ja mõned kergemad? Jaga mudelit Tailscale'i kaudu selle real oleva nupuga. Iga teine Omarchy masin sinu tailnet'is pakub seda siis jaotises <em>+ &gt; Use a network model</em> ja kasutab seda, nagu oleks see kohalik.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot ja ei mingit BIOSi enam</h2>
+
+<p>Fortnite ühildub nüüd Omarchyga. Installi Epic Games menüüst <em>Install &gt; Gaming</em>, et saada Epicu algupärane Linuxi käivitaja, mis seadistab Protoni sinu eest.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortnite'i Battle Royale'i fuajee, mis töötab Omarchy töölaual aknas" /></p>
+
+<p><strong>Uus alglaadur.</strong> Selle teeb võimalikuks systemd-boot, millega uued installid UEFI masinatel nüüd käivituvad. See toob Secure Boot'i koos Omarchy poolt allkirjastatud kernelite ja alglaaduritega. Omarchy kernel on ehitatud sellega, mida petmisvastased süsteemid kontrollivad, näiteks IOMMU DMA kaitse ja kerneli lukustus.</p>
+
+<p>Juba installitud? <em>Setup &gt; Security &gt; Secure Boot</em> viib sinu masina üle, esmalt proovikäivitusega, mis läheb tagasi vanale alglaadurile, kui midagi valesti läheb. Üleminek on ühesuunaline ja eemaldab enne seda tehtud hetktõmmised, nii et veendu esmalt, et sul pole ühtegi neist vaja.</p>
+
+<p><strong>Puhasta võtmed üks kord, esialgu.</strong> Secure Boot on x86 masinatele TPM 2.0 kiibiga. Esialgu tähendab selle sisselülitamine üht korda BIOSi minekut, et selle Secure Boot'i võtmed puhastada, seejärel käsu <code>sudo omarchy-boot-secure enable</code> käivitamist Omarchy võtmete lisamiseks. <a href="https://github.com/omacom/omarchy/blob/quattro/manual/48-security.md#secure-boot">Secure Boot'i juhendis</a> on sinu masina jaoks sammud.</p>
+
+<p>Saadame peagi oma shim'i Microsoftile allkirjastamiseks ja kui see tehtud, töötab see secure boot'iga kohe karbist võttes, ilma BIOSis jändamata.</p>
+
+<p><strong>Hetktõmmised käivitamisel.</strong> Hoia käivitamisel Space all või vali <em>System &gt; Snapshots</em>, et käivitada varasem hetktõmmis ühe korra. Meeldib? Tee see süsteemiks valikuga Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark and DGX Spark</h2>
+
+<p>Omarchy 4.6-l on nüüd täielik ja ametlik tugi kahele RTX Spark sülearvutile: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> ja <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Teeme koostööd ülejäänud RTX Sparkide tootjatega, et pakkuda sarnast verifitseerimist.</p>
+
+<p><strong>Mudelid sinu mälu järgi häälestatud.</strong> Nendel masinatel jagab GPU ülejäänud arvutiga üht suurt mälukogumit, nii et Omarchy pakutavad mudelid sõltuvad sellest, kui palju RAMi sa ostsid. Iga valikut mõõdeti päris sülearvutil:</p>
+
+<ul>
+  <li>64 GB korral on soovitus Inkling 2 Mini. XPS 16-l laadib see 33 GiB ja kirjutab 78 tokenit sekundis, 256K kontekstiga.</li>
+  <li>128 GB korral võtab juhtimise üle Qwen3.8 Flash Next. ProArt P14-l laadib see 82 GiB ja kirjutab 94 tokenit sekundis, 256K kontekstiga.</li>
+</ul>
+
+<p><strong>Ja DGX Spark.</strong> See pole lihtsalt kast mudelite jaoks: DGX Spark käitab täielikku Omarchy töölauda, nii et see võib olla ka sinu igapäevane arvuti. Mälu, mille mudel vabastab, läheb nüüd otse süsteemile tagasi. Ühenda kaks DGX Sparki kaabliga ja agentide paneel pakub nende seadistamist DeepSeek V4.1 Flash käitamiseks mõlemal koos, miljoni tokeni kontekstiga.</p>
+
+<h2 id="a-dock-on-every-workspace">Dokk igal tööalal</h2>
+
+<p>Dokk elas varem ainult ujuvatel tööaladel, nüüd saab seda ka paanutus. Kaunilt integreeritud uute ikoonidega, et sobituda taustadega. Ja muutub automaatselt klaasjaks, kui nähtavus seda nõuab.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dokk tühjal tööalal, selle ikoonid seisavad paljalt päikeseloojangu taustapildil hirvega mägijärve ääres" /></p>
+
+<p>Ava aken ja ikoonid liiguvad klaasjale riiulile.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dokk oma klaasjal riiulil Folio ja Neovimi all, kui aknad on avatud" /></p>
+
+<p>Paremklõpsa rakenduste nuppu, et muuta doki asukohta, paigutust, nähtavust või tausta, või lohista see ekraani teise serva. Rakenduste nupp avab kõigi sinu rakenduste ruudustiku, mille avab ka <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Paanutus, lihvitud</h2>
+
+<p>Paanutus on endiselt Omarchy süda ja nüüd on selle peal hõljuvaid aknaid lihtsam käsitseda.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Hõljuvad aknad tiitliribadega: btop, Omawrite, YouTube ja Folio, igaühel minimeerimis-, maksimeerimis-, paanutus- ja sulgemisnupud" /></p>
+
+<p>Iga hõljuv aken saab tiitliriba, igal tööalal. See kehtib dialoogide, hõljuvana avanevate rakenduste ja kõige kohta, mille sa <code>Super + T</code>-ga välja hüpatad.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Ikoonikomplektid sinu teema värvides</h2>
+
+<p>Rakenduste ikoonid tulevad nüüd ikoonikomplektina, mis valitakse sinu teemast eraldi. Teema annab värvid, milles komplekt joonistatakse.</p>
+
+<p>Vali üks eelvaadetest jaotises <em>Appearance &gt; Icons</em> või installi gitist juurde jaotises <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Rakenduste ruudustik teemas Last Horizon, kus iga installitud rakendus on joonistatud Papercraft ikoonikomplektis teema värvides" /></p>
+
+<h2 id="new-omarchy-apps">Uued Omarchy rakendused</h2>
+
+<p>Omarchy 4.6 lisab 4.5 toodutele veel viis oma rakendust. Nagu Hype, Signed ja Omawrite, on need ehitatud Qt-s, klaviatuur ennekõike, järgivad sinu teemat ja keelt, kui sa neid vahetad, ja teevad üht asja hästi.</p>
+
+<h3 id="folio-for-files">Folio failide jaoks</h3>
+
+<p>Folio on Omarchy oma failihaldur. See asendab Nautiluse igal installil, ka olemasolevatel, ja <code>Super + Shift + F</code> avab selle nagu varem.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio teemas Catppuccin Latte, näitab taustapiltide kausta veeruvaates koos valitud pildi eelvaatega" /></p>
+
+<p>Saad ruudustik-, loend- ja veeruvaated ning täissuuruses eelvaate klahviga Space piltide, video, PDFide ja Markdowni jaoks. Dropbox, Taildrop, LocalSend ja sinu tailnet'i masinad on kõik ühe klõpsu kaugusel.</p>
+
+<p>Folio käsitleb ka teiste rakenduste avamis- ja salvestamisdialooge, nii et sinu brauser ja redaktor saavad samad vaated, külgriba ja klahvid.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview piltide, video ja muusika jaoks</h3>
+
+<p>Omaview on Omarchy oma pildivaataja ja meediamängija ning see asendab imv ja mpv. Ava foto, video, laul või terve kaust ühes aknas.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview teemas Everforest, näitab kaheteistkümne taustapildiga kausta ruudustikuna" /></p>
+
+<p>Kaust avaneb ruudustikuna, kus kursori all olev video lehvitseb kaadreid läbi kogu klipi. Videod saavad ajajoone eelvaatekaadrite ja peatükimärkidega ning subtiitrid ja heliribad keele järgi.</p>
+
+<h3 id="plain-for-config-files">Plain seadistusfailide jaoks</h3>
+
+<p>Uued installid avavad seadistus- ja tekstifaile Plainis: tavalised klahvid nagu <code>Ctrl + S</code>, <code>Ctrl + Z</code> ja <code>Ctrl + F</code>, sinu teema värvid ja salvestused, mis ei kahjusta kunagi faili.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain teemas Gruvbox, redigeerib faili ~/.config/hypr/hyprland.lua, kausta teised seadistusfailid külgribal" /></p>
+
+<p>Neovim on endiselt installitud ja olemasolevad installid hoiavad seda oma redaktorina. Ükskõik millise redaktori sa valid jaotises <em>Setup &gt; Defaults &gt; Editor</em>, avab see nüüd tekstifaile igast rakendusest. Ja Markdowni failid avanevad nüüd Omawrite'is.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi äratab sinu pildi-, video- ja muusikaideed ellu</h3>
+
+<p>Fantasi teeb sinu enda masinal Omarchy kohalike mudelitega pilte, videoklippe ja laule. Kirjelda pilti ja vaata, kuidas see ilmub. Seejärel muuda seda, öeldes, mis peaks muutuma, alusta oma pildist või kombineeri kuni neli.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi näitab majakest virmaliste all, rebane ja tuletorn selle kõrval ajaloos" /></p>
+
+<p>See töötab samadel kohalikel mudelitel nagu sinu agendid ja Omarchy pakub neid, mille jaoks sinu masinal mälu on:</p>
+
+<ul>
+  <li>Pildid: FLUX.2 Klein 4B vajab 12 GiB ja Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 vajab 25 GiB, nii et see on 64 GB masinatele.</li>
+  <li>Muusika: ACE-Step 1.5 Turbo vajab 8 GiB, nagu ka Stable Audio 3 NVIDIA masinatel.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes teeb muusikat</h3>
+
+<p>Flowtunes mängib lõputult muusikat sinu valitud žanris, mille teeb sinu enda masinal kohalik muusikamudel. Vali Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical või mõni teistest ja muusika ei lõpe kunagi.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes mängib lo-fi lugu, selle kuju on punktidega joonistatud aurora peale" /></p>
+
+<p>Järgmised kaks lugu on alati valmis, nii et vahelejätmine ei oota kunagi. Lülita laulusõnad sisse ja lugusid lauldakse sinu keeles.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes on väike arkaad mängudele, mida sinu agent teeb, avaneb täisekraanil demoscene cracktroga menüüks.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Game Vibesi cracktro menüü teemas Hackerman, valitud on Cards ning Checkmate ja teised mängud selle kõrval" /></p>
+
+<p>Sellega tuleb neli mängu: Checkmate, 3D male nelja skulptuurse komplektiga; Cards, Klondike pasjanss neljas kaardiseerias; Neon Swarm; ja Death Wish, kümne ruumiga platvormimäng.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate teemas Retro 82, Midnight Atelier malendid laual üles seatud" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards teemas White, värske Klondike jagamisega" />
+</div>
+
+<p>Tee uus valikuga <em>Make something cool &gt; Game</em> agentide paneelis või installi kellegi teise oma gitist valikuga <em>Install &gt; Gaming &gt; Game Vibes</em>, täpselt nagu teema.</p>
+
+<p>Seejärel jätka selle kallal elavalt töötamist oma agendiga Game Vibesi stuudios. See töötab ka kohaliku mudeliga: palu Pongi mängu ja Inkling 2 Mini, mis töötab siin DGX Sparkil üle tailnet'i, ehitab selle, samal ajal kui stuudio loendab aega ja kontrollib mängu töö käigus.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Game Vibesi stuudio teeb Pongi mängu Inkling 2 Miniga DGX Sparkil, mängu tegemise ekraan vasakul ja vestlus paremal" /></p>
+
+<h2 id="a-new-login-and-boot">Uus sisselogimine ja käivitus</h2>
+
+<p>Käivitusekraan, mis küsib sinu ketta parooli, on nüüd Omarchy enda joonistatud ja ka sisselogimisekraan on uus. Väljalülitumine hääbub Omarchy märgiks sinu teema värvides.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Uus sisselogimisekraan kolmes teemas, Rosé Pine, Ristretto ja Nord, igaühel Omarchy logo paroolivälja kohal" /></p>
+
+<p>Käitad serverit või masinat turvalises kohas? <em>Setup &gt; Security &gt; Passwordless Login</em> käivitab krüptitud masina otse töölauale, ilma sisestatava paroolita, järgmiseks käivituseks, järgmiseks kolmeks või alati. See asendab installimise ilma krüptimiseta: iga install on nüüd krüptitud ja sina otsustad, kus on küsimine turvaline vahele jätta.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Sõrmejälje seadistamine ühes paneelis</h2>
+
+<p>Sõrmejälje seadistamine toimus varem terminalis. Nüüd on see täisekraani paneel, mis häälestub avanedes nagu vana ülekanne ja laguneb taas laiali, kui sinu sõrm on registreeritud.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Installimised, mis suudavad F1 boksipeatusega sammu pidada</h2>
+
+<p>Täieliku Omarchy 4.5 installi rekord oli 7 sekundit. Kiirel riistvaral teeb 4.6 selle 2,51-ga.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Installija lõpuekraan: Installed Omarchy in 2.51s, You can now remove the install medium ja Reboot Now nupp" /></p>
+
+<p><strong>Proovi enne installimist.</strong> Käivita ISO ja vajuta tervitusekraanil Space, et proovida täielikku Omarchy töölauda oma kettaid puutumata, nii x86-l kui ka ARMil. Sinu masina riistvara ja draiverid on seansi jaoks seadistatud, nii et saad Wi-Fit, heli, teemasid ja rakendusi päriselt testida.</p>
+
+<h2 id="omarchy-china">Omarchy Hiina</h2>
+
+<p>Omarchyl on nüüd oma väljaanne Hiina jaoks.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horse'i vaiketaust: hobused jooksevad üle uduse rohelise mägioru täiskuu all" /></p>
+
+<p>Hiina ISO:</p>
+
+<ul>
+  <li>Seob Bilibili, Weibo, Qweni, DeepSeeki ja Amapi klahvidega, mis avavad mujal YouTube'i, X-i, ChatGPT, Groki ja Mapsi.</li>
+  <li>Peidab teenused, millele seal ligi ei pääse.</li>
+  <li>Vahetab Slacki DingTalki vastu ja Cloudflare DNSi AliDNSi vastu.</li>
+  <li>Laadib Omarchy oma pakid, ARM kaasa arvatud, Hiina peeglitest ja suunab ka npm-i, Go, Rusti, Pythoni, Ruby, Elixiri ja PHP pakid kohalikele peeglitele.</li>
+  <li>Käivitub Jade Horse teemaga.</li>
+</ul>
+
+<p>Juba installitud? <em>Setup &gt; Region &gt; Edition</em> vahetab masina Hiina ja globaalse väljaande vahel, ilma uuesti installimata.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome on uus vaikebrauser</h2>
+
+<p>Uued installid saavad nüüd Chromiumi asemel Google Chrome'i. See avaneb otse brauseriaknasse, ilma tervitusekraanideta ja Omarchy laiendused juba paigas.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome uuel installil, avatud lehel omarchy.org, Omarchy laiendused tööriistaribal" /></p>
+
+<ul>
+  <li>See on kiirem, sest Google ehitab seda profiilijuhitud optimeerimisega: Speedometer 32 vs 25 Ryzen AI Max+ peal.</li>
+  <li>Sisselogimine järjehoidjate ja paroolide sünkroonimiseks lihtsalt töötab.</li>
+  <li>Netflix ja muu DRM-video mängivad lõpuks.</li>
+  <li>Uued aknad avanevad tublisti alla kümnendiku sekundiga.</li>
+  <li>Video mängib ja salvestab riistvarakiirendusega.</li>
+</ul>
+
+<p>Juba Chromiumil? Pärast värskendust pakutakse sulle üks kord üleminekut. Ladybird on uudishimulikele jaotises <em>Install &gt; Browser</em>.</p>
+
+<h2 id="themes-that-move">Teemad, mis liiguvad</h2>
+
+<p>Teemade introd tulevad nüüd oma pakis, uutega Gruvboxile, Kanagawale, Lupine'ile ja Solitude'ile. Taustade vahetamine mängib uue intro ja libiseb üle iga monitori ilma musta välgatuseta.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Kaheksal teemal on nüüd ka elav taustasilmus, mis mängib liikumatut pildi asemel, kui animatsioonid on sees: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack ja White. Akul näitavad nad energia säästmiseks liikumatut pilti.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Uued paneelid</h2>
+
+<p><strong>Ekraanid.</strong> Ekraanipaneel näitab nüüd üht monitori korraga, selle oma heleduse, skaala, eraldusvõime ja värskendussagedusega. Selle all on kõigi sinu ekraanide kaart nende päris suhtelistes suurustes. Lohista üks teise kõrvale ja see klõpsab paika, paremklõpsa selle pööramiseks või pööra kogu seadistus Extend'i ja Mirror'i vahel.</p>
+
+<p><strong>Toide.</strong> Toitepaneel näitab sinu aku suurust ja tervist, viimast 24 tundi ning kui kaua ekraan sees oli, koos akusäästjaga. See näitab ka, kui palju akut viimane unerežiim kasutas. Toetatud sülearvutitel seab see ka laadimispiiri, koos täislaadimisega 100%-ni, kui reisid.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Ekraanipaneel teemas Lumon, valitud ekraani tekstisuuruse ja skaalaga ning kahe ekraani paigutuskaardiga" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Toitepaneel, täis akuga, selle suuruse ja tervisega, 24 tunni akuajalooga, ekraani seesoleku ajaga ja toiteprofiilidega" />
+</div>
+
+<p>Sinu ekraanivalikud salvestatakse nüüd füüsilise monitori, mitte pordi järgi. Nii et kui sinu dokk otsustab, et sinu väline ekraan on täna DP-1 asemel DP-3, tuleb see ikka üles täpselt nii, nagu sa selle jätsid. Seaded, mis varem elasid failis <code>~/.config/hypr/monitors.lua</code>, liiguvad automaatselt paneelile.</p>
+
+<p>On veel:</p>
+
+<ul>
+  <li>Kaamerapaneel veebikaamera pildi häälestamiseks.</li>
+  <li>Paneel Shure MV7+ mikrofonile.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> ja <code>omarchy bluetooth</code> terminali jaoks ning <code>omarchy rollcall</code>, et kontrollida, kas kogu sinu riistvara töötab.</li>
+  <li>GitHubi sisselogimine jaotisest <em>Setup &gt; Git</em>, tokeni leht sinu eest täidetud.</li>
+</ul>
+
+<h2 id="faster-everywhere">Kiirem kõikjal</h2>
+
+<p>Töölaud püsib nüüd mälusurve all sujuv. Hyprlandi ja kesta ei swapita kunagi välja ja need saavad rakenduste ees prioriteedi ning zram on piiratud 8 GiB-ga.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Graafik halvima kaadri seiskumise kohta mälusurve all: 160 ms enne, 17 ms pärast" /></p>
+
+<ul>
+  <li>Käivitamine ei oota enam võrku ega tulemüüri ja värskendusejärgsed seiskumised on kadunud. See säästab igal käivitusel sekundi või kaks ja NVIDIA masinad käivituvad veel umbes 1,5 sekundit kiiremini.</li>
+  <li>Väljalülitumine ja taaskäivitamine on samuti kiiremad, kasutajateenustele antakse peatumiseks 5 asemel 2 sekundit.</li>
+  <li>Terminalid, Bash ja seanss ise käivituvad kiiremini ning taustavalija avaneb koheselt.</li>
+  <li>8 GB masinad saavad oma mäluhäälestuse.</li>
+  <li>Integreeritud AMD ja Inteli GPU-d saavad nüüd kasutada kogu sinu RAMi peale 8 GiB, mitte poolt, mis annab kohalikele mudelitele rohkem ruumi.</li>
+  <li>Kettad ühendatakse algupärase automounteriga, printimine käivitub ainult siis, kui prindid, ja Omarchy ütleb sulle, kui rakendusel mälu otsa saab.</li>
+  <li>Installid on kiiremad, riistvarapakid ühes partiis ja eel ehitatud draiverid nende kompileerimise asemel. Ka ISO on väiksem.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragoni sülearvutid</h2>
+
+<p>Snapdragoni sülearvutid on nüüd suurepärased Omarchy masinad ja iga väljalaskega töötab neid lihtsalt veel rohkem.</p>
+
+<p>ASUS Zenbook A14 ja Zenbook A16 on meie lipulaeva integratsioonid. Installi Omarchy kummale tahes ja kõik töötab esimesest käivitusest.</p>
+
+<p>Lenovo Yoga Slim 7x on neil kohe kannul, nüüd usaldusväärse une- ja talveunerežiimiga.</p>
+
+<p>Ka need lihtsalt töötavad:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 ja S 16 ning ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x ja IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” ja 15”) ning Surface Pro 11 (OLED ja LCD)</li>
+  <li>HP: OmniBook X 14 ja OmniBook 3</li>
+  <li>Acer Aspire 16 AI ja Samsung Galaxy Book4 Edge 14</li>
+  <li>Snapdragon X2 sülearvutid nagu Lenovo ThinkPad T14s Gen 7 ja HP OmniBook X16</li>
+</ul>
+
+<p>Ka Anduril BlueChip on toetatud.</p>
+
+<p>Ka vanemad Snapdragon 8cx, 850, 835 ja 7c sülearvutid käivituvad.</p>
+
+<p>Omarchy installib ka iga 33 Snapdragoni masina jaoks püsivarapaki. Nii saab masin, millel pole kunagi Windowsi olnud, ikkagi heli, aku näidud ja GPU kiirenduse.</p>
+
+<h2 id="more-hardware">Rohkem riistvara</h2>
+
+<ul>
+  <li>NVIDIA masinad Omarchy kernelil kasutavad nüüd eel ehitatud draiverimooduleid, nii et kernelivärskendused ei peatu enam draiverit kompileerima. NVIDIA sülearvutid saavad Dynamic Boosti.</li>
+  <li>Apple Silicon Macid saavad nüüd valida stabiilse kanali jaotises <em>Update &gt; Channel</em> ja Omarchy tarnib Maci tugipakkidest oma versioone.</li>
+  <li>Laia värvigammaga ekraanid nagu Pro Display XDR ei näita Apple Siliconil enam üleküllastunud värve ja Inteli Macid saavad oma FaceTime HD kaamera.</li>
+  <li>HP ZBook Ultra G3a saab töötavad kõlarid, mikrofonid ja sõrmejälje registreerimise ning ei külmu enam unerežiimist ärgates 80 sekundiks.</li>
+  <li>HP OmniBook Ultra 14 saab töötava heli.</li>
+  <li>ASUS Zenbook A16 magab taas usaldusväärselt ja Zenbook 14 saab sügava une.</li>
+  <li>Raspberry Pi 4 saab Bluetoothi ja 1440p, ChromeOSi sülearvutid nagu Googlebooks käsitlevad oma kaant ja FocalTechi sõrmejäljelugejad töötavad nüüd.</li>
+  <li>Razeri klaviatuurid süttivad sinu teema värvides.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Muudetud vaikesätted ja kiirklahvid</h2>
+
+<ul>
+  <li>Puuteplaadi žestid on vaikimisi sees: kolm sõrme vasakule või paremale vahetab tööala, üles lülitab agendikonsooli ja alla avab Omarchy menüü. Neli sõrme vasakule või paremale liigutab akna järgmisele tööalale ja alla lülitab täisekraani. Juba oled oma seadistanud? Värskendus jätab sinu omad rahule. Ei taha ühtegi? Määra <code>omarchy_default_gestures = false</code> failis <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> avab agentide paneeli. Kui see oli sul vanemast installist veel dikteerimisega seotud, liigutab värskendus selle üle, et need kaks koos ei käivituks.</li>
+  <li><code>Super + Shift + Ctrl + A</code> avab sinu vaikeagendi.</li>
+  <li><code>Super + Alt + Space</code> avab rakenduste ruudustiku.</li>
+  <li><code>Super + L</code> lülitab nüüd tsükliliselt paanutus-, hõljuvat ja kerivat paigutust selles järjekorras ning <code>Super + P</code> on kadunud.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> salvestab ekraani ilma helita.</li>
+  <li>Hoia System menüüs Alt all, et muuta Reboot valikuks Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> muudab sinu sisselogimis- ja kettaparoole koos.</li>
+  <li>Uued installid saavad selge menüüriba.</li>
+  <li>Teavitused püsivad vaikselt, kui aken on täisekraanil.</li>
+  <li>Suletud sülearvuti välisel toitel ei lähe enam unerežiimi.</li>
+  <li>Uued installid käivitavad ASUSi ja Apple'i stiilis klaviatuuride ülemise rea meediaklahvidel. Hoia Fn all F1 kuni F12 jaoks või käivita <code>omarchy device keyboard toprow fnkeys</code>, et teha funktsiooniklahvid vaikeseadeks. Kõik klaviatuuriseaded elavad nüüd jaotises <em>Setup &gt; Keyboard</em>.</li>
+  <li>Kiirklahvid järgivad sinu klaviatuuripaigutust: seosed klahvidel / ja . töötavad paigutustel, mis vajavad nende jaoks Shifti, klahviseoste menüü nimetab klahve nii, nagu need on trükitud, ja Right Alt all hoidmine dikteerimiseks töötab paigutustel, mis kasutavad seda AltGr-ina.</li>
+  <li>Ekraaniklahv (sülearvutitel nagu Zenbook A16) lülitab tsükliliselt tööala paigutust, nagu <code>Super + L</code>.</li>
+  <li>Papers asendab Evince'i dokumendivaatajana. Papers ei ava PostScript ega DVI faile.</li>
+  <li>iA Writer fonte ei installita enam. Omawrite kasutab nüüd IBM Plex Monot.</li>
+  <li>Moonlight pole enam eelinstallitud. See on jaotises <em>Install &gt; Gaming</em> ja olemasolevad installid hoiavad selle alles.</li>
+</ul>
+
+<h2 id="more-features">Rohkem funktsioone</h2>
+
+<ul>
+  <li>Lisa <em>Setup &gt; Region</em> koos Language, Timezone ja uue Formats seadega kuupäevade, numbrite, raha, ühikute ja paberiformaadi jaoks, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Ava käsiraamat oma keeles jaotisest <em>Learn &gt; Omarchy</em> ja tõlgi, mida <code>omarchy update</code> ütleb, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> ja <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Lisa Hex kohaliku dikteerimismootorina Superwhisperi ja Voxtype'i kõrvale, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Lisa Herdr töölauarakendus jaotisse <em>Install &gt; AI</em>, sinu teema ja samade klahviseostega nagu terminali herdr, autorid <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> ja <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> ja <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Lisa Antigravity jaotisse <em>Install &gt; AI</em>, autor <a href="https://github.com/pranavb">@pranavb</a>, <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Lisa Notion ja WeChat jaotisse <em>Install &gt; Service</em>, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> ja <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Lisa MangoHud, Gamescope ja GameMode kui Gaming Tools, kontrolleritoega igale käivitajale, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Lisa Terminal, Browser ja Activity Monitor rakenduste käivitajasse ja näita seal fokuseeritud rakenduse versiooni, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> ja <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Tee nii, et Glassy aknad kehtiksid igale aknale, terminalid ja hõljuvad tööalad kaasa arvatud, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Näita Dropboxi sünkroonimise edenemist ja edastuskiirust selle paneelis, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Näita mikrofoni taset ekraanisalvestuse indikaatoril, autor <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Nimeta Tailscale'i ühendused paneelilt ümber ja sildista need tailnet'i järgi, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> ja <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Näita Wi-Fi parooli vahedega täppidena, lülitiga selle paljastamiseks, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Näita esimest värskendust riba värskendusikoonina teavituse asemel, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Kutsu sind seadistama agenti ja sõrmejälge kohe, kui oled võrgus, mitte pärast esimest värskendust, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Raputa lukustuskuva paroolivälja vale parooli korral, autor <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Näita, milliselt agendilt parooliküsimine tuleb, autor <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Näita tööriistavihjeid riba indikaatoriikoonidel, autor <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a>, <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Vali globaalse ISO piirkond sinu ajavööndi järgi, autor <a href="https://github.com/xdanger">@xdanger</a>, <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Ava terminal kaustas, mida vaatad Folios, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Kasuta süsteemi tiitliriba Chrome'is ja teistes Chromiumi brauserites, et hõljuvad brauseriaknad saaksid Omarchy juhtelemendid, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> ja <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Reguleeri klaviatuuri taustvalgust Ctrl ja ekraani heleduse klahvidega klaviatuuridel, millel taustvalguse klahve pole, autor <a href="https://github.com/ludagoo">@ludagoo</a>, <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Reguleeri veebikaamera pildiseadeid ja Shure MV7+ sisseehitatud efekte terminalist, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> ja <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Näita yt-dlp allalaadimiste jaoks üht edenemisriba ja ütle, miks üks ebaõnnestus, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> ja <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Seadista talveunerežiim toetatud ARM masinatel ilma eksperimentaalse liputa, autor <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Säästa Inteli sülearvutitel energiat intel-lpmd-ga Meteor Lake'il, Arrow Lake-U-l ja Wildcat Lake'il ning Wi-Fi energiasäästuga Meteor Lake'il, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> ja <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Saa brauserivärskendused kohe, kui need välja tulevad: Omarchy pakihoidla värskendab nüüd brausereid viivitamatult</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Siliconi täiustused</h2>
+
+<p>Apple Silicon Macid liiguvad uuel alusel Linux 7.3-le ja olemasolevad installid uuenevad kohapeal.</p>
+
+<ul>
+  <li>Iga M1, M2 ja M3 Mac koos MacBook Neoga on testitud algupärase ekraani- ja GPU-toega vaikimisi sees.</li>
+  <li>Steam ja x86 rakendused töötavad otse, ilma et peaks esmalt virtuaalmasinat käivitama.</li>
+  <li>Laia värvigammaga ekraanid nagu Pro Display XDR ja MacBooki Liquid Retina XDR näitavad värve nii, nagu ette nähtud, mitte üleküllastunult.</li>
+  <li>Riba jätab 14- ja 16-tollisel MacBook Prol sälgu vabaks ja välised ekraanid töötavad esimesest käivitusest.</li>
+  <li>Touch ID läheb uuesti valmisolekusse pärast parooliküsimist, terminalis, süsteemiküsimistes ja sisselogimisekraanil.</li>
+  <li>Peakomplekti mikrofonid töötavad toetatud MacBookidel.</li>
+  <li>btop näitab GPU kasutust ja temperatuure.</li>
+  <li>Macid käivituvad kiiremini.</li>
+  <li>Hangi macOSi installija käsuga <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Installija laadib alla levialade ja mõõdetud võrkude kaudu ning ei ebaõnnestu enam etapil “Writing boot files”. Osalise installi saab alati eemaldada jaotises <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Parandused</h2>
+
+<ul>
+  <li>Paranda töölauarakenduste hääletu tapmine, andes PipeWire'ile rtkit'i kaudu reaalajaprioriteedi, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Tee värskendused tugevamaks: too allkirjastamisvõtmed ilma avalike võtmeserveriteta, taaskäivita aegunud kest enne migratsioone ja jäta seadistusvea bänner vahele, kui Hyprlandi ennast uuendatakse, autorid <a href="https://github.com/emirb">@emirb</a> ja <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> ja <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Lõpeta <code>omarchy update</code> ka siis, kui AUR pakk ebaõnnestub, autor <a href="https://github.com/falkoro">@falkoro</a>, <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Eemalda .NET 9 käituskeskkond, mis värskendused katki tegi, autor <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Peata käivituste külmumine pärast õiget kettaparooli, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Proovi uuesti ühendada kettaid, mis just avati, autor <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Hoia terminalid elus, kui millelgi nende sees mälu otsa saab, autor <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Ära lase agendi kasutuse värskendamisel mänge kokutama panna, autorid <a href="https://github.com/itstxl">@itstxl</a> ja <a href="https://github.com/eisen0419">@eisen0419</a>, <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> ja <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Lase brauseritel ja Steamil ekraani ärkvel hoida, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Vaigista Hyprlandi süsteemikell, et terminalid ei heliseks enam, autorid <a href="https://github.com/dhh">@dhh</a> ja <a href="https://github.com/alexissan">@alexissan</a>, <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> ja <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Lülita animatsioonid välja, kui Hyprland renderdab CPU-l, autor <a href="https://github.com/scottjones">@scottjones</a>, <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Hoia talveunerežiim saadaval, kui Bitwarden töötab krüptitud installidel, autor <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Näita Wi-Fi signaaliribasid, mis on omavahel kooskõlas, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Värskenda ilma ja värskenduse olekut kohe, kui võrk tuleb võrku, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Paranda ilmaprognoosi Open-Meteo poolt tagasilükkamine, autor <a href="https://github.com/AnPod">@AnPod</a>, <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Seo Quake'i konsool Tabi kohal oleva klahviga igal paigutusel, autor <a href="https://github.com/AnPod">@AnPod</a>, <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Hoia lukustuskuva pimedana pärast seda, kui meediaklahv selle äratab, autor <a href="https://github.com/raffsmagic">@raffsmagic</a>, <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Taasta sisselogimisekraan pärast und, kui kohalikku seanssi pole, autor <a href="https://github.com/Sebo1411">@Sebo1411</a>, <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Hoiata tühjeneva aku eest ka siis, kui nõrk laadija on ühendatud, autor <a href="https://github.com/sanjyay">@sanjyay</a>, <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Aktiveeri jõudeoleku taimerid pärast nende muutmist uuesti, autor <a href="https://github.com/rookepoole">@rookepoole</a>, <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Jäta lahtiühendatud mikrofonid helipaneelist välja, autor <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Installi Ghostscript, et draiverita printerid jälle prindiksid, autor <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Jäädvusta ekraanipildi klõps igal monitoril, mitte ainult fokuseeritult, autor <a href="https://github.com/falkoro">@falkoro</a>, <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Hoia laadimisikoon vahetult pärast ühendamist stabiilsena, autor <a href="https://github.com/fidecastro">@fidecastro</a>, <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Sunni GL renderdajat GTK4 rakendustele NVIDIA-l, autor <a href="https://github.com/gladimdim">@gladimdim</a>, <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Väldi GPU hangumisi AMD Baffin kaartidel ekraanisalvestuse ajal, autor <a href="https://github.com/andrewrbrady">@andrewrbrady</a>, <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Tee nii, et Wine'i salveikoonid reageeriksid topeltklõpsule ja paremklõpsule, autor <a href="https://github.com/ryanrhughes">@ryanrhughes</a>, <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Paranda GPU hangumised MacBookPro16,1-l, autor <a href="https://github.com/jonreyna">@jonreyna</a>, <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Paranda HP OmniBook X 14 kõlarid, autor <a href="https://github.com/kk1987">@kk1987</a>, <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Lülita Surface Pro 11 OLED-il sisse Panel Self Refresh, autor <a href="https://github.com/turbineBMW">@turbineBMW</a>, <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Vaigista T2 Macide ventilaatoreid ja häälesta Zenbook 14 kõlareid, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> ja <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Paranda ukify allkirjastamine ja aegunud käivituse vaikesätted, autor <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a>, <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> ja <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Korista abi, kasutusinfot ja väljundkoode tosinas käsus, autor <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a>, <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> ja <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Lõpeta uuendamine ilma Nautiluse ja Folio failikonfliktita ja hoia Nautilus alles, kui mõni teine installitud rakendus seda veel vajab, autorid <a href="https://github.com/kairosci">@kairosci</a> ja <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> ja <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Peata push-to-talk dikteerimine, kui vabastad klahvi pärast kiiret puudutust või ekraani uuesti laadimist, autorid <a href="https://github.com/ryanrhughes">@ryanrhughes</a> ja <a href="https://github.com/seawolf-seno">@seawolf-seno</a>, <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> ja <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Taasta lahtiühendatud monitori poolt maha jäetud tööalad ja ava töölaua ülekatted fokuseeritud monitoril, autorid <a href="https://github.com/omarchybot">@omarchybot</a> ja <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> ja <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Paranda uute parooliga kaitstud Wi-Fi võrkudega liitumine, kui ühenduse salvestamine selle blokeeris, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Peata horisontaalsete joonte tõrked üle HP ZBook Ultra G3a ekraani, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> ja <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Tee nii, et Battle.net vastaks ekraani skaalale, autor <a href="https://github.com/ryanrhughes">@ryanrhughes</a>, <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> ja <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Taasta Omarchy kaasasolevad laiendused teisele Chromiumi-põhisele brauserile vahetades, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Vabasta värskenduslukk, kui sulged värskendusterminali, kuni see sisendit ootab, autor <a href="https://github.com/shbernal">@shbernal</a>, <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Lase täisekraani ekraanisalvestustel kasutada süsteemivalijat, kui oled selle lubanud, autor <a href="https://github.com/Literato2">@Literato2</a>, <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Peata ekraanisalvestused puhtalt liikumatul ekraanil varusalvestajaga, autor <a href="https://github.com/omarchybot">@omarchybot</a>, <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Hoia veebikaamerad Snapdragoni sülearvutitel Chromiumi-põhistes brauserites saadaval, autor <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Tee nii, et puuteekraani lüliti juhiks Surface'i seadmetel päris puutesisendit, autor <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a>, <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Peata World Clocki töölauakesta krahhimine avataride laadimisel, autor <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Lisa kestaplugin ilma avatud paneele sulgemata või taustapilti tühjendamata, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Too aken, mille teavitus avab, klõpsamisel ette, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Lülita MediaTek MT7925 Bluetooth väljalülitamisel või taaskäivitamisel puhtalt välja, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Piira suured ekraanisalvestused 4K-ga, et need mängiksid kõikjal, autor <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a>, <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Näita GPU-d btopis Apple Siliconil, autor <a href="https://github.com/maralcbr">@maralcbr</a>, <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Kasuta Gruvboxi klaviatuuri taustvalguse jaoks sooja merevaiku, autor <a href="https://github.com/fldc">@fldc</a>, <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Sildista 5120x2160 ultralaiad režiimid kui 5K2K, autor <a href="https://github.com/JeppeBylov">@JeppeBylov</a>, <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Hoia nähtavad paanutatud aknad paigal, kui vahetad tööala hõljuvaks, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Lase kaasasolevatel Game Vibesi mängudel võrguühenduseta töötada, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Paranda Flower Sakura sisseehitatud kõlari heli, autor <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Täielik muudatuste logi</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 kuni v4.6.0</a></p>

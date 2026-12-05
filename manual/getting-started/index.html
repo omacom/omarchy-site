@@ -63,11 +63,25 @@
 
     <article class="manual__content">
       <h1>Getting Started</h1>
-<p>Omarchy is installed using an ISO. You can choose between a full-disk install, which takes over the entire drive, or a free-space install, which puts Omarchy in the unallocated space on a drive — that’s how you dual boot alongside Windows or another OS (see <a href="../dual-boot-install/">dual-boot install</a> — note that you’ll need to turn off BitLocker in Windows first). Either way, the installation defaults to full encryption, and the full-disk option will wipe the selected drive, so be sure to take a backup before using an existing one!</p>
+<p>Omarchy is installed using an ISO. You can choose between a full-disk install, which takes over the entire drive, or a free-space install, which puts Omarchy in the unallocated space on a drive — that’s how you dual boot alongside Windows or another OS (see <a href="../dual-boot-install/">dual-boot install</a> — note that you’ll need to turn off BitLocker in Windows first). Either way, the installation is always fully encrypted, and the full-disk option will wipe the selected drive, so be sure to take a backup before using an existing one!</p>
+
+<p>On an Apple Silicon Mac, you install from macOS instead, with no ISO or USB stick. See <a href="../mac-support/#omarchy-for-apple-silicon">Omarchy for Apple Silicon</a>.</p>
 
 <p><a href="https://omarchy.org/">Download the Omarchy ISO</a> first, put it on a USB stick (use <a href="https://rufus.ie/">Rufus</a> on Windows, <a href="https://etcher.balena.io/">balenaEtcher</a> on Mac, or <a href="https://github.com/ifd3f/caligula">caligula</a> on Linux), and boot off the stick.</p>
 
-<p><em>You must turn off Secure Boot and/or TPM in the BIOS. You have to turn these off to be able to install Omarchy. They’re Microsoft security schemes meant for Windows and Microsoft-affiliated Linux distributions.</em></p>
+<p>There are three ISOs, so pick the one for your machine:</p>
+
+<ul>
+  <li><strong>x86</strong> for PCs with an Intel or AMD processor.</li>
+  <li><strong>ARM</strong> for the NVIDIA DGX Spark, RTX Spark laptops from ASUS and Dell, and the Raspberry Pi 4.</li>
+  <li><strong>Snapdragon</strong> for laptops with a Qualcomm Snapdragon processor.</li>
+</ul>
+
+<p>In mainland China, download the China edition’s ISOs from <a href="https://omarchy.cn/">omarchy.cn</a> instead.</p>
+
+<p>Omarchy supports Secure Boot, and you <a href="../security/#secure-boot">set it up</a> once Omarchy is installed. The USB stick itself can’t start with it on yet, so turn off <strong>Secure Boot</strong> in your UEFI settings before booting the stick, but leave <strong>TPM 2.0</strong> on.</p>
+
+<p>Not ready to install? Press <code>Space</code> on the installer’s welcome screen to try the full Omarchy desktop without touching your disks. Your machine’s hardware and drivers are set up for the session, so you can test Wi-Fi, sound, themes, and apps for real.</p>
 
 <p>Then answer the configuration questions, and confirm them like this:</p>
 
@@ -85,21 +99,25 @@
 
 <h3 id="installing-for-another-owner">Installing for another owner <a class="manual__heading-link" href="#installing-for-another-owner" aria-label="Link to this section">#</a></h3>
 
-<p>If you’re setting up a machine for someone else — a family member, a new employee, a buyer — you shouldn’t be answering the personal questions on their behalf. Hit <code>Ctrl + C</code> on the very first screen of the installer (the keyboard selection), and Omarchy will offer to prepare the machine for another owner instead. The system installs right away, but all the personal setup — keyboard layout, username, password — is deferred until the machine boots for the first time. The drive is still encrypted by default, and the password the new owner picks on that first boot becomes the encryption password too. (A machine you’ve already been using can be handed over without a reinstall too — see <a href="../security/">resetting the computer</a>.)</p>
+<p>If you’re setting up a machine for someone else — a family member, a new employee, a buyer — you shouldn’t be answering the personal questions on their behalf. Hit <code>Ctrl + C</code> on the very first screen of the installer (the keyboard selection), and Omarchy will offer to prepare the machine for another owner instead. The system installs right away, but all the personal setup — keyboard layout, username, password — is deferred until the machine boots for the first time. The drive is still encrypted, and the password the new owner picks on that first boot becomes the encryption password too. (A machine you’ve already been using can be handed over without a reinstall too — see <a href="../security/">resetting the computer</a>.)</p>
 
 <h3 id="unattended-installs">Unattended installs <a class="manual__heading-link" href="#unattended-installs" aria-label="Link to this section">#</a></h3>
 
 <p>The ISO can also install completely on its own — no keyboard, no wizard — when it’s handed its configuration on a second drive. That’s the way to treat Omarchy as a base image for VMs and fleet machines. See <a href="../unattended-installs/">unattended installs</a>.</p>
 
-<h3 id="no-encryption-installations">No-encryption installations <a class="manual__heading-link" href="#no-encryption-installations" aria-label="Link to this section">#</a></h3>
+<h3 id="encryption">Encryption <a class="manual__heading-link" href="#encryption" aria-label="Link to this section">#</a></h3>
 
-<p>Omarchy is installed with encryption by default. It’s the safe, responsible choice for any computer that can possibly be lost or stolen. You don’t want anyone with access to your hardware to be able to get your data!</p>
+<p>Omarchy is always installed with encryption. It’s the safe, responsible choice for any computer that can possibly be lost or stolen. You don’t want anyone with access to your hardware to be able to get your data!</p>
 
-<p>But in special circumstances, like remote Omarchy installs on protected computers or for throw-away installations without sensitive data, you may want to install without encryption. You can hit <code>Ctrl + C</code> on the disk formatting confirmation to switch to an encryption-less installation.</p>
+<p>For a machine that has to boot with nobody there to type the disk password, like a remote machine or one you’ve handed to an agent, turn on <a href="../security/#passwordless-login">Passwordless login</a> instead.</p>
 
 <h3 id="language">Language <a class="manual__heading-link" href="#language" aria-label="Link to this section">#</a></h3>
 
-<p>Omarchy speaks 50 languages — the same set as omarchy.org — and English is the default. To switch, open the Omarchy menu and go to <em>Setup &gt; Language</em>, or run <code>omarchy language &lt;code&gt;</code> in a terminal (<code>omarchy language list</code> shows the codes). The menu, desktop, and Omarchy’s own notifications change language immediately, and every application you open afterwards follows too. Apps that were already open switch once you restart them.</p>
+<p>Omarchy speaks 50 languages — the same set as omarchy.org — and English is the default. To switch, open the Omarchy menu and go to <em>Setup &gt; Region &gt; Language</em>, or run <code>omarchy language &lt;code&gt;</code> in a terminal (<code>omarchy language list</code> shows the codes). The menu, desktop, and Omarchy’s own notifications change language immediately, and every application you open afterwards follows too. Apps that were already open switch once you restart them.</p>
+
+<p>To keep the language but write dates, times, numbers, money, units and paper sizes the way another region does (English with European dates and a 24-hour clock, say), pick a region under <em>Setup &gt; Region &gt; Formats</em>, where each choice shows a sample, or run <code>omarchy region formats &lt;code&gt;</code> (<code>omarchy region formats list</code> shows the codes). <em>Same as language</em> goes back to the language’s own formats. Like a language switch, it reaches the apps you open afterwards.</p>
+
+<p>Omarchy comes in two editions. The China edition has Omarchy’s China mirrors, and apps that work in mainland China in place of blocked ones, with their hotkeys; the global edition is everything else. The installer picks the China edition from a mainland China timezone. To switch, pick <em>China</em> or <em>Global</em> under <em>Setup &gt; Region &gt; Edition</em>, or run <code>omarchy region set cn</code> or <code>omarchy region set global</code>. It adds the edition’s apps and hotkeys and updates the system from its mirrors straight away; developer tools such as npm, pip and Go follow after your next restart.</p>
 
 <h3 id="help-if-youre-stuck">Help if you’re stuck <a class="manual__heading-link" href="#help-if-youre-stuck" aria-label="Link to this section">#</a></h3>
 

@@ -152,7 +152,8 @@ console.log(
 )
 
 // Release version from the latest GitHub release, and its ISOs from
-// iso.omarchy.org, one per architecture that is served.
+// iso.omarchy.org, one per architecture that is served, for the global
+// edition and the China edition that omarchy.cn offers.
 const release = JSON.parse(
   await fetchText(
     'https://api.github.com/repos/omacom/omarchy/releases/latest',
@@ -189,6 +190,7 @@ if (!listed.isos.x86_64 && siteVersion !== currentRelease.version) {
     isos: await releaseIsos(currentRelease.version, currentRelease),
   }
 }
+listed.cn = await releaseIsos(listed.version, currentRelease, undefined, 'cn')
 /** The checksum a `.sha256` file names, or null when it can't be read. */
 const sha256Of = (url) =>
   fetch(url).then(
@@ -198,11 +200,13 @@ const sha256Of = (url) =>
   )
 // The download page prints each ISO's checksum. An unread one keeps the last
 // checksum read for the same file.
-for (const [arch, iso] of Object.entries(listed.isos)) {
-  const last = currentRelease.isos?.[arch]
-  iso.sha256 =
-    (await sha256Of(`${iso.url}.sha256`)) ??
-    (last?.url === iso.url ? last.sha256 : undefined)
+for (const edition of ['isos', 'cn']) {
+  for (const [arch, iso] of Object.entries(listed[edition])) {
+    const last = currentRelease[edition]?.[arch]
+    iso.sha256 =
+      (await sha256Of(`${iso.url}.sha256`)) ??
+      (last?.url === iso.url ? last.sha256 : undefined)
+  }
 }
 // The Omarchy M installer for Apple Silicon Macs: the version the signed
 // stable catalog offers, not GitHub's newest app release, which can be an
@@ -210,7 +214,7 @@ for (const [arch, iso] of Object.entries(listed.isos)) {
 listed.mac = await macInstallerEntry({ current: currentRelease.mac })
 await writeFile(versionPath, JSON.stringify(listed, null, 1))
 console.log(
-  `version.json: ${listed.version}, ISOs for ${Object.keys(listed.isos).join(' and ')}`,
+  `version.json: ${listed.version}, ISOs for ${Object.keys(listed.isos).join(', ')}; China ISOs for ${Object.keys(listed.cn).join(', ') || 'none'}`,
 )
 
 // Refresh GitHub figures; foundation and download announcements are maintained separately.

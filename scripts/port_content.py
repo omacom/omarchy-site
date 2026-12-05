@@ -5,7 +5,8 @@ repository this script lives in) and writes:
   src/data/manual.json      ordered manual chapters {slug, title, html}, from
                             the pages bin/build-manual renders
   src/data/news-posts.json  news posts {slug, year, month, path, title, date,
-                            dateStr, excerpt, html}, from the pages
+                            dateStr, author, authorUrl, excerpt, html}, from
+                            the pages
                             bin/build-news renders
   src/data/pages.json       standalone pages keyed by path {title, html}
   src/data/teams.json       the teams page, parsed into teams and members
@@ -121,6 +122,13 @@ def extract_title(src: str) -> str:
     return re.split(r'\s+[-\u2014]\s+', title)[0].strip()
 
 
+
+
+def news_byline(src: str) -> tuple[str, str | None]:
+    m = re.search(r'<span class="news-byline">By (?:<a href="([^"]*)" rel="author">)?(.*?)(?:</a>)?</span>', src, re.S)
+    if not m:
+        return 'Omarchy', None
+    return unescape(m.group(2)).strip(), unescape(m.group(1)) if m.group(1) else None
 
 
 def parse_teams(html: str) -> list[dict]:
@@ -254,6 +262,7 @@ def main() -> None:
         title_m = re.search(r'<h1 class="news-post__title">(.*?)</h1>', src, re.S)
         time_m = re.search(r'datetime="([^"]+)">([^<]+)</time>', src)
         prose_m = re.search(r'<div class="news-prose">(.*?)</div>\s*(?:<footer|</article)', src, re.S)
+        author, author_url = news_byline(src)
         html = clean(prose_m.group(1) if prose_m else extract_main(src))
         first_p = re.search(r'<p>(.*?)</p>', html, re.S)
         excerpt = unescape(re.sub(r'<[^>]+>', '', first_p.group(1))).strip() if first_p else ''
@@ -267,6 +276,8 @@ def main() -> None:
             'title': unescape(re.sub(r'<[^>]+>', '', title_m.group(1))).strip() if title_m else slug,
             'date': time_m.group(1) if time_m else '',
             'dateStr': time_m.group(2).strip() if time_m else '',
+            'author': author,
+            'authorUrl': author_url,
             'excerpt': excerpt,
             'html': html,
         })
