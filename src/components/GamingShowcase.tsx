@@ -80,15 +80,16 @@ export function GamingShowcase() {
       <p className="mt-6 text-[15px] leading-relaxed text-text-secondary">
         {t('Also available:')}{' '}
         {[
+          ['Epic Games', 'epic-games'],
           ['Battle.net', 'battlenet'],
           ['Lutris', 'lutris-windows-games'],
-          ['Heroic', 'heroic-launcher-epic-games'],
+          ['Heroic', 'heroic-launcher'],
           ['Moonlight', 'moonlight-game-streaming-from-a-pc'],
           ['GeForce NOW', 'nvidia-geforce-now'],
           ['Xbox Cloud Gaming', 'xbox-cloud-gaming'],
-        ].map(([name, section], index) => (
+        ].map(([name, section], index, list) => (
           <span key={section}>
-            {index > 0 && (index === 5 ? t(', and ') : ', ')}
+            {index > 0 && (index === list.length - 1 ? t(', and ') : ', ')}
             <a
               href={localizedHref(`/manual/gaming/#${section}`)}
               className="whitespace-nowrap underline decoration-border-strong underline-offset-4 hover:text-brand hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"

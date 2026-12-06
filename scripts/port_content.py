@@ -5,7 +5,8 @@ repository this script lives in) and writes:
   src/data/manual.json      ordered manual chapters {slug, title, html}, from
                             the pages bin/build-manual renders
   src/data/news-posts.json  news posts {slug, year, month, path, title, date,
-                            dateStr, excerpt, html}, from the pages
+                            dateStr, author, authorUrl, excerpt, html}, from
+                            the pages
                             bin/build-news renders
   src/data/pages.json       standalone pages keyed by path {title, html}
   src/data/teams.json       the teams page, parsed into teams and members
@@ -123,6 +124,13 @@ def extract_title(src: str) -> str:
 
 
 
+def news_byline(src: str) -> tuple[str, str | None]:
+    m = re.search(r'<span class="news-byline">By (?:<a href="([^"]*)" rel="author">)?(.*?)(?:</a>)?</span>', src, re.S)
+    if not m:
+        return 'Omarchy', None
+    return unescape(m.group(2)).strip(), unescape(m.group(1)) if m.group(1) else None
+
+
 def parse_teams(html: str) -> list[dict]:
     """Turns the ported teams page into structured teams and members.
 
@@ -205,18 +213,14 @@ def port_marketplace(repo: Path) -> None:
     print(f'plugin-pages.json: {len(pages)} pages')
 
 
-def main() -> None:
-    argv = [a for a in sys.argv if not a.startswith('--')]
-    repo = get_repo(argv)
-    argv = sys.argv
-
-    # ---------------------------------------------------------------- manual
-    toc_src = (repo / 'manual/getting-started/index.html').read_text()
+def manual_chapters(root: Path) -> list[dict]:
+    """The chapters bin/build-manual rendered under root/manual/, in contents order."""
+    toc_src = (root / 'manual/getting-started/index.html').read_text()
     toc = re.findall(r'<li><a href="/manual/([^"]*)"[^>]*>(.*?)</a></li>', toc_src)
     chapters = []
     for href, label in toc:
         slug = href.strip('/') or 'index'
-        path = repo / 'manual' / (href.strip('/') or '.') / 'index.html'
+        path = root / 'manual' / (href.strip('/') or '.') / 'index.html'
         src = path.read_text()
         m = re.search(r'<article class="manual__content">(.*?)</article>', src, re.S)
         body = m.group(1) if m else extract_main(src)
@@ -226,8 +230,26 @@ def main() -> None:
             'title': unescape(re.sub(r'<[^>]+>', '', label)).strip(),
             'html': clean(body, manual_slug=slug),
         })
+    return chapters
+
+
+def main() -> None:
+    argv = [a for a in sys.argv if not a.startswith('--')]
+    repo = get_repo(argv)
+    argv = sys.argv
+
+    # ---------------------------------------------------------------- manual
+    chapters = manual_chapters(repo)
     (OUT / 'manual.json').write_text(json.dumps(chapters))
     print(f'manual.json: {len(chapters)} chapters')
+
+    # Each translation bin/build-manual rendered becomes that language's
+    # manual, which its edition shows in place of the English one.
+    translations = sorted((repo / 'manual-translations').glob('*/manual/getting-started/index.html'))
+    for toc_page in translations:
+        root = toc_page.parents[2]
+        (repo / 'src/i18n' / root.name / 'manual.json').write_text(json.dumps(manual_chapters(root)))
+    print(f'manual translations: {len(translations)}')
 
     # ------------------------------------------------------------------ news
     posts = []
@@ -240,6 +262,7 @@ def main() -> None:
         title_m = re.search(r'<h1 class="news-post__title">(.*?)</h1>', src, re.S)
         time_m = re.search(r'datetime="([^"]+)">([^<]+)</time>', src)
         prose_m = re.search(r'<div class="news-prose">(.*?)</div>\s*(?:<footer|</article)', src, re.S)
+        author, author_url = news_byline(src)
         html = clean(prose_m.group(1) if prose_m else extract_main(src))
         first_p = re.search(r'<p>(.*?)</p>', html, re.S)
         excerpt = unescape(re.sub(r'<[^>]+>', '', first_p.group(1))).strip() if first_p else ''
@@ -253,6 +276,8 @@ def main() -> None:
             'title': unescape(re.sub(r'<[^>]+>', '', title_m.group(1))).strip() if title_m else slug,
             'date': time_m.group(1) if time_m else '',
             'dateStr': time_m.group(2).strip() if time_m else '',
+            'author': author,
+            'authorUrl': author_url,
             'excerpt': excerpt,
             'html': html,
         })
