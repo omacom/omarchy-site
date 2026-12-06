@@ -1,51 +1,30 @@
 import { t } from '@/i18n/site'
-import { ArrowRightIcon } from '@/components/icons'
 
 const PUBLISH_URL = 'https://plugins.omarchy.org/publish.html'
 
-/** Closes the featured plugin grid with the marketplace's own Build &
- *  Publish action, in the same frame as a PluginCard so the rows line up. */
+/** Closes the featured plugin grid with an empty "add" slot that leads to the
+ *  marketplace's Build & Publish page. Deliberately not a PluginCard: no
+ *  surface, no thumbnail, just a dashed outline around a plus. */
 export function PluginBuildCard() {
   return (
-    <article className="ring-elevation ring-elevation-hover group relative flex flex-col overflow-hidden rounded-xl bg-surface">
-      <div
+    <a
+      href={PUBLISH_URL}
+      className="group flex h-full min-h-56 flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border-strong p-6 text-center text-text-muted transition-colors hover:border-brand hover:bg-brand/5 hover:text-brand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+    >
+      <span
         aria-hidden="true"
-        className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-bg-deep bg-[radial-gradient(var(--color-border-subtle)_1px,transparent_1px)] [background-size:16px_16px]"
+        className="flex size-16 items-center justify-center rounded-full border border-current transition-transform group-hover:scale-105"
       >
-        <span className="flex size-14 items-center justify-center border border-dashed border-border-strong bg-bg-deep text-text-muted transition-colors group-hover:border-brand group-hover:text-brand">
-          <svg viewBox="0 0 24 24" fill="none" className="size-6">
-            <path
-              d="M12 4.75V19.25M4.75 12H19.25"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="square"
-            />
-          </svg>
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <h3 className="text-sm font-medium text-text">
-          <a href={PUBLISH_URL} className="focus-visible:outline-none">
-            {/* Stretched link: the whole card is the hit area */}
-            <span className="absolute inset-0" aria-hidden="true" />
-            {t('Build your own')}
-          </a>
-        </h3>
-        <p className="line-clamp-2 text-[13px] leading-relaxed text-text-secondary [text-wrap:pretty]">
-          {t('Put your agent on the job, then publish it for everyone.')}
-        </p>
-        <p className="mt-auto flex items-center gap-1 pt-1.5 font-mono text-xs text-text-muted transition-colors group-hover:text-brand">
-          {t('Build & Publish')}
-          <ArrowRightIcon className="size-3 rtl:-scale-x-100" />
-        </p>
-      </div>
-
-      {/* Inset the focus ring to keep it inside the card clip. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-xl group-has-[a:focus-visible]:-outline-offset-2 group-has-[a:focus-visible]:outline-2 group-has-[a:focus-visible]:outline-ring"
-      />
-    </article>
+        <svg viewBox="0 0 24 24" fill="none" className="size-7">
+          <path
+            d="M12 4.75V19.25M4.75 12H19.25"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="square"
+          />
+        </svg>
+      </span>
+      <span className="font-mono text-sm">{t('Build & Publish')}</span>
+    </a>
   )
 }
