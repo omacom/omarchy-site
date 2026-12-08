@@ -212,7 +212,9 @@
   --color-brand: var(--t-brand);
   --color-brand-soft: var(--t-brand-soft);
 
-  --color-brand-fill: var(--t-brand);
+  /* A national theme fills with its flag's exact colour, which its
+     --t-brand-ink is chosen to read on. */
+  --color-brand-fill: var(--t-brand-fill, var(--t-brand));
   --color-brand-ink: var(--t-brand-ink);
 
   --color-tn-blue: oklch(0.719 0.132 264.2);
@@ -229,7 +231,7 @@
   --color-card-foreground: var(--t-text);
   --color-popover: var(--t-surface);
   --color-popover-foreground: var(--t-text);
-  --color-primary: var(--t-brand);
+  --color-primary: var(--t-brand-fill, var(--t-brand));
   --color-primary-foreground: var(--t-brand-ink);
   --color-accent: var(--t-surface-2);
   --color-accent-foreground: var(--t-text);
@@ -1086,6 +1088,18 @@ body,
   --nav-h: calc(3.5rem + env(safe-area-inset-top, 0px));
 }
 
+/* Home sections alternate their ground by position, so adding, removing, or
+   reordering one never leaves two neighbours on the same ground. The hero
+   paints its own field and counts as the first. Marks that cut themselves out
+   of the ground, like the rings between team faces, read --ground. */
+.home > section {
+  --ground: var(--color-bg);
+  background: var(--ground);
+}
+.home > section:nth-of-type(odd) {
+  --ground: var(--color-bg-deep);
+}
+
 body {
   margin: 0;
   /* Include the safe area in the sticky bar; viewport-fit=cover fills the notch. */
@@ -1376,6 +1390,18 @@ h6 {
   height: auto;
   margin: 1.25em 0;
 }
+/* Two pictures side by side, as a post's <div class="pair"> holds them. */
+.prose .pair {
+  display: flex;
+  gap: 0.75em;
+  align-items: flex-start;
+  margin: 1.25em 0;
+}
+.prose .pair img {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
 .prose code,
 .prose kbd {
   font-family: var(--font-mono);
@@ -1383,6 +1409,10 @@ h6 {
   background: var(--color-surface-2);
   padding: 0.15em 0.4em;
   color: var(--color-text);
+}
+/* A long command or path wraps instead of pushing the page sideways. */
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 .prose pre {
   background: var(--color-bg-deep);
@@ -1421,6 +1451,13 @@ h6 {
   width: 100%;
   margin: 1.25em 0;
   font-size: 14px;
+}
+/* On a phone, a table too wide for the page scrolls by itself. */
+@media (max-width: 640px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 .prose th,
 .prose td {

@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 tuo avoimet mallit kotiin. Ohjelmointiagenttisi voivat nyt toimia mallilla, joka elää kokonaan omalla koneellasi tai toisella tailnetissäsi olevalla koneella, ja sen voi ottaa käyttöön suoraan agenttipaneelista.</p>
+
+<p>Fortnite on nyt yhteensopiva Omarchyn kanssa. Uusi käynnistyslatain mahdollistaa Secure Bootin. NVIDIAn RTX Spark -kannettavat ja DGX Spark tuntuvat täysin kotoisilta. Ja Omarchylla on uusia omia sovelluksia tiedostoille, medialle, asetuksille, kuville, musiikille ja peleille, ja ne kaikki käynnistetään uudesta, jokaisessa työtilassa näkyvästä telakasta.</p>
+
+<p>Siinä on yli 1 000 pull-requestia yli 60 tekijältä, ja ne yhdistettiin vain neljän viikon aikana 4.5.0:n julkaisun jälkeen.</p>
+
+<p>Käytätkö jo Omarchya? Aja <em>Update &gt; Omarchy</em>. Uusi kone? Nappaa ISO. Jokaisen alla on sen SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 x86:lle</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 ARM:lle</a> (NVIDIA DGX Spark, RTX Spark ja Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 Snapdragonille</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Ja Kiina-versiot:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 x86:lle</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 ARM:lle</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 Snapdragonille</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Paikalliset mallit agenteillesi</h2>
+
+<p>Omarchy on agentteja hyödyntävä käyttöjärjestelmä, eivätkä agentit nyt tarvitse pilveä.</p>
+
+<p>Avaa agenttipaneeli (<code>Super + Ctrl + X</code>), paina + ja katso kohtaa Use a local model. Omarchy listaa avoimet mallit, jotka sopivat juuri sinun koneellesi, ja merkitsee suosittelemansa mallin. Valitse yksi, niin se asentuu, latautuu ja käynnistyy suoraan sillä näytöllä.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Agenttipaneeli uudessa asennuksessa. Inkling 2 Mini on merkitty suositelluksi kohdassa Use a local model, ja sen muisti on 31 GiB, nopeus 62 tokenia sekunnissa ja konteksti 256K. Toisena vaihtoehtona on Qwen3.8 27B" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Arkinen agenttipaneeli, jossa pilvi ja paikallinen sekoittuvat: Fireworks ja 30 päivän kulutus, Grok ja Muse istunto- ja viikkorajoineen sekä paikallisesti toimiva Inkling 2 Mini, joka on merkitty tähdellä oletukseksi" />
+</div>
+
+<p>Kun malli toimii, se istuu agenttipaneelissa pilvitilaustesi rinnalla, ja voit merkitä sen tähdellä oletukseksesi.</p>
+
+<p><strong>Aloita Inkling 2 Ministä.</strong> Thinking Machinesin Inkling 2 Mini on se, jota Omarchy suosittelee useimmille koneille, 32 GB:n kannettavasta AMD- tai Intel-grafiikalla aina 64 GB:n RTX Sparkiin asti. Se on aidosti kyvykäs ja nopea.</p>
+
+<p>Siitä tulee vielä parempi kaikkien Omarchyn taitojen avulla. Se osaa tehdä sinulle teeman, lisäosan, sovelluksen tai pelin ja korjata järjestelmäsi, kun jotain menee rikki.</p>
+
+<p>Luettelossa on lisää, ja Omarchy tarjoaa vain koneellesi sopivia malleja:</p>
+
+<ul>
+  <li>Qwen3.8 27B toisena vaihtoehtona 64 GB:n koneille.</li>
+  <li>Qwen3.8 Flash Next, joka johtaa 128 GB:n koneilla.</li>
+  <li>DeepSeek V4.1 Flash ja GLM-5.3 Flash kahdelle kaapelilla yhdistetylle DGX Sparkille, kontekstina jopa miljoona tokenia.</li>
+</ul>
+
+<p>Onko sinulla yksi tehokas kone ja muutama kevyempi? Jaa malli Tailscalen kautta sen rivillä olevalla painikkeella. Jokainen muu tailnetissäsi oleva Omarchy-kone tarjoaa sitä sitten kohdassa <em>+ &gt; Use a network model</em> ja käyttää sitä kuin se olisi paikallinen.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot eikä enää BIOSia</h2>
+
+<p>Fortnite on nyt yhteensopiva Omarchyn kanssa. Asenna Epic Games kohdasta <em>Install &gt; Gaming</em>, niin saat Epicin natiivin Linux-käynnistimen, joka määrittää Protonin puolestasi.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortniten Battle Royale -aula toimii ikkunassa Omarchy-työpöydällä" /></p>
+
+<p><strong>Uusi käynnistyslatain.</strong> Sen mahdollistaa systemd-boot, jolla uudet asennukset UEFI-koneilla nyt käynnistyvät. Se tuo mukanaan Secure Bootin, ja ytimet ja käynnistyslataimet ovat Omarchyn allekirjoittamia. Omarchyn ydin on rakennettu sisältämään se, mitä huijauksenesto tarkistaa, kuten IOMMU DMA -suojaus ja ytimen lukitus.</p>
+
+<p>Jo asennettu? <em>Setup &gt; Security &gt; Secure Boot</em> siirtää koneesi siihen. Ensin on koekäynnistys, joka palaa vanhaan käynnistyslataimeen, jos jokin menee pieleen. Vaihto on yksisuuntainen ja poistaa ennen sitä otetut tilannevedokset, joten varmista ensin, ettet tarvitse niistä mitään.</p>
+
+<p><strong>Tyhjennä avaimet kerran, toistaiseksi.</strong> Secure Boot on tarkoitettu x86-koneille, joissa on TPM 2.0 -siru. Toistaiseksi sen käyttöönotto tarkoittaa, että menet BIOSiin kerran tyhjentämään sen Secure Boot -avaimet ja ajat sitten komennon <code>sudo omarchy-boot-secure enable</code> lisätäksesi Omarchyn avaimet. <a href="/manual/security/#secure-boot">Secure Boot -oppaassa</a> on vaiheet koneellesi.</p>
+
+<p>Lähetämme shimimme pian Microsoftille allekirjoitettavaksi, ja kun se on tehty, se toimii secure bootin kanssa suoraan paketista, ilman BIOSin kanssa säätämistä.</p>
+
+<p><strong>Tilannevedokset käynnistyksessä.</strong> Pidä välilyöntiä painettuna käynnistyksessä tai valitse <em>System &gt; Snapshots</em> käynnistääksesi aiemman tilannevedoksen kerran. Pidätkö siitä? Tee siitä järjestelmä valitsemalla Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark ja DGX Spark</h2>
+
+<p>Omarchy 4.6 tukee nyt täysin ja virallisesti kahta RTX Spark -kannettavaa: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> ja <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Teemme yhteistyötä muiden RTX Spark -valmistajien kanssa tarjotaksemme samanlaista varmennusta.</p>
+
+<p><strong>Mallit viritetty muistisi mukaan.</strong> Näissä koneissa näytönohjain jakaa yhden suuren muistialtaan muun tietokoneen kanssa, joten Omarchyn tarjoamat mallit riippuvat siitä, kuinka paljon RAM-muistia ostit. Jokainen valinta mitattiin oikealla kannettavalla:</p>
+
+<ul>
+  <li>64 GB:llä Inkling 2 Mini on suositus. XPS 16:lla se latautuu 33 GiB:iin, kirjoittaa 78 tokenia sekunnissa ja kontekstia on 256K.</li>
+  <li>128 GB:llä Qwen3.8 Flash Next ottaa johdon. ProArt P14:llä se latautuu 82 GiB:iin, kirjoittaa 94 tokenia sekunnissa ja kontekstia on 256K.</li>
+</ul>
+
+<p><strong>Ja DGX Spark.</strong> Se ei ole vain laatikko malleille: DGX Spark pyörittää koko Omarchy-työpöytää, joten se voi olla myös jokapäiväinen tietokoneesi. Muisti, jonka malli vapauttaa, palaa nyt suoraan järjestelmälle. Yhdistä kaksi DGX Sparkia kaapelilla, niin agenttipaneeli tarjoaa niiden määrittämistä pyörittämään DeepSeek V4.1 Flashia molemmilla, miljoonan tokenin kontekstilla.</p>
+
+<h2 id="a-dock-on-every-workspace">Telakka jokaisessa työtilassa</h2>
+
+<p>Telakka asui aiemmin vain kelluvissa työtiloissa, nyt myös laatoitus osaa sen. Kauniisti integroitu uusiin kuvakkeisiin niin, että ne sopivat taustoihin. Ja muuttuu automaattisesti lasiseksi, kun näkyvyys sitä vaatii.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Telakka tyhjässä työtilassa, sen kuvakkeet paljaina auringonlaskun taustakuvalla, jossa peura seisoo vuoristojärven rannalla" /></p>
+
+<p>Avaa ikkuna, niin kuvakkeet siirtyvät lasiselle hyllylle.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Telakka lasisella hyllyllään Folion ja Neovimin alapuolella, kun ikkunoita on auki" /></p>
+
+<p>Muuta telakan sijaintia, asettelua, näkyvyyttä tai taustaa napsauttamalla sovelluspainiketta hiiren oikealla painikkeella, tai vedä se näytön toiseen reunaan. Sovelluspainike avaa ruudukon kaikista sovelluksistasi, ja sen avaa myös <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Laatoitus, hienostuneemmin</h2>
+
+<p>Laatoitus on yhä Omarchyn sydän, ja nyt sen päällä kelluvia ikkunoita on helpompi käsitellä.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Kelluvat ikkunat otsikkopalkeilla: btop, Omawrite, YouTube ja Folio, jokaisessa pienennys-, suurennus-, laatoitus- ja sulkemispainikkeet" /></p>
+
+<p>Jokainen kelluva ikkuna saa otsikkopalkin kaikissa työtiloissa. Tämä koskee valintaikkunoita, kelluvana avautuvia sovelluksia ja kaikkea, mitä nostat esiin näppäimillä <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Kuvakesetit teemasi väreissä</h2>
+
+<p>Sovelluskuvakkeet tulevat nyt kuvakesettinä, joka valitaan teemasta erikseen. Teema antaa värit, joilla setti piirretään.</p>
+
+<p>Valitse yksi esikatseluista kohdassa <em>Appearance &gt; Icons</em> tai asenna lisää gitistä kohdassa <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Sovellusruudukko Last Horizonissa. Jokainen asennettu sovellus on piirretty Papercraft-kuvakesetillä teeman väreissä" /></p>
+
+<h2 id="new-omarchy-apps">Uudet Omarchy-sovellukset</h2>
+
+<p>Omarchy 4.6 lisää viisi omaa sovellusta lisää 4.5:n tuomiin. Hypen, Signedin ja Omawriten tavoin ne on rakennettu Qt:llä, ne ovat näppäimistö edellä tehtyjä, seuraavat teemaasi ja kieltäsi vaihtaessasi ja tekevät yhden asian hyvin.</p>
+
+<h3 id="folio-for-files">Folio tiedostoille</h3>
+
+<p>Folio on Omarchyn oma tiedostonhallinta. Se korvaa Nautiluksen jokaisessa asennuksessa, myös olemassa olevissa, ja <code>Super + Shift + F</code> avaa sen kuten ennenkin.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio Catppuccin Lattessa näyttämässä taustakuvakansiota sarakenäkymässä ja valitun kuvan esikatselun" /></p>
+
+<p>Saat ruudukko-, lista- ja sarakenäkymät sekä täysikokoisen esikatselun välilyönnillä kuville, videoille, PDF-tiedostoille ja Markdownille. Dropbox, Taildrop, LocalSend ja tailnet-koneesi ovat kaikki yhden napsautuksen päässä.</p>
+
+<p>Folio hoitaa myös muiden sovellusten Avaa- ja Tallenna-valintaikkunat, joten selaimesi ja editorisi saavat samat näkymät, sivupalkin ja näppäimet.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview kuville, videolle ja musiikille</h3>
+
+<p>Omaview on Omarchyn oma kuvankatselin ja mediasoitin, ja se korvaa imv:n ja mpv:n. Avaa valokuva, video, kappale tai kokonainen kansio yhdessä ikkunassa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview Everforestissa näyttämässä kahdentoista taustakuvan kansion ruudukkona" /></p>
+
+<p>Kansio avautuu ruudukkona, jossa osoittimen alla oleva video selaa kehyksiä koko leikkeen matkalta. Videoissa on aikajana, jossa on esikatselukehykset ja lukumerkit, sekä tekstitykset ja ääniraidat kielen mukaan.</p>
+
+<h3 id="plain-for-config-files">Plain asetustiedostoille</h3>
+
+<p>Uudet asennukset avaavat asetus- ja tekstitiedostot Plainissa: tavalliset näppäimet kuten <code>Ctrl + S</code>, <code>Ctrl + Z</code> ja <code>Ctrl + F</code>, teemasi värit ja tallennukset, jotka eivät koskaan vahingoita tiedostoa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain Gruvboxissa muokkaamassa tiedostoa ~/.config/hypr/hyprland.lua, ja kansion muut asetustiedostot ovat sivupalkissa" /></p>
+
+<p>Neovim on yhä asennettuna, ja olemassa olevat asennukset pitävät sen editorinaan. Minkä editorin valitsetkin kohdassa <em>Setup &gt; Defaults &gt; Editor</em>, se avaa nyt tekstitiedostot jokaisesta sovelluksesta. Ja Markdown-tiedostot avautuvat nyt Omawritessa.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi herättää kuva-, video- ja musiikki-ideasi eloon</h3>
+
+<p>Fantasi tekee kuvia, videoleikkeitä ja kappaleita omalla koneellasi Omarchyn paikallisilla malleilla. Kuvaile kuva ja katso, kun se ilmestyy. Muuta sitä sitten kertomalla, minkä pitäisi muuttua, aloita omasta kuvastasi tai yhdistä jopa neljä kuvaa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi näyttämässä mökkiä revontulten alla, ja sen vieressä historiassa kettu ja majakka" /></p>
+
+<p>Se toimii samoilla paikallisilla malleilla kuin agenttisi, ja Omarchy tarjoaa ne, joihin koneesi muisti riittää:</p>
+
+<ul>
+  <li>Kuvat: FLUX.2 Klein 4B tarvitsee 12 GiB ja Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 tarvitsee 25 GiB, joten se on 64 GB:n koneille.</li>
+  <li>Musiikki: ACE-Step 1.5 Turbo tarvitsee 8 GiB, samoin Stable Audio 3 NVIDIA-koneilla.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes tekee musiikkia</h3>
+
+<p>Flowtunes soittaa loputonta musiikkia valitsemassasi genressä, ja paikallinen musiikkimalli tekee sen omalla koneellasi. Valitse Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical tai jokin muista, niin musiikki ei lopu koskaan.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes soittamassa lo-fi-kappaletta, sen muoto piirrettynä pisteillä revontulen päälle" /></p>
+
+<p>Kaksi seuraavaa kappaletta on aina valmiina, joten ohitus ei koskaan odota. Laita sanoitukset päälle, niin kappaleet lauletaan omalla kielelläsi.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes on pieni pelihalli agenttisi tekemille peleille, ja se avautuu koko näytölle, valikkona demoscene-cracktro.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Game Vibes -cracktro-valikko Hackermanissa, Cards valittuna ja Checkmate ja muut pelit sen vieressä" /></p>
+
+<p>Sen mukana tulee neljä peliä: Checkmate, 3D-shakki neljällä veistetyllä setillä; Cards, Klondike-pasianssi neljässä korttisarjassa; Neon Swarm; ja Death Wish, kymmenen huoneen tasohyppely.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate Retro 82:ssa, Midnight Atelier -nappulat aseteltuna laudalle" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards Whitessa, tuore Klondike-jako" />
+</div>
+
+<p>Tee uusi kohdassa <em>Make something cool &gt; Game</em> agenttipaneelissa tai asenna jonkun muun peli gitistä kohdassa <em>Install &gt; Gaming &gt; Game Vibes</em>, aivan kuten teema.</p>
+
+<p>Jatka sitten sen työstämistä livenä agenttisi kanssa Game Vibesin studiossa. Se toimii myös paikallisella mallilla: pyydä Pong-peli, niin Inkling 2 Mini, joka toimii tässä DGX Sparkilla tailnetin yli, rakentaa sen samalla kun studio laskee aikaa ja tarkistaa peliä matkan varrella.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Game Vibesin studio tekemässä Pong-peliä Inkling 2 Minillä DGX Sparkilla. Vasemmalla pelin tekemisestä kertova näyttö ja oikealla keskustelu" /></p>
+
+<h2 id="a-new-login-and-boot">Uusi kirjautuminen ja käynnistys</h2>
+
+<p>Käynnistysruutu, joka kysyy levysalasanaasi, piirtyy nyt Omarchylta itseltään, ja myös kirjautumisruutu on uusi. Sammutus häivyttää näytön Omarchy-merkkiin teemasi väreissä.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Uusi kirjautumisruutu kolmessa teemassa, Rosé Pine, Ristretto ja Nord, jokaisessa Omarchy-logo salasanakentän yläpuolella" /></p>
+
+<p>Pyöritätkö palvelinta tai konetta turvallisessa paikassa? <em>Setup &gt; Security &gt; Passwordless Login</em> käynnistää salatun koneen suoraan työpöydälle ilman kirjoitettavaa salasanaa seuraavaksi käynnistykseksi, seuraaviksi kolmeksi tai aina. Se korvaa ilman salausta asentamisen: jokainen asennus on nyt salattu, ja sinä päätät, missä kehotteen voi turvallisesti ohittaa.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Sormenjäljen määritys yhdessä paneelissa</h2>
+
+<p>Sormenjälkesi määritys tapahtui ennen päätteessä. Nyt se on koko näytön paneeli, joka virittyy esiin kuin vanha lähetys avautuessaan ja hajoaa taas, kun sormesi on rekisteröity.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Asennukset F1-varikkopysähdyksen tahdissa</h2>
+
+<p>Täyden Omarchy 4.5 -asennuksen ennätys oli 7 sekuntia. Nopealla laitteistolla 4.6 tekee sen 2,51 sekunnissa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Asentajan viimeinen ruutu: Installed Omarchy in 2.51s, You can now remove the install medium ja Reboot Now -painike" /></p>
+
+<p><strong>Kokeile ennen asennusta.</strong> Käynnistä ISO ja paina välilyöntiä tervetuloruudulla kokeillaksesi koko Omarchy-työpöytää koskematta levyihisi, niin x86:lla kuin ARMilla. Koneesi laitteisto ja ajurit määritetään istuntoa varten, joten voit testata Wi-Fiä, ääntä, teemoja ja sovelluksia oikeasti.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchylla on nyt oma Kiina-painoksensa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horsen oletustausta: hevoset juoksevat sumuisen vihreän vuoristolaakson halki täysikuun alla" /></p>
+
+<p>Kiina-ISO:</p>
+
+<ul>
+  <li>Sitoo Bilibili, Weibo, Qwen, DeepSeek ja Amap näppäimiin, jotka avaavat muualla YouTuben, X:n, ChatGPT:n, Grokin ja Mapsin.</li>
+  <li>Piilottaa palvelut, joihin siellä ei pääse.</li>
+  <li>Vaihtaa Slackin DingTalkiin ja Cloudflare DNS:n AliDNS:ään.</li>
+  <li>Lataa Omarchyn omat paketit, myös ARM-paketit, Kiinassa olevista peileistä ja ohjaa myös npm-, Go-, Rust-, Python-, Ruby-, Elixir- ja PHP-paketit paikallisiin peileihin.</li>
+  <li>Käynnistyy Jade Horse -teemalla.</li>
+</ul>
+
+<p>Jo asennettu? <em>Setup &gt; Region &gt; Edition</em> vaihtaa koneen Kiina- ja globaalin painoksen välillä ilman uudelleenasennusta.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome on uusi oletusselain</h2>
+
+<p>Uudet asennukset saavat nyt Google Chromen Chromiumin sijaan. Se avautuu suoraan selainikkunaan, ilman tervetuloruutuja ja Omarchyn laajennukset jo paikoillaan.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome uudessa asennuksessa, avoinna osoitteessa omarchy.org ja Omarchyn laajennukset työkalupalkissa" /></p>
+
+<ul>
+  <li>Se on nopeampi, koska Google rakentaa sen profiiliohjatulla optimoinnilla: Speedometer 32 vastaan 25 Ryzen AI Max+:lla.</li>
+  <li>Kirjautuminen kirjanmerkkien ja salasanojen synkronoimiseksi toimii suoraan.</li>
+  <li>Netflix ja muu DRM-video toistuvat vihdoin.</li>
+  <li>Uudet ikkunat avautuvat selvästi alle kymmenesosasekunnissa.</li>
+  <li>Video toistuu ja tallentuu laitteistokiihdytyksellä.</li>
+</ul>
+
+<p>Käytätkö jo Chromiumia? Sinulle tarjotaan vaihtoa kerran päivityksen jälkeen. Ladybird löytyy uteliaille kohdasta <em>Install &gt; Browser</em>.</p>
+
+<h2 id="themes-that-move">Teemat, jotka liikkuvat</h2>
+
+<p>Teemojen introt toimitetaan nyt omassa paketissaan, ja uusia on Gruvboxille, Kanagawalle, Lupinelle ja Solitudelle. Taustan vaihtaminen toistaa uuden intron ja liu'uttaa sen jokaisen näytön yli ilman mustaa välähdystä.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Kahdeksalla teemalla on nyt myös elävä taustasilmukka, joka toistuu still-kuvan sijaan, kun animaatiot ovat päällä: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack ja White. Akulla ne näyttävät still-kuvan virran säästämiseksi.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Uudet paneelit</h2>
+
+<p><strong>Näytöt.</strong> Näyttöpaneeli näyttää nyt yhden näytön kerrallaan, ja sillä on oma kirkkaus, skaala, resoluutio ja virkistystaajuus. Sen alla on kartta kaikista näytöistäsi niiden oikeissa suhteellisissa ko'oissa. Vedä yksi toisen viereen, niin se napsahtaa paikalleen, napsauta hiiren oikealla kiertääksesi sitä tai vaihda koko kokoonpano Extend- ja Mirror-tilojen välillä.</p>
+
+<p><strong>Virta.</strong> Virtapaneeli näyttää akkusi koon ja kunnon, viimeiset 24 tuntia ja sen, kuinka kauan näyttö oli päällä, sekä akunsäästön. Se näyttää myös, kuinka paljon akkua viimeisin lepotila käytti. Tuettuilla kannettavilla se asettaa myös latausrajan ja täydennystä 100 %:iin asti, kun matkustat.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Näyttöpaneeli Lumonissa, valitun näytön tekstikoko ja skaala sekä kahden näytön asettelukartta" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Virtapaneeli, täysi akku, sen koko ja kunto, 24 tunnin akkuhistoria, näytön päälläoloaika ja virtaprofiilit" />
+</div>
+
+<p>Näyttövalintasi tallennetaan nyt fyysisen näytön, ei portin, mukaan. Joten kun telakkasi päättää ulkoisen näyttösi olevan tänään DP-3 eikä DP-1, se avautuu silti juuri niin kuin jätit sen. Asetukset, jotka olivat ennen tiedostossa <code>~/.config/hypr/monitors.lua</code>, siirtyvät paneeliin automaattisesti.</p>
+
+<p>On lisää:</p>
+
+<ul>
+  <li>Kamerapaneeli verkkokamerasi kuvan säätämiseen.</li>
+  <li>Paneeli Shure MV7+ -mikrofonille.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> ja <code>omarchy bluetooth</code> päätteelle sekä <code>omarchy rollcall</code> tarkistamaan, että kaikki laitteistosi toimii.</li>
+  <li>GitHub-kirjautuminen kohdasta <em>Setup &gt; Git</em>, token-sivu valmiiksi täytettynä puolestasi.</li>
+</ul>
+
+<h2 id="faster-everywhere">Nopeampi kaikkialla</h2>
+
+<p>Työpöytä pysyy nyt sulavana muistipaineen alla. Hyprlandia ja kuorta ei koskaan sivuteta levylle, ja ne saavat etusijan sovelluksiin nähden, ja zram on rajattu 8 GiB:iin.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Kaavio pahimmasta kehyksen jumiutumisesta muistipaineen alla: 160 ms ennen, 17 ms jälkeen" /></p>
+
+<ul>
+  <li>Käynnistys ei enää odota verkkoa tai palomuuria, ja päivityksen jälkeiset jumiutumiset ovat poissa. Tämä säästää sekunnin tai kaksi joka käynnistyksessä, ja NVIDIA-koneet käynnistyvät noin 1,5 sekuntia nopeammin lisää.</li>
+  <li>Sammutus ja uudelleenkäynnistys ovat myös nopeampia, käyttäjäpalveluille annetaan 2 sekuntia pysähtymiseen 5:n sijaan.</li>
+  <li>Päätteet, Bash ja itse istunto käynnistyvät nopeammin, ja taustanvalitsin avautuu heti.</li>
+  <li>8 GB:n koneet saavat oman muistivirityksensä.</li>
+  <li>Integroidut AMD- ja Intel-näytönohjaimet voivat nyt käyttää kaikkea paitsi 8 GiB RAM-muististasi, ei puolta, mikä antaa paikallisille malleille enemmän tilaa.</li>
+  <li>Asemat liitetään natiivilla automaattiliittäjällä, tulostus käynnistyy vasta kun tulostat, ja Omarchy kertoo, kun sovellukselta loppuu muisti.</li>
+  <li>Asennukset ovat nopeampia, laitteistopaketit yhdessä erässä ja esikäännetyt ajurit niiden kääntämisen sijaan. Myös ISO on pienempi.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon-kannettavat</h2>
+
+<p>Snapdragon-kannettavat ovat nyt mahtavia Omarchy-koneita, ja useampi niistä vain toimii jokaisessa julkaisussa.</p>
+
+<p>ASUS Zenbook A14 ja Zenbook A16 ovat lippulaivaintegraatiomme. Asenna Omarchy kumpaan tahansa, niin kaikki toimii ensimmäisestä käynnistyksestä alkaen.</p>
+
+<p>Lenovo Yoga Slim 7x on aivan niiden perässä, nyt luotettavalla lepotilalla ja horrostilalla.</p>
+
+<p>Nämäkin vain toimivat:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 ja S 16 sekä ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x ja IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” ja 15”) ja Surface Pro 11 (OLED ja LCD)</li>
+  <li>HP: OmniBook X 14 ja OmniBook 3</li>
+  <li>Acer Aspire 16 AI ja Samsung Galaxy Book4 Edge 14</li>
+  <li>Snapdragon X2 -kannettavat kuten Lenovo ThinkPad T14s Gen 7 ja HP OmniBook X16</li>
+</ul>
+
+<p>Myös Anduril BlueChip on tuettu.</p>
+
+<p>Vanhemmat Snapdragon 8cx-, 850-, 835- ja 7c-kannettavat käynnistyvät myös.</p>
+
+<p>Omarchy asentaa myös laiteohjelmistopaketin jokaiselle 33 Snapdragon-koneesta. Niinpä kone, jossa ei ole koskaan ollut Windowsia, saa silti äänen, akkulukemat ja näytönohjaimen kiihdytyksen.</p>
+
+<h2 id="more-hardware">Lisää laitteistoa</h2>
+
+<ul>
+  <li>Omarchy-ydintä käyttävät NVIDIA-koneet käyttävät nyt esikäännettyjä ajurimoduuleja, joten ydinpäivitykset eivät enää pysähdy kääntämään ajuria. NVIDIA-kannettavat saavat Dynamic Boostin.</li>
+  <li>Apple Silicon -Macit voivat nyt valita vakaan kanavan kohdassa <em>Update &gt; Channel</em>, ja Omarchy toimittaa omat koontinsa Mac-tukipaketeista.</li>
+  <li>Laajan väriskaalan näytöt, kuten Pro Display XDR, eivät enää näytä yläsaturoituja värejä Apple Siliconilla, ja Intel-Macit saavat FaceTime HD -kameransa.</li>
+  <li>HP ZBook Ultra G3a saa toimivat kaiuttimet, mikrofonit ja sormenjäljen rekisteröinnin, eikä enää jäädy 80 sekunniksi herätessään lepotilasta.</li>
+  <li>HP OmniBook Ultra 14 saa toimivan äänen.</li>
+  <li>ASUS Zenbook A16 nukkuu taas luotettavasti, ja Zenbook 14 saa syvän lepotilan.</li>
+  <li>Raspberry Pi 4 saa Bluetoothin ja 1440p:n, ChromeOS-kannettavat, kuten Googlebookit, käsittelevät kantensa, ja FocalTech-sormenjälkilukijat toimivat nyt.</li>
+  <li>Razer-näppäimistöt syttyvät teemasi väreissä.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Muuttuneet oletukset ja pikanäppäimet</h2>
+
+<ul>
+  <li>Kosketuslevyn eleet ovat oletuksena päällä: kolme sormea vasemmalle tai oikealle vaihtaa työtilaa, ylös vaihtaa agenttikonsolin näkyvyyttä ja alas avaa Omarchy-valikon. Neljä sormea vasemmalle tai oikealle siirtää ikkunan seuraavaan työtilaan ja alas vaihtaa koko näytön tilaa. Oletko jo määrittänyt omasi? Päivitys jättää omasi rauhaan. Etkö halua niitä lainkaan? Aseta <code>omarchy_default_gestures = false</code> tiedostossa <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> avaa agenttipaneelin. Jos se oli vanhasta asennuksesta yhä sidottu sanelemiseen, päivitys siirtää sen niin, etteivät ne laukea yhdessä.</li>
+  <li><code>Super + Shift + Ctrl + A</code> avaa oletusagenttisi.</li>
+  <li><code>Super + Alt + Space</code> avaa sovellusruudukon.</li>
+  <li><code>Super + L</code> selaa nyt laatoitus-, kellunta- ja vieritysasetteluja siinä järjestyksessä, ja <code>Super + P</code> on poissa.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> tallentaa näytön ilman ääntä.</li>
+  <li>Pidä Altia painettuna System-valikossa muuttaaksesi Reboot-valinnan muotoon Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> vaihtaa kirjautumis- ja levysalasanasi yhdessä.</li>
+  <li>Uudet asennukset saavat selkeän valikkopalkin.</li>
+  <li>Ilmoitukset pysyvät hiljaa, kun ikkuna on koko näytöllä.</li>
+  <li>Suljettu kannettava ulkoisella virralla ei enää mene lepotilaan.</li>
+  <li>Uusissa asennuksissa ASUS- ja Apple-tyylisten näppäimistöjen ylärivi alkaa medianäppäimillä. Pidä Fn painettuna saadaksesi näppäimet F1:stä F12:een, tai aja <code>omarchy device keyboard toprow fnkeys</code> tehdäksesi funktionäppäimistä oletuksen. Kaikki näppäimistöasetukset ovat nyt kohdassa <em>Setup &gt; Keyboard</em>.</li>
+  <li>Pikanäppäimet seuraavat näppäimistöasetteluaasi: /- ja .-näppäimiin sidotut toiminnot toimivat asetteluissa, jotka tarvitsevat niihin Shiftiä, näppäinsidontavalikko nimeää näppäimet niin kuin ne on painettu, ja oikean Altin pitäminen sanelemiseksi toimii asetteluissa, jotka käyttävät sitä AltGr:nä.</li>
+  <li>Näyttönäppäin (kannettavilla kuten Zenbook A16) selaa työtilan asettelua, kuten <code>Super + L</code>.</li>
+  <li>Papers korvaa Evincen asiakirjakatselimena. Papers ei avaa PostScript- tai DVI-tiedostoja.</li>
+  <li>iA Writer -fontteja ei enää asenneta. Omawrite käyttää nyt IBM Plex Monoa.</li>
+  <li>Moonlightia ei enää esiasenneta. Se on kohdassa <em>Install &gt; Gaming</em>, ja olemassa olevat asennukset pitävät sen.</li>
+</ul>
+
+<h2 id="more-features">Lisää ominaisuuksia</h2>
+
+<ul>
+  <li>Lisää <em>Setup &gt; Region</em>, jossa ovat Language, Timezone ja uusi Formats-asetus päivämäärille, numeroille, rahalle, yksiköille ja paperikoolle, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Avaa ohjekirja omalla kielelläsi kohdasta <em>Learn &gt; Omarchy</em> ja käännä se, mitä <code>omarchy update</code> sanoo, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> ja <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Lisää Hex paikalliseksi sanelukoneeksi Superwhisperin ja Voxtypen rinnalle, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Lisää Herdr-työpöytäsovellus kohtaan <em>Install &gt; AI</em>, teemallasi ja samoilla näppäinsidoksilla kuin päätteen herdr, tekijöinä <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> ja <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> ja <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Lisää Antigravity kohtaan <em>Install &gt; AI</em>, tekijänä <a href="https://github.com/pranavb">@pranavb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Lisää Notion ja WeChat kohtaan <em>Install &gt; Service</em>, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> ja <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Lisää MangoHud, Gamescope ja GameMode Gaming Tools -työkaluiksi, ohjaintuella jokaiseen käynnistimeen, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Lisää Terminal, Browser ja Activity Monitor sovelluskäynnistimeen ja näytä kohdistetun sovelluksen versio siellä, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> ja <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Tee Glassy-ikkunoista kaikkiin ikkunoihin sopivat, päätteet ja kelluvat työtilat mukaan lukien, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Näytä Dropboxin synkronoinnin eteneminen ja siirtonopeus sen paneelissa, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Näytä mikrofonin taso näytöntallennuksen ilmaisimessa, tekijänä <a href="https://github.com/jankeesvw">@jankeesvw</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Nimeä Tailscale-yhteydet uudelleen paneelista ja merkitse ne tailnetin mukaan, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> ja <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Näytä Wi-Fi-salasana harvennettuina pisteinä, kytkimellä sen paljastamiseksi, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Näytä ensimmäinen päivitys palkin päivityskuvakkeena ilmoituksen sijaan, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Pyydä määrittämään agentti ja sormenjälki heti, kun olet verkossa, ensimmäisen päivityksen jälkeen odottamisen sijaan, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Ravista lukitusnäytön salasanakenttää väärästä salasanasta, tekijänä <a href="https://github.com/jankeesvw">@jankeesvw</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Näytä, miltä agentilta salasanakehote tulee, tekijänä <a href="https://github.com/jankeesvw">@jankeesvw</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Näytä työkaluvihjeet palkin ilmaisinikoneissa, tekijänä <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Valitse globaalin ISO:n alue aikavyöhykkeestäsi, tekijänä <a href="https://github.com/xdanger">@xdanger</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Avaa pääte kansiossa, jota katselet Foliossa, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Käytä järjestelmän otsikkopalkkia Chromessa ja muissa Chromium-selaimissa, jotta kelluvat selainikkunat saavat Omarchyn ohjaimet, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> ja <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Säädä näppäimistön taustavaloa Ctrl:llä ja näytön kirkkausnäppäimillä näppäimistöillä, joissa ei ole taustavalonäppäimiä, tekijänä <a href="https://github.com/ludagoo">@ludagoo</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Säädä verkkokameran kuva-asetuksia ja Shure MV7+:n sisäisiä efektejä päätteestä, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> ja <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Näytä yksi etenemispalkki yt-dlp-latauksille ja kerro, miksi lataus epäonnistui, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> ja <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Määritä horrostila tuetuille ARM-koneille ilman kokeellista lippua, tekijänä <a href="https://github.com/birkskyum">@birkskyum</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Säästä virtaa Intel-kannettavilla intel-lpmd:llä Meteor Lakessa, Arrow Lake-U:ssa ja Wildcat Lakessa sekä Wi-Fin virransäästöllä Meteor Lakessa, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> ja <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Saat selainpäivitykset heti niiden ilmestyttyä: Omarchyn pakettivarasto päivittää selaimet nyt välittömästi</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon -parannukset</h2>
+
+<p>Apple Silicon -Macit siirtyvät Linux 7.3:een uudella perustalla, ja olemassa olevat asennukset päivittyvät paikan päällä.</p>
+
+<ul>
+  <li>Jokainen M1-, M2- ja M3-Mac sekä MacBook Neo on testattu, ja natiivi näyttö- ja GPU-tuki on oletuksena päällä.</li>
+  <li>Steam ja x86-sovellukset toimivat suoraan, ilman ensin käynnistettävää virtuaalikonetta.</li>
+  <li>Laajan väriskaalan näytöt, kuten Pro Display XDR ja MacBookin Liquid Retina XDR, näyttävät värit tarkoitetusti yläsaturoitujen sijaan.</li>
+  <li>Palkki väistää loven 14- ja 16-tuumaisessa MacBook Prossa, ja ulkoiset näytöt toimivat ensimmäisestä käynnistyksestä alkaen.</li>
+  <li>Touch ID virittyy uudelleen salasanakehotteen jälkeen päätteessä, järjestelmäkehotteissa ja kirjautumisnäytöllä.</li>
+  <li>Kuulokemikrofonit toimivat tuetuilla MacBookeilla.</li>
+  <li>btop näyttää GPU:n käytön ja lämpötilat.</li>
+  <li>Macit käynnistyvät nopeammin.</li>
+  <li>Hanki macOS-asentaja komennolla <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Asentaja lataa hotspotien ja mitattujen yhteyksien kautta eikä enää epäonnistu kohdassa “Writing boot files”. Osittaisen asennuksen voi aina poistaa kohdasta <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Korjaukset</h2>
+
+<ul>
+  <li>Korjaa työpöytäsovellusten hiljainen tappaminen antamalla PipeWirelle reaaliaikainen prioriteetti rtkitin kautta, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Tee päivityksistä vankempia: hae allekirjoitusavaimet ilman julkisia avainpalvelimia, käynnistä vanhentunut kuori uudelleen ennen migraatioita ja ohita asetusvirhebanneri, kun Hyprland itse päivitetään, tekijöinä <a href="https://github.com/emirb">@emirb</a> ja <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> ja <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Saata <code>omarchy update</code> loppuun, vaikka AUR-paketti epäonnistuisi, tekijänä <a href="https://github.com/falkoro">@falkoro</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Poista päivitykset rikkonut .NET 9 -ajonaikainen, tekijänä <a href="https://github.com/jasasonc">@jasasonc</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Estä käynnistysten jäätyminen oikean levysalasanan jälkeen, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Yritä uudelleen liittää juuri lukituksesta avattuja asemia, tekijänä <a href="https://github.com/jasasonc">@jasasonc</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Pidä päätteet elossa, kun joltain niiden sisällä loppuu muisti, tekijänä <a href="https://github.com/birkskyum">@birkskyum</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Estä agenttien käytön päivitystä pätkimästä pelejä, tekijöinä <a href="https://github.com/itstxl">@itstxl</a> ja <a href="https://github.com/eisen0419">@eisen0419</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> ja <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Anna selainten ja Steamin pitää näyttö hereillä, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Mykistä Hyprlandin järjestelmän äänimerkki, jotta päätteet lakkaavat kilisemästä, tekijöinä <a href="https://github.com/dhh">@dhh</a> ja <a href="https://github.com/alexissan">@alexissan</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> ja <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Sammuta animaatiot, kun Hyprland renderöi prosessorilla, tekijänä <a href="https://github.com/scottjones">@scottjones</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Pidä horrostila käytettävissä, kun Bitwarden toimii salatuissa asennuksissa, tekijänä <a href="https://github.com/birkskyum">@birkskyum</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Näytä Wi-Fi-signaalipalkit, jotka ovat keskenään yhtä mieltä, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Päivitä sää ja päivitystilanne heti, kun verkko tulee käyttöön, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Korjaa Open-Meteon hylkäämä sääennuste, tekijänä <a href="https://github.com/AnPod">@AnPod</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Sido Quake-konsoli Tabin yläpuolella olevaan näppäimeen jokaisessa asettelussa, tekijänä <a href="https://github.com/AnPod">@AnPod</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Pidä lukitusnäyttö pimeänä medianäppäimen herätettyä sen, tekijänä <a href="https://github.com/raffsmagic">@raffsmagic</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Palauta kirjautumisnäyttö lepotilan jälkeen, kun paikallista istuntoa ei ole, tekijänä <a href="https://github.com/Sebo1411">@Sebo1411</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Varoita alhaisesta akusta, vaikka heikko laturi olisi kytkettynä, tekijänä <a href="https://github.com/sanjyay">@sanjyay</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Viritä joutilaisuusajastimet uudelleen niiden muuttamisen jälkeen, tekijänä <a href="https://github.com/rookepoole">@rookepoole</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Jätä irrotetut mikrofonit pois äänipaneelista, tekijänä <a href="https://github.com/jasasonc">@jasasonc</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Asenna Ghostscript, jotta ajurittomat tulostimet tulostavat taas, tekijänä <a href="https://github.com/jasasonc">@jasasonc</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Tee kuvakaappaus napsautuksella millä tahansa näytöllä, ei vain kohdistetulla, tekijänä <a href="https://github.com/falkoro">@falkoro</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Pidä latauskuvake vakaana heti kytkemisen jälkeen, tekijänä <a href="https://github.com/fidecastro">@fidecastro</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Pakota GL-renderöijä GTK4-sovelluksille NVIDIAlla, tekijänä <a href="https://github.com/gladimdim">@gladimdim</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Vältä GPU-jumiutumiset AMD Baffin -korteilla näytöntallennuksen aikana, tekijänä <a href="https://github.com/andrewrbrady">@andrewrbrady</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Saa Winen ilmoitusalueen kuvakkeet vastaamaan kaksoisnapsautukseen ja oikeaan napsautukseen, tekijänä <a href="https://github.com/ryanrhughes">@ryanrhughes</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Korjaa GPU-jumiutumiset MacBookPro16,1:ssä, tekijänä <a href="https://github.com/jonreyna">@jonreyna</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Korjaa HP OmniBook X 14:n kaiuttimet, tekijänä <a href="https://github.com/kk1987">@kk1987</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Kytke Panel Self Refresh päälle Surface Pro 11 OLEDille, tekijänä <a href="https://github.com/turbineBMW">@turbineBMW</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Hiljennä tuulettimet T2-Maceissa ja viritä Zenbook 14:n kaiuttimet, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> ja <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Korjaa ukify-allekirjoitus ja vanhentuneet käynnistysletukset, tekijänä <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> ja <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Siisti ohjeet, käyttö ja poistumiskoodit tusinassa komentoja, tekijänä <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> ja <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Saata päivitys loppuun ilman tiedostoristiriitaa Nautiluksen ja Folion välillä ja pidä Nautilus, jos jokin muu asennettu sovellus yhä tarvitsee sitä, tekijöinä <a href="https://github.com/kairosci">@kairosci</a> ja <a href="https://github.com/emirb">@emirb</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> ja <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Pysäytä push-to-talk-sanelu, kun vapautat näppäimen nopean napautuksen tai näytön uudelleenlatauksen jälkeen, tekijöinä <a href="https://github.com/ryanrhughes">@ryanrhughes</a> ja <a href="https://github.com/seawolf-seno">@seawolf-seno</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> ja <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Palauta irrotetun näytön jälkeensä jättämät työtilat ja avaa työpöydän peittokerrokset kohdistetulla näytöllä, tekijöinä <a href="https://github.com/omarchybot">@omarchybot</a> ja <a href="https://github.com/emirb">@emirb</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> ja <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Korjaa uusiin salasanalla suojattuihin Wi-Fi-verkkoihin liittyminen, kun yhteyden tallentaminen esti sen, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Poista vaakaviivojen häiriöt HP ZBook Ultra G3a:n näytöltä, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> ja <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Saa Battle.net vastaamaan näytön skaalaa, tekijänä <a href="https://github.com/ryanrhughes">@ryanrhughes</a> kohdissa <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> ja <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Palauta Omarchyn mukana toimitetut laajennukset, kun vaihdat toiseen Chromium-pohjaiseen selaimeen, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Vapauta päivityslukko, jos suljet päivityspäätteen sen odottaessa syötettä, tekijänä <a href="https://github.com/shbernal">@shbernal</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Anna koko näytön tallenteiden käyttää järjestelmän valitsinta, kun olet ottanut sen käyttöön, tekijänä <a href="https://github.com/Literato2">@Literato2</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Pysäytä näytöntallenteet siististi paikallaan olevalla näytöllä varatallentimella, tekijänä <a href="https://github.com/omarchybot">@omarchybot</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Pidä verkkokamerat käytettävissä Chromium-pohjaisissa selaimissa Snapdragon-kannettavilla, tekijänä <a href="https://github.com/birkskyum">@birkskyum</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Saa kosketusnäytön kytkin ohjaamaan oikeaa kosketussyötettä Surface-laitteilla, tekijänä <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Estä World Clockia kaatamasta työpöytäkuorta, kun se lataa avatareja, tekijänä <a href="https://github.com/emirb">@emirb</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Lisää kuoren lisäosa sulkematta avoimia paneeleja tai tyhjentämättä taustakuvaa, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Tuo ilmoituksen avaama ikkuna eteen, kun napsautat sitä, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Sammuta MediaTek MT7925 Bluetooth siististi sammutettaessa tai käynnistettäessä uudelleen, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Rajaa suuret näytöntallenteet 4K:hon, jotta ne toistuvat kaikkialla, tekijänä <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Näytä GPU btopissa Apple Siliconilla, tekijänä <a href="https://github.com/maralcbr">@maralcbr</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Käytä lämmintä meripihkaa Gruvboxin näppäimistön taustavalossa, tekijänä <a href="https://github.com/fldc">@fldc</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Merkitse 5120x2160-ultralaajat tilat 5K2K:ksi, tekijänä <a href="https://github.com/JeppeBylov">@JeppeBylov</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Pidä näkyvät laatoitetut ikkunat paikoillaan, kun vaihdat työtilan kelluvaksi, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Anna mukana toimitettujen Game Vibes -pelien toimia offline-tilassa, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Paranna Flower Sakuran sisäänrakennettujen kaiuttimien ääntä, tekijänä <a href="https://github.com/dhh">@dhh</a> kohdassa <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Täysi muutosloki</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0:sta v4.6.0:aan</a></p>

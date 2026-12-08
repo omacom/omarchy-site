@@ -5,7 +5,8 @@
  *   public/images/plugins      the featured plugins' thumbnails, for the homepage
  *   public/data/explorer.json  the plugin similarity map for /plugins/explore
  *   src/data/version.json      the current release, from the OS repo's
- *                              releases, and its ISOs on iso.omarchy.org
+ *                              releases, and its ISOs on iso.omarchy.org;
+ *                              the Mac installer from the signed stable catalog
  * Everything the site shows from its own files - the manual, the news, the
  * pages, the teams, the theme gallery - is read at build time by
  * scripts/port_content.py instead, so it is never behind a deploy.
@@ -22,6 +23,7 @@ import { FEATURED_PLUGIN_IDS } from '../src/lib/featured-plugins.ts'
 import { assetId } from './lib/asset-id.mjs'
 import { decodeCalendarText } from './lib/ical.mjs'
 import { geocodeTitle } from './lib/geocode.mjs'
+import { macInstallerEntry } from './lib/mac-stable.mjs'
 import { releaseIsos } from './lib/release-isos.mjs'
 import {
   fetchDonations,
@@ -150,7 +152,8 @@ console.log(
 )
 
 // Release version from the latest GitHub release, and its ISOs from
-// iso.omarchy.org, one per architecture that is served.
+// iso.omarchy.org, one per architecture that is served, for the global
+// edition and the China edition that omarchy.cn offers.
 const release = JSON.parse(
   await fetchText(
     'https://api.github.com/repos/omacom/omarchy/releases/latest',
@@ -187,6 +190,7 @@ if (!listed.isos.x86_64 && siteVersion !== currentRelease.version) {
     isos: await releaseIsos(currentRelease.version, currentRelease),
   }
 }
+listed.cn = await releaseIsos(listed.version, currentRelease, undefined, 'cn')
 /** The checksum a `.sha256` file names, or null when it can't be read. */
 const sha256Of = (url) =>
   fetch(url).then(
@@ -196,38 +200,21 @@ const sha256Of = (url) =>
   )
 // The download page prints each ISO's checksum. An unread one keeps the last
 // checksum read for the same file.
-for (const [arch, iso] of Object.entries(listed.isos)) {
-  const last = currentRelease.isos?.[arch]
-  iso.sha256 =
-    (await sha256Of(`${iso.url}.sha256`)) ??
-    (last?.url === iso.url ? last.sha256 : undefined)
+for (const edition of ['isos', 'cn']) {
+  for (const [arch, iso] of Object.entries(listed[edition])) {
+    const last = currentRelease[edition]?.[arch]
+    iso.sha256 =
+      (await sha256Of(`${iso.url}.sha256`)) ??
+      (last?.url === iso.url ? last.sha256 : undefined)
+  }
 }
-// The Omarchy M installer for Apple Silicon Macs: the newest app release,
-// pre-releases included, with its DMG and that DMG's checksum.
-const macReleases = await fetch(
-  'https://api.github.com/repos/omacom/omarchy-mac-installer/releases?per_page=20',
-  { headers: { accept: 'application/vnd.github+json' } },
-).then(
-  (res) => (res.ok ? res.json() : []),
-  () => [],
-)
-const macRelease = macReleases.find(
-  (r) =>
-    !r.draft &&
-    /^v\d+\.\d+\.\d+$/.test(r.tag_name) &&
-    r.assets.some((a) => a.name.endsWith('.dmg')),
-)
-const dmg = macRelease?.assets.find((a) => a.name.endsWith('.dmg'))
-const dmgSha = macRelease?.assets.find((a) => a.name === `${dmg.name}.sha256`)
-const mac = dmg && {
-  version: macRelease.tag_name.replace(/^v/, ''),
-  url: dmg.browser_download_url,
-  sha256: dmgSha ? await sha256Of(dmgSha.browser_download_url) : null,
-}
-listed.mac = mac?.sha256 ? mac : currentRelease.mac
+// The Omarchy M installer for Apple Silicon Macs: the version the signed
+// stable catalog offers, not GitHub's newest app release, which can be an
+// edge-only build the release gates have not promoted.
+listed.mac = await macInstallerEntry({ current: currentRelease.mac })
 await writeFile(versionPath, JSON.stringify(listed, null, 1))
 console.log(
-  `version.json: ${listed.version}, ISOs for ${Object.keys(listed.isos).join(' and ')}`,
+  `version.json: ${listed.version}, ISOs for ${Object.keys(listed.isos).join(', ')}; China ISOs for ${Object.keys(listed.cn).join(', ') || 'none'}`,
 )
 
 // Refresh GitHub figures; foundation and download announcements are maintained separately.

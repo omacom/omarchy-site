@@ -1,0 +1,458 @@
+<p>Az Omarchy 4.6 hazahozza a nyílt modelleket. A kódolóügynökeid mostantól olyan modellen is futhatnak, amely teljes egészében a saját gépeden él, vagy a tailneteden lévő másik gépen, és mindezt közvetlenül az ügynökök paneljéről állíthatod be.</p>
+
+<p>A Fortnite mostantól kompatibilis az Omarchyval. Egy új rendszerbetöltő lehetővé teszi a Secure Bootot. Az NVIDIA RTX Spark laptopjai és a DGX Spark otthon érzik magukat. És új Omarchy-alkalmazások érkeztek fájlokhoz, médiához, konfigurációhoz, képekhez, zenéhez és játékokhoz, mind egy új dokkról indítva, amely minden munkaterületen ott van.</p>
+
+<p>Ez több mint 1 000 pull request, több mint 60 közreműködőtől, mindössze a 4.5.0 óta eltelt négy hét alatt.</p>
+
+<p>Már Omarchyt használsz? Futtasd az <em>Update &gt; Omarchy</em> lehetőséget. Új gép? Szerezz be egy ISO-t. Mindegyik alatt ott van a hozzá tartozó SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 x86-ra</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 ARM-ra</a> (NVIDIA DGX Spark, RTX Spark és Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 Snapdragonra</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>És a kínai kiadások:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 x86-ra</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 ARM-ra</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 Snapdragonra</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Helyi modellek az ügynökeidnek</h2>
+
+<p>Az Omarchy az ügynökös operációs rendszer, és most az ügynököknek nincs szükségük a felhőre.</p>
+
+<p>Nyisd meg az ügynökök paneljét (<code>Super + Ctrl + X</code>), nyomd meg a + gombot, és nézz körül a Use a local model alatt. Az Omarchy felsorolja azokat a nyílt modelleket, amelyek pontosan a te gépedre férnek, és megjelöli az általa ajánlottat. Válassz ki egyet, és ott helyben, azon a képernyőn telepíti, letölti és elindítja.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Az ügynökök panelje egy új telepítésen, ahol az Inkling 2 Mini Recommended jelölést kapott a Use a local model alatt 31 GiB memóriával, másodpercenként 62 tokennel és 256K kontextussal, és a Qwen3.8 27B egy másik választási lehetőség" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="A mindennapi ügynökök panelje felhős és helyi modellekkel vegyesen: a Fireworks 30 napnyi költéssel, a Grok és a Muse a munkamenet- és heti korlátaikkal, valamint a helyben futó és alapértelmezettként csillaggal megjelölt Inkling 2 Mini" />
+</div>
+
+<p>Amint fut, a helyi modell ott ül az ügynökök paneljén közvetlenül a felhős előfizetéseid mellett, és csillaggal alapértelmezettként is megjelölheted.</p>
+
+<p><strong>Kezdd az Inkling 2 Mini-vel.</strong> A Thinking Machines Inkling 2 Mini modelljét ajánlja az Omarchy a legtöbb gépen, egy 32 GB-os, AMD vagy Intel grafikával rendelkező laptoptól egészen egy 64 GB-os RTX Sparkig. Valóban képes, és gyors.</p>
+
+<p>Még jobb lesz mögötte az összes Omarchy-képességgel. Tudja, hogyan készítsen neked témát, bővítményt, alkalmazást vagy játékot, és hogyan javítsa meg a rendszeredet, amikor valami elromlik.</p>
+
+<p>A katalógusban van még több is, és az Omarchy csak azt ajánlja fel, ami ráfér a gépedre:</p>
+
+<ul>
+  <li>Qwen3.8 27B, második választásként 64 GB-os gépeken.</li>
+  <li>Qwen3.8 Flash Next, amely 128 GB-os gépeken vezet.</li>
+  <li>DeepSeek V4.1 Flash és GLM-5.3 Flash egy pár összekábellezett DGX Sparkhoz, akár egymillió tokennyi kontextussal.</li>
+</ul>
+
+<p>Van egy izmos géped és néhány könnyebb? Oszd meg a modellt Tailscale-en keresztül a sorában lévő gombbal. A tailneteden lévő minden másik Omarchy-gép ezután felajánlja azt az <em>+ &gt; Use a network model</em> alatt, és úgy használja, mintha helyi lenne.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot, és nincs több BIOS</h2>
+
+<p>A Fortnite mostantól kompatibilis az Omarchyval. Telepítsd az Epic Gameset az <em>Install &gt; Gaming</em> menüből, hogy megkapd az Epic natív linuxos indítóját, amely beállítja neked a Protont.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="A Fortnite Battle Royale előszobája egy ablakban fut az Omarchy asztalon" /></p>
+
+<p><strong>Egy új rendszerbetöltő.</strong> Ami ezt lehetővé teszi, az a systemd-boot, amellyel az UEFI-gépekre történő új telepítések mostantól indulnak. Secure Bootot hoz az Omarchy által aláírt kernelekkel és rendszerbetöltőkkel. Az Omarchy kernel azzal készült, amit a csalás elleni ellenőrzések keresnek, például IOMMU DMA-védelemmel és kernelzárolással.</p>
+
+<p>Már telepítetted? A <em>Setup &gt; Security &gt; Secure Boot</em> átállítja a gépedet, előbb egy próbain-dítással, amely visszalép a régi rendszerbetöltőre, ha valami rosszul sül el. Az átállás egyirányú, és eltávolítja az előtte készült pillanatképeket, ezért előbb győződj meg róla, hogy egyikre sincs szükséged.</p>
+
+<p><strong>Töröld a kulcsokat egyszer, egyelőre.</strong> A Secure Boot TPM 2.0 chippel rendelkező x86-gépekhez való. Egyelőre a bekapcsolása azt jelenti, hogy egyszer be kell lépned a BIOS-ba, hogy töröld a Secure Boot kulcsait, majd futtatnod kell a <code>sudo omarchy-boot-secure enable</code> parancsot az Omarchy kulcsainak hozzáadásához. A <a href="/manual/security/#secure-boot">Secure Boot útmutató</a> tartalmazza a gépedhez tartozó lépéseket.</p>
+
+<p>Hamarosan benyújtjuk a shimünket a Microsofthoz aláírásra, és amint ezzel megvagyunk, a secure boot azonnal, dobozból működni fog, BIOS-babrálás nélkül.</p>
+
+<p><strong>Pillanatképek rendszerindításkor.</strong> Tartsd lenyomva a Space billentyűt indításkor, vagy válaszd a <em>System &gt; Snapshots</em> lehetőséget egy korábbi pillanatkép egyszeri indításához. Tetszik? Tedd a rendszerré a Restore This Snapshot segítségével.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark és DGX Spark</h2>
+
+<p>Az Omarchy 4.6 mostantól teljes és hivatalos támogatást nyújt két RTX Spark laptophoz: az <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> és a <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a> géphez. Együtt fogunk dolgozni a fennmaradó RTX Spark-gyártókkal, hogy hasonló ellenőrzést kínáljunk.</p>
+
+<p><strong>A memóriádhoz hangolt modellek.</strong> Ezeken a gépeken a GPU a számítógép többi részével egy nagy memóriakészleten osztozik, így az Omarchy által felajánlott modellek attól függenek, mennyi RAM-ot vásároltál. Minden választást a valódi laptopon mértünk:</p>
+
+<ul>
+  <li>64 GB-tal az Inkling 2 Mini az ajánlás. Az XPS 16-on 33 GiB-ban tölt be és másodpercenként 78 tokent ír, 256K kontextussal.</li>
+  <li>128 GB-tal a Qwen3.8 Flash Next vezet. A ProArt P14-en 82 GiB-ban tölt be és másodpercenként 94 tokent ír, 256K kontextussal.</li>
+</ul>
+
+<p><strong>És a DGX Spark.</strong> Nem csak egy doboz modellekhez: a DGX Spark a teljes Omarchy-asztalt futtatja, így a mindennapi számítógéped is lehet. A memória, amelyet egy modell elenged, mostantól egyenesen visszajut a rendszerhez. Kábelezz össze két DGX Sparkot, és az ügynökök panelje felajánlja, hogy beállítja őket a DeepSeek V4.1 Flash mindkettőn való futtatására, egymillió tokennyi kontextussal.</p>
+
+<h2 id="a-dock-on-every-workspace">Egy dokk minden munkaterületen</h2>
+
+<p>A dokk korábban csak lebegő munkaterületeken élt, mostantól a csempézés is megteheti. Gyönyörűen integrálódik az új ikonokkal, hogy illeszkedjen a hátterekhez. És automatikusan üvegessé válik, amikor a láthatóság megkívánja.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="A dokk egy üres munkaterületen, ikonjai csupaszon állnak egy naplementés háttérképen, amelyen egy szarvas áll egy hegyi tó mellett" /></p>
+
+<p>Nyiss meg egy ablakot, és az ikonok egy üveges polcra költöznek.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="A dokk az üveges polcán a Folio és a Neovim alatt, miután az ablakok nyitva vannak" /></p>
+
+<p>Kattints jobb gombbal az alkalmazások gombjára a dokk helyzetének, elrendezésének, láthatóságának vagy hátterének módosításához, vagy húzd a képernyő másik szélére. Az alkalmazások gombja megnyitja az összes alkalmazásod rácsát, amelyet a <code>Super + Alt + Space</code> is megnyit.</p>
+
+<h2 id="tiling-refined">Csempézés, kifinomítva</h2>
+
+<p>A csempézés továbbra is az Omarchy szíve, és mostantól a rajta lebegő ablakok könnyebben kezelhetők.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Lebegő ablakok címsorokkal: btop, Omawrite, YouTube és Folio, mindegyik minimalizálás, maximalizálás, csempézés és bezárás gombokkal" /></p>
+
+<p>Minden lebegő ablak címsort kap, bármely munkaterületen. Ez vonatkozik a párbeszédablakokra, a lebegőként nyíló alkalmazásokra és mindenre, amit a <code>Super + T</code> billentyűvel pattintasz ki.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Ikonkészletek a témád színeiben</h2>
+
+<p>Az alkalmazásikonok mostantól ikonkészletként érkeznek, amelyet a témádtól külön választhatsz ki. A téma adja azokat a színeket, amelyekben a készlet megrajzolódik.</p>
+
+<p>Válassz egyet az előnézetek közül az <em>Appearance &gt; Icons</em> alatt, vagy telepíts továbbiakat gitről az <em>Install &gt; Style &gt; Icons</em> menüből.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Az alkalmazások rácsa a Last Horizonban, minden telepített alkalmazás a Papercraft ikonkészletben, a téma színeiben megrajzolva" /></p>
+
+<h2 id="new-omarchy-apps">Új Omarchy-alkalmazások</h2>
+
+<p>Az Omarchy 4.6 öt további saját alkalmazást ad azokhoz, amelyeket a 4.5 hozott. A Hype, a Signed és az Omawrite alkalmazásokhoz hasonlóan Qt-ban készültek, billentyűzetközpontúak, váltáskor követik a témádat és a nyelvedet, és egy dolgot jól csinálnak.</p>
+
+<h3 id="folio-for-files">Folio fájlokhoz</h3>
+
+<p>A Folio az Omarchy saját fájlkezelője. Minden telepítésen felváltja a Nautilust, a meglévőket is beleértve, és a <code>Super + Shift + F</code> a szokásos módon nyitja meg.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="A Folio Catppuccin Latte-ban, egy háttérképeket tartalmazó mappát mutat oszlopnézetben, a kiválasztott kép előnézetével" /></p>
+
+<p>Rács-, lista- és oszlopnézetet kapsz, valamint teljes méretű előnézetet a Space billentyűvel képekhez, videókhoz, PDF-ekhez és Markdownhoz. A Dropbox, a Taildrop, a LocalSend és a tailnet-gépeid mind egy kattintásra vannak.</p>
+
+<p>A Folio kezeli a Megnyitás és Mentés párbeszédablakokat más alkalmazások számára is, így a böngésződ és a szerkesztőd ugyanazokat a nézeteket, oldalsávot és billentyűket kapja.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview képekhez, videóhoz és zenéhez</h3>
+
+<p>Az Omaview az Omarchy saját képmegjelenítője és médialejátszója, és felváltja az imv-t és az mpv-t. Nyiss meg egy fényképet, egy videót, egy dalt vagy egy egész mappát egy ablakban.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Az Omaview Everforestben, egy tizenkét háttérképet tartalmazó mappát mutat rácsként" /></p>
+
+<p>Egy mappa rácsként nyílik meg, ahol a mutató alatt lévő videó a teljes klipből származó képkockákon pörget át. A videók idővonalat kapnak előnézeti képkockákkal és fejezetjelölésekkel, valamint feliratokkal és hangsávokkal nyelvenként.</p>
+
+<h3 id="plain-for-config-files">Plain konfigurációs fájlokhoz</h3>
+
+<p>Az új telepítések a konfigurációs és szöveges fájlokat a Plainben nyitják meg: szokásos billentyűk, mint a <code>Ctrl + S</code>, a <code>Ctrl + Z</code> és a <code>Ctrl + F</code>, a témád színei, és olyan mentések, amelyek soha nem tesznek tönkre egy fájlt.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="A Plain Gruvboxban, a ~/.config/hypr/hyprland.lua fájlt szerkeszti, a mappa többi konfigurációs fájljával az oldalsávban" /></p>
+
+<p>A Neovim továbbra is telepítve van, és a meglévő telepítések megtartják szerkesztőként. Bármelyik szerkesztőt is választod a <em>Setup &gt; Defaults &gt; Editor</em> alatt, az mostantól minden alkalmazásból megnyitja a szöveges fájlokat. A Markdown-fájlok pedig mostantól az Omawrite-ban nyílnak meg.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">A Fantasi életre kelti a képekre, videókra és zenére vonatkozó ötleteidet</h3>
+
+<p>A Fantasi képeket, videoklipeket és dalokat készít a saját gépeden az Omarchy helyi modelljeivel. Írj le egy képet, és nézd, ahogy megjelenik. Ezután változtasd meg azzal, hogy elmondod, min kell változni, kezdj egy saját képedből, vagy kombinálj akár négyet.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="A Fantasi egy kunyhót mutat az északi fény alatt, mellette az előzményekben egy rókával és egy világítótoronnyal" /></p>
+
+<p>Ugyanazokon a helyi modelleken fut, mint az ügynökeid, és az Omarchy azokat ajánlja fel, amelyekhez a gépednek van memóriája:</p>
+
+<ul>
+  <li>Képek: a FLUX.2 Klein 4B 12 GiB-ot igényel, a Z-Image Turbo pedig 15 GiB-ot.</li>
+  <li>Videó: a MiniMax H3 25 GiB-ot igényel, tehát 64 GB-os gépekhez való.</li>
+  <li>Zene: az ACE-Step 1.5 Turbo 8 GiB-ot igényel, ahogyan az NVIDIA-gépeken a Stable Audio 3 is.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">A Flowtunes zenét készít</h3>
+
+<p>A Flowtunes végtelen zenét játszik az általad választott műfajban, amelyet a helyi zenemodell készít a saját gépeden. Válaszd a Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical vagy a többi egyikét, és a zene soha nem áll meg.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="A Flowtunes egy lo-fi dallamot játszik, alakja pöttyökkel rajzolva egy sarki fény fölé" /></p>
+
+<p>A következő két dallam mindig készen áll, így az átugrás soha nem várakozik. Kapcsold be a dalszöveget, és a dallamokat éneklik, a te nyelveden.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>A Game Vibes egy kis játékterem az ügynököd által készített játékok számára, teljes képernyőn nyílik meg egy demoscene cracktróval menüként.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="A Game Vibes cracktro menüje Hackermanban, a Cards kiválasztva, mellette a Checkmate és a többi játék" /></p>
+
+<p>Négy játékkal érkezik: Checkmate, 3D-s sakk négy faragott készlettel; Cards, Klondike pasziánsz négy kártyasorozatban; Neon Swarm; és Death Wish, egy tízszobás platformjáték.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="A Checkmate Retro 82-ben, a Midnight Atelier figurák felállítva a táblán" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="A Cards White-ban, egy friss Klondike-osztással" />
+</div>
+
+<p>Készíts egy újat a <em>Make something cool &gt; Game</em> menüvel az ügynökök paneljén, vagy telepítsd valaki másét gitről az <em>Install &gt; Gaming &gt; Game Vibes</em> menüből, pont úgy, mint egy témát.</p>
+
+<p>Ezután dolgozz rajta élőben az ügynököddel a Game Vibes stúdiójában. Helyi modellel is működik: kérj egy Pong-játékot, és az Inkling 2 Mini, amely itt egy DGX Sparkon fut a tailneten keresztül, megépíti, miközben a stúdió méri az időt és menet közben ellenőrzi a játékot.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="A Game Vibes stúdiója Pong-játékot készít az Inkling 2 Mini-vel egy DGX Sparkon, bal oldalon a játék készítésének képernyője, jobb oldalon a csevegés" /></p>
+
+<h2 id="a-new-login-and-boot">Új bejelentkezés és rendszerindítás</h2>
+
+<p>A rendszerindítási üdvözlőképernyőt, amely a lemezjelszavadat kéri, mostantól maga az Omarchy rajzolja, és a bejelentkezési képernyő is új. A leállítás a témád színeiben pompázó Omarchy-jelre halványul.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Az új bejelentkezési képernyő három témában, Rosé Pine, Ristretto és Nord, mindegyikben az Omarchy-logó a jelszómező fölött" /></p>
+
+<p>Szervert üzemeltetsz, vagy egy gépet biztonságos helyen? A <em>Setup &gt; Security &gt; Passwordless Login</em> egy titkosított gépet egyenesen az asztalra indít, beírandó jelszó nélkül, a következő indításra, a következő három alkalomra vagy mindig. Ez felváltja a titkosítás nélküli telepítést: mostantól minden telepítés titkosított, és te döntöd el, hol biztonságos kihagyni a kérést.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Ujjlenyomat-beállítás egy panelen</h2>
+
+<p>Az ujjlenyomat beállítása régen terminálban történt. Most egy teljes képernyős panel, amely megnyitáskor úgy hangol be, mint egy régi adás, és újra szétesik, amint az ujjad regisztrálva van.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Telepítések, amelyek felérnek egy F1-es boxkiállással</h2>
+
+<p>A teljes Omarchy 4.5 telepítés rekordja 7 másodperc volt. Gyors hardveren a 4.6 2,51 alatt megcsinálja.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="A telepítő utolsó képernyője: Installed Omarchy in 2.51s, You can now remove the install medium, és egy Reboot Now gomb" /></p>
+
+<p><strong>Próbáld ki telepítés előtt.</strong> Indítsd el az ISO-t, és nyomd meg a Space billentyűt az üdvözlőképernyőn, hogy kipróbáld a teljes Omarchy-asztalt a lemezeid érintése nélkül, x86-on és ARM-on egyaránt. A géped hardvere és illesztőprogramjai be vannak állítva a munkamenethez, így valóban tesztelheted a Wi-Fi-t, a hangot, a témákat és az alkalmazásokat.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Az Omarchynak mostantól saját kiadása van Kínához.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="A Jade Horse alapértelmezett háttere: lovak futnak át egy ködös zöld hegyi völgyön telihold alatt" /></p>
+
+<p>A kínai ISO:</p>
+
+<ul>
+  <li>A Bilibili, Weibo, Qwen, DeepSeek és Amap szolgáltatásokat azokhoz a billentyűkhöz köti, amelyek máshol a YouTube-ot, az X-et, a ChatGPT-t, a Grokot és a Mapsot nyitják meg.</li>
+  <li>Elrejti azokat a szolgáltatásokat, amelyek ott nem érhetők el.</li>
+  <li>A Slacket DingTalkra, a Cloudflare DNS-t pedig AliDNS-re cseréli.</li>
+  <li>Az Omarchy saját csomagjait, az ARM-ot is beleértve, kínai tükrökről tölti le, és az npm, Go, Rust, Python, Ruby, Elixir és PHP csomagjait is helyi tükrökre irányítja.</li>
+  <li>A Jade Horse témával indul.</li>
+</ul>
+
+<p>Már telepítetted? A <em>Setup &gt; Region &gt; Edition</em> átkapcsol egy gépet a kínai és a globális kiadás között, újratelepítés nélkül.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">A Google Chrome az új alapértelmezett böngésző</h2>
+
+<p>Az új telepítések mostantól Chromium helyett Google Chrome-ot kapnak. Egyenesen egy böngészőablakra nyílik, üdvözlőképernyők nélkül, az Omarchy bővítményei már a helyükön.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="A Google Chrome egy új telepítésen, az omarchy.org oldalon nyitva, az Omarchy bővítményeivel az eszköztáron" /></p>
+
+<ul>
+  <li>Gyorsabb, mivel a Google profilvezérelt optimalizálással készíti: Speedometer 32 a 25 ellen egy Ryzen AI Max+ gépen.</li>
+  <li>A könyvjelzőid és jelszavaid szinkronizálásához való bejelentkezés egyszerűen működik.</li>
+  <li>A Netflix és más DRM-videók végre lejátszhatók.</li>
+  <li>Az új ablakok jóval kevesebb mint egytized másodperc alatt nyílnak meg.</li>
+  <li>A videó hardveres gyorsítással játszik le és rögzít.</li>
+</ul>
+
+<p>Még Chromiumon vagy? A frissítés után egyszer felajánljuk az átállást. A Ladybird a kíváncsiaknak az <em>Install &gt; Browser</em> alatt található.</p>
+
+<h2 id="themes-that-move">Témák, amelyek mozognak</h2>
+
+<p>A témák bevezetői mostantól saját csomagjukban érkeznek, újakkal a Gruvbox, Kanagawa, Lupine és Solitude számára. A hátterek váltása lejátssza az új bevezetőjét, és minden monitoron átcsúszik fekete villanás nélkül.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Nyolc témának most élő háttérhurka is van, amely a mozdulatlan kép helyén játszik, amikor az animációk be vannak kapcsolva: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack és White. Akkumulátoron a mozdulatlan képet mutatják az energiatakarékosság érdekében.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Új panelek</h2>
+
+<p><strong>Kijelzők.</strong> A kijelzőpanel most egyszerre egy monitort mutat, saját fényerővel, méretezéssel, felbontással és frissítési gyakorisággal. Ez alatt az összes kijelződ térképe látható valódi egymáshoz viszonyított méretükben. Húzz egyet a másik mellé, és a helyére pattan, kattints jobb gombbal a forgatásához, vagy fordítsd át az egész elrendezést Extend és Mirror között.</p>
+
+<p><strong>Energia.</strong> Az energiapanel mutatja az akkumulátorod méretét és állapotát, az elmúlt 24 órát, és hogy mennyi ideig volt bekapcsolva a képernyő, akkumulátorkímélővel. Azt is mutatja, mennyi akkumulátort használt az utolsó alvás. Támogatott laptopokon töltési korlátot is beállít, feltöltéssel 100%-ra, amikor utazol.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="A kijelzőpanel Lumonban, a kiválasztott kijelző szövegméretével és méretezésével, valamint két kijelző elrendezési térképével" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Az energiapanel, tele akkumulátorral, annak méretével és állapotával, 24 órányi akkumulátor-előzménnyel, képernyő-bekapcsolási idővel és az energiaprofilokkal" />
+</div>
+
+<p>A kijelzőválasztásaid mostantól fizikai monitoronként mentődnek, nem portonként. Így amikor a dokkod úgy dönt, hogy a külső kijelződ ma DP-3 a DP-1 helyett, akkor is pontosan úgy jelenik meg, ahogy hagytad. A beállítások, amelyek régen a <code>~/.config/hypr/monitors.lua</code> fájlban éltek, automatikusan átköltöznek a panelre.</p>
+
+<p>Van még több:</p>
+
+<ul>
+  <li>Egy kamerapanel a webkamerád képének hangolásához.</li>
+  <li>Egy panel a Shure MV7+ mikrofonhoz.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> és <code>omarchy bluetooth</code> a terminálhoz, és <code>omarchy rollcall</code> annak ellenőrzésére, hogy minden hardvered működik.</li>
+  <li>GitHub-bejelentkezés a <em>Setup &gt; Git</em> menüből, a tokenoldal kitöltve helyetted.</li>
+</ul>
+
+<h2 id="faster-everywhere">Gyorsabb mindenhol</h2>
+
+<p>Az asztal mostantól memórianyomás alatt is sima marad. A Hyprland és a shell soha nem cserélődik ki, és elsőbbséget élveznek az alkalmazásokkal szemben, és a zram 8 GiB-ra van korlátozva.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Diagram a legrosszabb képkocka-akadozásról memórianyomás alatt: előtte 160 ms, utána 17 ms" /></p>
+
+<ul>
+  <li>Az indítás már nem vár a hálózatra vagy a tűzfalra, és a frissítés utáni akadozások elmúltak. Ez minden indításkor egy-két másodpercet takarít meg, és az NVIDIA-gépek még körülbelül 1,5 másodperccel gyorsabban indulnak.</li>
+  <li>A leállítás és az újraindítás is gyorsabb, a felhasználói szolgáltatások 5 helyett 2 másodpercet kapnak a leállásra.</li>
+  <li>A terminálok, a Bash és maga a munkamenet gyorsabban indul, és a háttérválasztó azonnal megnyílik.</li>
+  <li>A 8 GB-os gépek saját memóriahangolást kapnak.</li>
+  <li>Az integrált AMD és Intel GPU-k mostantól a RAM-odnak 8 GiB kivételével az egészet használhatják, nem a felét, ami több helyet ad a helyi modelleknek.</li>
+  <li>A meghajtók natív automatikus csatolóval csatlakoznak, a nyomtatás csak akkor indul, amikor nyomtatsz, és az Omarchy szól, amikor egy alkalmazás kifogy a memóriából.</li>
+  <li>A telepítések gyorsabbak, a hardvercsomagok egy kötegben érkeznek, és előre elkészített illesztőprogramok váltják fel a fordításukat. Az ISO is kisebb.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon laptopok</h2>
+
+<p>A Snapdragon laptopok mostantól nagyszerű Omarchy-gépek, és minden kiadással egyre több működik közülük egyszerűen.</p>
+
+<p>Az ASUS Zenbook A14 és Zenbook A16 a zászlóshajó-integrációink. Telepítsd az Omarchyt valamelyikre, és minden működik az első indítástól.</p>
+
+<p>A Lenovo Yoga Slim 7x közvetlenül mögöttük van, mostantól megbízható alvással és hibernálással.</p>
+
+<p>Ezek is egyszerűen működnek:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 és S 16, valamint ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x és IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” és 15”), valamint Surface Pro 11 (OLED és LCD)</li>
+  <li>HP: OmniBook X 14 és OmniBook 3</li>
+  <li>Acer Aspire 16 AI és Samsung Galaxy Book4 Edge 14</li>
+  <li>Snapdragon X2 laptopok, mint a Lenovo ThinkPad T14s Gen 7 és a HP OmniBook X16</li>
+</ul>
+
+<p>Az Anduril BlueChip is támogatott.</p>
+
+<p>A régebbi Snapdragon 8cx, 850, 835 és 7c laptopok is elindulnak.</p>
+
+<p>Az Omarchy firmware-csomagot is telepít 33 Snapdragon-gép mindegyikéhez. Így egy olyan gép is kap hangot, akkumulátor-leolvasásokat és GPU-gyorsítást, amelyen soha nem volt Windows.</p>
+
+<h2 id="more-hardware">További hardver</h2>
+
+<ul>
+  <li>Az Omarchy kernelt használó NVIDIA-gépek mostantól előre elkészített illesztőprogram-modulokat használnak, így a kernelfrissítések már nem állnak meg az illesztőprogram fordítására. Az NVIDIA laptopok Dynamic Boostot kapnak.</li>
+  <li>Az Apple Silicon Mac-ek mostantól kiválaszthatják a stabil csatornát az <em>Update &gt; Channel</em> alatt, és az Omarchy saját buildjeit szállítja a Mac-támogatási csomagokból.</li>
+  <li>A széles színskálájú kijelzők, mint a Pro Display XDR, már nem mutatnak túltelített színeket Apple Siliconon, és az Intel Mac-ek megkapják a FaceTime HD kamerájukat.</li>
+  <li>A HP ZBook Ultra G3a működő hangszórókat, mikrofonokat és ujjlenyomat-regisztrációt kap, és már nem fagy le 80 másodpercre alvásból ébredéskor.</li>
+  <li>A HP OmniBook Ultra 14 működő hangot kap.</li>
+  <li>Az ASUS Zenbook A16 újra megbízhatóan alszik, és a Zenbook 14 mély alvást kap.</li>
+  <li>A Raspberry Pi 4 Bluetoothot és 1440p-t kap, a ChromeOS laptopok, mint a Googlebookok, kezelik a fedelüket, és a FocalTech ujjlenyomat-olvasók mostantól működnek.</li>
+  <li>A Razer billentyűzetek a témád színeiben világítanak.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Megváltozott alapértelmezések és gyorsbillentyűk</h2>
+
+<ul>
+  <li>Az érintőpad gesztusai alapértelmezetten be vannak kapcsolva: három ujj balra vagy jobbra munkaterületet vált, felfelé kapcsolja az ügynökkonzolt, és lefelé nyitja az Omarchy menüt. Négy ujj balra vagy jobbra a következő munkaterületre mozgatja az ablakot, és lefelé kapcsolja a teljes képernyőt. Már beállítottad a sajátjaidat? A frissítés békén hagyja a tieidet. Inkább nem szeretnél egyiket sem? Állítsd be az <code>omarchy_default_gestures = false</code> értéket a <code>~/.config/hypr/hyprland.lua</code> fájlban.</li>
+  <li>A <code>Super + Ctrl + X</code> megnyitja az ügynökök paneljét. Ha egy régebbi telepítésből még diktáláshoz volt kötve, a frissítés átteszi azt, hogy a kettő ne induljon együtt.</li>
+  <li>A <code>Super + Shift + Ctrl + A</code> megnyitja az alapértelmezett ügynöködet.</li>
+  <li>A <code>Super + Alt + Space</code> megnyitja az alkalmazások rácsát.</li>
+  <li>A <code>Super + L</code> mostantól a csempézés, lebegés és görgetés elrendezéseket ciklizálja ebben a sorrendben, és a <code>Super + P</code> megszűnt.</li>
+  <li>A <code>Super + Shift + Ctrl + Alt + C</code> hang nélkül rögzíti a képernyőt.</li>
+  <li>Tartsd lenyomva az Alt billentyűt a System menüben, hogy a Reboot lehetőséget Reboot to BIOS lehetőséggé változtasd.</li>
+  <li>Az <em>Update &gt; Password</em> együtt módosítja a bejelentkezési és lemezjelszavaidat.</li>
+  <li>Az új telepítések letisztult menüsávot kapnak.</li>
+  <li>Az értesítések csendben maradnak, amíg egy ablak teljes képernyőn van.</li>
+  <li>A zárt laptop külső áramellátásról már nem függeszti fel magát.</li>
+  <li>Az új telepítések az ASUS és Apple-stílusú billentyűzetek felső sorát a médiabillentyűkön indítják. Tartsd lenyomva az Fn billentyűt az F1–F12 billentyűkhöz, vagy futtasd az <code>omarchy device keyboard toprow fnkeys</code> parancsot, hogy a funkcióbillentyűk legyenek az alapértelmezettek. Minden billentyűzetbeállítás mostantól a <em>Setup &gt; Keyboard</em> alatt él.</li>
+  <li>A gyorsbillentyűk követik a billentyűzetkiosztásodat: a / és . billentyűkhöz kötött kötések olyan kiosztásokon is működnek, amelyekhez Shift szükséges, a billentyűkötések menü a billentyűket úgy nevezi meg, ahogy nyomtatva vannak, és a Right Alt lenyomva tartása diktáláshoz olyan kiosztásokon is működik, amelyek AltGr-ként használják.</li>
+  <li>A kijelzőbillentyű (olyan laptopokon, mint a Zenbook A16) ciklizálja a munkaterület elrendezését, mint a <code>Super + L</code>.</li>
+  <li>A Papers felváltja az Evince-t dokumentummegjelenítőként. A Papers nem nyit meg PostScript- vagy DVI-fájlokat.</li>
+  <li>Az iA Writer betűtípusok már nincsenek telepítve. Az Omawrite mostantól IBM Plex Monót használ.</li>
+  <li>A Moonlight már nincs előre telepítve. Az <em>Install &gt; Gaming</em> alatt található, és a meglévő telepítések megtartják.</li>
+</ul>
+
+<h2 id="more-features">További funkciók</h2>
+
+<ul>
+  <li>Az <em>Setup &gt; Region</em> hozzáadása Language, Timezone és egy új Formats beállítással dátumokhoz, számokhoz, pénzhez, mértékegységekhez és papírmérethez, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a> szám alatt</li>
+  <li>A kézikönyv megnyitása a saját nyelveden a <em>Learn &gt; Omarchy</em> menüből, és annak lefordítása, amit az <code>omarchy update</code> mond, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> és a <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a> szám alatt</li>
+  <li>A Hex hozzáadása helyi diktálómotorként a Superwhisper és a Voxtype mellé, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a> szám alatt</li>
+  <li>A Herdr asztali alkalmazás hozzáadása az <em>Install &gt; AI</em> menühöz, a témáddal és a terminálos herdrével azonos billentyűkötésekkel, készítették <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> és <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, a <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> és a <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a> szám alatt</li>
+  <li>Az Antigravity hozzáadása az <em>Install &gt; AI</em> menühöz, készítette <a href="https://github.com/pranavb">@pranavb</a> a <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a> szám alatt</li>
+  <li>A Notion és a WeChat hozzáadása az <em>Install &gt; Service</em> menühöz, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> és a <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a> szám alatt</li>
+  <li>A MangoHud, Gamescope és GameMode hozzáadása Gaming Tools néven, kontrollertámogatással minden indítóhoz, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a> szám alatt</li>
+  <li>A Terminal, Browser és Activity Monitor hozzáadása az alkalmazásindítóhoz, és a fókuszált alkalmazás verziójának megjelenítése ott, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, a <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> és a <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a> szám alatt</li>
+  <li>A Glassy ablakok alkalmazása minden ablakra, a terminálokat és a lebegő munkaterületeket is beleértve, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a> szám alatt</li>
+  <li>A Dropbox szinkronizálási haladásának és átviteli sebességének megjelenítése a paneljén, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a> szám alatt</li>
+  <li>A mikrofonszint megjelenítése a képernyőrögzítés jelzőjén, készítette <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a> szám alatt</li>
+  <li>A Tailscale-kapcsolatok átnevezése a panelről, és tailnet szerinti címkézése, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> és a <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a> szám alatt</li>
+  <li>A Wi-Fi jelszó megjelenítése szóközökkel elválasztott pöttyökként, kapcsolóval a felfedéséhez, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a> szám alatt</li>
+  <li>Az első frissítés megjelenítése a sáv frissítésikonjaként értesítés helyett, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a> szám alatt</li>
+  <li>Meghívás ügynök és ujjlenyomat beállítására, amint online vagy, az első frissítés után helyett, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a> szám alatt</li>
+  <li>A zárolási képernyő jelszómezőjének megrázása rossz jelszó esetén, készítette <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a> szám alatt</li>
+  <li>Annak megjelenítése, melyik ügynöktől érkezik egy jelszókérés, készítette <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a> szám alatt</li>
+  <li>Eszköztippek megjelenítése a sáv jelzőikonjain, készítette <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> a <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a> szám alatt</li>
+  <li>A globális ISO régiójának kiválasztása az időzónádból, készítette <a href="https://github.com/xdanger">@xdanger</a> a <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a> szám alatt</li>
+  <li>Terminál megnyitása abban a mappában, amelyet a Folióban nézel, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a> szám alatt</li>
+  <li>A rendszer címsorának használata a Chrome-ban és más Chromium-alapú böngészőkben, hogy a lebegő böngészőablakok megkapják az Omarchy vezérlőit, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, a <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> és a <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a> szám alatt</li>
+  <li>A billentyűzet háttérvilágításának állítása Ctrl-lal és a kijelző fényerőbillentyűivel olyan billentyűzeteken, amelyeken nincs háttérvilágítás-billentyű, készítette <a href="https://github.com/ludagoo">@ludagoo</a> a <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a> szám alatt</li>
+  <li>A webkamera képbeállításainak és a Shure MV7+ beépített effektjeinek állítása a terminálból, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> és a <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a> szám alatt</li>
+  <li>Egyetlen folyamatjelző sáv megjelenítése a yt-dlp letöltésekhez, és annak elmondása, miért hiúsult meg az egyik, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> és a <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a> szám alatt</li>
+  <li>Hibernálás beállítása támogatott ARM-gépeken kísérleti jelző nélkül, készítette <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a> szám alatt</li>
+  <li>Energiamegtakarítás Intel laptopokon intel-lpmd-vel Meteor Lake, Arrow Lake-U és Wildcat Lake esetén, és Wi-Fi energiatakarékosság Meteor Lake esetén, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, a <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> és a <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a> szám alatt</li>
+  <li>Böngészőfrissítések beszerzése, amint megjelennek: az Omarchy csomagtároló mostantól azonnal frissíti a böngészőket</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon fejlesztések</h2>
+
+<p>Az Apple Silicon Mac-ek egy új alapra, Linux 7.3-ra lépnek, és a meglévő telepítések helyben frissülnek.</p>
+
+<ul>
+  <li>Minden M1, M2 és M3 Mac-et, a MacBook Neóval együtt, natív kijelző- és GPU-támogatással tesztelünk, alapértelmezetten bekapcsolva.</li>
+  <li>A Steam és az x86-alkalmazások közvetlenül futnak, előbb indítandó virtuális gép nélkül.</li>
+  <li>A széles színskálájú képernyők, mint a Pro Display XDR és a MacBook Liquid Retina XDR kijelzője, a szándékolt színeket mutatják túltelítés helyett.</li>
+  <li>A sáv elkerüli a bevágást a 14 hüvelykes és 16 hüvelykes MacBook Prón, és a külső kijelzők az első indítástól működnek.</li>
+  <li>A Touch ID újra élesedik egy jelszókérés után, a terminálban, a rendszerkérésekben és a bejelentkezési képernyőn.</li>
+  <li>A headsetmikrofonok működnek a támogatott MacBookokon.</li>
+  <li>A btop mutatja a GPU-használatot és a hőmérsékleteket.</li>
+  <li>A Mac-ek gyorsabban indulnak.</li>
+  <li>A macOS-telepítő beszerzése a <code>brew install omacom/mac/omarchy</code> paranccsal.</li>
+  <li>A telepítő hotspotokon és forgalomkorlátos hálózatokon keresztül is letölt, és már nem hiúsul meg a „Writing boot files” üzenetnél. Egy részleges telepítés mindig eltávolítható az <em>Installation &gt; Remove Omarchy</em> alatt.</li>
+</ul>
+
+<h2 id="fixes">Javítások</h2>
+
+<ul>
+  <li>Az asztali alkalmazások csendes leállításának javítása a PipeWire valós idejű prioritásának rtkit-en keresztüli megadásával, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a> szám alatt</li>
+  <li>A frissítések robusztusabbá tétele: aláírókulcsok lekérése nyilvános kulcsszerverek nélkül, elavult shell újraindítása migrációk előtt, és a konfigurációs hibabanner kihagyása, amikor maga a Hyprland frissül, készítették <a href="https://github.com/emirb">@emirb</a> és <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, a <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> és a <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a> szám alatt</li>
+  <li>Az <code>omarchy update</code> befejezése akkor is, amikor egy AUR-csomag meghiúsul, készítette <a href="https://github.com/falkoro">@falkoro</a> a <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a> szám alatt</li>
+  <li>A frissítéseket tönkretevő .NET 9 futtatókörnyezet eltávolítása, készítette <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a> szám alatt</li>
+  <li>Az indítások lefagyásának megállítása helyes lemezjelszó után, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a> szám alatt</li>
+  <li>Az éppen feloldott meghajtók csatolásának újrapróbálása, készítette <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a> szám alatt</li>
+  <li>A terminálok életben tartása, amikor valami bennük kifogy a memóriából, készítette <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a> szám alatt</li>
+  <li>Annak megakadályozása, hogy az ügynökhasználat frissítése akadoztassa a játékokat, készítették <a href="https://github.com/itstxl">@itstxl</a> és <a href="https://github.com/eisen0419">@eisen0419</a> a <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> és a <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a> szám alatt</li>
+  <li>Annak lehetővé tétele, hogy a böngészők és a Steam ébren tartsák a képernyőt, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a> szám alatt</li>
+  <li>A Hyprland rendszerhangjának némítása, hogy a terminálok ne csilingeljenek, készítették <a href="https://github.com/dhh">@dhh</a> és <a href="https://github.com/alexissan">@alexissan</a> a <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> és a <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a> szám alatt</li>
+  <li>Az animációk kikapcsolása, amikor a Hyprland a CPU-n renderel, készítette <a href="https://github.com/scottjones">@scottjones</a> a <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a> szám alatt</li>
+  <li>A hibernálás elérhetően tartása, amíg a Bitwarden fut titkosított telepítéseken, készítette <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a> szám alatt</li>
+  <li>Olyan Wi-Fi jelerősség-sávok megjelenítése, amelyek egyetértenek egymással, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a> szám alatt</li>
+  <li>Az időjárás és a frissítési állapot frissítése, amint a hálózat online lesz, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a> szám alatt</li>
+  <li>Annak javítása, hogy az Open-Meteo elutasította az időjárás-előrejelzést, készítette <a href="https://github.com/AnPod">@AnPod</a> a <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a> szám alatt</li>
+  <li>A Quake-konzol kötése a Tab fölötti billentyűhöz minden kiosztáson, készítette <a href="https://github.com/AnPod">@AnPod</a> a <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a> szám alatt</li>
+  <li>A zárolási képernyő sötéten tartása, miután egy médiabillentyű felébreszti, készítette <a href="https://github.com/raffsmagic">@raffsmagic</a> a <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a> szám alatt</li>
+  <li>A bejelentkezési képernyő helyreállítása alvás után, amikor nincs helyi munkamenet, készítette <a href="https://github.com/Sebo1411">@Sebo1411</a> a <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a> szám alatt</li>
+  <li>Figyelmeztetés alacsony akkumulátorszintre akkor is, amikor gyenge töltő van csatlakoztatva, készítette <a href="https://github.com/sanjyay">@sanjyay</a> a <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a> szám alatt</li>
+  <li>Az üresjárati időzítők újraélesítése módosításuk után, készítette <a href="https://github.com/rookepoole">@rookepoole</a> a <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a> szám alatt</li>
+  <li>A kihúzott mikrofonok kihagyása a hangpanelből, készítette <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a> szám alatt</li>
+  <li>A Ghostscript telepítése, hogy az illesztőprogram nélküli nyomtatók újra nyomtassanak, készítette <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a> szám alatt</li>
+  <li>Képernyőkép-kattintás rögzítése bármely monitoron, nem csak a fókuszáltan, készítette <a href="https://github.com/falkoro">@falkoro</a> a <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a> szám alatt</li>
+  <li>A töltésikon stabilan tartása közvetlenül csatlakoztatás után, készítette <a href="https://github.com/fidecastro">@fidecastro</a> a <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a> szám alatt</li>
+  <li>A GL renderelő kényszerítése GTK4-alkalmazásokhoz NVIDIA-n, készítette <a href="https://github.com/gladimdim">@gladimdim</a> a <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a> szám alatt</li>
+  <li>A GPU-lefagyások elkerülése AMD Baffin kártyákon képernyőrögzítés közben, készítette <a href="https://github.com/andrewrbrady">@andrewrbrady</a> a <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a> szám alatt</li>
+  <li>A Wine tálcaikonjainak válaszképessé tétele dupla kattintásra és jobb kattintásra, készítette <a href="https://github.com/ryanrhughes">@ryanrhughes</a> a <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a> szám alatt</li>
+  <li>A GPU-lefagyások javítása a MacBookPro16,1 gépen, készítette <a href="https://github.com/jonreyna">@jonreyna</a> a <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a> szám alatt</li>
+  <li>A HP OmniBook X 14 hangszóróinak javítása, készítette <a href="https://github.com/kk1987">@kk1987</a> a <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a> szám alatt</li>
+  <li>A Panel Self Refresh bekapcsolása a Surface Pro 11 OLED gépen, készítette <a href="https://github.com/turbineBMW">@turbineBMW</a> a <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a> szám alatt</li>
+  <li>A ventilátorok elcsendesítése T2 Mac-eken, és a Zenbook 14 hangszóróinak hangolása, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> és a <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a> szám alatt</li>
+  <li>Az ukify aláírás és az elavult indítási alapértelmezések javítása, készítette <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> a <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> és a <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a> szám alatt</li>
+  <li>A súgó, a használat és a kilépési kódok rendbetétele egy tucat parancson át, készítette <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> a <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, a <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, a <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, a <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, a <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, a <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> és a <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a> szám alatt</li>
+  <li>A frissítés befejezése a Nautilus és a Folio közötti fájlütközés nélkül, és a Nautilus megtartása, ha egy másik telepített alkalmazásnak még szüksége van rá, készítették <a href="https://github.com/kairosci">@kairosci</a> és <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> és a <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a> szám alatt</li>
+  <li>A push-to-talk diktálás leállítása, amikor egy gyors koppintás vagy kijelzőújratöltés után elengeded a billentyűt, készítették <a href="https://github.com/ryanrhughes">@ryanrhughes</a> és <a href="https://github.com/seawolf-seno">@seawolf-seno</a> a <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> és a <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a> szám alatt</li>
+  <li>A leválasztott monitor által hátrahagyott munkaterületek helyreállítása, és az asztali fedvények megnyitása a fókuszált monitoron, készítették <a href="https://github.com/omarchybot">@omarchybot</a> és <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> és a <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a> szám alatt</li>
+  <li>Az új jelszóval védett Wi-Fi hálózatokhoz való csatlakozás javítása, amikor a kapcsolat mentése blokkolta azt, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a> szám alatt</li>
+  <li>Annak megállítása, hogy vízszintes vonalak hibázzanak a HP ZBook Ultra G3a kijelzőjén át, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> és a <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a> szám alatt</li>
+  <li>A Battle.net hozzáigazítása a kijelző méretezéséhez, készítette <a href="https://github.com/ryanrhughes">@ryanrhughes</a> a <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> és a <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a> szám alatt</li>
+  <li>Az Omarchy mellékelt bővítményeinek visszaállítása másik Chromium-alapú böngészőre váltáskor, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a> szám alatt</li>
+  <li>A frissítési zár feloldása, ha bezárod a frissítési terminált, miközben bemenetre vár, készítette <a href="https://github.com/shbernal">@shbernal</a> a <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a> szám alatt</li>
+  <li>Annak lehetővé tétele, hogy a teljes képernyős képernyőfelvételek a rendszer választóját használják, amikor engedélyezted, készítette <a href="https://github.com/Literato2">@Literato2</a> a <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a> szám alatt</li>
+  <li>A képernyőfelvételek tiszta leállítása mozdulatlan képernyőn a tartalék rögzítővel, készítette <a href="https://github.com/omarchybot">@omarchybot</a> a <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a> szám alatt</li>
+  <li>A webkamerák elérhetően tartása Chromium-alapú böngészőkben Snapdragon laptopokon, készítette <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a> szám alatt</li>
+  <li>Az érintőképernyő kapcsolójának a valódi érintésbemenet vezérlésére bírása Surface-eszközökön, készítette <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> a <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a> szám alatt</li>
+  <li>Annak megállítása, hogy a World Clock összeomlassza az asztali shellt, amikor avatarokat tölt be, készítette <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a> szám alatt</li>
+  <li>Shell-bővítmény hozzáadása a nyitott panelek bezárása vagy a háttérkép kiürítése nélkül, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a> szám alatt</li>
+  <li>Az értesítés által megnyitott ablak előtérbe hozása, amikor rákattintasz, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a> szám alatt</li>
+  <li>A MediaTek MT7925 Bluetooth tiszta leállítása kikapcsoláskor vagy újraindításkor, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a> szám alatt</li>
+  <li>A nagy képernyőfelvételek korlátozása 4K-ra, hogy mindenhol lejátszhatók legyenek, készítette <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> a <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a> szám alatt</li>
+  <li>A GPU megjelenítése a btopban Apple Siliconon, készítette <a href="https://github.com/maralcbr">@maralcbr</a> a <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a> szám alatt</li>
+  <li>Meleg borostyán használata a Gruvbox billentyűzet-háttérvilágításhoz, készítette <a href="https://github.com/fldc">@fldc</a> a <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a> szám alatt</li>
+  <li>Az 5120x2160 ultraszéles módok 5K2K címkézése, készítette <a href="https://github.com/JeppeBylov">@JeppeBylov</a> a <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a> szám alatt</li>
+  <li>A látható csempézett ablakok helyben tartása, amikor egy munkaterületet lebegőre kapcsolsz, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a> szám alatt</li>
+  <li>Annak lehetővé tétele, hogy a mellékelt Game Vibes játékok offline fussanak, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a> szám alatt</li>
+  <li>A beépített hangszóró hangjának javítása a Flower Sakurán, készítette <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a> szám alatt</li>
+</ul>
+
+<p><strong>Teljes változásnapló</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0-ról v4.6.0-ra</a></p>
