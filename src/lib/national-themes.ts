@@ -277,6 +277,22 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     },
   },
   {
+    country: 'ES',
+    id: 'espana',
+    name: 'España',
+    ground: 'dark',
+    colors: { red: '#AA151B', gold: '#F1BF00' },
+    base: 'red',
+    button: { fill: 'gold', label: ['red'] },
+    word: {
+      bands: [
+        ['red', 5],
+        ['gold', 9],
+        ['red', 5],
+      ],
+    },
+  },
+  {
     country: 'FI',
     id: 'suomi',
     name: 'Suomi',
