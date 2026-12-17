@@ -31,7 +31,8 @@ test('the user agent names an ARM CPU', () => {
 test('Chromium tells ARM only through its client hints', () => {
   assert.equal(isoArch(UA.chromeLinux), 'x86_64')
   assert.equal(isoArch(UA.chromeLinux, arm64), 'aarch64')
-  assert.equal(isoArch(UA.chromeWindows, arm64), 'aarch64')
+  // Windows on ARM runs on Snapdragon laptops.
+  assert.equal(isoArch(UA.chromeWindows, arm64), 'snapdragon')
   assert.equal(
     isoArch(UA.chromeWindows, { architecture: 'x86', bitness: '64' }),
     'x86_64',

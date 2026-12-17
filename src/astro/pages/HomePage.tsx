@@ -60,16 +60,29 @@ export interface HomeData {
 }
 import releaseData from '@/data/version.json'
 
-/** The release and its ISOs by architecture. The refresh lists an
- *  architecture once its ISO is served, and its button appears with it. */
+/** The release and its ISOs by architecture, for the global edition and
+ *  the China edition. The refresh lists an architecture once its ISO is
+ *  served, and its button appears with it. */
 type Download = { url: string; sha256?: string | null }
 const release: {
   version: string
   isos: Record<string, Download>
+  cn?: Record<string, Download>
   mac?: Download & { version: string }
 } = releaseData
-const ISOS = isoLinks(release.isos, import.meta.env?.PUBLIC_ISO_ORIGIN)
-const ISO_LABEL: Record<string, string> = { x86_64: 'x86', aarch64: 'ARM' }
+// omarchy.cn's build names its own ISO host, and offers the China edition
+// once its ISOs are served.
+const ISO_ORIGIN = import.meta.env?.PUBLIC_ISO_ORIGIN
+const RELEASE_ISOS =
+  ISO_ORIGIN && release.cn && Object.keys(release.cn).length
+    ? release.cn
+    : release.isos
+const ISOS = isoLinks(RELEASE_ISOS, ISO_ORIGIN)
+const ISO_LABEL: Record<string, string> = {
+  x86_64: 'x86',
+  aarch64: 'ARM',
+  snapdragon: 'Snapdragon',
+}
 
 type TryOption = {
   key: string
@@ -164,7 +177,7 @@ function OptionCard({
   icon: React.ComponentType<{ className?: string }>
   title: string
   platform: string
-  lead: string
+  lead: React.ReactNode
   action: React.ReactNode
   footer: React.ReactNode
 }) {
@@ -186,9 +199,28 @@ function OptionCard({
   )
 }
 
-function OptionGrid({ children }: { children: React.ReactNode }) {
+/** An install card's button. Four cards share a row on wide screens, so it
+ *  is set a little tighter than a default button to keep the longest label,
+ *  Omarchy Snapdragon ISO, inside its card. */
+const installButton =
+  'w-full px-2 text-[13px] has-data-[icon=inline-start]:pl-2'
+
+function OptionGrid({
+  columns = 3,
+  children,
+}: {
+  columns?: 3 | 4
+  children: React.ReactNode
+}) {
   return (
-    <div className="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-3">{children}</div>
+    <div
+      className={cn(
+        'mt-6 grid gap-4 lg:mt-8',
+        columns === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3',
+      )}
+    >
+      {children}
+    </div>
   )
 }
 
@@ -243,8 +275,8 @@ function TryOmarchy() {
   )
 }
 
-/** The release's ISOs with the visitor's own architecture first, read after
- *  mount; x86_64 first until then. */
+/** The release's ISOs with the visitor's own first, then the other ISO for
+ *  the same kind of CPU, read after mount; x86_64 first until then. */
 function useIsos() {
   const [arch, setArch] = useState<IsoArch>('x86_64')
   useEffect(() => {
@@ -263,7 +295,10 @@ function useIsos() {
       () => {},
     )
   }, [])
-  return [...ISOS].sort(([a], [b]) => Number(b === arch) - Number(a === arch))
+  const isArm = (key: string) => key !== 'x86_64'
+  const rank = (key: string) =>
+    key === arch ? 2 : isArm(key) === isArm(arch) ? 1 : 0
+  return [...ISOS].sort(([a], [b]) => rank(b) - rank(a))
 }
 
 const FIXES = [
@@ -794,38 +829,57 @@ export function HomePage({ data }: { data: HomeData }) {
           {/* Each way in as a card, the visitor's own architecture first,
               with the ways to try it first in the same cards beneath. */}
           <TooltipProvider delay={300}>
-            <OptionGrid>
+            <OptionGrid
+              columns={isos.length + (release.mac ? 1 : 0) > 3 ? 4 : 3}
+            >
               {isos.map(([arch, iso]) => (
                 <OptionCard
                   key={arch}
                   icon={UsbIcon}
-                  title={arch === 'aarch64' ? t('ARM PCs') : t('x86 PCs')}
-                  platform={`${arch} · ISO`}
+                  title={
+                    arch === 'snapdragon'
+                      ? t('Snapdragon PCs')
+                      : arch === 'aarch64'
+                        ? t('ARM PCs')
+                        : t('x86 PCs')
+                  }
+                  platform={release.version}
                   lead={
-                    arch === 'aarch64'
-                      ? t(
-                          'Preliminary support for NVIDIA DGX Spark and RTX Spark. Write the ISO to a USB stick and answer five questions.',
-                        )
-                      : t(
-                          'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
-                        )
+                    arch === 'snapdragon' ? (
+                      <>
+                        {t(
+                          'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more.',
+                        )}{' '}
+                        <a
+                          className={smallLink}
+                          href="https://arewearmyet.com/"
+                        >
+                          {t('Check your machine.')}
+                        </a>
+                      </>
+                    ) : arch === 'aarch64' ? (
+                      t(
+                        'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4.',
+                      )
+                    ) : (
+                      t(
+                        'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
+                      )
+                    )
                   }
                   action={
                     <Button
                       nativeButton={false}
                       render={<a href={iso.url} />}
-                      className="w-full"
+                      className={installButton}
                     >
                       <DownloadIcon data-icon="inline-start" />
-                      Omarchy {release.version}{' '}
-                      {ideographic
-                        ? `（${ISO_LABEL[arch] ?? arch}）`
-                        : `(${ISO_LABEL[arch] ?? arch})`}
+                      Omarchy {ISO_LABEL[arch] ?? arch} ISO
                     </Button>
                   }
                   footer={
                     <Verify
-                      sha256={release.isos[arch]?.sha256}
+                      sha256={RELEASE_ISOS[arch]?.sha256}
                       sig={`${iso.url}.sig`}
                     />
                   }
@@ -834,16 +888,16 @@ export function HomePage({ data }: { data: HomeData }) {
               {release.mac ? (
                 <OptionCard
                   icon={AppleIcon}
-                  title={t('Apple Silicon Macs')}
-                  platform={t('M1, M2, M3, Neo')}
+                  title={t('Apple Silicon')}
+                  platform={release.mac.version}
                   lead={t(
-                    'The native Omarchy M installer puts Omarchy right next to macOS. No USB stick needed.',
+                    'For M1, M2, M3, and Neo Macs. The native Omarchy M installer puts Omarchy right next to macOS. No USB stick needed.',
                   )}
                   action={
                     <Button
                       nativeButton={false}
                       render={<a href={release.mac.url} />}
-                      className="w-full"
+                      className={installButton}
                     >
                       <DownloadIcon data-icon="inline-start" />
                       {t('Omarchy M Installer')}

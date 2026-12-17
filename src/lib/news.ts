@@ -12,6 +12,8 @@ export type NewsPost = {
   date: string
   /** The date as prose: "September 3, 2026". */
   dateStr: string
+  author: string
+  authorUrl: string | null
   excerpt: string
   html: string
 }

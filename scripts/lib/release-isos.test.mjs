@@ -4,6 +4,12 @@ import { isoUrls, releaseIsos } from './release-isos.mjs'
 
 const x86 = { url: 'https://iso.omarchy.org/omarchy-4.5.0-x86.iso' }
 const arm = { url: 'https://iso.omarchy.org/omarchy-4.5.0-aarch64.iso' }
+const cn = (arch) => ({
+  url: `https://iso.omarchy.org/omarchy-cn-4.6.0-${arch}.iso`,
+})
+const snapdragon = (version) => ({
+  url: `https://iso.omarchy.org/omarchy-${version}-snapdragon.iso`,
+})
 const plain = (version) => ({
   url: `https://iso.omarchy.org/omarchy-${version}.iso`,
 })
@@ -17,6 +23,43 @@ const serving =
 test('ISO names carry the architecture, and x86_64 also the plain name', () => {
   assert.deepEqual(isoUrls('4.5.0', 'x86_64'), [x86.url, plain('4.5.0').url])
   assert.deepEqual(isoUrls('4.5.0', 'aarch64'), [arm.url])
+  assert.deepEqual(isoUrls('4.6.0', 'snapdragon'), [snapdragon('4.6.0').url])
+})
+
+test('the China edition names its ISOs omarchy-cn, with no plain name', () => {
+  assert.deepEqual(isoUrls('4.6.0', 'x86_64', 'cn'), [cn('x86').url])
+})
+
+test('4.6.0 lists the Snapdragon ISO beside the generic ARM one', async () => {
+  const x86 = { url: 'https://iso.omarchy.org/omarchy-4.6.0-x86.iso' }
+  const arm = { url: 'https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso' }
+  assert.deepEqual(
+    await releaseIsos(
+      '4.6.0',
+      null,
+      serving(x86.url, arm.url, snapdragon('4.6.0').url),
+    ),
+    { x86_64: x86, aarch64: arm, snapdragon: snapdragon('4.6.0') },
+  )
+})
+
+test('the China edition lists its own ISOs, and keeps them as cn', async () => {
+  const urls = [cn('x86').url, cn('aarch64').url, cn('snapdragon').url]
+  const listed = {
+    x86_64: cn('x86'),
+    aarch64: cn('aarch64'),
+    snapdragon: cn('snapdragon'),
+  }
+  assert.deepEqual(
+    await releaseIsos('4.6.0', null, serving(...urls), 'cn'),
+    listed,
+  )
+  // Its last answer comes from cn, not from the global isos.
+  const previous = { version: '4.6.0', isos: {}, cn: listed }
+  assert.deepEqual(
+    await releaseIsos('4.6.0', previous, async () => null, 'cn'),
+    listed,
+  )
 })
 
 test('4.5.0 on lists each ISO under the name that carries its architecture', async () => {

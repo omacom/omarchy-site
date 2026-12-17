@@ -65,7 +65,7 @@
       <h1>Unattended Installs</h1>
 <p>The Omarchy ISO can install itself with nobody at the keyboard. If the installer finds a second drive labeled <code>cidata</code> carrying its configuration files, it copies them off, skips the setup wizard entirely, and reboots into the finished system on its own. No special ISO build, no extra boot menu entry — with no such drive attached, nothing changes and you get the normal wizard.</p>
 
-<p>This makes Omarchy great as a base image for disposable dev environments: create a VM in Proxmox or with Packer, boot it, walk away, SSH in. <code>cidata</code> is the cloud-init <code>NoCloud</code> label, so all the common virtualization tooling already knows how to attach such a drive.</p>
+<p>This makes Omarchy great as a base image for disposable dev environments: create a VM in Proxmox or with Packer, boot it, type the disk password once it restarts, SSH in. <code>cidata</code> is the cloud-init <code>NoCloud</code> label, so all the common virtualization tooling already knows how to attach such a drive.</p>
 
 <h2 id="the-configuration-files">The configuration files <a class="manual__heading-link" href="#the-configuration-files" aria-label="Link to this section">#</a></h2>
 
@@ -88,12 +88,7 @@
     <tr>
       <td><code>user_credentials.json</code></td>
       <td>Yes</td>
-      <td>Username and password hash</td>
-    </tr>
-    <tr>
-      <td><code>user_encrypt_installation.txt</code></td>
-      <td>No</td>
-      <td><code>true</code> when the configuration carries a <code>disk_encryption</code> block</td>
+      <td>Username and password hash, and the LUKS passphrase</td>
     </tr>
     <tr>
       <td><code>authorized_keys</code></td>
@@ -148,7 +143,9 @@ qm start 101
 
 <h2 id="two-caveats">Two caveats <a class="manual__heading-link" href="#two-caveats" aria-label="Link to this section">#</a></h2>
 
-<p>Encrypted unattended installs aren’t fully unattended — someone still has to type the LUKS passphrase at the first boot. And the <code>disk_encryption</code> block in <code>user_configuration.json</code> carries that passphrase in plaintext, so treat a cidata drive built from an encrypted install as the secret it is.</p>
+<p>Every install is encrypted, so unattended installs aren’t fully unattended — someone still has to type the LUKS passphrase at every boot. A machine that must boot with nobody there can turn on <a href="../security/#passwordless-login">Passwordless login</a> after its first boot. With <code>defer-provisioning</code>, the first boot unlocks itself for setup, and the password chosen there unlocks the drive from then on.</p>
+
+<p>The passphrase goes at the top level of <code>user_credentials.json</code> as <code>encryption_password</code> — archinstall reads it there, not from the <code>disk_encryption</code> block in <code>user_configuration.json</code> — so treat the cidata drive as the secret it is. Without the passphrase, unless provisioning is deferred, the install stops before it touches a disk.</p>
 
     </article>
   </div>

@@ -1,0 +1,458 @@
+<p>Omarchy 4.6で、オープンモデルを自宅で使えるようになりました。コーディングエージェントは、完全に自分のマシン上にあるモデルでも、tailnet上の別のマシンにあるモデルでも実行できるようになり、エージェントパネルからそのまま設定できます。</p>
+
+<p>FortniteがOmarchyに対応しました。新しいブートローダーによりSecure Bootが可能になりました。NVIDIAのRTX SparkノートパソコンとDGX Sparkもすっかり馴染みます。さらに、ファイル、メディア、設定、写真、音楽、ゲーム向けの新しいOmarchyアプリが加わり、すべて新しいドックからすべてのワークスペースで起動できます。</p>
+
+<p>4.5.0からわずか4週間で、60人を超える貢献者から1,000件を超えるプルリクエストがマージされました。</p>
+
+<p>すでにOmarchyをお使いですか？<em>Update &gt; Omarchy</em>を実行してください。新しいマシンですか？ISOを入手してください。各ISOの下にSHA256が記載されています：</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">x86向けOmarchy 4.6.0</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">ARM向けOmarchy 4.6.0</a>（NVIDIA DGX Spark、RTX Spark、Raspberry Pi 4向け）<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Snapdragon向けOmarchy 4.6.0</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>そして中国版：</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">x86向けOmarchy China 4.6.0</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">ARM向けOmarchy China 4.6.0</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Snapdragon向けOmarchy China 4.6.0</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">エージェント向けローカルモデル</h2>
+
+<p>OmarchyはエージェントのためのOSですが、今やエージェントにクラウドは不要です。</p>
+
+<p>エージェントパネル（<code>Super + Ctrl + X</code>）を開き、+を押し、Use a local modelの下を見てください。Omarchyは、お使いのマシンにぴったり合うオープンモデルを一覧表示し、おすすめのものに印を付けます。ひとつ選べば、その画面でそのままインストール、ダウンロード、起動が行われます。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="新規インストール時のエージェントパネル。Use a local modelの下でInkling 2 MiniにRecommendedの印が付き、メモリ31 GiB、1秒あたり62トークン、コンテキスト256Kと表示され、もうひとつの選択肢としてQwen3.8 27Bがある" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="クラウドとローカルが混在する日常のエージェントパネル。30日分の利用額が表示されたFireworks、セッションおよび週間制限が表示されたGrokとClaude、そしてローカルで動作しデフォルトとしてスターが付いたInkling 2 Mini" />
+</div>
+
+<p>起動すれば、ローカルモデルはクラウドのサブスクリプションのすぐ隣にエージェントパネルに並び、デフォルトとしてスターを付けられます。</p>
+
+<p><strong>まずはInkling 2 Miniから。</strong> Thinking MachinesのInkling 2 Miniは、AMDまたはIntelグラフィックスを搭載した32 GBのノートパソコンから64 GBのRTX Sparkまで、ほとんどのマシンでOmarchyがおすすめするモデルです。本当に有能で、しかも高速です。</p>
+
+<p>背後にあるOmarchyのスキルすべてを使えば、さらに良くなります。テーマ、プラグイン、アプリ、ゲームを作る方法も、何か壊れたときにシステムを直す方法も知っています。</p>
+
+<p>カタログにはさらにありますが、Omarchyはお使いのマシンに合うものだけを提示します：</p>
+
+<ul>
+  <li>Qwen3.8 27B。64 GBのマシンでの第2の選択肢です。</li>
+  <li>Qwen3.8 Flash Next。128 GBのマシンでトップに来ます。</li>
+  <li>DeepSeek V4.1 FlashとGLM-5.3 Flash。ケーブルで接続した2台のDGX Spark向けで、最大100万トークンのコンテキストに対応します。</li>
+</ul>
+
+<p>高性能なマシンが1台と、軽めのマシンが数台ありますか？その行にあるボタンで、Tailscale経由でモデルを共有してください。tailnet上の他のすべてのOmarchyマシンでは、<em>+ &gt; Use a network model</em>の下にそれが表示され、ローカルにあるかのように使えます。</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite、Secure Boot、そしてBIOSはもう不要</h2>
+
+<p>FortniteがOmarchyに対応しました。<em>Install &gt; Gaming</em>からEpic Gamesをインストールすると、EpicのネイティブLinuxランチャーが手に入り、Protonを自動で設定してくれます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Omarchyデスクトップ上のウィンドウで動作するFortniteのバトルロイヤルのロビー" /></p>
+
+<p><strong>新しいブートローダー。</strong> これを可能にしたのはsystemd-bootで、UEFIマシンへの新規インストールではこれで起動するようになりました。Omarchyが署名したカーネルとブートローダーによるSecure Bootに対応します。Omarchyカーネルは、IOMMU DMA保護やカーネルロックダウンなど、アンチチートが確認する要素を備えてビルドされています。</p>
+
+<p>すでにインストール済みですか？<em>Setup &gt; Security &gt; Secure Boot</em>でマシンを移行できます。まずお試し起動を行い、何か問題があれば古いブートローダーにフォールバックします。この切り替えは一方向で、切り替え前に撮ったスナップショットは削除されるので、先にどれも必要ないことを確認してください。</p>
+
+<p><strong>今のところ、キーを一度クリアしてください。</strong> Secure BootはTPM 2.0チップを搭載したx86マシン向けです。今のところ、有効化するにはBIOSに一度入ってSecure Bootキーをクリアし、その後<code>sudo omarchy-boot-secure enable</code>を実行してOmarchyのキーを追加する必要があります。<a href="/manual/security/#secure-boot">Secure Bootガイド</a>に、お使いのマシン向けの手順があります。</p>
+
+<p>間もなく、署名を受けるために私たちのshimをMicrosoftへ提出します。それが済めば、BIOSをあれこれいじる必要なく、最初からSecure Bootがそのまま使えるようになります。</p>
+
+<p><strong>起動時のスナップショット。</strong> 起動時にSpaceキーを押し続けるか、<em>System &gt; Snapshots</em>を選ぶと、以前のスナップショットで一度だけ起動できます。気に入りましたか？Restore This Snapshotでそれをシステムにしてください。</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX SparkとDGX Spark</h2>
+
+<p>Omarchy 4.6では、2機種のRTX Sparkノートパソコン、<a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a>と<a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>を完全かつ公式にサポートしました。残りのRTX Sparkベンダーとも協力し、同様の検証を提供していく予定です。</p>
+
+<p><strong>メモリに合わせて調整されたモデル。</strong> これらのマシンではGPUがコンピューター全体と大きなメモリプールを共有するので、Omarchyが提示するモデルは購入したRAM容量によって変わります。各選択肢は実際のノートパソコンで測定されました：</p>
+
+<ul>
+  <li>64 GBの場合、おすすめはInkling 2 Miniです。XPS 16では33 GiBでロードされ、1秒あたり78トークンを出力し、コンテキストは256Kです。</li>
+  <li>128 GBの場合、Qwen3.8 Flash Nextがトップになります。ProArt P14では82 GiBでロードされ、1秒あたり94トークンを出力し、コンテキストは256Kです。</li>
+</ul>
+
+<p><strong>そしてDGX Spark。</strong> これはモデル専用の箱ではありません：DGX Sparkでは完全なOmarchyデスクトップが動作するので、日常のコンピューターとしても使えます。モデルが解放したメモリは、今やそのままシステムに戻るようになりました。2台のDGX Sparkをケーブルでつなげば、エージェントパネルから、両方にまたがってDeepSeek V4.1 Flashを実行するよう設定でき、コンテキストは100万トークンになります。</p>
+
+<h2 id="a-dock-on-every-workspace">すべてのワークスペースにドックを</h2>
+
+<p>ドックは以前はフローティングワークスペースにしかありませんでしたが、今はタイリングでも使えます。新しいアイコンと美しく統合され、背景に馴染みます。そして視認性が必要なときには、自動でガラスのような質感になります。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="空のワークスペースのドック。山間の湖のそばに鹿がいる夕焼けの壁紙の上に、アイコンがむき出しで立っている" /></p>
+
+<p>ウィンドウを開くと、アイコンはガラスのような棚の上に移動します。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="ウィンドウが開いた後、FolioとNeovimの下にガラスのような棚の上に乗ったドック" /></p>
+
+<p>アプリボタンを右クリックすると、ドックの位置、レイアウト、表示、背景を変更でき、画面の別の端へドラッグもできます。アプリボタンを押すと、持っているすべてのアプリのグリッドが開きます。これは<code>Super + Alt + Space</code>でも開けます。</p>
+
+<h2 id="tiling-refined">さらに洗練されたタイリング</h2>
+
+<p>タイリングは今もOmarchyの心臓部です。そして今、その上に浮かぶウィンドウが扱いやすくなりました。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="タイトルバー付きのフローティングウィンドウ：btop、Omawrite、YouTube、Folio。それぞれに最小化、最大化、タイル化、閉じるボタンがある" /></p>
+
+<p>すべてのフローティングウィンドウに、どのワークスペースでもタイトルバーが付きます。ダイアログ、フローティングで開くアプリ、<code>Super + T</code>で浮かせたものすべてが対象です。</p>
+
+<h2 id="icon-sets-in-your-themes-colors">テーマの色で描かれるアイコンセット</h2>
+
+<p>アプリアイコンは今やアイコンセットとして提供され、テーマとは別に選べます。テーマは、そのセットが描かれる色を提供します。</p>
+
+<p><em>Appearance &gt; Icons</em>の下のプレビューから選ぶか、<em>Install &gt; Style &gt; Icons</em>でgitからさらにインストールしてください。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Last Horizonでのアプリグリッド。インストールされたすべてのアプリが、テーマの色でPapercraftアイコンセットとして描かれている" /></p>
+
+<h2 id="new-omarchy-apps">新しいOmarchyアプリ</h2>
+
+<p>Omarchy 4.6では、4.5がもたらしたものに加えて、自前のアプリがさらに5つ加わります。Hype、Signed、Omawriteと同様に、Qtで構築され、キーボード優先で、切り替えるたびにテーマと言語に追随し、ひとつのことをうまくこなします。</p>
+
+<h3 id="folio-for-files">ファイル向けのFolio</h3>
+
+<p>FolioはOmarchy独自のファイルマネージャーです。既存のインストールも含め、すべてのインストールでNautilusを置き換え、<code>Super + Shift + F</code>でこれまで通り開けます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Catppuccin LatteでのFolio。カラムビューで壁紙のフォルダを表示し、選択した写真のプレビューが出ている" /></p>
+
+<p>グリッド、リスト、カラムビューに加え、写真、動画、PDF、MarkdownについてはSpaceキーでフルサイズのプレビューが見られます。Dropbox、Taildrop、LocalSend、tailnet上のマシンも、すべてワンクリックで届きます。</p>
+
+<p>Folioは他のアプリの開くダイアログと保存ダイアログも処理するので、ブラウザもエディタも同じビュー、サイドバー、キーを使えます。</p>
+
+<h3 id="omaview-for-pictures-video-and-music">写真、動画、音楽向けのOmaview</h3>
+
+<p>OmaviewはOmarchy独自の画像ビューア兼メディアプレーヤーで、imvとmpvを置き換えます。写真、動画、曲、あるいはフォルダ丸ごとを1つのウィンドウで開けます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="EverforestでのOmaview。12枚の壁紙のフォルダをグリッドで表示している" /></p>
+
+<p>フォルダはグリッドとして開き、ポインタの下にある動画はクリップ全体から集めたフレームを次々にめくります。動画にはプレビューフレームとチャプターの目盛りが付いたタイムラインに加え、言語別の字幕と音声トラックがあります。</p>
+
+<h3 id="plain-for-config-files">設定ファイル向けのPlain</h3>
+
+<p>新規インストールでは、設定ファイルとテキストファイルをPlainで開きます：<code>Ctrl + S</code>、<code>Ctrl + Z</code>、<code>Ctrl + F</code>といった普通のキー、テーマの色、そしてファイルを決して壊さない保存です。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="GruvboxでのPlain。~/.config/hypr/hyprland.luaを編集し、サイドバーにフォルダの他の設定ファイルが並んでいる" /></p>
+
+<p>Neovimは引き続きインストールされ、既存のインストールではエディタとしてそのまま残ります。<em>Setup &gt; Defaults &gt; Editor</em>で選んだエディタが、今やすべてのアプリからテキストファイルを開くようになります。そしてMarkdownファイルはOmawriteで開くようになりました。</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasiで画像、動画、音楽のアイデアを形に</h3>
+
+<p>Fantasiは、Omarchyのローカルモデルを使って、自分のマシンで画像、動画クリップ、曲を作ります。写真を言葉で説明すれば、目の前に現れます。その後、何を変えるべきか伝えて変更したり、自分の写真から始めたり、最大4枚まで組み合わせたりできます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasiでオーロラの下の小屋を表示し、横の履歴にキツネと灯台がある" /></p>
+
+<p>エージェントと同じローカルモデルで動作し、Omarchyはお使いのマシンにメモリがあるものを提示します：</p>
+
+<ul>
+  <li>写真：FLUX.2 Klein 4Bは12 GiB、Z-Image Turboは15 GiBが必要です。</li>
+  <li>動画：MiniMax H3は25 GiBが必要なので、64 GBのマシン向けです。</li>
+  <li>音楽：ACE-Step 1.5 Turboは8 GiBが必要で、NVIDIAマシンでのStable Audio 3も同様です。</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">音楽を作るFlowtunes</h3>
+
+<p>Flowtunesは、選んだジャンルの終わりのない音楽を再生します。ローカル音楽モデルが自分のマシンで作ります。Lo-fi、Ambient、Synthwave、Deep House、Techno、Jazz、Classical、あるいはその他のいずれかを選べば、音楽は止まりません。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="ローファイな曲を再生するFlowtunes。その形がオーロラの上に点で描かれている" /></p>
+
+<p>次の2曲は常に準備できているので、スキップで待つことはありません。歌詞をオンにすれば、曲はあなたの言語で歌われます。</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibesは、エージェントが作ったゲームのための小さなアーケードで、フルスクリーンで開き、メニューはデモシーンのcracktroです。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="HackermanでのGame Vibesのcracktroメニュー。Cardsが選択され、横にCheckmateや他のゲームが並んでいる" /></p>
+
+<p>ゲームが4本付属します：Checkmate、彫刻のような4セットが付いた3Dチェス；Cards、4シリーズのカードが付いたKlondikeソリティア；Neon Swarm；そしてDeath Wish、10部屋のプラットフォームゲームです。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Retro 82でのCheckmate。盤上にMidnight Atelierの駒が並んでいる" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="WhiteでのCards。配られたばかりのKlondike" />
+</div>
+
+<p>エージェントパネルの<em>Make something cool &gt; Game</em>で新しいものを作るか、テーマと同じように<em>Install &gt; Gaming &gt; Game Vibes</em>でgitから他の人の作品をインストールしてください。</p>
+
+<p>その後はGame Vibesのスタジオで、エージェントと一緒にライブで作り続けてください。ローカルモデルでも動作します：Pongゲームをお願いすれば、ここではtailnet越しにDGX Sparkで動作するInkling 2 Miniが、スタジオが時間を数え、ゲームを確認しながら、作ってくれます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="DGX Spark上のInkling 2 MiniでPongゲームを作るGame Vibesのスタジオ。左にゲームの制作画面、右にチャットがある" /></p>
+
+<h2 id="a-new-login-and-boot">新しいログインと起動</h2>
+
+<p>ディスクパスワードを求める起動スプラッシュは、今やOmarchy自身が描くようになり、ログイン画面も新しくなりました。シャットダウンすると、テーマの色のOmarchyマークへフェードします。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="3つのテーマ、Rosé Pine、Ristretto、Nordでの新しいログイン画面。それぞれパスワード欄の上にOmarchyロゴがある" /></p>
+
+<p>サーバーや、安全な場所にあるマシンを運用していますか？<em>Setup &gt; Security &gt; Passwordless Login</em>を使えば、暗号化されたマシンがパスワード入力なしでデスクトップまで直行し、次の起動だけ、次の3回だけ、あるいは常時そうできます。これは暗号化なしでインストールすることを置き換えます：今やすべてのインストールが暗号化され、プロンプトを省略しても安全な場所はあなたが決めます。</p>
+
+<h2 id="fingerprint-setup-in-one-panel">ひとつのパネルで指紋設定</h2>
+
+<p>指紋の設定は以前はターミナルで行っていました。今はフルスクリーンパネルで、開くときは古い放送のようにチューニングが合い、指が登録されると再び乱れます。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">F1のピットストップに匹敵するインストール速度</h2>
+
+<p>Omarchy 4.5の完全インストールの記録は7秒でした。高速なハードウェアでは、4.6は2.51秒でやってのけます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="インストーラーの最終画面：Installed Omarchy in 2.51s、You can now remove the install medium、そしてReboot Nowボタン" /></p>
+
+<p><strong>インストール前に試せます。</strong> ISOを起動し、ようこそ画面でSpaceキーを押すと、ディスクには一切触れずに完全なOmarchyデスクトップを試せます。x86でもARMでも可能です。お使いのマシンのハードウェアとドライバがそのセッション向けに設定されるので、Wi-Fi、サウンド、テーマ、アプリを実際にテストできます。</p>
+
+<h2 id="omarchy-china">Omarchy中国版</h2>
+
+<p>Omarchyに中国向けの独自エディションができました。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horseのデフォルト背景：満月の下、霧がかった緑の山間の谷を走る馬たち" /></p>
+
+<p>中国版ISOは：</p>
+
+<ul>
+  <li>Bilibili、Weibo、Qwen、DeepSeek、Amapを、他の地域でYouTube、X、ChatGPT、Grok、Mapsを開くキーに割り当てます。</li>
+  <li>そこから到達できないサービスを非表示にします。</li>
+  <li>SlackをDingTalkに、Cloudflare DNSをAliDNSに置き換えます。</li>
+  <li>ARMを含むOmarchy独自のパッケージを中国国内のミラーからダウンロードし、npm、Go、Rust、Python、Ruby、Elixir、PHPのパッケージもローカルミラーに向けるようにします。</li>
+  <li>Jade Horseテーマで起動します。</li>
+</ul>
+
+<p>すでにインストール済みですか？<em>Setup &gt; Region &gt; Edition</em>で、再インストールすることなく、中国版とグローバル版の間でマシンを切り替えられます。</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chromeが新しいデフォルトブラウザに</h2>
+
+<p>新規インストールでは、Chromiumの代わりにGoogle Chromeが入るようになりました。ようこそ画面なしでブラウザウィンドウがそのまま開き、Omarchyの拡張機能もすでに配置されています。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="新規インストールでのGoogle Chrome。omarchy.orgを開き、ツールバーにOmarchyの拡張機能がある" /></p>
+
+<ul>
+  <li>高速です。Googleがプロファイルガイド最適化でビルドしているためです：Ryzen AI Max+でSpeedometerが32対25です。</li>
+  <li>ブックマークとパスワードを同期するためのサインインが、そのまま動作します。</li>
+  <li>Netflixやその他のDRM動画がついに再生できます。</li>
+  <li>新しいウィンドウは0.1秒をはるかに下回る速さで開きます。</li>
+  <li>動画はハードウェアアクセラレーションで再生と録画ができます。</li>
+</ul>
+
+<p>すでにChromiumをお使いですか？アップデート後、一度だけ切り替えを提案されます。気になる方のために、Ladybirdは<em>Install &gt; Browser</em>の下にあります。</p>
+
+<h2 id="themes-that-move">動くテーマ</h2>
+
+<p>テーマのイントロは今や独自のパッケージで提供され、Gruvbox、Kanagawa、Lupine、Solitude向けの新しいものが加わりました。背景を切り替えると、新しいもののイントロが再生され、黒く点滅することなくすべてのモニターをスライドします。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>8つのテーマには、静止画の代わりにアニメーションがオンのときに再生されるライブ背景ループも加わりました：Catppuccin、Catppuccin Latte、Hackerman、Lumon、Ristretto、Rosé Pine、Vantablack、Whiteです。バッテリー駆動時は、電力を節約するために静止画を表示します。</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">新しいパネル</h2>
+
+<p><strong>ディスプレイ。</strong> ディスプレイパネルは今や一度に1台のモニターを表示し、それぞれの明るさ、スケール、解像度、リフレッシュレートを示します。その下には、実際の相対サイズで表示されたすべてのディスプレイのマップがあります。ひとつを別のものの隣にドラッグするとぴったり吸着し、右クリックで回転でき、セットアップ全体をExtendとMirrorの間で切り替えられます。</p>
+
+<p><strong>電源。</strong> 電源パネルには、バッテリーの容量と健全性、過去24時間、そして画面がオンだった時間が表示され、バッテリーセーバーも付いています。前回のスリープでどれくらいバッテリーを使ったかも表示されます。対応ノートパソコンでは、充電上限も設定でき、旅行時のために100%まで充電する機能も付いています。</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Lumonでのディスプレイパネル。選択したディスプレイの文字サイズとスケール、そして2台のディスプレイのレイアウトマップがある" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="電源パネル。満充電のバッテリー、その容量と健全性、24時間のバッテリー履歴、画面オン時間、電源プロファイルがある" />
+</div>
+
+<p>ディスプレイの選択は今や、ポート単位ではなく物理モニター単位で保存されます。だから、ドックが外部ディスプレイを今日はDP-1ではなくDP-3だと判断しても、前回残した通りに表示されます。以前は<code>~/.config/hypr/monitors.lua</code>にあった設定は、自動でパネルへ移行します。</p>
+
+<p>さらにあります：</p>
+
+<ul>
+  <li>ウェブカメラの映像を調整するカメラパネル。</li>
+  <li>Shure MV7+マイク向けのパネル。</li>
+  <li>ターミナル向けの<code>omarchy network wifi</code>、<code>omarchy network ethernet</code>、<code>omarchy bluetooth</code>、そしてすべてのハードウェアが動作しているか確認する<code>omarchy rollcall</code>。</li>
+  <li><em>Setup &gt; Git</em>からのGitHubサインイン。トークンページはあなたのために入力済みです。</li>
+</ul>
+
+<h2 id="faster-everywhere">あらゆる場所で高速化</h2>
+
+<p>デスクトップは今や、メモリに負荷がかかっても滑らかなままです。Hyprlandとシェルは決してスワップアウトされず、アプリより優先され、zramは8 GiBに制限されます。</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="メモリ負荷時の最悪のフレームストールのグラフ：以前は160 ms、以降は17 ms" /></p>
+
+<ul>
+  <li>起動はもうネットワークやファイアウォールを待たず、アップデート後のストールもなくなりました。これで起動のたびに1〜2秒節約でき、NVIDIAマシンではさらに約1.5秒速く起動します。</li>
+  <li>シャットダウンと再起動も速くなり、ユーザーサービスが停止するまでに与えられる時間は5秒ではなく2秒になりました。</li>
+  <li>ターミナル、Bash、セッション自体の起動が速くなり、背景ピッカーは瞬時に開きます。</li>
+  <li>8 GBのマシンには専用のメモリ調整が行われます。</li>
+  <li>統合型のAMDおよびIntel GPUは、今やRAMの半分ではなく、8 GiBを除いたすべてを使えるようになり、ローカルモデルにより多くの余地が生まれます。</li>
+  <li>ドライブはネイティブの自動マウンタでマウントされ、印刷は印刷するときにだけ開始され、アプリがメモリ不足になるとOmarchyが教えてくれます。</li>
+  <li>インストールは速くなり、ハードウェアパッケージは1回のバッチで処理され、ドライバはコンパイルではなくビルド済みのものが使われます。ISOも小さくなりました。</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragonノートパソコン</h2>
+
+<p>Snapdragonノートパソコンは今や優れたOmarchyマシンであり、リリースのたびにそのまま使える機種が増えています。</p>
+
+<p>ASUS Zenbook A14とZenbook A16は、私たちのフラッグシップ的な統合です。どちらにOmarchyをインストールしても、初回起動からすべてが動作します。</p>
+
+<p>Lenovo Yoga Slim 7xがすぐ後ろに続き、今やスリープとハイバネーションが確実に動作します。</p>
+
+<p>これらもそのまま使えます：</p>
+
+<ul>
+  <li>ASUS：Zenbook 14、Vivobook S 15とS 16、そしてProArt PZ13</li>
+  <li>Lenovo：IdeaPad Slim 5xとIdeaCentre Mini</li>
+  <li>Microsoft：Surface Laptop 8、Surface Laptop 7（13.8インチと15インチ）、そしてSurface Pro 11（OLEDとLCD）</li>
+  <li>HP：OmniBook X 14とOmniBook 3</li>
+  <li>Acer Aspire 16 AIとSamsung Galaxy Book4 Edge 14</li>
+  <li>Lenovo ThinkPad T14s Gen 7やHP OmniBook X16のようなSnapdragon X2ノートパソコン</li>
+</ul>
+
+<p>Anduril BlueChipもサポートされています。</p>
+
+<p>古いSnapdragon 8cx、850、835、7c搭載ノートパソコンも起動します。</p>
+
+<p>Omarchyは33機種のSnapdragonマシンそれぞれにファームウェアパッケージもインストールします。だから、Windowsが一度も入ったことのないマシンでも、サウンド、バッテリー残量表示、GPUアクセラレーションが得られます。</p>
+
+<h2 id="more-hardware">対応ハードウェアがさらに拡大</h2>
+
+<ul>
+  <li>Omarchyカーネルを使うNVIDIAマシンは、今やビルド済みのドライバモジュールを使うので、カーネルアップデートでドライバのコンパイルのために止まることがなくなりました。NVIDIAノートパソコンはDynamic Boostに対応します。</li>
+  <li>Apple Silicon Macでは、今や<em>Update &gt; Channel</em>の下で安定チャネルを選べ、OmarchyはMacサポートパッケージの独自ビルドを提供します。</li>
+  <li>Pro Display XDRのような広色域ディスプレイでは、Apple Siliconで色が過度に飽和しなくなり、Intel MacではFaceTime HDカメラが使えるようになりました。</li>
+  <li>HP ZBook Ultra G3aでは、スピーカー、マイク、指紋登録が動作するようになり、スリープ復帰時に80秒間フリーズしなくなりました。</li>
+  <li>HP OmniBook Ultra 14でサウンドが動作するようになりました。</li>
+  <li>ASUS Zenbook A16は再び確実にスリープするようになり、Zenbook 14はディープスリープに対応しました。</li>
+  <li>Raspberry Pi 4はBluetoothと1440pに対応し、GooglebooksのようなChromeOSノートパソコンは蓋の開閉に対応し、FocalTech指紋リーダーが今や動作します。</li>
+  <li>Razerキーボードがテーマの色で光ります。</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">変更されたデフォルトとホットキー</h2>
+
+<ul>
+  <li>タッチパッドジェスチャがデフォルトでオンになりました：3本指で左または右にするとワークスペースが切り替わり、上にするとエージェントコンソールの表示が切り替わり、下にするとOmarchyメニューが開きます。4本指で左または右にするとウィンドウが次のワークスペースへ移動し、下にするとフルスクリーンの表示が切り替わります。すでに自分で設定済みですか？アップデートではあなたの設定はそのまま残ります。いらないですか？<code>omarchy_default_gestures = false</code>を<code>~/.config/hypr/hyprland.lua</code>で設定してください。</li>
+  <li><code>Super + Ctrl + X</code>でエージェントパネルが開きます。古いインストールからそれがまだ音声入力に割り当てられていた場合、アップデートではそちらを移すので、両方が同時に発動しません。</li>
+  <li><code>Super + Shift + Ctrl + A</code>でデフォルトのエージェントが開きます。</li>
+  <li><code>Super + Alt + Space</code>でアプリグリッドが開きます。</li>
+  <li><code>Super + L</code>は今や、タイリング、フローティング、スクローリングのレイアウトをその順番で切り替え、<code>Super + P</code>はなくなりました。</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code>で音声なしで画面を録画します。</li>
+  <li>SystemメニューでAltキーを押し続けると、RebootがReboot to BIOSに変わります。</li>
+  <li><em>Update &gt; Password</em>でログインとディスクのパスワードをまとめて変更します。</li>
+  <li>新規インストールでは透明なメニューバーが得られます。</li>
+  <li>ウィンドウがフルスクリーンの間、通知は静かになります。</li>
+  <li>外部電源に接続した閉じたノートパソコンは、サスペンドしなくなりました。</li>
+  <li>新規インストールでは、ASUSおよびAppleスタイルのキーボードの最上段はメディアキーから始まります。F1からF12にはFnキーを押し続けてください。あるいは<code>omarchy device keyboard toprow fnkeys</code>を実行するとファンクションキーがデフォルトになります。キーボード設定はすべて<em>Setup &gt; Keyboard</em>の下にあります。</li>
+  <li>ホットキーはキーボードレイアウトに従います：/と.への割り当ては、それらにShiftが必要なレイアウトでも動作し、キーバインディングメニューではキーが印字通りに名付けられ、Right Altを押し続けての音声入力は、それをAltGrとして使うレイアウトでも動作します。</li>
+  <li>ディスプレイキー（Zenbook A16のようなノートパソコンにある）は、<code>Super + L</code>のようにワークスペースのレイアウトを切り替えます。</li>
+  <li>PapersがドキュメントビューアとしてEvinceを置き換えます。PapersはPostScriptやDVIファイルを開きません。</li>
+  <li>iA Writerフォントはインストールされなくなりました。Omawriteは今やIBM Plex Monoを使います。</li>
+  <li>Moonlightはプリインストールされなくなりました。<em>Install &gt; Gaming</em>の下にあり、既存のインストールではそのまま残ります。</li>
+</ul>
+
+<h2 id="more-features">その他の機能</h2>
+
+<ul>
+  <li><em>Setup &gt; Region</em>にLanguage、Timezone、そして日付、数値、お金、単位、用紙サイズのための新しいFormats設定を追加、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19358">#19358</a>にて</li>
+  <li><em>Learn &gt; Omarchy</em>からあなたの言語でマニュアルを開けるようにし、<code>omarchy update</code>が表示する内容を翻訳、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19659">#19659</a>および<a href="https://github.com/omacom/omarchy/pull/19649">#19649</a>にて</li>
+  <li>SuperwhisperとVoxtypeの隣に、ローカル音声入力エンジンとしてHexを追加、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/17186">#17186</a>にて</li>
+  <li>Herdrデスクトップアプリを<em>Install &gt; AI</em>に追加。テーマと、ターミナルのherdrと同じキーバインディングに対応、<a href="https://github.com/jankeesvw">@jankeesvw</a>、<a href="https://github.com/claytonfaria">@claytonfaria</a>および<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>、<a href="https://github.com/omacom/omarchy/pull/17118">#17118</a>および<a href="https://github.com/omacom/omarchy/pull/18073">#18073</a>にて</li>
+  <li>Antigravityを<em>Install &gt; AI</em>に追加、<a href="https://github.com/pranavb">@pranavb</a>による、<a href="https://github.com/omacom/omarchy/pull/19557">#19557</a>にて</li>
+  <li>NotionとWeChatを<em>Install &gt; Service</em>に追加、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/17557">#17557</a>および<a href="https://github.com/omacom/omarchy/pull/19654">#19654</a>にて</li>
+  <li>MangoHud、Gamescope、GameModeをGaming Toolsとして追加し、すべてのランチャーでコントローラーに対応、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20586">#20586</a>にて</li>
+  <li>Terminal、Browser、Activity Monitorをアプリランチャーに追加し、フォーカス中のアプリのバージョンをそこに表示、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>、<a href="https://github.com/omacom/omarchy/pull/18764">#18764</a>および<a href="https://github.com/omacom/omarchy/pull/18647">#18647</a>にて</li>
+  <li>Glassyウィンドウを、ターミナルやフローティングワークスペースを含むすべてのウィンドウに適用、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18186">#18186</a>にて</li>
+  <li>Dropboxの同期進捗と転送速度をそのパネルに表示、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18356">#18356</a>にて</li>
+  <li>画面録画インジケーターにマイクレベルを表示、<a href="https://github.com/jankeesvw">@jankeesvw</a>による、<a href="https://github.com/omacom/omarchy/pull/18359">#18359</a>にて</li>
+  <li>Tailscale接続の名前をパネルから変更し、tailnetごとにラベル付け、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18615">#18615</a>および<a href="https://github.com/omacom/omarchy/pull/18614">#18614</a>にて</li>
+  <li>Wi-Fiパスワードを間隔を空けたドットとして表示し、表示するためのトグル付き、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19103">#19103</a>にて</li>
+  <li>最初のアップデートを通知ではなくバーのアップデートアイコンとして表示、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19644">#19644</a>にて</li>
+  <li>オンラインになったらすぐに、最初のアップデート後ではなく、エージェントと指紋の設定を促す、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/17628">#17628</a>にて</li>
+  <li>パスワードが間違っているときにロック画面のパスワード欄を揺らす、<a href="https://github.com/jankeesvw">@jankeesvw</a>による、<a href="https://github.com/omacom/omarchy/pull/20682">#20682</a>にて</li>
+  <li>パスワードプロンプトがどのエージェントからのものかを表示、<a href="https://github.com/jankeesvw">@jankeesvw</a>による、<a href="https://github.com/omacom/omarchy/pull/20103">#20103</a>にて</li>
+  <li>バーのインジケーターアイコンにツールチップを表示、<a href="https://github.com/abdulkalam1233">@abdulkalam1233</a>による、<a href="https://github.com/omacom/omarchy/pull/19205">#19205</a>にて</li>
+  <li>グローバルISOの地域をタイムゾーンから選ぶ、<a href="https://github.com/xdanger">@xdanger</a>による、<a href="https://github.com/omacom/omarchy/pull/20209">#20209</a>にて</li>
+  <li>Folioで表示しているフォルダでターミナルを開く、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18459">#18459</a>にて</li>
+  <li>Chromeやその他のChromiumブラウザでシステムのタイトルバーを使い、フローティングするブラウザウィンドウにOmarchyのコントロールが付くようにする、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>、<a href="https://github.com/omacom/omarchy/pull/20642">#20642</a>および<a href="https://github.com/omacom/omarchy/pull/20776">#20776</a>にて</li>
+  <li>バックライトキーを持たないキーボードで、Ctrlとディスプレイの明るさキーを使ってキーボードのバックライトを調整、<a href="https://github.com/ludagoo">@ludagoo</a>による、<a href="https://github.com/omacom/omarchy/pull/16650">#16650</a>にて</li>
+  <li>ウェブカメラの映像設定とShure MV7+のオンボードエフェクトをターミナルから調整、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20311">#20311</a>および<a href="https://github.com/omacom/omarchy/pull/20319">#20319</a>にて</li>
+  <li>yt-dlpのダウンロードに1つのプログレスバーを表示し、失敗した理由を伝える、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18648">#18648</a>および<a href="https://github.com/omacom/omarchy/pull/19883">#19883</a>にて</li>
+  <li>実験的フラグなしで、対応ARMマシンでハイバネーションを設定、<a href="https://github.com/birkskyum">@birkskyum</a>による、<a href="https://github.com/omacom/omarchy/pull/20076">#20076</a>にて</li>
+  <li>Meteor Lake、Arrow Lake-U、Wildcat Lakeではintel-lpmdで、Meteor LakeではWi-Fi省電力で、Intelノートパソコンの電力を節約、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>、<a href="https://github.com/omacom/omarchy/pull/20397">#20397</a>および<a href="https://github.com/omacom/omarchy/pull/20394">#20394</a>にて</li>
+  <li>ブラウザのアップデートは公開されたらすぐに入手できます：Omarchyパッケージリポジトリは今やブラウザを即座に更新します</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Siliconの改善</h2>
+
+<p>Apple Silicon Macは新しい基盤の上でLinux 7.3へ移行し、既存のインストールはその場でアップグレードします。</p>
+
+<ul>
+  <li>すべてのM1、M2、M3 MacとMacBook Neoが、ネイティブのディスプレイとGPUサポートをデフォルトでオンにしてテストされています。</li>
+  <li>Steamとx86アプリが直接動作し、最初に仮想マシンを起動する必要がありません。</li>
+  <li>Pro Display XDRやMacBookのLiquid Retina XDRのような広色域画面では、過度に飽和するのではなく、意図した通りに色が表示されます。</li>
+  <li>バーは14インチと16インチのMacBook Proのノッチを避け、外部ディスプレイは初回起動から動作します。</li>
+  <li>Touch IDは、パスワードプロンプトの後、ターミナル、システムプロンプト、ログイン画面で再び有効になります。</li>
+  <li>対応MacBookでヘッドセットマイクが動作します。</li>
+  <li>btopがGPU使用率と温度を表示します。</li>
+  <li>Macの起動が速くなります。</li>
+  <li><code>brew install omacom/mac/omarchy</code>でmacOSインストーラーを入手してください。</li>
+  <li>インストーラーはホットスポットや従量制ネットワークでもダウンロードし、“Writing boot files”で失敗しなくなります。部分的なインストールは、<em>Installation &gt; Remove Omarchy</em>の下でいつでも削除できます。</li>
+</ul>
+
+<h2 id="fixes">修正</h2>
+
+<ul>
+  <li>rtkitを通じてPipeWireにリアルタイム優先度を与え、デスクトップアプリが静かに終了させられる問題を修正、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/16824">#16824</a>にて</li>
+  <li>アップデートをより堅牢に：公開キーサーバーなしで署名キーを取得し、移行前に古いシェルを再起動し、Hyprland自体がアップグレードされたときは設定エラーバナーを省略、<a href="https://github.com/emirb">@emirb</a>および<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>、<a href="https://github.com/omacom/omarchy/pull/17524">#17524</a>および<a href="https://github.com/omacom/omarchy/pull/17553">#17553</a>にて</li>
+  <li>AURパッケージが失敗しても<code>omarchy update</code>を完了する、<a href="https://github.com/falkoro">@falkoro</a>による、<a href="https://github.com/omacom/omarchy/pull/18279">#18279</a>にて</li>
+  <li>アップデートを壊した.NET 9ランタイムを削除、<a href="https://github.com/jasasonc">@jasasonc</a>による、<a href="https://github.com/omacom/omarchy/pull/20447">#20447</a>にて</li>
+  <li>正しいディスクパスワードの後に起動がフリーズする問題を解消、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/20909">#20909</a>にて</li>
+  <li>ロック解除されたばかりのドライブのマウントを再試行、<a href="https://github.com/jasasonc">@jasasonc</a>による、<a href="https://github.com/omacom/omarchy/pull/21151">#21151</a>にて</li>
+  <li>内部の何かがメモリ不足になってもターミナルを生き続けさせる、<a href="https://github.com/birkskyum">@birkskyum</a>による、<a href="https://github.com/omacom/omarchy/pull/21315">#21315</a>にて</li>
+  <li>エージェントの使用状況の更新がゲームをカクつかせないようにする、<a href="https://github.com/itstxl">@itstxl</a>および<a href="https://github.com/eisen0419">@eisen0419</a>による、<a href="https://github.com/omacom/omarchy/pull/19831">#19831</a>および<a href="https://github.com/omacom/omarchy/pull/19026">#19026</a>にて</li>
+  <li>ブラウザとSteamが画面を起きたままにできるようにする、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/20606">#20606</a>にて</li>
+  <li>Hyprlandのシステムベルをミュートし、ターミナルが鳴らなくなるようにする、<a href="https://github.com/dhh">@dhh</a>および<a href="https://github.com/alexissan">@alexissan</a>による、<a href="https://github.com/omacom/omarchy/pull/17152">#17152</a>および<a href="https://github.com/omacom/omarchy/pull/18047">#18047</a>にて</li>
+  <li>HyprlandがCPUでレンダリングするときアニメーションをオフにする、<a href="https://github.com/scottjones">@scottjones</a>による、<a href="https://github.com/omacom/omarchy/pull/17035">#17035</a>にて</li>
+  <li>暗号化されたインストールでBitwardenが動作中でもハイバネーションを利用可能に保つ、<a href="https://github.com/birkskyum">@birkskyum</a>による、<a href="https://github.com/omacom/omarchy/pull/16212">#16212</a>にて</li>
+  <li>互いに一致するWi-Fi信号バーを表示、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/18091">#18091</a>にて</li>
+  <li>ネットワークがオンラインになったらすぐに天気とアップデート状況を更新、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18083">#18083</a>にて</li>
+  <li>Open-Meteoに天気予報が拒否される問題を修正、<a href="https://github.com/AnPod">@AnPod</a>による、<a href="https://github.com/omacom/omarchy/pull/19133">#19133</a>にて</li>
+  <li>すべてのレイアウトで、Tabの上のキーにQuakeコンソールを割り当て、<a href="https://github.com/AnPod">@AnPod</a>による、<a href="https://github.com/omacom/omarchy/pull/17708">#17708</a>にて</li>
+  <li>メディアキーがロック画面を起こした後も、ロック画面を暗いままに保つ、<a href="https://github.com/raffsmagic">@raffsmagic</a>による、<a href="https://github.com/omacom/omarchy/pull/18595">#18595</a>にて</li>
+  <li>ローカルセッションが存在しない場合に、スリープ後にログイン画面を復旧、<a href="https://github.com/Sebo1411">@Sebo1411</a>による、<a href="https://github.com/omacom/omarchy/pull/19273">#19273</a>にて</li>
+  <li>弱い充電器がつながっていても、バッテリー低下を警告、<a href="https://github.com/sanjyay">@sanjyay</a>による、<a href="https://github.com/omacom/omarchy/pull/11161">#11161</a>にて</li>
+  <li>アイドルタイマーを変更した後に再び有効にする、<a href="https://github.com/rookepoole">@rookepoole</a>による、<a href="https://github.com/omacom/omarchy/pull/9570">#9570</a>にて</li>
+  <li>つながっていないマイクをオーディオパネルから外す、<a href="https://github.com/jasasonc">@jasasonc</a>による、<a href="https://github.com/omacom/omarchy/pull/18725">#18725</a>にて</li>
+  <li>Ghostscriptをインストールし、ドライバレスプリンターが再び印刷できるようにする、<a href="https://github.com/jasasonc">@jasasonc</a>による、<a href="https://github.com/omacom/omarchy/pull/18472">#18472</a>にて</li>
+  <li>フォーカス中のモニターだけでなく、どのモニターでもスクリーンショットのクリックができるようにする、<a href="https://github.com/falkoro">@falkoro</a>による、<a href="https://github.com/omacom/omarchy/pull/19030">#19030</a>にて</li>
+  <li>差し込んだ直後も充電アイコンを安定させる、<a href="https://github.com/fidecastro">@fidecastro</a>による、<a href="https://github.com/omacom/omarchy/pull/19046">#19046</a>にて</li>
+  <li>NVIDIAでGTK4アプリにGLレンダラーを強制、<a href="https://github.com/gladimdim">@gladimdim</a>による、<a href="https://github.com/omacom/omarchy/pull/9814">#9814</a>にて</li>
+  <li>画面録画中のAMD BaffinカードでのGPUハングを回避、<a href="https://github.com/andrewrbrady">@andrewrbrady</a>による、<a href="https://github.com/omacom/omarchy/pull/10125">#10125</a>にて</li>
+  <li>Wineトレイアイコンがダブルクリックと右クリックに応答するようにする、<a href="https://github.com/ryanrhughes">@ryanrhughes</a>による、<a href="https://github.com/omacom/omarchy/pull/18597">#18597</a>にて</li>
+  <li>MacBookPro16,1でのGPUハングを修正、<a href="https://github.com/jonreyna">@jonreyna</a>による、<a href="https://github.com/omacom/omarchy/pull/20856">#20856</a>にて</li>
+  <li>HP OmniBook X 14のスピーカーを修正、<a href="https://github.com/kk1987">@kk1987</a>による、<a href="https://github.com/omacom/omarchy/pull/17664">#17664</a>にて</li>
+  <li>Surface Pro 11 OLED向けにPanel Self Refreshをオンにする、<a href="https://github.com/turbineBMW">@turbineBMW</a>による、<a href="https://github.com/omacom/omarchy/pull/20477">#20477</a>にて</li>
+  <li>T2 Macのファンを静かにし、Zenbook 14のスピーカーを調整、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/21316">#21316</a>および<a href="https://github.com/omacom/omarchy/pull/20541">#20541</a>にて</li>
+  <li>ukifyの署名と古い起動デフォルトを修正、<a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a>による、<a href="https://github.com/omacom/omarchy/pull/21084">#21084</a>および<a href="https://github.com/omacom/omarchy/pull/21087">#21087</a>にて</li>
+  <li>12個のコマンドにわたってヘルプ、使用法、終了コードを整理、<a href="https://github.com/ThePrimeagen">@ThePrimeagen</a>による、<a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>、<a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>、<a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>、<a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>、<a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>、<a href="https://github.com/omacom/omarchy/pull/18815">#18815</a>および<a href="https://github.com/omacom/omarchy/pull/18819">#18819</a>にて</li>
+  <li>NautilusとFolioの間のファイル競合なくアップグレードを完了し、別のインストール済みアプリがまだ必要とする場合はNautilusを保持、<a href="https://github.com/kairosci">@kairosci</a>および<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/19978">#19978</a>および<a href="https://github.com/omacom/omarchy/pull/20075">#20075</a>にて</li>
+  <li>素早いタップの後やディスプレイ再読み込みの後にキーを離したとき、プッシュトゥトークの音声入力を停止、<a href="https://github.com/ryanrhughes">@ryanrhughes</a>および<a href="https://github.com/seawolf-seno">@seawolf-seno</a>による、<a href="https://github.com/omacom/omarchy/pull/17827">#17827</a>および<a href="https://github.com/omacom/omarchy/pull/19379">#19379</a>にて</li>
+  <li>切断されたモニターに残されたワークスペースを復旧し、フォーカス中のモニターにデスクトップオーバーレイを開く、<a href="https://github.com/omarchybot">@omarchybot</a>および<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/20185">#20185</a>および<a href="https://github.com/omacom/omarchy/pull/20622">#20622</a>にて</li>
+  <li>接続の保存がブロックしたときに、新しいパスワード保護されたWi-Fiネットワークへ参加できない問題を修正、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/20351">#20351</a>にて</li>
+  <li>HP ZBook Ultra G3aのディスプレイに横線が乱れる問題を解消、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19697">#19697</a>および<a href="https://github.com/omacom/omarchy/pull/19761">#19761</a>にて</li>
+  <li>Battle.netをディスプレイのスケールに合わせる、<a href="https://github.com/ryanrhughes">@ryanrhughes</a>による、<a href="https://github.com/omacom/omarchy/pull/17418">#17418</a>および<a href="https://github.com/omacom/omarchy/pull/18286">#18286</a>にて</li>
+  <li>別のChromiumベースのブラウザへ切り替えるとき、Omarchyに同梱された拡張機能を復元、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18735">#18735</a>にて</li>
+  <li>入力待ちの間にアップデートターミナルを閉じたら、アップデートロックを解放、<a href="https://github.com/shbernal">@shbernal</a>による、<a href="https://github.com/omacom/omarchy/pull/16045">#16045</a>にて</li>
+  <li>有効にしている場合、フルスクリーンの画面録画でシステムピッカーを使えるようにする、<a href="https://github.com/Literato2">@Literato2</a>による、<a href="https://github.com/omacom/omarchy/pull/7188">#7188</a>にて</li>
+  <li>フォールバックレコーダーで、静止した画面でも画面録画をきれいに停止、<a href="https://github.com/omarchybot">@omarchybot</a>による、<a href="https://github.com/omacom/omarchy/pull/18551">#18551</a>にて</li>
+  <li>Snapdragonノートパソコンで、Chromiumベースのブラウザでウェブカメラを利用可能に保つ、<a href="https://github.com/birkskyum">@birkskyum</a>による、<a href="https://github.com/omacom/omarchy/pull/19498">#19498</a>にて</li>
+  <li>Surfaceデバイスで、タッチスクリーンのトグルが実際のタッチ入力を制御するようにする、<a href="https://github.com/FoxesRCool1">@FoxesRCool1</a>による、<a href="https://github.com/omacom/omarchy/pull/19764">#19764</a>にて</li>
+  <li>World Clockがアバターを読み込むときにデスクトップシェルをクラッシュさせる問題を解消、<a href="https://github.com/emirb">@emirb</a>による、<a href="https://github.com/omacom/omarchy/pull/21000">#21000</a>にて</li>
+  <li>開いているパネルを閉じたり壁紙を空白にしたりすることなく、シェルプラグインを追加、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/18198">#18198</a>にて</li>
+  <li>通知をクリックしたときに、その通知が開くウィンドウを前面に出す、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/21125">#21125</a>にて</li>
+  <li>電源を切る、あるいは再起動するときに、MediaTek MT7925 Bluetoothをきれいにシャットダウン、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19939">#19939</a>にて</li>
+  <li>大きな画面録画を4Kに制限し、どこでも再生できるようにする、<a href="https://github.com/jorgemanrubia">@jorgemanrubia</a>による、<a href="https://github.com/omacom/omarchy/pull/20105">#20105</a>にて</li>
+  <li>Apple SiliconでbtopにGPUを表示、<a href="https://github.com/maralcbr">@maralcbr</a>による、<a href="https://github.com/omacom/omarchy/pull/21186">#21186</a>にて</li>
+  <li>Gruvboxのキーボードバックライトに温かみのある琥珀色を使う、<a href="https://github.com/fldc">@fldc</a>による、<a href="https://github.com/omacom/omarchy/pull/20031">#20031</a>にて</li>
+  <li>5120x2160のウルトラワイドモードを5K2Kとラベル付け、<a href="https://github.com/JeppeBylov">@JeppeBylov</a>による、<a href="https://github.com/omacom/omarchy/pull/20026">#20026</a>にて</li>
+  <li>ワークスペースをフローティングに切り替えたときに、表示されているタイル化ウィンドウをその場所に保つ、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20795">#20795</a>にて</li>
+  <li>同梱のGame Vibesゲームをオフラインで実行できるようにする、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/19669">#19669</a>にて</li>
+  <li>Flower Sakuraの内蔵スピーカーの音を改善、<a href="https://github.com/dhh">@dhh</a>による、<a href="https://github.com/omacom/omarchy/pull/20272">#20272</a>にて</li>
+</ul>
+
+<p><strong>完全な変更履歴</strong>：<a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 to v4.6.0</a></p>

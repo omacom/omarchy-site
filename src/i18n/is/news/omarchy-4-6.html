@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 færir opnu líkönin heim. Gervigreindaraðilar þínir til kóðunar geta nú keyrt á líkani sem býr alfarið á þinni eigin vél, eða á annarri vél á tailnet-inu þínu, sett upp beint úr gervigreindaraðilaspjaldinu.</p>
+
+<p>Fortnite er nú samhæft við Omarchy. Nýtt ræsiforrit gerir Secure Boot mögulegt. RTX Spark-fartölvur NVIDIA og DGX Spark líða eins og heima. Og það eru ný Omarchy-forrit fyrir skrár, margmiðlun, stillingar, myndir, tónlist og leiki, öll ræst úr nýrri bryggju á hverju vinnusvæði.</p>
+
+<p>Það eru yfir 1.000 pull request sameinuð frá meira en 60 þátttakendum, á aðeins fjórum vikum frá 4.5.0.</p>
+
+<p>Þegar á Omarchy? Keyrðu <em>Update &gt; Omarchy</em>. Ný vél? Náðu í ISO. Hvert þeirra hefur SHA256 sitt fyrir neðan:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 fyrir x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 fyrir ARM</a> (NVIDIA DGX Spark, RTX Spark og Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 fyrir Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Og Kína-útgáfurnar:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 fyrir x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 fyrir ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 fyrir Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Staðbundin líkön fyrir gervigreindaraðilana þína</h2>
+
+<p>Omarchy er stýrikerfið með gervigreindaraðilum, og nú þurfa gervigreindaraðilarnir ekki skýið.</p>
+
+<p>Opnaðu gervigreindaraðilaspjaldið (<code>Super + Ctrl + X</code>), ýttu á +, og skoðaðu undir Use a local model. Omarchy telur upp opnu líkönin sem passa við nákvæmlega þína vél, og merkir það sem það mælir með. Veldu eitt, og það setur upp, sækir og ræsir beint á þeim skjá.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Gervigreindaraðilaspjaldið á nýrri uppsetningu, með Inkling 2 Mini merkt sem mælt er með undir notkun staðbundins líkans með 31 GiB af minni, 62 táknum á sekúndu og 256K af samhengi, og Qwen3.8 27B sem annan kost" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Venjulega gervigreindaraðilaspjaldið sem blandar skýi og staðbundnu: Fireworks með 30 daga eyðslu, Grok og Muse með mörk fyrir lotur og vikur, og Inkling 2 Mini sem keyrir staðbundið og er stjörnumerkt sem sjálfgefið" />
+</div>
+
+<p>Þegar það keyrir situr staðbundið líkan í gervigreindaraðilaspjaldinu rétt við hliðina á skýjaáskriftunum þínum, og þú getur stjörnumerkt það sem sjálfgefið.</p>
+
+<p><strong>Byrjaðu á Inkling 2 Mini.</strong> Inkling 2 Mini frá Thinking Machines er það sem Omarchy mælir með á flestum vélum, frá 32 GB fartölvu með AMD- eða Intel-grafík upp í 64 GB RTX Spark. Það er raunverulega hæft, og hratt.</p>
+
+<p>Það verður enn betra með öllum Omarchy-færnunum á bak við sig. Það veit hvernig á að búa til þema, viðbót, forrit eða leik fyrir þig, og hvernig á að laga kerfið þitt þegar eitthvað bilar.</p>
+
+<p>Það er meira í vörulistanum, og Omarchy býður aðeins það sem passar við vélina þína:</p>
+
+<ul>
+  <li>Qwen3.8 27B, sem annar kostur á 64 GB vélum.</li>
+  <li>Qwen3.8 Flash Next, sem er fremst á vélum með 128 GB.</li>
+  <li>DeepSeek V4.1 Flash og GLM-5.3 Flash fyrir par af DGX Sparks tengdum með snúru, með allt að milljón tákna af samhengi.</li>
+</ul>
+
+<p>Áttu eina öfluga vél og nokkrar léttari? Deildu líkani yfir Tailscale með hnappinum á línunni þess. Sérhver önnur Omarchy-vél á tailnet-inu þínu býður það þá undir <em>+ &gt; Use a network model</em>, og notar það eins og það væri staðbundið.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot, og ekki meira BIOS</h2>
+
+<p>Fortnite er nú samhæft við Omarchy. Settu upp Epic Games frá <em>Install &gt; Gaming</em> til að fá innfædda Linux-ræsiforrit Epic, sem setur upp Proton fyrir þig.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortnite Battle Royale-biðstofan keyrir í glugga á Omarchy-skjáborðinu" /></p>
+
+<p><strong>Nýtt ræsiforrit.</strong> Það sem gerir það mögulegt er systemd-boot, sem nýjar uppsetningar á UEFI-vélum ræsa nú með. Það færir Secure Boot með kjarna og ræsiforritum undirrituðum af Omarchy. Omarchy-kjarninn er byggður með því sem andsvindlaskoðun leitar að, eins og IOMMU DMA-vörn og læsingu kjarna.</p>
+
+<p>Þegar sett upp? <em>Setup &gt; Security &gt; Secure Boot</em> flytur vélina þína yfir, með prufuræsingu fyrst sem fer aftur í gamla ræsiforritið ef eitthvað fer úrskeiðis. Skiptin eru einhliða, og þau fjarlægja skyndimyndirnar sem teknar voru á undan, svo vertu viss um að þú þurfir enga þeirra fyrst.</p>
+
+<p><strong>Hreinsaðu lyklana einu sinni, í bili.</strong> Secure Boot er fyrir x86-vélar með TPM 2.0 kubb. Í bili þýðir að kveikja á því að fara einu sinni inn í BIOS til að hreinsa Secure Boot-lykla þess, og keyra síðan <code>sudo omarchy-boot-secure enable</code> til að bæta við lyklum Omarchy. <a href="/manual/security/#secure-boot">Leiðbeiningarnar um Secure Boot</a> hafa skrefin fyrir vélina þína.</p>
+
+<p>Við munum bráðum senda shim okkar til Microsoft til undirritunar, og þegar því er lokið virkar það með secure boot beint úr kassanum, án þess að þurfa neitt BIOS-fikt.</p>
+
+<p><strong>Skyndimyndir við ræsingu.</strong> Haltu Space inni við ræsingu, eða veldu <em>System &gt; Snapshots</em>, til að ræsa eldri skyndimynd einu sinni. Líkar þér hún? Gerðu hana að kerfinu með Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark og DGX Spark</h2>
+
+<p>Omarchy 4.6 hefur nú fullan og opinberan stuðning við tvær RTX Spark-fartölvur: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> og <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Við munum vinna með öðrum söluaðilum RTX Sparks til að bjóða svipaða staðfestingu.</p>
+
+<p><strong>Líkön stillt eftir minninu þínu.</strong> Á þessum vélum deilir GPU einum stórum minnishópi með restinni af tölvunni, svo líkönin sem Omarchy býður fara eftir því hversu mikið RAM þú keyptir. Hvert val var mælt á raunverulegu fartölvunni:</p>
+
+<ul>
+  <li>Með 64 GB er Inkling 2 Mini það sem mælt er með. Á XPS 16 hleður það í 33 GiB og skrifar 78 tákn á sekúndu, með 256K af samhengi.</li>
+  <li>Með 128 GB tekur Qwen3.8 Flash Next forystuna. Á ProArt P14 hleður það í 82 GiB og skrifar 94 tákn á sekúndu, með 256K af samhengi.</li>
+</ul>
+
+<p><strong>Og DGX Spark.</strong> Þetta er ekki bara kassi fyrir líkön: DGX Spark keyrir fulla Omarchy-skjáborðið, svo það getur líka verið daglega tölvan þín. Minni sem líkan sleppir fer nú beint aftur til kerfisins. Tengdu tvö DGX Sparks saman með snúru, og gervigreindaraðilaspjaldið býður upp á að setja þau upp til að keyra DeepSeek V4.1 Flash á báðum, með milljón tákna af samhengi.</p>
+
+<h2 id="a-dock-on-every-workspace">Bryggja á hverju vinnusvæði</h2>
+
+<p>Bryggjan bjó áður aðeins á fljótandi vinnusvæðum, nú getur flísalagning líka gert það. Fallega samþætt við nýju táknin til að passa við bakgrunnana. Og til að verða glerkennd sjálfkrafa þegar sýnileiki krefst þess.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Bryggjan á tómu vinnusvæði, tákn hennar standa ber á veggfóðri með sólsetri með hjörð við fjallavatn" /></p>
+
+<p>Opnaðu glugga, og táknin færast á glerkennda hillu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Bryggjan á glerkenndu hillunni sinni fyrir neðan Folio og Neovim, þegar gluggar eru opnir" /></p>
+
+<p>Hægrismelltu á forritahnappinn til að breyta stöðu, uppröðun, sýnileika eða bakgrunni bryggjunnar, eða dragðu hana á annan kant skjásins. Forritahnappurinn opnar grind af hverju forriti sem þú átt, sem <code>Super + Alt + Space</code> opnar líka.</p>
+
+<h2 id="tiling-refined">Flísalagning, betrumbætt</h2>
+
+<p>Flísalagning er enn hjarta Omarchy, og nú er auðveldara að meðhöndla gluggana sem fljóta ofan á henni.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Fljótandi gluggar með titilstikum: btop, Omawrite, YouTube og Folio, hver með hnöppum til að lágmarka, hámarka, flísaleggja og loka" /></p>
+
+<p>Sérhver fljótandi gluggi fær titilstiku, á hverju vinnusvæði. Það á við um glugga, forrit sem opnast fljótandi, og allt sem þú sprettir út með <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Táknasett í litum þemans þíns</h2>
+
+<p>Forritatákn koma nú sem táknasett, valið sérstaklega frá þemanu þínu. Þemað gefur litina sem settið er teiknað í.</p>
+
+<p>Veldu eitt úr forskoðunum undir <em>Appearance &gt; Icons</em>, eða settu upp fleiri frá git með <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Forritagrindin í Last Horizon, með hvert uppsett forrit teiknað í Papercraft-táknasetinu í litum þemans" /></p>
+
+<h2 id="new-omarchy-apps">Ný Omarchy-forrit</h2>
+
+<p>Omarchy 4.6 bætir fimm eigin forritum sínum við þau sem 4.5 færði. Eins og Hype, Signed og Omawrite eru þau byggð í Qt, með lyklaborðið í fyrirrúmi, fylgja þemanu þínu og tungumáli þegar þú skiptir, og gera eitt vel.</p>
+
+<h3 id="folio-for-files">Folio fyrir skrár</h3>
+
+<p>Folio er eigin skráastjóri Omarchy. Það kemur í stað Nautilus á hverri uppsetningu, þeim sem þegar eru til meðtaldar, og <code>Super + Shift + F</code> opnar það eins og áður.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio í Catppuccin Latte, sem sýnir möppu með veggfóðrum í dálkasýn með forskoðun á valinni mynd" /></p>
+
+<p>Þú færð grindar-, lista- og dálkasýn, auk forskoðunar í fullri stærð á Space fyrir myndir, myndband, PDF og Markdown. Dropbox, Taildrop, LocalSend og tailnet-vélarnar þínar eru allar í einum smelli fjarlægð.</p>
+
+<p>Folio sér líka um Open- og Save-glugga fyrir önnur forrit, svo vafrinn þinn og ritillinn fá sömu sýnir, hliðarstiku og lykla.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview fyrir myndir, myndband og tónlist</h3>
+
+<p>Omaview er eigin myndaskoðari og margmiðlunarspilari Omarchy, og það kemur í stað imv og mpv. Opnaðu ljósmynd, myndband, lag eða heila möppu í einum glugga.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview í Everforest, sem sýnir möppu með tólf veggfóðrum sem grind" /></p>
+
+<p>Mappa opnast sem grind, þar sem myndbandið undir bendlinum flettir gegnum ramma frá öllu klippinu. Myndbönd fá tímalínu með forskoðunarrömmum og kaflamerkjum, auk texta og hljóðspora eftir tungumáli.</p>
+
+<h3 id="plain-for-config-files">Plain fyrir stillingaskrár</h3>
+
+<p>Nýjar uppsetningar opna stillinga- og textaskrár í Plain: venjulegir lyklar eins og <code>Ctrl + S</code>, <code>Ctrl + Z</code> og <code>Ctrl + F</code>, litir þemans þíns, og vistun sem skemmir aldrei skrá.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain í Gruvbox, að breyta ~/.config/hypr/hyprland.lua með öðrum stillingaskrám möppunnar í hliðarstikunni" /></p>
+
+<p>Neovim er enn uppsett, og uppsetningar sem þegar eru til halda því sem ritli sínum. Hvaða ritil sem þú velur undir <em>Setup &gt; Defaults &gt; Editor</em> opnar nú textaskrár úr hverju forriti. Og Markdown-skrár opnast nú í Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi vekur hugmyndir þínar um myndir, myndbönd og tónlist til lífsins</h3>
+
+<p>Fantasi býr til myndir, myndbandsklipp og lög á þinni eigin vél með staðbundnum líkönum Omarchy. Lýstu mynd og horfðu á hana birtast. Breyttu henni síðan með því að segja hvað ætti að breytast, byrjaðu á þinni eigin mynd, eða sameinaðu allt að fjórar.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi sem sýnir kofa undir norðurljósum, með ref og vita í sögunni við hliðina" /></p>
+
+<p>Það keyrir á sömu staðbundnu líkönunum og gervigreindaraðilarnir þínir, og Omarchy býður þau sem vélin þín hefur minni fyrir:</p>
+
+<ul>
+  <li>Myndir: FLUX.2 Klein 4B þarf 12 GiB, og Z-Image Turbo 15 GiB.</li>
+  <li>Myndband: MiniMax H3 þarf 25 GiB, svo það er fyrir vélar með 64 GB.</li>
+  <li>Tónlist: ACE-Step 1.5 Turbo þarf 8 GiB, eins og Stable Audio 3 á NVIDIA-vélum.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes býr til tónlist</h3>
+
+<p>Flowtunes spilar endalausa tónlist í þeirri tegund sem þú velur, búna til á þinni eigin vél af staðbundna tónlistarlíkaninu. Veldu Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, eða eina af hinum, og tónlistin stoppar aldrei.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes að spila lo-fi lag, lögun þess teiknuð í punktum yfir norðurljósum" /></p>
+
+<p>Næstu tvö lög eru alltaf tilbúin, svo stökk bíður aldrei. Kveiktu á textum og lögin eru sungin, á tungumálinu þínu.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes er lítill spilasalur fyrir leikina sem gervigreindaraðilinn þinn býr til, opnast í fullum skjá með demoscene cracktro sem valmynd.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Game Vibes cracktro-valmyndin í Hackerman, með Cards valið og Checkmate og hina leikina við hliðina" /></p>
+
+<p>Það kemur með fjórum leikjum: Checkmate, 3D skák með fjórum mótuðum settum; Cards, Klondike kapall í fjórum spilaröðum; Neon Swarm; og Death Wish, tíu herbergja pallaleikur.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate í Retro 82, með Midnight Atelier-taflmennina sett upp á borðinu" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards í White, með nýja Klondike-gjöf" />
+</div>
+
+<p>Búðu til nýjan með <em>Make something cool &gt; Game</em> í gervigreindaraðilaspjaldinu, eða settu upp leik einhvers annars frá git með <em>Install &gt; Gaming &gt; Game Vibes</em>, rétt eins og þema.</p>
+
+<p>Haltu síðan áfram að vinna í honum í beinni með gervigreindaraðilanum þínum í vinnustofu Game Vibes. Það virkar líka með staðbundnu líkani: biddu um Pong-leik, og Inkling 2 Mini, sem keyrir hér á DGX Spark yfir tailnet-ið, byggir hann á meðan vinnustofan telur tímann og athugar leikinn um leið.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Vinnustofa Game Vibes að búa til Pong-leik með Inkling 2 Mini á DGX Spark, skjárinn um gerð leiksins vinstra megin og spjallið hægra megin" /></p>
+
+<h2 id="a-new-login-and-boot">Ný innskráning og ræsing</h2>
+
+<p>Ræsingarskvettan sem biður um lykilorð disksins þíns er nú teiknuð af Omarchy sjálfu, og innskráningarskjárinn er líka nýr. Slökkt hverfur í Omarchy-merkið í litum þemans þíns.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Nýi innskráningarskjárinn í þremur þemum, Rosé Pine, Ristretto og Nord, hver með Omarchy-merkið fyrir ofan lykilorðareitinn" /></p>
+
+<p>Keyrir þú netþjón, eða vél á öruggum stað? <em>Setup &gt; Security &gt; Passwordless Login</em> ræsir dulkóðaða vél beint á skjáborðið, án lykilorðs til að slá inn, fyrir næstu ræsingu, næstu þrjár, eða alltaf. Það kemur í stað þess að setja upp án dulkóðunar: sérhver uppsetning er nú dulkóðuð, og þú ákveður hvar öruggt er að sleppa kvaðningunni.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Fingrafarauppsetning í einu spjaldi</h2>
+
+<p>Að setja upp fingrafarið þitt gerðist áður í útstöð. Nú er það spjald í fullum skjá sem stillir sig inn eins og gömul útsending þegar það opnast, og brotnar upp aftur þegar fingurinn þinn er skráður.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Uppsetningar sem geta jafnast á við þjónustustopp í F1</h2>
+
+<p>Metið fyrir fulla Omarchy 4.5 uppsetningu var 7 sekúndur. Á hröðum vélbúnaði gerir 4.6 það á 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Lokaskjár uppsetningarforritsins: Installed Omarchy in 2.51s, You can now remove the install medium, og Reboot Now hnappur" /></p>
+
+<p><strong>Prófaðu áður en þú setur upp.</strong> Ræstu ISO og ýttu á Space á velkomuskjánum til að prófa fulla Omarchy-skjáborðið án þess að snerta diskana þína, á x86 og ARM eins. Vélbúnaður og reklar vélarinnar eru settir upp fyrir lotuna, svo þú getur prófað Wi-Fi, hljóð, þemu og forrit í alvöru.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy hefur nú sína eigin útgáfu fyrir Kína.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Sjálfgefinn bakgrunnur Jade Horse: hestar hlaupa yfir þokukenndan grænan fjalladal undir fullu tungli" /></p>
+
+<p>Kína-ISO:</p>
+
+<ul>
+  <li>Bindur Bilibili, Weibo, Qwen, DeepSeek og Amap við lyklana sem opna YouTube, X, ChatGPT, Grok og Maps annars staðar.</li>
+  <li>Felur þjónusturnar sem ekki næst í þar.</li>
+  <li>Skiptir Slack út fyrir DingTalk og Cloudflare DNS fyrir AliDNS.</li>
+  <li>Sækir eigin pakka Omarchy, ARM meðtalið, frá speglum í Kína, og bendir npm, Go, Rust, Python, Ruby, Elixir og PHP pökkum á staðbundna spegla líka.</li>
+  <li>Byrjar á Jade Horse þemanu.</li>
+</ul>
+
+<p>Þegar sett upp? <em>Setup &gt; Region &gt; Edition</em> skiptir vél á milli Kína- og alþjóðlegu útgáfanna, án enduruppsetningar.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome er nýi sjálfgefni vafrinn</h2>
+
+<p>Nýjar uppsetningar fá nú Google Chrome í stað Chromium. Það opnast beint í vafraglugga, án velkomuskjáa og með viðbætur Omarchy þegar á sínum stað.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome á nýrri uppsetningu, opið á omarchy.org með viðbætur Omarchy á tækjastikunni" /></p>
+
+<ul>
+  <li>Það er hraðara, því Google byggir það með bestun stýrðri af sniðmátum: Speedometer 32 á móti 25 á Ryzen AI Max+.</li>
+  <li>Að skrá sig inn til að samstilla bókamerki og lykilorð virkar bara.</li>
+  <li>Netflix og annað DRM-myndband spilast loksins.</li>
+  <li>Nýir gluggar opnast á vel innan við tíunda hluta úr sekúndu.</li>
+  <li>Myndband spilast og tekur upp með hröðun vélbúnaðar.</li>
+</ul>
+
+<p>Þegar á Chromium? Þér verður boðið að skipta einu sinni, eftir uppfærsluna. Ladybird er undir <em>Install &gt; Browser</em> fyrir forvitna.</p>
+
+<h2 id="themes-that-move">Þemu sem hreyfast</h2>
+
+<p>Inngangar þema fylgja nú í eigin pakka þeirra, með nýjum fyrir Gruvbox, Kanagawa, Lupine og Solitude. Að skipta um bakgrunn spilar inngang þess nýja og rennur yfir hvern skjá án svarts blikka.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Átta þemu hafa nú líka lifandi bakgrunnslykkju sem spilast í stað kyrrmyndarinnar þegar hreyfimyndir eru á: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack og White. Á rafhlöðu sýna þau kyrrmyndina til að spara orku.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Ný spjöld</h2>
+
+<p><strong>Skjáir.</strong> Skjásjpaldið sýnir nú einn skjá í einu, með eigin birtu, skala, upplausn og endurnýjunartíðni. Fyrir neðan það er kort af öllum skjám þínum í raunverulegum hlutfallslegum stærðum þeirra. Dragðu einn við hlið annars og hann smellur á sinn stað, hægrismelltu til að snúa honum, eða snúðu allri uppsetningunni á milli Extend og Mirror.</p>
+
+<p><strong>Orka.</strong> Orkuspjaldið sýnir stærð og heilsu rafhlöðunnar þinnar, síðustu 24 klukkustundir, og hversu lengi skjárinn var á, með rafhlöðusparnaði. Það sýnir líka hversu mikla rafhlöðu síðasti svefn notaði. Á fartölvum sem styðja það setur það líka hleðslumörk, með áfyllingu í 100% fyrir þegar þú ferðast.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Skjásjpaldið í Lumon, með textastærð og skala fyrir valinn skjá og uppröðunarkort af tveimur skjám" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Orkuspjaldið, með fullri rafhlöðu, stærð hennar og heilsu, 24 klukkustunda sögu rafhlöðu, tíma með skjá á, og orkustillingarnar" />
+</div>
+
+<p>Skjával þín eru nú vistuð fyrir hvern efnislegan skjá, ekki fyrir hvert tengi. Svo þegar bryggjan þín ákveður að ytri skjárinn þinn sé DP-3 í dag í stað DP-1, kemur hann samt upp nákvæmlega eins og þú skildir hann eftir. Stillingarnar sem bjuggu áður í <code>~/.config/hypr/monitors.lua</code> færast sjálfkrafa yfir á spjaldið.</p>
+
+<p>Það er meira:</p>
+
+<ul>
+  <li>Myndavélaspjald til að stilla mynd vefmyndavélarinnar þinnar.</li>
+  <li>Spjald fyrir Shure MV7+ hljóðnemann.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> og <code>omarchy bluetooth</code> fyrir útstöðina, og <code>omarchy rollcall</code> til að athuga að allur vélbúnaðurinn þinn virki.</li>
+  <li>GitHub-innskráning frá <em>Setup &gt; Git</em>, með táknsíðuna útfyllta fyrir þig.</li>
+</ul>
+
+<h2 id="faster-everywhere">Hraðara alls staðar</h2>
+
+<p>Skrifborðið helst nú slétt undir þrýstingi á minni. Hyprland og skelinni er aldrei skipt út og fá forgang fram yfir forrit, og zram er takmarkað við 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Graf yfir versta rammastopp undir þrýstingi á minni: 160 ms áður, 17 ms á eftir" /></p>
+
+<ul>
+  <li>Ræsing bíður ekki lengur eftir netinu eða eldveggnum, og stoppin eftir uppfærslu eru horfin. Það sparar sekúndu eða tvær á hverri ræsingu, og NVIDIA-vélar ræsa um 1,5 sekúndu hraðar aftur.</li>
+  <li>Slökkvun og endurræsing eru líka fljótari, með þjónustum notanda gefnar 2 sekúndur til að stoppa í stað 5.</li>
+  <li>Útstöðvar, Bash og lotan sjálf ræsa hraðar, og bakgrunnsval opnast samstundis.</li>
+  <li>Vélar með 8 GB fá sína eigin stillingu á minni.</li>
+  <li>Innbyggð AMD- og Intel-GPU geta nú notað allt nema 8 GiB af RAM-inu þínu, ekki helming, sem gefur staðbundnum líkönum meira rými.</li>
+  <li>Drif tengjast með innfæddum sjálfvirkum tengibúnaði, prentun byrjar aðeins þegar þú prentar, og Omarchy segir þér þegar forrit klárar minni.</li>
+  <li>Uppsetningar eru hraðari, með vélbúnaðarpökkum í einni lotu og forbyggðum reklum í stað þess að þýða þá. ISO er líka minna.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon-fartölvur</h2>
+
+<p>Snapdragon-fartölvur eru frábærar Omarchy-vélar núna, og fleiri þeirra virka bara með hverri útgáfu.</p>
+
+<p>ASUS Zenbook A14 og Zenbook A16 eru flaggskipssamþættingar okkar. Settu Omarchy upp á annarri hvorri, og allt virkar frá fyrstu ræsingu.</p>
+
+<p>Lenovo Yoga Slim 7x er rétt á eftir þeim, nú með áreiðanlegum svefni og dvala.</p>
+
+<p>Þessar virka bara líka:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 og S 16, og ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x og IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” og 15”), og Surface Pro 11 (OLED og LCD)</li>
+  <li>HP: OmniBook X 14 og OmniBook 3</li>
+  <li>Acer Aspire 16 AI og Samsung Galaxy Book4 Edge 14</li>
+  <li>Snapdragon X2 fartölvur eins og Lenovo ThinkPad T14s Gen 7 og HP OmniBook X16</li>
+</ul>
+
+<p>Anduril BlueChip er líka studd.</p>
+
+<p>Eldri Snapdragon 8cx, 850, 835 og 7c fartölvur ræsa líka.</p>
+
+<p>Omarchy setur líka upp fastbúnaðarpakka fyrir hverja af 33 Snapdragon-vélum. Svo vél sem aldrei hafði Windows á sér fær samt hljóð, aflestur rafhlöðu og GPU-hröðun.</p>
+
+<h2 id="more-hardware">Meiri vélbúnaður</h2>
+
+<ul>
+  <li>NVIDIA-vélar á Omarchy-kjarnanum nota nú forbyggðar reklaeiningar, svo uppfærslur kjarna stoppa ekki lengur til að þýða rekilinn. NVIDIA-fartölvur fá Dynamic Boost.</li>
+  <li>Apple Silicon Mac-tölvur geta nú valið stöðugu rásina undir <em>Update &gt; Channel</em>, og Omarchy sendir eigin byggingar af Mac-stuðningspökkunum.</li>
+  <li>Skjáir með víðu litasviði eins og Pro Display XDR sýna ekki lengur ofmettaða liti á Apple Silicon, og Intel Mac-tölvur fá FaceTime HD myndavél sína.</li>
+  <li>HP ZBook Ultra G3a fær virka hátalara, hljóðnema og fingrafaraskráningu, og frýs ekki lengur í 80 sekúndur þegar hún vaknar úr svefni.</li>
+  <li>HP OmniBook Ultra 14 fær virkt hljóð.</li>
+  <li>ASUS Zenbook A16 sefur áreiðanlega aftur, og Zenbook 14 fær djúpan svefn.</li>
+  <li>Raspberry Pi 4 fær Bluetooth og 1440p, ChromeOS-fartölvur eins og Googlebooks höndla lokið sitt, og FocalTech fingrafaralesarar virka nú.</li>
+  <li>Razer-lyklaborð loga í litum þemans þíns.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Breyttar sjálfgefnar stillingar og flýtilyklar</h2>
+
+<ul>
+  <li>Snýrtispilshreyfingar eru sjálfgefið á: þrír fingur til vinstri eða hægri skipta um vinnusvæði, upp skiptir um stjórnborð gervigreindaraðila, og niður opnar Omarchy-valmyndina. Fjórir fingur til vinstri eða hægri færa gluggann á næsta vinnusvæði, og niður skiptir um fullan skjá. Þegar búinn að setja upp þínar eigin? Uppfærslan skilur þínar eftir í friði. Viltu frekar enga hafa? Stilltu <code>omarchy_default_gestures = false</code> í <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> opnar gervigreindaraðilaspjaldið. Ef þú hafðir það enn bundið við orðastjórn frá eldri uppsetningu færir uppfærslan það yfir svo þau tvö kveiki ekki saman.</li>
+  <li><code>Super + Shift + Ctrl + A</code> opnar sjálfgefna gervigreindaraðilann þinn.</li>
+  <li><code>Super + Alt + Space</code> opnar forritagrindina.</li>
+  <li><code>Super + L</code> fer nú í gegnum flísalagningar-, fljótandi og skrunuppröðun í þeirri röð, og <code>Super + P</code> er horfið.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> tekur upp skjáinn án hljóðs.</li>
+  <li>Haltu Alt inni í System-valmyndinni til að breyta Reboot í Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> breytir innskráningar- og diskalykilorðum þínum saman.</li>
+  <li>Nýjar uppsetningar fá hreina valmyndastiku.</li>
+  <li>Tilkynningar halda þögn á meðan gluggi er í fullum skjá.</li>
+  <li>Lokuð fartölva á ytri orku sefur ekki lengur.</li>
+  <li>Nýjar uppsetningar byrja efstu röð ASUS- og Apple-stíl lyklaborða á margmiðlunarlyklunum. Haltu Fn inni fyrir F1 til F12, eða keyrðu <code>omarchy device keyboard toprow fnkeys</code> til að gera aðgerðarlykla sjálfgefna. Allar lyklaborðsstillingar búa nú undir <em>Setup &gt; Keyboard</em>.</li>
+  <li>Flýtilyklar fylgja uppröðun lyklaborðsins þíns: bindingar á / og . virka á uppröðunum sem þurfa Shift fyrir þá, lyklabindingavalmyndin nefnir lykla eins og þeir eru prentaðir, og að halda Right Alt inni til að tala inn virkar á uppröðunum sem nota hann sem AltGr.</li>
+  <li>Skjálykillinn (á fartölvum eins og Zenbook A16) fer í gegnum uppröðun vinnusvæðis, eins og <code>Super + L</code>.</li>
+  <li>Papers kemur í stað Evince sem skjalaskoðari. Papers opnar ekki PostScript- eða DVI-skrár.</li>
+  <li>iA Writer-leturgerðirnar eru ekki lengur uppsettar. Omawrite notar nú IBM Plex Mono.</li>
+  <li>Moonlight er ekki lengur foruppsett. Það er undir <em>Install &gt; Gaming</em>, og uppsetningar sem þegar eru til halda því.</li>
+</ul>
+
+<h2 id="more-features">Fleiri eiginleikar</h2>
+
+<ul>
+  <li>Bæta við <em>Setup &gt; Region</em> með Language, Timezone og nýrri Formats-stillingu fyrir dagsetningar, tölur, peninga, einingar og pappírsstærð eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Opna handbókina á tungumálinu þínu frá <em>Learn &gt; Omarchy</em>, og þýða það sem <code>omarchy update</code> segir, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> og <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Bæta Hex við sem staðbundinni orðastjórnarvél við hlið Superwhisper og Voxtype eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Bæta Herdr-skjáborðsforritinu við <em>Install &gt; AI</em>, með þemanu þínu og sömu lyklabindingum og herdr í útstöðinni, eftir <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> og <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> og <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Bæta Antigravity við <em>Install &gt; AI</em> eftir <a href="https://github.com/pranavb">@pranavb</a> í <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Bæta Notion og WeChat við <em>Install &gt; Service</em> eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> og <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Bæta MangoHud, Gamescope og GameMode við sem Gaming Tools, með stuðningi við stýringar fyrir hvern ræsiforrit, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Bæta Terminal, Browser og Activity Monitor við forritaræsiforritið, og sýna útgáfu forritsins í fókus þar, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> og <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Láta Glassy-glugga eiga við hvern glugga, útstöðvar og fljótandi vinnusvæði meðtalin, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Sýna framvindu samstillingar Dropbox og flutningshraða í spjaldi þess eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Sýna hljóðnemastig á vísinum fyrir skjáuupptöku eftir <a href="https://github.com/jankeesvw">@jankeesvw</a> í <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Endurnefna Tailscale-tengingar úr spjaldinu, og merkja þær eftir tailnet, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> og <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Sýna Wi-Fi lykilorðið sem punkta með bili, með rofa til að sýna það, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Sýna fyrstu uppfærsluna sem uppfærslutákn stikunnar í stað tilkynningar eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Bjóða þér að setja upp gervigreindaraðila og fingrafar um leið og þú ert á netinu, í stað þess eftir fyrstu uppfærslu, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Hrista lykilorðareit læsiskjásins við rangt lykilorð eftir <a href="https://github.com/jankeesvw">@jankeesvw</a> í <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Sýna hvaða gervigreindaraðila lykilorðakvaðning kemur frá eftir <a href="https://github.com/jankeesvw">@jankeesvw</a> í <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Sýna vísbendingar á vísatáknum stikunnar eftir <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> í <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Velja svæði alþjóðlega ISO frá tímabeltinu þínu eftir <a href="https://github.com/xdanger">@xdanger</a> í <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Opna útstöð í möppunni sem þú skoðar í Folio eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Nota titilstiku kerfisins í Chrome og öðrum Chromium-vöfrum, svo fljótandi vafragluggar fá stjórntæki Omarchy eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> og <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Stilla baklýsingu lyklaborðs með Ctrl og birtulykklum skjás á lyklaborðum án baklýsingarlykla eftir <a href="https://github.com/ludagoo">@ludagoo</a> í <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Stilla myndstillingar vefmyndavélar og innbyggð áhrif Shure MV7+ úr útstöðinni eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> og <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Sýna eina framvindustiku fyrir niðurhal yt-dlp, og segja hvers vegna eitt mistókst eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> og <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Setja upp dvala á studdum ARM-vélum án tilraunafána eftir <a href="https://github.com/birkskyum">@birkskyum</a> í <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Spara orku á Intel-fartölvum með intel-lpmd á Meteor Lake, Arrow Lake-U og Wildcat Lake, og Wi-Fi orkusparnaði á Meteor Lake, eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> og <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Fá uppfærslur vafra um leið og þær koma út: pakkageymsla Omarchy uppfærir nú vafra strax</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Umbætur á Apple Silicon</h2>
+
+<p>Apple Silicon Mac-tölvur færast á Linux 7.3 á nýjum grunni, og uppsetningar sem þegar eru til uppfærast á sínum stað.</p>
+
+<ul>
+  <li>Sérhver M1, M2 og M3 Mac, ásamt MacBook Neo, er prófuð með innfæddum stuðningi við skjá og GPU sjálfgefið á.</li>
+  <li>Steam og x86-forrit keyra beint, án sýndarvélar til að ræsa fyrst.</li>
+  <li>Skjáir með víðu litasviði eins og Pro Display XDR og Liquid Retina XDR á MacBook sýna liti eins og ætlast er í stað ofmettaðra.</li>
+  <li>Stikan hreinsar hakann á 14 tommu og 16 tommu MacBook Pro, og ytri skjáir virka frá fyrstu ræsingu.</li>
+  <li>Touch ID virkjast aftur eftir lykilorðakvaðningu, í útstöðinni, í kerfiskvaðningum og á innskráningarskjánum.</li>
+  <li>Hljóðnemar heyrnartóla virka á studdum MacBook-tölvum.</li>
+  <li>btop sýnir notkun GPU og hitastig.</li>
+  <li>Mac-tölvur ræsa hraðar.</li>
+  <li>Fáðu macOS-uppsetningarforritið með <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Uppsetningarforritið sækir yfir heita reiti og mæld net, og mistekst ekki lengur við “Writing boot files”. Hægt er alltaf að fjarlægja hlutauppsetningu undir <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Lagfæringar</h2>
+
+<ul>
+  <li>Laga að skjáborðsforrit verði þegjandi drepin með því að gefa PipeWire rauntímaforgang gegnum rtkit eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Gera uppfærslur traustari: sækja undirritunarlyklana án opinberra lyklamiðlara, endurræsa úrelta skel fyrir flutninga, og sleppa villuborða stillinga þegar Hyprland sjálft er uppfært, eftir <a href="https://github.com/emirb">@emirb</a> og <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> og <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Ljúka <code>omarchy update</code> jafnvel þegar AUR-pakki mistekst eftir <a href="https://github.com/falkoro">@falkoro</a> í <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Fjarlægja .NET 9 keyrslutímann sem braut uppfærslur eftir <a href="https://github.com/jasasonc">@jasasonc</a> í <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Stoppa að ræsingar frjósi eftir rétt diskalykilorð eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Reyna aftur að tengja drif sem voru nýbúin að opnast eftir <a href="https://github.com/jasasonc">@jasasonc</a> í <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Halda útstöðvum á lífi þegar eitthvað inni í þeim klárar minni eftir <a href="https://github.com/birkskyum">@birkskyum</a> í <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Halda endurnýjun á notkun gervigreindaraðila frá því að hiksta í leikjum eftir <a href="https://github.com/itstxl">@itstxl</a> og <a href="https://github.com/eisen0419">@eisen0419</a> í <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> og <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Leyfa vöfrum og Steam að halda skjánum vakandi eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Þagga kerfisbjöllu Hyprland svo útstöðvar hætti að hringja eftir <a href="https://github.com/dhh">@dhh</a> og <a href="https://github.com/alexissan">@alexissan</a> í <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> og <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Slökkva á hreyfimyndum þegar Hyprland teiknar á CPU eftir <a href="https://github.com/scottjones">@scottjones</a> í <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Halda dvala í boði á meðan Bitwarden keyrir á dulkóðuðum uppsetningum eftir <a href="https://github.com/birkskyum">@birkskyum</a> í <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Sýna Wi-Fi merkisstikur sem eru sammála eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Endurnýja veður og stöðu uppfærslu um leið og netið kemst á eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Laga að veðurspá verði hafnað af Open-Meteo eftir <a href="https://github.com/AnPod">@AnPod</a> í <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Binda Quake-stjórnborðið við lyklann fyrir ofan Tab á hverri uppröðun eftir <a href="https://github.com/AnPod">@AnPod</a> í <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Halda læsiskjánum dökkum eftir að margmiðlunarlykill vekur hann eftir <a href="https://github.com/raffsmagic">@raffsmagic</a> í <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Endurheimta innskráningarskjáinn eftir svefn þegar engin staðbundin lota er til eftir <a href="https://github.com/Sebo1411">@Sebo1411</a> í <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Vara við lágri rafhlöðu jafnvel þegar veikur hleðslutæki er tengdur eftir <a href="https://github.com/sanjyay">@sanjyay</a> í <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Virkja aðgerðaleysis-tímara aftur eftir að þeim er breytt eftir <a href="https://github.com/rookepoole">@rookepoole</a> í <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Skilja ótengda hljóðnema eftir utan hljóðspjaldsins eftir <a href="https://github.com/jasasonc">@jasasonc</a> í <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Setja upp Ghostscript svo prentarar án rekla prenti aftur eftir <a href="https://github.com/jasasonc">@jasasonc</a> í <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Smella skjámynd á hvaða skjá sem er, ekki aðeins þann í fókus, eftir <a href="https://github.com/falkoro">@falkoro</a> í <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Halda hleðslutákninu stöðugu rétt eftir tengingu eftir <a href="https://github.com/fidecastro">@fidecastro</a> í <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Þvinga GL-teiknaran fyrir GTK4-forrit á NVIDIA eftir <a href="https://github.com/gladimdim">@gladimdim</a> í <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Forðast að GPU frjósi á AMD Baffin-kortum við skjáuupptöku eftir <a href="https://github.com/andrewrbrady">@andrewrbrady</a> í <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Láta Wine-bakkatákn svara tvísmelli og hægrismelli eftir <a href="https://github.com/ryanrhughes">@ryanrhughes</a> í <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Laga að GPU frjósi á MacBookPro16,1 eftir <a href="https://github.com/jonreyna">@jonreyna</a> í <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Laga hátalara HP OmniBook X 14 eftir <a href="https://github.com/kk1987">@kk1987</a> í <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Kveikja á Panel Self Refresh fyrir Surface Pro 11 OLED eftir <a href="https://github.com/turbineBMW">@turbineBMW</a> í <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Þagga viftur á T2 Mac-tölvum, og stilla hátalara Zenbook 14, eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> og <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Laga ukify-undirritun og úreltar sjálfgefnar ræsingar eftir <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> í <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> og <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Taka til í hjálp, notkun og lokakóðum í tylft skipana eftir <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> í <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> og <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Ljúka uppfærslunni án skráaáreksturs milli Nautilus og Folio, og halda Nautilus ef annað uppsett forrit þarf það enn eftir <a href="https://github.com/kairosci">@kairosci</a> og <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> og <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Stoppa orðastjórn með ýta-til-að-tala þegar þú sleppir lyklinum eftir stuttan smell eða endurhleðslu skjás eftir <a href="https://github.com/ryanrhughes">@ryanrhughes</a> og <a href="https://github.com/seawolf-seno">@seawolf-seno</a> í <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> og <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Endurheimta vinnusvæði sem aftengdur skjár skildi eftir, og opna yfirlag skjáborðs á skjánum í fókus eftir <a href="https://github.com/omarchybot">@omarchybot</a> og <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> og <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Laga að ganga í ný Wi-Fi net vernduð með lykilorði þegar vistun tengingarinnar hindraði það eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Stoppa láréttar línur frá að glitra yfir skjá HP ZBook Ultra G3a eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> og <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Láta Battle.net passa við skala skjásins eftir <a href="https://github.com/ryanrhughes">@ryanrhughes</a> í <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> og <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Endurheimta meðfylgjandi viðbætur Omarchy þegar skipt er í annan Chromium-vafra eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Sleppa uppfærslulásnum ef þú lokar uppfærsluútstöðinni á meðan hún bíður eftir inntaki eftir <a href="https://github.com/shbernal">@shbernal</a> í <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Leyfa skjáuupptökum í fullum skjá að nota kerfisval þegar þú hefur virkjað það eftir <a href="https://github.com/Literato2">@Literato2</a> í <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Stoppa skjáuupptökur hreint á kyrrum skjá með varaupptökutækinu eftir <a href="https://github.com/omarchybot">@omarchybot</a> í <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Halda vefmyndavélum í boði í Chromium-vöfrum á Snapdragon-fartölvum eftir <a href="https://github.com/birkskyum">@birkskyum</a> í <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Láta snertiskjásrofa stjórna raunverulegu snertinntaki á Surface-tækjum eftir <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> í <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Stoppa World Clock frá að hrynja skel skjáborðsins þegar það hleður táknmyndum eftir <a href="https://github.com/emirb">@emirb</a> í <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Bæta við viðbót fyrir skel án þess að loka opnum spjöldum eða tæma veggfóðrið eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Færa gluggann sem tilkynning opnar fremst þegar þú smellir á hann eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Slökkva hreint á MediaTek MT7925 Bluetooth þegar slökkt er eða endurræst eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Takmarka stórar skjáuupptökur við 4K svo þær spilist alls staðar eftir <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> í <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Sýna GPU í btop á Apple Silicon eftir <a href="https://github.com/maralcbr">@maralcbr</a> í <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Nota hlýjan gulbrúnan lit fyrir baklýsingu lyklaborðs í Gruvbox eftir <a href="https://github.com/fldc">@fldc</a> í <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Merkja 5120x2160 ofurbreiða ham 5K2K eftir <a href="https://github.com/JeppeBylov">@JeppeBylov</a> í <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Halda sýnilegum flísalögðum gluggum á sínum stað þegar þú skiptir vinnusvæði í fljótandi eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Leyfa meðfylgjandi Game Vibes leikjum að keyra án nets eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Bæta innbyggða hátalarahljóðið á Flower Sakura eftir <a href="https://github.com/dhh">@dhh</a> í <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Öll breytingaskráin</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 til v4.6.0</a></p>

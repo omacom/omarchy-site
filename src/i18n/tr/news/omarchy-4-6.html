@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 açık modelleri eve getiriyor. Kodlama ajanlarınız artık tamamen kendi makinenizde yaşayan bir modelle, ya da tailnet'inizdeki başka bir makinede çalışabilir ve bunların hepsi doğrudan ajanlar panelinden ayarlanır.</p>
+
+<p>Fortnite artık Omarchy ile uyumlu. Yeni bir önyükleyici Secure Boot'u mümkün kılıyor. NVIDIA'nın RTX Spark dizüstü bilgisayarları ve DGX Spark kendini evinde hissediyor. Ve dosyalar, medya, yapılandırma, resimler, müzik ve oyunlar için, her çalışma alanında yeni bir dock'tan başlatılan yeni Omarchy uygulamaları var.</p>
+
+<p>Bu, 4.5.0'dan bu yana geçen sadece dört haftada 60'tan fazla katkıcıdan birleştirilen 1.000'den fazla pull request demek.</p>
+
+<p>Zaten Omarchy kullanıyor musunuz? <em>Update &gt; Omarchy</em> seçeneğini çalıştırın. Yeni bir makine mi? Bir ISO alın. Her birinin altında SHA256 değeri var:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">x86 için Omarchy 4.6.0</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">ARM için Omarchy 4.6.0</a> (NVIDIA DGX Spark, RTX Spark ve Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Snapdragon için Omarchy 4.6.0</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Ve Çin sürümleri:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">x86 için Omarchy China 4.6.0</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">ARM için Omarchy China 4.6.0</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Snapdragon için Omarchy China 4.6.0</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Ajanlarınız için yerel modeller</h2>
+
+<p>Omarchy, ajanlar çağı için ajan tabanlı işletim sistemidir ve artık ajanların buluta ihtiyacı yok.</p>
+
+<p>Ajanlar panelini açın (<code>Super + Ctrl + X</code>), + simgesine basın ve Use a local model altına bakın. Omarchy, makinenize tam uyan açık modelleri listeler ve önerdiğini işaretler. Birini seçin; o da tam o ekranda kurulur, indirilir ve başlatılır.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Yeni bir kurulumda ajanlar paneli; Use a local model altında 31 GiB bellek, saniyede 62 token ve 256K bağlam ile Önerilen olarak işaretlenmiş Inkling 2 Mini ve başka bir seçenek olarak Qwen3.8 27B" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Bulut ve yereli karıştıran günlük ajanlar paneli: 30 günlük harcama ile Fireworks, oturum ve haftalık limitleriyle Grok ve Muse, ve yerel olarak çalışıp varsayılan olarak yıldızlanmış Inkling 2 Mini" />
+</div>
+
+<p>Çalışmaya başladıktan sonra yerel bir model, ajanlar panelinde bulut aboneliklerinizin hemen yanında durur ve onu varsayılanınız olarak yıldızlayabilirsiniz.</p>
+
+<p><strong>Inkling 2 Mini ile başlayın.</strong> Thinking Machines'in Inkling 2 Mini'si, AMD veya Intel grafikli 32 GB'lik bir dizüstünden 64 GB'lik bir RTX Spark'a kadar çoğu makinede Omarchy'nin önerdiği modeldir. Gerçekten yetenekli ve hızlıdır.</p>
+
+<p>Arkasındaki tüm Omarchy becerileriyle daha da iyi hale geliyor. Size nasıl tema, eklenti, uygulama veya oyun yapacağını ve bir şey bozulduğunda sisteminizi nasıl düzelteceğini biliyor.</p>
+
+<p>Katalogda daha fazlası var ve Omarchy yalnızca makinenize uyanları sunar:</p>
+
+<ul>
+  <li>Qwen3.8 27B, 64 GB'lik makinelerde ikinci bir seçenek olarak.</li>
+  <li>Qwen3.8 Flash Next, 128 GB'lik makinelerde öne çıkıyor.</li>
+  <li>DeepSeek V4.1 Flash ve GLM-5.3 Flash, kabloyla birbirine bağlı bir çift DGX Spark için, bir milyon tokene kadar bağlamla.</li>
+</ul>
+
+<p>Güçlü bir makineniz ve birkaç hafif makineniz mi var? Satırındaki düğmeyle bir modeli Tailscale üzerinden paylaşın. Tailnet'inizdeki diğer her Omarchy makinesi daha sonra onu <em>+ &gt; Use a network model</em> altında sunar ve sanki yerelmiş gibi kullanır.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot ve artık BIOS yok</h2>
+
+<p>Fortnite artık Omarchy ile uyumlu. Epic'in sizin için Proton'u ayarlayan yerel Linux başlatıcısını almak için Epic Games'i <em>Install &gt; Gaming</em> üzerinden kurun.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Omarchy masaüstünde bir pencerede çalışan Fortnite'ın Battle Royale lobisi" /></p>
+
+<p><strong>Yeni bir önyükleyici.</strong> Bunu mümkün kılan şey, UEFI makinelerdeki yeni kurulumların artık onunla önyükleme yaptığı systemd-boot. Omarchy tarafından imzalanmış çekirdekler ve önyükleyicilerle Secure Boot'u getiriyor. Omarchy çekirdeği, IOMMU DMA koruması ve kernel lockdown gibi hile önleme sistemlerinin kontrol ettiği şeylerle derlenmiştir.</p>
+
+<p>Zaten kurdunuz mu? <em>Setup &gt; Security &gt; Secure Boot</em>, önce bir şeyler ters giderse eski önyükleyiciye geri dönen bir deneme önyüklemesiyle makinenizi taşır. Geçiş tek yönlüdür ve öncesinde alınan anlık görüntüleri kaldırır, bu yüzden önce hiçbirine ihtiyacınız olmadığından emin olun.</p>
+
+<p><strong>Anahtarları şimdilik bir kez temizleyin.</strong> Secure Boot, TPM 2.0 yongasına sahip x86 makineleri içindir. Şimdilik onu açmak, Secure Boot anahtarlarını temizlemek için bir kez BIOS'unuza girmeniz, sonra Omarchy'ninkileri eklemek için <code>sudo omarchy-boot-secure enable</code> komutunu çalıştırmanız anlamına geliyor. <a href="/manual/security/#secure-boot">Secure Boot kılavuzu</a> makineniz için adımları içeriyor.</p>
+
+<p>Shim'imizi kısa süre içinde imzalanması için Microsoft'a göndereceğiz ve bu tamamlandıktan sonra, BIOS'la uğraşmaya gerek kalmadan kutudan çıktığı gibi güvenli önyüklemeyle çalışacak.</p>
+
+<p><strong>Önyüklemede anlık görüntüler.</strong> Daha eski bir anlık görüntüyü bir kez önyüklemek için önyüklemede Space tuşunu basılı tutun veya <em>System &gt; Snapshots</em> seçeneğini seçin. Beğendiniz mi? Restore This Snapshot ile onu sistem yapın.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark ve DGX Spark</h2>
+
+<p>Omarchy 4.6 artık iki RTX Spark dizüstü bilgisayarı için tam ve resmi desteğe sahip: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> ve <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Benzer doğrulama sunmak için RTX Spark'ların kalan üreticileriyle birlikte çalışacağız.</p>
+
+<p><strong>Belleğinize göre ayarlanmış modeller.</strong> Bu makinelerde GPU, bilgisayarın geri kalanıyla tek büyük bir bellek havuzunu paylaşır, bu yüzden Omarchy'nin sunduğu modeller ne kadar RAM aldığınıza bağlıdır. Her seçim gerçek dizüstü bilgisayarda ölçüldü:</p>
+
+<ul>
+  <li>64 GB ile Inkling 2 Mini önerilir. XPS 16'da 33 GiB'a yüklenir ve 256K bağlamla saniyede 78 token yazar.</li>
+  <li>128 GB ile Qwen3.8 Flash Next öne geçer. ProArt P14'te 82 GiB'a yüklenir ve 256K bağlamla saniyede 94 token yazar.</li>
+</ul>
+
+<p><strong>Ve DGX Spark.</strong> Bu sadece modeller için bir kutu değil: DGX Spark tam Omarchy masaüstünü çalıştırır, bu yüzden günlük bilgisayarınız da olabilir. Bir modelin bıraktığı bellek artık doğrudan sisteme geri döner. İki DGX Spark'ı birbirine kabloyla bağlayın; ajanlar paneli, bir milyon token bağlamla DeepSeek V4.1 Flash'ı her ikisinde de çalıştıracak şekilde ayarlamayı teklif eder.</p>
+
+<h2 id="a-dock-on-every-workspace">Her çalışma alanında bir dock</h2>
+
+<p>Dock eskiden yalnızca kayan çalışma alanlarında yaşardı, artık döşeme de bunu yapabilir. Arka planlara uyması için yeni simgelerle güzelce bütünleşmiştir. Ve görünürlük gerektirdiğinde otomatik olarak cam gibi olur.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Boş bir çalışma alanındaki dock, simgeleri gün batımı duvar kağıdının üzerinde, dağ gölünün yanında bir geyikle çıplak duruyor" /></p>
+
+<p>Bir pencere açın, simgeler cam gibi bir rafa taşınır.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Pencereler açıldıktan sonra Folio ve Neovim'in altında cam rafındaki dock" /></p>
+
+<p>Dock'un konumunu, düzenini, görünürlüğünü veya arka planını değiştirmek için uygulamalar düğmesine sağ tıklayın ya da onu ekranın başka bir kenarına sürükleyin. Uygulamalar düğmesi, sahip olduğunuz her uygulamanın bir ızgarasını açar; bunu <code>Super + Alt + Space</code> de açar.</p>
+
+<h2 id="tiling-refined">Döşeme, daha rafine</h2>
+
+<p>Döşeme hâlâ Omarchy'nin kalbidir ve artık üzerinde yüzen pencereleri kullanmak daha kolay.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Başlık çubuklu yüzen pencereler: her birinde simge durumuna küçült, büyüt, döşe ve kapat düğmeleri olan btop, Omawrite, YouTube ve Folio" /></p>
+
+<p>Her yüzen pencere, her çalışma alanında bir başlık çubuğu alır. Bu, iletişim kutuları, yüzen olarak açılan uygulamalar ve <code>Super + T</code> ile dışarı çıkardığınız her şey için geçerlidir.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Temanızın renklerinde simge setleri</h2>
+
+<p>Uygulama simgeleri artık temanızdan ayrı seçilen bir simge seti olarak geliyor. Tema, setin içinde çizildiği renkleri sağlar.</p>
+
+<p><em>Appearance &gt; Icons</em> altındaki önizlemelerden birini seçin ya da <em>Install &gt; Style &gt; Icons</em> ile git'ten daha fazlasını kurun.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Last Horizon'da uygulamalar ızgarası, kurulu her uygulama temanın renklerinde Papercraft simge setinde çizilmiş" /></p>
+
+<h2 id="new-omarchy-apps">Yeni Omarchy uygulamaları</h2>
+
+<p>Omarchy 4.6, 4.5'in getirdiklerine kendi uygulamalarından beş tane daha ekliyor. Hype, Signed ve Omawrite gibi bunlar da Qt ile oluşturulmuş, önce klavye odaklı, siz değiştirdikçe temanızı ve dilinizi takip eden ve bir şeyi iyi yapan uygulamalardır.</p>
+
+<h3 id="folio-for-files">Dosyalar için Folio</h3>
+
+<p>Folio, Omarchy'nin kendi dosya yöneticisidir. Mevcut olanlar da dahil her kurulumda Nautilus'un yerini alır ve <code>Super + Shift + F</code> eskisi gibi onu açar.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Catppuccin Latte'de Folio, sütun görünümünde bir duvar kağıtları klasörünü, seçilen resmin önizlemesiyle gösteriyor" /></p>
+
+<p>Izgara, liste ve sütun görünümlerinin yanı sıra resimler, video, PDF'ler ve Markdown için Space ile tam boyutlu bir önizleme alırsınız. Dropbox, Taildrop, LocalSend ve tailnet makinelerinizin hepsi bir tık uzağınızda.</p>
+
+<p>Folio ayrıca diğer uygulamalar için Aç ve Kaydet iletişim kutularını da yönetir, böylece tarayıcınız ve düzenleyiciniz aynı görünümleri, kenar çubuğunu ve tuşları alır.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Resimler, video ve müzik için Omaview</h3>
+
+<p>Omaview, Omarchy'nin kendi resim görüntüleyicisi ve medya oynatıcısıdır ve imv ile mpv'nin yerini alır. Bir fotoğrafı, bir videoyu, bir şarkıyı veya bütün bir klasörü tek bir pencerede açın.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Everforest'te Omaview, on iki duvar kağıdından oluşan bir klasörü ızgara olarak gösteriyor" /></p>
+
+<p>Bir klasör ızgara olarak açılır; burada işaretçinin altındaki video, klibin tamamından kareler arasında gezinir. Videolar, önizleme kareleri ve bölüm işaretleri içeren bir zaman çizelgesinin yanı sıra dile göre altyazılar ve ses parçaları alır.</p>
+
+<h3 id="plain-for-config-files">Yapılandırma dosyaları için Plain</h3>
+
+<p>Yeni kurulumlar yapılandırma ve metin dosyalarını Plain'de açar: <code>Ctrl + S</code>, <code>Ctrl + Z</code> ve <code>Ctrl + F</code> gibi normal tuşlar, temanızın renkleri ve bir dosyaya asla zarar vermeyen kayıtlar.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Gruvbox'ta Plain, kenar çubuğunda klasörün diğer yapılandırma dosyalarıyla ~/.config/hypr/hyprland.lua dosyasını düzenliyor" /></p>
+
+<p>Neovim hâlâ kurulu ve mevcut kurulumlar onu düzenleyicileri olarak koruyor. <em>Setup &gt; Defaults &gt; Editor</em> altında seçtiğiniz düzenleyici artık her uygulamadan metin dosyalarını açıyor. Ve Markdown dosyaları artık Omawrite'da açılıyor.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi, görüntü, video ve müzik fikirlerinizi hayata geçirir</h3>
+
+<p>Fantasi, Omarchy'nin yerel modelleriyle kendi makinenizde görüntüler, video klipler ve şarkılar yapar. Bir resim tarif edin ve ortaya çıkışını izleyin. Sonra neyin değişmesi gerektiğini söyleyerek onu değiştirin, kendi resminizden başlayın veya dörde kadarını birleştirin.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi, kuzey ışıkları altında bir kulübeyi, yanında geçmişte bir tilki ve bir deniz feneri ile gösteriyor" /></p>
+
+<p>Ajanlarınızla aynı yerel modellerde çalışır ve Omarchy, makinenizin belleğinin yettiği modelleri sunar:</p>
+
+<ul>
+  <li>Resimler: FLUX.2 Klein 4B 12 GiB'a, Z-Image Turbo 15 GiB'a ihtiyaç duyar.</li>
+  <li>Video: MiniMax H3 25 GiB'a ihtiyaç duyar, yani 64 GB'lik makineler içindir.</li>
+  <li>Müzik: ACE-Step 1.5 Turbo 8 GiB'a ihtiyaç duyar, NVIDIA makinelerinde Stable Audio 3 de öyle.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes müzik yapar</h3>
+
+<p>Flowtunes, seçtiğiniz türde, yerel müzik modeli tarafından kendi makinenizde yapılan sonsuz müzik çalar. Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical veya diğerlerinden birini seçin, müzik hiç durmaz.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes bir lo-fi parça çalıyor, şekli bir aurora üzerinde noktalarla çizilmiş" /></p>
+
+<p>Sonraki iki parça her zaman hazırdır, bu yüzden atlamak hiç beklemez. Sözleri açın, parçalar sizin dilinizde söylenir.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes, ajanınızın yaptığı oyunlar için, menü olarak demoscene cracktro'su ile tam ekran açılan küçük bir arcade'dir.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Hackerman'da Game Vibes cracktro menüsü, Cards seçili ve yanında Checkmate ile diğer oyunlar" /></p>
+
+<p>Dört oyunla birlikte gelir: Checkmate, dört yontulmuş setle 3D satranç; Cards, dört kart serisinde Klondike solitaire; Neon Swarm; ve Death Wish, on odalı bir platform oyunu.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Retro 82'de Checkmate, Midnight Atelier taşları tahtada dizilmiş" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="White'da Cards, yeni bir Klondike dağıtımıyla" />
+</div>
+
+<p>Ajanlar panelinde <em>Make something cool &gt; Game</em> ile yeni bir tane yapın ya da tıpkı bir tema gibi <em>Install &gt; Gaming &gt; Game Vibes</em> ile git'ten başka birinin oyununu kurun.</p>
+
+<p>Sonra Game Vibes'ın stüdyosunda ajanınızla üzerinde canlı çalışmaya devam edin. Yerel bir modelle de çalışır: bir Pong oyunu isteyin; burada tailnet üzerinden bir DGX Spark'ta çalışan Inkling 2 Mini, stüdyo süreyi sayıp oyunu giderken kontrol ederken onu oluşturur.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Game Vibes'ın stüdyosu bir DGX Spark'ta Inkling 2 Mini ile bir Pong oyunu yapıyor, solda oyunun yapım aşaması ekranı ve sağda sohbet" /></p>
+
+<h2 id="a-new-login-and-boot">Yeni bir giriş ve önyükleme</h2>
+
+<p>Disk parolanızı soran önyükleme açılış ekranı artık Omarchy'nin kendisi tarafından çiziliyor ve giriş ekranı da yeni. Kapatma, temanızın renklerinde Omarchy işaretine doğru solarak kapanır.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Üç temada yeni giriş ekranı, Rosé Pine, Ristretto ve Nord, her birinde parola alanının üzerinde Omarchy logosu" /></p>
+
+<p>Bir sunucu ya da güvenli bir konumdaki bir makine mi çalıştırıyorsunuz? <em>Setup &gt; Security &gt; Passwordless Login</em>, şifreli bir makineyi bir sonraki önyükleme, sonraki üç önyükleme veya her zaman için yazılacak bir parola olmadan doğrudan masaüstüne önyükler. Şifresiz kurulumun yerini alır: her kurulum artık şifrelidir ve istemi atlamanın nerede güvenli olduğuna siz karar verirsiniz.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Tek panelde parmak izi kurulumu</h2>
+
+<p>Parmak izinizi ayarlamak eskiden bir terminalde olurdu. Artık açıldığında eski bir yayın gibi ayarlanan ve parmağınız kaydedildikten sonra tekrar bozulan tam ekran bir paneldir.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">F1 pit stop'una yetişebilecek kurulumlar</h2>
+
+<p>Tam bir Omarchy 4.5 kurulumu rekoru 7 saniyeydi. Hızlı donanımda 4.6 bunu 2,51 saniyede yapıyor.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Yükleyicinin son ekranı: Omarchy 2,51 sn içinde kuruldu, Artık kurulum ortamını çıkarabilirsiniz ve Şimdi Yeniden Başlat düğmesi" /></p>
+
+<p><strong>Kurulumdan önce deneyin.</strong> ISO'yu önyükleyin ve hoş geldiniz ekranında, x86 ve ARM'de aynı şekilde disklerinize dokunmadan tam Omarchy masaüstünü denemek için Space'e basın. Makinenizin donanımı ve sürücüleri oturum için ayarlanır, böylece Wi-Fi, ses, temalar ve uygulamaları gerçekten test edebilirsiniz.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy'nin artık Çin için kendi sürümü var.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horse'un varsayılan arka planı: dolunay altında sisli yeşil bir dağ vadisinde koşan atlar" /></p>
+
+<p>Çin ISO'su:</p>
+
+<ul>
+  <li>Bilibili, Weibo, Qwen, DeepSeek ve Amap'i, başka yerlerde YouTube, X, ChatGPT, Grok ve Maps'i açan tuşlara bağlar.</li>
+  <li>Orada ulaşılamayan hizmetleri gizler.</li>
+  <li>Slack'i DingTalk ile ve Cloudflare DNS'i AliDNS ile değiştirir.</li>
+  <li>Omarchy'nin kendi paketlerini, ARM dahil, Çin'deki yansılardan indirir ve npm, Go, Rust, Python, Ruby, Elixir ve PHP paketlerini de yerel yansıtlara yönlendirir.</li>
+  <li>Jade Horse temasıyla başlar.</li>
+</ul>
+
+<p>Zaten kurdunuz mu? <em>Setup &gt; Region &gt; Edition</em>, bir makineyi yeniden kurmadan Çin ve global sürümler arasında değiştirir.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome yeni varsayılan tarayıcı</h2>
+
+<p>Yeni kurulumlar artık Chromium yerine Google Chrome alıyor. Hoş geldiniz ekranları olmadan ve Omarchy'nin uzantıları zaten yerindeyken doğrudan bir tarayıcı penceresine açılır.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Yeni bir kurulumda Google Chrome, araç çubuğunda Omarchy'nin uzantılarıyla omarchy.org'da açık" /></p>
+
+<ul>
+  <li>Daha hızlıdır, çünkü Google onu profille yönlendirilen optimizasyonla oluşturur: bir Ryzen AI Max+'ta Speedometer 32'ye karşı 25.</li>
+  <li>Yer işaretlerinizi ve parolalarınızı senkronize etmek için oturum açmak sorunsuz çalışır.</li>
+  <li>Netflix ve diğer DRM videoları sonunda oynar.</li>
+  <li>Yeni pencereler saniyenin onda birinden çok daha kısa sürede açılır.</li>
+  <li>Video, donanım hızlandırmayla oynar ve kaydeder.</li>
+</ul>
+
+<p>Zaten Chromium'da mısınız? Güncellemeden sonra geçiş bir kez teklif edilecek. Ladybird, meraklılar için <em>Install &gt; Browser</em> altında.</p>
+
+<h2 id="themes-that-move">Hareket eden temalar</h2>
+
+<p>Tema introları artık kendi paketlerinde geliyor; Gruvbox, Kanagawa, Lupine ve Solitude için yenileri var. Arka planları değiştirmek, yenisinin introsunu oynatır ve siyah bir flaş olmadan her monitörde kayar.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Sekiz temanın artık animasyonlar açıkken hareketsiz görüntünün yerine oynayan canlı bir arka plan döngüsü de var: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack ve White. Pil üzerindeyken, güç tasarrufu için hareketsiz görüntüyü gösterirler.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Yeni paneller</h2>
+
+<p><strong>Ekranlar.</strong> Ekran paneli artık her seferinde bir monitör gösteriyor; kendi parlaklığı, ölçeği, çözünürlüğü ve yenileme hızıyla. Bunun altında, tüm ekranlarınızın gerçek göreli boyutlarında bir haritası var. Birini diğerinin yanına sürükleyin, yerine oturur; döndürmek için sağ tıklayın ya da tüm kurulumu Extend ve Mirror arasında çevirin.</p>
+
+<p><strong>Güç.</strong> Güç paneli, bir pil tasarrufu ile birlikte pilinizin boyutunu ve sağlığını, son 24 saati ve ekranın ne kadar süre açık kaldığını gösterir. Ayrıca son uykunun ne kadar pil kullandığını gösterir. Desteklenen dizüstü bilgisayarlarda, seyahat ettiğiniz zamanlar için %100'e kadar tamamlama ile bir şarj limiti de ayarlar.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Lumon'da ekran paneli, seçilen ekran için metin boyutu ve ölçeği ve iki ekranın düzen haritası ile" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Güç paneli, dolu bir pil, boyutu ve sağlığı, 24 saatlik pil geçmişi, ekran açık süresi ve güç profilleri ile" />
+</div>
+
+<p>Ekran seçimleriniz artık bağlantı noktasına göre değil, fiziksel monitöre göre kaydediliyor. Yani dock'unuz harici ekranınızın bugün DP-1 yerine DP-3 olduğuna karar verdiğinde, yine de tam bıraktığınız gibi gelir. Eskiden <code>~/.config/hypr/monitors.lua</code> içinde yaşayan ayarlar otomatik olarak panele taşınır.</p>
+
+<p>Daha fazlası var:</p>
+
+<ul>
+  <li>Web kameranızın görüntüsünü ayarlamak için bir kamera paneli.</li>
+  <li>Shure MV7+ mikrofonu için bir panel.</li>
+  <li>Terminal için <code>omarchy network wifi</code>, <code>omarchy network ethernet</code> ve <code>omarchy bluetooth</code> ve tüm donanımınızın çalıştığını kontrol etmek için <code>omarchy rollcall</code>.</li>
+  <li>Token sayfası sizin için doldurulmuş şekilde <em>Setup &gt; Git</em> üzerinden GitHub oturum açma.</li>
+</ul>
+
+<h2 id="faster-everywhere">Her yerde daha hızlı</h2>
+
+<p>Masaüstü artık bellek baskısı altında akıcı kalıyor. Hyprland ve kabuk asla takas alanına atılmaz ve uygulamalara göre öncelik alır; zram 8 GiB ile sınırlıdır.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Bellek baskısı altında en kötü kare takılmasını gösteren bir grafik: önce 160 ms, sonra 17 ms" /></p>
+
+<ul>
+  <li>Önyükleme artık ağı veya güvenlik duvarını beklemiyor ve bir güncellemeden sonraki takılmalar gitti. Bu, her önyüklemede bir veya iki saniye kazandırır ve NVIDIA makineleri yaklaşık 1,5 saniye daha hızlı önyükleme yapar.</li>
+  <li>Kapatma ve yeniden başlatma da daha hızlı; kullanıcı hizmetlerine durmaları için 5 saniye yerine 2 saniye verilir.</li>
+  <li>Terminaller, Bash ve oturumun kendisi daha hızlı başlar ve arka plan seçici anında açılır.</li>
+  <li>8 GB'lik makineler kendi bellek ayarlarını alır.</li>
+  <li>Tümleşik AMD ve Intel GPU'ları artık RAM'inizin yarısını değil, 8 GiB'ı hariç tamamını kullanabilir; bu da yerel modellere daha fazla alan verir.</li>
+  <li>Sürücüler yerel bir otomatik bağlayıcıyla bağlanır, yazdırma yalnızca siz yazdırdığınızda başlar ve Omarchy, bir uygulama belleği tükettiğinde size söyler.</li>
+  <li>Kurulumlar daha hızlı; donanım paketleri tek bir grupta ve derleme yerine hazır sürücülerle. ISO da daha küçük.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon dizüstü bilgisayarlar</h2>
+
+<p>Snapdragon dizüstü bilgisayarlar artık harika Omarchy makineleri ve her sürümde daha fazlası sorunsuz çalışıyor.</p>
+
+<p>ASUS Zenbook A14 ve Zenbook A16, amiral gemisi entegrasyonlarımızdır. Omarchy'yi ikisinden birine kurun, her şey ilk önyüklemeden itibaren çalışır.</p>
+
+<p>Lenovo Yoga Slim 7x hemen arkalarında, artık güvenilir uyku ve hazırda bekletme ile.</p>
+
+<p>Bunlar da sorunsuz çalışıyor:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 ve S 16 ve ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x ve IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” ve 15”) ve Surface Pro 11 (OLED ve LCD)</li>
+  <li>HP: OmniBook X 14 ve OmniBook 3</li>
+  <li>Acer Aspire 16 AI ve Samsung Galaxy Book4 Edge 14</li>
+  <li>Lenovo ThinkPad T14s Gen 7 ve HP OmniBook X16 gibi Snapdragon X2 dizüstü bilgisayarlar</li>
+</ul>
+
+<p>Anduril BlueChip de destekleniyor.</p>
+
+<p>Daha eski Snapdragon 8cx, 850, 835 ve 7c dizüstü bilgisayarlar da önyükleme yapıyor.</p>
+
+<p>Omarchy ayrıca 33 Snapdragon makinesinin her biri için bir firmware paketi kurar. Böylece hiç Windows görmemiş bir makine bile ses, pil okumaları ve GPU hızlandırması alır.</p>
+
+<h2 id="more-hardware">Daha fazla donanım</h2>
+
+<ul>
+  <li>Omarchy çekirdeğindeki NVIDIA makineleri artık hazır sürücü modülleri kullanıyor, yani çekirdek güncellemeleri artık sürücüyü derlemek için durmuyor. NVIDIA dizüstü bilgisayarları Dynamic Boost alıyor.</li>
+  <li>Apple Silicon Mac'ler artık <em>Update &gt; Channel</em> altında kararlı kanalı seçebilir ve Omarchy, Mac destek paketlerinin kendi derlemelerini gönderir.</li>
+  <li>Pro Display XDR gibi geniş gamutlu ekranlar artık Apple Silicon'da aşırı doygun renkler göstermiyor ve Intel Mac'ler FaceTime HD kameralarını alıyor.</li>
+  <li>HP ZBook Ultra G3a'da çalışan hoparlörler, mikrofonlar ve parmak izi kaydı var ve artık uykudan uyanırken 80 saniye donmuyor.</li>
+  <li>HP OmniBook Ultra 14'te çalışan ses var.</li>
+  <li>ASUS Zenbook A16 tekrar güvenilir şekilde uyuyor ve Zenbook 14 derin uyku alıyor.</li>
+  <li>Raspberry Pi 4 Bluetooth ve 1440p alıyor, Googlebooks gibi ChromeOS dizüstü bilgisayarları kapaklarını yönetiyor ve FocalTech parmak izi okuyucuları artık çalışıyor.</li>
+  <li>Razer klavyeler temanızın renklerinde yanar.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Değişen varsayılanlar ve kısayol tuşları</h2>
+
+<ul>
+  <li>Dokunmatik yüzey hareketleri varsayılan olarak açık: üç parmak sola veya sağa çalışma alanını değiştirir, yukarı ajan konsolunu değiştirir ve aşağı Omarchy menüsünü açar. Dört parmak sola veya sağa pencereyi bir sonraki çalışma alanına taşır ve aşağı tam ekranı değiştirir. Kendi ayarınızı zaten yaptınız mı? Güncelleme sizinkini olduğu gibi bırakır. Hiç istemiyor musunuz? <code>~/.config/hypr/hyprland.lua</code> içinde <code>omarchy_default_gestures = false</code> ayarlayın.</li>
+  <li><code>Super + Ctrl + X</code> ajanlar panelini açar. Hâlâ daha eski bir kurulumdan dikteye bağlıysa, güncelleme ikisi birlikte çalışmasın diye onu taşır.</li>
+  <li><code>Super + Shift + Ctrl + A</code> varsayılan ajanınızı açar.</li>
+  <li><code>Super + Alt + Space</code> uygulamalar ızgarasını açar.</li>
+  <li><code>Super + L</code> artık o sırayla döşeme, yüzen ve kayan düzenler arasında döner ve <code>Super + P</code> gitti.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> ekranı sessiz kaydeder.</li>
+  <li>Reboot'u Reboot to BIOS'a çevirmek için System menüsünde Alt'ı basılı tutun.</li>
+  <li><em>Update &gt; Password</em> giriş ve disk parolalarınızı birlikte değiştirir.</li>
+  <li>Yeni kurulumlar net bir menü çubuğu alır.</li>
+  <li>Bir pencere tam ekranken bildirimler sessiz kalır.</li>
+  <li>Harici güçte kapalı bir dizüstü artık askıya alınmaz.</li>
+  <li>Yeni kurulumlar ASUS ve Apple tarzı klavyelerin üst satırını medya tuşlarıyla başlatır. F1'den F12'ye için Fn'yi basılı tutun ya da işlev tuşlarını varsayılan yapmak için <code>omarchy device keyboard toprow fnkeys</code> komutunu çalıştırın. Tüm klavye ayarları artık <em>Setup &gt; Keyboard</em> altında yaşıyor.</li>
+  <li>Kısayol tuşları klavye düzeninizi takip eder: / ve . üzerindeki bağlamalar, onlar için Shift gerektiren düzenlerde çalışır, tuş bağlamaları menüsü tuşları basıldıkları gibi adlandırır ve dikte etmek için Right Alt'ı basılı tutmak, onu AltGr olarak kullanan düzenlerde çalışır.</li>
+  <li>Ekran tuşu (Zenbook A16 gibi dizüstü bilgisayarlarda) <code>Super + L</code> gibi çalışma alanı düzeninde döner.</li>
+  <li>Papers, belge görüntüleyici olarak Evince'in yerini alır. Papers, PostScript veya DVI dosyalarını açmaz.</li>
+  <li>iA Writer yazı tipleri artık kurulu değil. Omawrite artık IBM Plex Mono kullanıyor.</li>
+  <li>Moonlight artık önceden kurulu değil. <em>Install &gt; Gaming</em> altında ve mevcut kurulumlar onu koruyor.</li>
+</ul>
+
+<h2 id="more-features">Daha fazla özellik</h2>
+
+<ul>
+  <li>Tarihler, sayılar, para, birimler ve kağıt boyutu için Language, Timezone ve yeni bir Formats ayarıyla <em>Setup &gt; Region</em> eklendi, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a> içinde</li>
+  <li>Kılavuzu <em>Learn &gt; Omarchy</em> üzerinden kendi dilinizde açın ve <code>omarchy update</code> komutunun söylediklerini çevirin, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> ve <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a> içinde</li>
+  <li>Superwhisper ve Voxtype'ın yanına yerel bir dikte motoru olarak Hex eklendi, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a> içinde</li>
+  <li>Temanızla ve terminaldeki herdr ile aynı tuş bağlamalarıyla Herdr masaüstü uygulaması <em>Install &gt; AI</em> kısmına eklendi, yazanlar <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> ve <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> ve <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a> içinde</li>
+  <li>Antigravity <em>Install &gt; AI</em> kısmına eklendi, yazan <a href="https://github.com/pranavb">@pranavb</a>, <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a> içinde</li>
+  <li>Notion ve WeChat <em>Install &gt; Service</em> kısmına eklendi, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> ve <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a> içinde</li>
+  <li>Her başlatıcı için kontrolcü desteğiyle MangoHud, Gamescope ve GameMode Gaming Tools olarak eklendi, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a> içinde</li>
+  <li>Terminal, Browser ve Activity Monitor uygulama başlatıcısına eklendi ve odaklanılan uygulamanın sürümü orada gösteriliyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> ve <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a> içinde</li>
+  <li>Glassy pencereler, terminaller ve yüzen çalışma alanları dahil her pencereye uygulanıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a> içinde</li>
+  <li>Dropbox senkronizasyon ilerlemesi ve aktarım hızı panelinde gösteriliyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a> içinde</li>
+  <li>Mikrofon seviyesi ekran kaydı göstergesinde gösteriliyor, yazan <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a> içinde</li>
+  <li>Tailscale bağlantıları panelden yeniden adlandırılıyor ve tailnet'e göre etiketleniyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> ve <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a> içinde</li>
+  <li>Wi-Fi parolası aralıklı noktalar olarak gösteriliyor, ortaya çıkarmak için bir geçişle, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a> içinde</li>
+  <li>İlk güncelleme bir bildirim yerine çubuğun güncelleme simgesi olarak gösteriliyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a> içinde</li>
+  <li>İlk güncellemeden sonra yerine çevrimiçi olur olmaz bir ajan ve parmak izi ayarlamaya davet ediliyorsunuz, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a> içinde</li>
+  <li>Yanlış bir parolada kilit ekranının parola alanı sallanıyor, yazan <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a> içinde</li>
+  <li>Bir parola isteminin hangi ajandan geldiği gösteriliyor, yazan <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a> içinde</li>
+  <li>Çubuğun gösterge simgelerinde araç ipuçları gösteriliyor, yazan <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a>, <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a> içinde</li>
+  <li>Global ISO'nun bölgesi saat diliminizden seçiliyor, yazan <a href="https://github.com/xdanger">@xdanger</a>, <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a> içinde</li>
+  <li>Folio'da görüntülediğiniz klasörde bir terminal açılıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a> içinde</li>
+  <li>Chrome ve diğer Chromium tarayıcılarında sistem başlık çubuğu kullanılıyor, böylece yüzen tarayıcı pencereleri Omarchy'nin kontrollerini alıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> ve <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a> içinde</li>
+  <li>Arka ışık tuşları olmayan klavyelerde klavye arka ışığı Ctrl ve ekran parlaklığı tuşlarıyla ayarlanıyor, yazan <a href="https://github.com/ludagoo">@ludagoo</a>, <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a> içinde</li>
+  <li>Web kamerası görüntü ayarları ve Shure MV7+'ın yerleşik efektleri terminalden ayarlanıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> ve <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a> içinde</li>
+  <li>yt-dlp indirmeleri için tek bir ilerleme çubuğu gösteriliyor ve birinin neden başarısız olduğu söyleniyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> ve <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a> içinde</li>
+  <li>Desteklenen ARM makinelerinde deneysel bir bayrak olmadan hazırda bekletme ayarlanıyor, yazan <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a> içinde</li>
+  <li>Meteor Lake, Arrow Lake-U ve Wildcat Lake'de intel-lpmd ile ve Meteor Lake'de Wi-Fi güç tasarrufu ile Intel dizüstü bilgisayarlarda güç tasarrufu yapılıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> ve <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a> içinde</li>
+  <li>Tarayıcı güncellemelerini çıkar çıkmaz alın: Omarchy paket deposu artık tarayıcıları hemen güncelliyor</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon iyileştirmeleri</h2>
+
+<p>Apple Silicon Mac'ler yeni bir temel üzerinde Linux 7.3'e geçiyor ve mevcut kurulumlar yerinde yükseltiliyor.</p>
+
+<ul>
+  <li>Her M1, M2 ve M3 Mac, MacBook Neo ile birlikte, yerel ekran ve GPU desteği varsayılan olarak açık şekilde test edilmiştir.</li>
+  <li>Steam ve x86 uygulamaları, önce başlatılacak bir sanal makine olmadan doğrudan çalışır.</li>
+  <li>Pro Display XDR ve MacBook'un Liquid Retina XDR'si gibi geniş gamutlu ekranlar, aşırı doygun yerine renkleri amaçlandığı gibi gösterir.</li>
+  <li>Çubuk, 14 inç ve 16 inç MacBook Pro'daki çentiği temizler ve harici ekranlar ilk önyüklemeden itibaren çalışır.</li>
+  <li>Touch ID, bir parola isteminden sonra terminalde, sistem istemlerinde ve giriş ekranında yeniden devreye girer.</li>
+  <li>Kulaklık mikrofonları desteklenen MacBook'larda çalışır.</li>
+  <li>btop GPU kullanımını ve sıcaklıkları gösterir.</li>
+  <li>Mac'ler daha hızlı başlar.</li>
+  <li>macOS yükleyicisini <code>brew install omacom/mac/omarchy</code> ile alın.</li>
+  <li>Yükleyici, hotspot'lar ve ölçülü ağlar üzerinden indirir ve artık “Writing boot files” aşamasında başarısız olmaz. Kısmi bir kurulum her zaman <em>Installation &gt; Remove Omarchy</em> altında kaldırılabilir.</li>
+</ul>
+
+<h2 id="fixes">Düzeltmeler</h2>
+
+<ul>
+  <li>PipeWire'a rtkit üzerinden gerçek zamanlı öncelik vererek masaüstü uygulamalarının sessizce öldürülmesi düzeltildi, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a> içinde</li>
+  <li>Güncellemeler daha sağlam hale getirildi: imzalama anahtarları genel anahtar sunucuları olmadan getiriliyor, taşımalardan önce bayat bir kabuk yeniden başlatılıyor ve Hyprland'in kendisi yükseltildiğinde yapılandırma hata başlığı atlanıyor, yazanlar <a href="https://github.com/emirb">@emirb</a> ve <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> ve <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a> içinde</li>
+  <li>Bir AUR paketi başarısız olduğunda bile <code>omarchy update</code> tamamlanıyor, yazan <a href="https://github.com/falkoro">@falkoro</a>, <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a> içinde</li>
+  <li>Güncellemeleri bozan .NET 9 çalışma zamanı kaldırıldı, yazan <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a> içinde</li>
+  <li>Doğru bir disk parolasından sonra önyüklemelerin donması durduruldu, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a> içinde</li>
+  <li>Az önce kilidi açılan sürücüleri bağlama yeniden deneniyor, yazan <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a> içinde</li>
+  <li>İçlerindeki bir şeyin belleği tükendiğinde terminaller canlı tutuluyor, yazan <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a> içinde</li>
+  <li>Ajan kullanımı yenilemesinin oyunları takması engelleniyor, yazanlar <a href="https://github.com/itstxl">@itstxl</a> ve <a href="https://github.com/eisen0419">@eisen0419</a>, <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> ve <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a> içinde</li>
+  <li>Tarayıcılar ve Steam ekranı uyanık tutabiliyor, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a> içinde</li>
+  <li>Terminallerin çan sesi çıkarması dursun diye Hyprland'in sistem zili susturuldu, yazanlar <a href="https://github.com/dhh">@dhh</a> ve <a href="https://github.com/alexissan">@alexissan</a>, <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> ve <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a> içinde</li>
+  <li>Hyprland CPU üzerinde render ettiğinde animasyonlar kapatılıyor, yazan <a href="https://github.com/scottjones">@scottjones</a>, <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a> içinde</li>
+  <li>Şifreli kurulumlarda Bitwarden çalışırken hazırda bekletme kullanılabilir tutuluyor, yazan <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a> içinde</li>
+  <li>Birbirleriyle uyuşan Wi-Fi sinyal çubukları gösteriliyor, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a> içinde</li>
+  <li>Ağ çevrimiçi olur olmaz hava durumu ve güncelleme durumu yenileniyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a> içinde</li>
+  <li>Hava durumu tahmininin Open-Meteo tarafından reddedilmesi düzeltildi, yazan <a href="https://github.com/AnPod">@AnPod</a>, <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a> içinde</li>
+  <li>Quake konsolu her düzende Tab'in üzerindeki tuşa bağlandı, yazan <a href="https://github.com/AnPod">@AnPod</a>, <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a> içinde</li>
+  <li>Bir medya tuşu onu uyandırdıktan sonra kilit ekranı karanlık tutuluyor, yazan <a href="https://github.com/raffsmagic">@raffsmagic</a>, <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a> içinde</li>
+  <li>Yerel bir oturum olmadığında uyku sonrası giriş ekranı kurtarılıyor, yazan <a href="https://github.com/Sebo1411">@Sebo1411</a>, <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a> içinde</li>
+  <li>Zayıf bir şarj cihazı takılıyken bile düşük pil konusunda uyarı veriliyor, yazan <a href="https://github.com/sanjyay">@sanjyay</a>, <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a> içinde</li>
+  <li>Boşta kalma zamanlayıcıları değiştirildikten sonra yeniden devreye sokuluyor, yazan <a href="https://github.com/rookepoole">@rookepoole</a>, <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a> içinde</li>
+  <li>Takılı olmayan mikrofonlar ses panelinin dışında bırakılıyor, yazan <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a> içinde</li>
+  <li>Sürücüsüz yazıcılar tekrar yazdırsın diye Ghostscript kuruluyor, yazan <a href="https://github.com/jasasonc">@jasasonc</a>, <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a> içinde</li>
+  <li>Bir ekran görüntüsü tıklaması yalnızca odaklanılan monitörde değil, herhangi bir monitörde yakalanıyor, yazan <a href="https://github.com/falkoro">@falkoro</a>, <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a> içinde</li>
+  <li>Şarj simgesi taktıktan hemen sonra sabit tutuluyor, yazan <a href="https://github.com/fidecastro">@fidecastro</a>, <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a> içinde</li>
+  <li>NVIDIA'da GTK4 uygulamaları için GL render edici zorlanıyor, yazan <a href="https://github.com/gladimdim">@gladimdim</a>, <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a> içinde</li>
+  <li>Ekran kaydı sırasında AMD Baffin kartlarında GPU takılmalarından kaçınılıyor, yazan <a href="https://github.com/andrewrbrady">@andrewrbrady</a>, <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a> içinde</li>
+  <li>Wine tepsi simgeleri çift tıklama ve sağ tıklamaya yanıt veriyor, yazan <a href="https://github.com/ryanrhughes">@ryanrhughes</a>, <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a> içinde</li>
+  <li>MacBookPro16,1 üzerindeki GPU takılmaları düzeltildi, yazan <a href="https://github.com/jonreyna">@jonreyna</a>, <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a> içinde</li>
+  <li>HP OmniBook X 14'ün hoparlörleri düzeltildi, yazan <a href="https://github.com/kk1987">@kk1987</a>, <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a> içinde</li>
+  <li>Surface Pro 11 OLED için Panel Self Refresh açıldı, yazan <a href="https://github.com/turbineBMW">@turbineBMW</a>, <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a> içinde</li>
+  <li>T2 Mac'lerde fanlar sessizleştirildi ve Zenbook 14'ün hoparlörleri ayarlandı, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> ve <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a> içinde</li>
+  <li>ukify imzalaması ve bayat önyükleme varsayılanları düzeltildi, yazan <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a>, <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> ve <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a> içinde</li>
+  <li>Bir düzine komutta yardım, kullanım ve çıkış kodları düzenlendi, yazan <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a>, <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> ve <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a> içinde</li>
+  <li>Yükseltme, Nautilus ve Folio arasında bir dosya çakışması olmadan tamamlanıyor ve kurulu başka bir uygulama hâlâ ona ihtiyaç duyuyorsa Nautilus korunuyor, yazanlar <a href="https://github.com/kairosci">@kairosci</a> ve <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> ve <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a> içinde</li>
+  <li>Hızlı bir dokunuş ya da ekran yeniden yüklemesinden sonra tuşu bıraktığınızda bas-konuş diktesi durduruluyor, yazanlar <a href="https://github.com/ryanrhughes">@ryanrhughes</a> ve <a href="https://github.com/seawolf-seno">@seawolf-seno</a>, <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> ve <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a> içinde</li>
+  <li>Bağlantısı kesilen bir monitörün geride bıraktığı çalışma alanları kurtarılıyor ve masaüstü katmanları odaklanılan monitörde açılıyor, yazanlar <a href="https://github.com/omarchybot">@omarchybot</a> ve <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> ve <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a> içinde</li>
+  <li>Bağlantıyı kaydetmek engellediğinde yeni parolayla korunan Wi-Fi ağlarına katılma düzeltildi, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a> içinde</li>
+  <li>Yatay çizgilerin HP ZBook Ultra G3a'nın ekranında bozulması durduruldu, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> ve <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a> içinde</li>
+  <li>Battle.net ekranın ölçeğiyle eşleşiyor, yazan <a href="https://github.com/ryanrhughes">@ryanrhughes</a>, <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> ve <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a> içinde</li>
+  <li>Başka bir Chromium tabanlı tarayıcıya geçerken Omarchy'nin birlikte gelen uzantıları geri yükleniyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a> içinde</li>
+  <li>Girdi beklerken güncelleme terminalini kapatırsanız güncelleme kilidi bırakılıyor, yazan <a href="https://github.com/shbernal">@shbernal</a>, <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a> içinde</li>
+  <li>Etkinleştirdiğinizde tam ekran ekran kayıtları sistem seçicisini kullanabiliyor, yazan <a href="https://github.com/Literato2">@Literato2</a>, <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a> içinde</li>
+  <li>Ekran kayıtları, yedek kaydediciyle hareketsiz bir ekranda temiz şekilde durduruluyor, yazan <a href="https://github.com/omarchybot">@omarchybot</a>, <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a> içinde</li>
+  <li>Snapdragon dizüstü bilgisayarlarda Chromium tabanlı tarayıcılarda web kameraları kullanılabilir tutuluyor, yazan <a href="https://github.com/birkskyum">@birkskyum</a>, <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a> içinde</li>
+  <li>Dokunmatik ekran geçişi, Surface cihazlarında gerçek dokunmatik girişi kontrol ediyor, yazan <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a>, <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a> içinde</li>
+  <li>World Clock'ın avatarları yüklerken masaüstü kabuğunu çökertmesi durduruldu, yazan <a href="https://github.com/emirb">@emirb</a>, <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a> içinde</li>
+  <li>Açık paneller kapatılmadan veya duvar kağıdı karartılmadan bir kabuk eklentisi ekleniyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a> içinde</li>
+  <li>Bir bildirimin açtığı pencere, tıkladığınızda öne getiriliyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a> içinde</li>
+  <li>MediaTek MT7925 Bluetooth, kapatırken veya yeniden başlatırken temiz şekilde kapatılıyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a> içinde</li>
+  <li>Büyük ekran kayıtları her yerde oynasınlar diye 4K ile sınırlanıyor, yazan <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a>, <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a> içinde</li>
+  <li>Apple Silicon'da btop'ta GPU gösteriliyor, yazan <a href="https://github.com/maralcbr">@maralcbr</a>, <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a> içinde</li>
+  <li>Gruvbox klavye arka ışığı için sıcak kehribar kullanılıyor, yazan <a href="https://github.com/fldc">@fldc</a>, <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a> içinde</li>
+  <li>5120x2160 ultra geniş modlar 5K2K olarak etiketleniyor, yazan <a href="https://github.com/JeppeBylov">@JeppeBylov</a>, <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a> içinde</li>
+  <li>Bir çalışma alanını yüzen moda geçirdiğinizde görünür döşeli pencereler yerinde tutuluyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a> içinde</li>
+  <li>Birlikte gelen Game Vibes oyunları çevrimdışı çalışabiliyor, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a> içinde</li>
+  <li>Flower Sakura'da yerleşik hoparlör sesi iyileştirildi, yazan <a href="https://github.com/dhh">@dhh</a>, <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a> içinde</li>
+</ul>
+
+<p><strong>Full Changelog</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0'dan v4.6.0'a</a></p>
