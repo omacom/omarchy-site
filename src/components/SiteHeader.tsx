@@ -57,7 +57,7 @@ const navLinks = [
   { to: '/manual/', label: t('Manual') },
   // Old /plugins/ addresses redirect to the standalone directory.
   { href: 'https://plugins.omarchy.org', label: t('Plugins') },
-  { to: '/themes/', label: t('Themes') },
+  { href: 'https://themes.omarchy.org', label: t('Themes') },
 ] as const
 
 /** Observe the live hero sentinel; the header and blended labels share this state. */

@@ -32,6 +32,9 @@ export const ASSETS_ONLY = ['news', 'manual', 'omakub', 'brand']
 /** The standalone plugin directory. */
 export const PLUGINS_SITE = 'https://plugins.omarchy.org'
 
+/** The standalone theme marketplace. */
+export const THEMES_SITE = 'https://themes.omarchy.org'
+
 export const REDIRECTS = {
   '/mac/setup/':
     'https://raw.githubusercontent.com/omarchy-mac/omarchy-mac/quattro/bin/omarchy-mac-setup',
@@ -54,6 +57,7 @@ export function isPassthrough(pathname) {
 export function createRedirects(plugins) {
   return {
     ...REDIRECTS,
+    '/themes/': `${THEMES_SITE}/`,
     '/plugins/': `${PLUGINS_SITE}/`,
     '/plugins/explore/': `${PLUGINS_SITE}/explore.html`,
     '/plugins/develop/': `${PLUGINS_SITE}/develop.html`,

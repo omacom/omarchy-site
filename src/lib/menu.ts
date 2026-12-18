@@ -75,7 +75,12 @@ const ITEMS: Array<MenuItem> = [
     icon: 'plugins',
     href: 'https://plugins.omarchy.org',
   },
-  { id: 'themes', label: t('Themes'), icon: 'themes', to: '/themes/' },
+  {
+    id: 'themes',
+    label: t('Themes'),
+    icon: 'themes',
+    href: 'https://themes.omarchy.org',
+  },
   { id: 'language', label: t('Language'), icon: 'language' },
   {
     id: 'github',
