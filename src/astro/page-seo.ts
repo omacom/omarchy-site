@@ -64,6 +64,15 @@ export function teamsSeo() {
   })
 }
 
+export function trySeo() {
+  return seo({
+    title: 'Try Omarchy on Mac, Windows or in your browser - Omarchy',
+    description:
+      'Explore the Omarchy desktop in your browser without installing anything, or download the app for Mac or Windows.',
+    path: '/try',
+  })
+}
+
 export function themesSeo() {
   return seo({
     title: 'Themes - Omarchy',
