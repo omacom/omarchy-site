@@ -223,7 +223,7 @@ export function SearchPalette() {
       })
       return
     }
-    void navigate({ to: '/themes/' })
+    window.location.href = 'https://themes.omarchy.org'
   }
 
   const goItem = (item: MenuItem) => {

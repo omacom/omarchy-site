@@ -64,15 +64,6 @@ export function teamsSeo() {
   })
 }
 
-export function themesSeo() {
-  return seo({
-    title: 'Themes - Omarchy',
-    description:
-      'Community themes for Omarchy. Install them via Install > Style > Themes in Omarchy.',
-    path: '/themes',
-  })
-}
-
 export function notFoundSeo() {
   return seo({
     title: 'Not found - Omarchy',
