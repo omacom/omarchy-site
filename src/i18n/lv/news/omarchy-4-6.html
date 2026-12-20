@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 atved atvērtos modeļus mājās. Tavi kodēšanas aģenti tagad var darboties ar modeli, kas pilnībā dzīvo tavā datorā vai citā datorā tavā tailnet tīklā, un to var iestatīt tieši no aģentu paneļa.</p>
+
+<p>Fortnite tagad ir saderīgs ar Omarchy. Jauns sāknēšanas ielādētājs padara iespējamu Secure Boot. NVIDIA RTX Spark klēpjdatori un DGX Spark jūtas kā mājās. Un ir jaunas Omarchy lietotnes failiem, multividei, konfigurācijai, attēliem, mūzikai un spēlēm, un tās visas palaiž no jauna doka katrā darbvietā.</p>
+
+<p>Tas ir vairāk nekā 1 000 pull request, ko apvienoja vairāk nekā 60 līdzstrādnieki, tikai četrās nedēļās kopš 4.5.0.</p>
+
+<p>Jau lieto Omarchy? Palaid <em>Update &gt; Omarchy</em>. Jauns dators? Paņem ISO. Zem katra ir tā SHA256:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 priekš x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 priekš ARM</a> (NVIDIA DGX Spark, RTX Spark un Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 priekš Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Un Ķīnas izdevumi:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 priekš x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 priekš ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 priekš Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Lokāli modeļi taviem aģentiem</h2>
+
+<p>Omarchy ir aģentiskā OS, un tagad aģentiem nevajag mākoni.</p>
+
+<p>Atver aģentu paneli (<code>Super + Ctrl + X</code>), nospied + un paskaties sadaļā Use a local model. Omarchy parāda atvērtos modeļus, kas der tieši tavam datoram, un atzīmē to, ko iesaka. Izvēlies vienu, un tas turpat tajā ekrānā tiek instalēts, lejupielādēts un palaists.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Aģentu panelis jaunā instalācijā, kur Inkling 2 Mini ir atzīmēts kā Recommended sadaļā Use a local model ar 31 GiB atmiņu, 62 tokeniem sekundē un 256K kontekstu, un Qwen3.8 27B kā otra izvēle" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Ikdienas aģentu panelis, kur sajaukti mākoņa un lokālie modeļi: Fireworks ar 30 dienu tēriņiem, Grok un Muse ar sesijas un nedēļas limitiem, un Inkling 2 Mini, kas darbojas lokāli un ir atzīmēts ar zvaigznīti kā noklusējums" />
+</div>
+
+<p>Kad tas darbojas, lokāls modelis aģentu panelī sēž tieši blakus taviem mākoņa abonementiem, un tu vari to atzīmēt ar zvaigznīti kā noklusējumu.</p>
+
+<p><strong>Sāc ar Inkling 2 Mini.</strong> Thinking Machines modelis Inkling 2 Mini ir tas, ko Omarchy iesaka lielākajā daļā datoru, no 32 GB klēpjdatora ar AMD vai Intel grafiku līdz 64 GB RTX Spark. Tas ir patiešām spējīgs un ātrs.</p>
+
+<p>Tas kļūst vēl labāks ar visām Omarchy prasmēm aiz tā. Tas prot tev izveidot tēmu, spraudni, lietotni vai spēli un prot salabot tavu sistēmu, kad kaut kas salūst.</p>
+
+<p>Katalogā ir vēl vairāk, un Omarchy piedāvā tikai to, kas der tavam datoram:</p>
+
+<ul>
+  <li>Qwen3.8 27B kā otra izvēle 64 GB datoriem.</li>
+  <li>Qwen3.8 Flash Next, kas ir vadībā datoros ar 128 GB.</li>
+  <li>DeepSeek V4.1 Flash un GLM-5.3 Flash diviem ar kabeli savienotiem DGX Spark, ar kontekstu līdz vienam miljonam tokenu.</li>
+</ul>
+
+<p>Vai tev ir viens jaudīgs dators un daži vājāki? Kopīgo modeli caur Tailscale ar pogu tā rindā. Katrs cits Omarchy dators tavā tailnet tīklā pēc tam to piedāvā sadaļā <em>+ &gt; Use a network model</em> un lieto to tā, it kā tas būtu lokāls.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot un vairs nekāda BIOS</h2>
+
+<p>Fortnite tagad ir saderīgs ar Omarchy. Instalē Epic Games no <em>Install &gt; Gaming</em>, lai iegūtu Epic vietējo Linux palaidēju, kas tev iestata Proton.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Fortnite Battle Royale vestibils darbojas logā uz Omarchy darbvirsmas" /></p>
+
+<p><strong>Jauns sāknēšanas ielādētājs.</strong> To padara iespējamu systemd-boot, ar ko jaunas instalācijas UEFI datoros tagad sāknējas. Tas nodrošina Secure Boot ar kodoliem un sāknēšanas ielādētājiem, ko parakstījis Omarchy. Omarchy kodols ir būvēts ar to, ko pārbauda pretkrāpšanas sistēmas, piemēram, IOMMU DMA aizsardzību un kodola bloķēšanu.</p>
+
+<p>Jau instalēts? <em>Setup &gt; Security &gt; Secure Boot</em> pārceļ tavu datoru, ar izmēģinājuma sāknēšanu vispirms, kas atgriežas pie vecā sāknēšanas ielādētāja, ja kaut kas noiet greizi. Pārslēgšanās ir vienvirziena, un tā noņem momentuzņēmumus, kas uzņemti pirms tās, tāpēc vispirms pārliecinies, ka tev nevajag nevienu no tiem.</p>
+
+<p><strong>Vienreiz notīri atslēgas, pagaidām.</strong> Secure Boot ir paredzēts x86 datoriem ar TPM 2.0 mikroshēmu. Pagaidām tā ieslēgšana nozīmē vienreiz ieiet BIOS, lai notīrītu tā Secure Boot atslēgas, pēc tam palaist <code>sudo omarchy-boot-secure enable</code>, lai pievienotu Omarchy atslēgas. <a href="/manual/security/#secure-boot">Secure Boot ceļvedī</a> ir soļi tavam datoram.</p>
+
+<p>Mēs drīzumā iesniegsim mūsu shim Microsoft parakstīšanai, un, kad tas būs izdarīts, tas darbosies ar Secure Boot uzreiz pēc instalēšanas, un nekāda ņemšanās ap BIOS nebūs vajadzīga.</p>
+
+<p><strong>Momentuzņēmumi sāknēšanas laikā.</strong> Sāknēšanas laikā turi Space vai izvēlies <em>System &gt; Snapshots</em>, lai vienreiz sāknētu agrāku momentuzņēmumu. Patīk? Padari to par sistēmu ar Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark un DGX Spark</h2>
+
+<p>Omarchy 4.6 tagad pilnībā un oficiāli atbalsta divus RTX Spark klēpjdatorus: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> un <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Mēs strādāsim ar pārējiem RTX Spark ražotājiem, lai piedāvātu līdzīgu pārbaudi.</p>
+
+<p><strong>Modeļi, kas pielāgoti tavai atmiņai.</strong> Šajos datoros GPU koplieto vienu lielu atmiņas kopu ar pārējo datoru, tāpēc modeļi, ko Omarchy piedāvā, ir atkarīgi no tā, cik daudz RAM tu nopirki. Katra izvēle tika izmērīta uz īstā klēpjdatora:</p>
+
+<ul>
+  <li>Ar 64 GB Inkling 2 Mini ir ieteikums. XPS 16 tas ielādējas 33 GiB un raksta 78 tokenus sekundē, ar 256K kontekstu.</li>
+  <li>Ar 128 GB Qwen3.8 Flash Next izvirzās vadībā. ProArt P14 tas ielādējas 82 GiB un raksta 94 tokenus sekundē, ar 256K kontekstu.</li>
+</ul>
+
+<p><strong>Un DGX Spark.</strong> Tā nav tikai kaste modeļiem: DGX Spark darbina pilnu Omarchy darbvirsmu, tāpēc tas var būt arī tavs ikdienas dators. Atmiņa, ko modelis atlaiž, tagad uzreiz atgriežas sistēmā. Savieno divus DGX Spark ar kabeli, un aģentu panelis piedāvā tos iestatīt tā, lai DeepSeek V4.1 Flash darbotos abos, ar vienu miljonu tokenu konteksta.</p>
+
+<h2 id="a-dock-on-every-workspace">Doks katrā darbvietā</h2>
+
+<p>Doks agrāk dzīvoja tikai peldošās darbvietās, tagad arī flīzēšana to var. Skaisti integrēts ar jaunajām ikonām, lai derētu foniem. Un lai automātiski kļūtu stiklains, kad redzamība to prasa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Doks tukšā darbvietā, tā ikonas stāv kailas uz saulrieta tapetes ar briedi pie kalnu ezera" /></p>
+
+<p>Atver logu, un ikonas pārvietojas uz stiklaina plaukta.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Doks uz sava stiklainā plaukta zem Folio un Neovim, kad logi ir atvērti" /></p>
+
+<p>Ar labo pogu noklikšķini uz lietotņu pogas, lai mainītu doka pozīciju, izkārtojumu, redzamību vai fonu, vai velc to uz citu ekrāna malu. Lietotņu poga atver režģi ar katru tavu lietotni, ko atver arī <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Flīzēšana, uzlabota</h2>
+
+<p>Flīzēšana joprojām ir Omarchy sirds, un tagad logus, kas peld tai virsū, ir vieglāk apstrādāt.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Peldoši logi ar virsrakstjoslām: btop, Omawrite, YouTube un Folio, katram ir samazināšanas, palielināšanas, flīzēšanas un aizvēršanas pogas" /></p>
+
+<p>Katrs peldošais logs iegūst virsrakstjoslu jebkurā darbvietā. Tas attiecas uz dialogiem, lietotnēm, kas atveras peldoši, un visu, ko tu iznirsti ar <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Ikonu komplekti tavas tēmas krāsās</h2>
+
+<p>Lietotņu ikonas tagad nāk kā ikonu komplekts, ko izvēlas atsevišķi no tēmas. Tēma nodrošina krāsas, kurās komplekts ir zīmēts.</p>
+
+<p>Izvēlies vienu no priekšskatījumiem sadaļā <em>Appearance &gt; Icons</em> vai instalē vēl no git sadaļā <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Lietotņu režģis Last Horizon tēmā, kur katra instalētā lietotne ir zīmēta Papercraft ikonu komplektā tēmas krāsās" /></p>
+
+<h2 id="new-omarchy-apps">Jaunas Omarchy lietotnes</h2>
+
+<p>Omarchy 4.6 pievieno vēl piecas savas lietotnes tām, ko atnesa 4.5. Tāpat kā Hype, Signed un Omawrite, tās ir būvētas Qt, vispirms ar tastatūru, seko tavai tēmai un valodai, kad tu pārslēdzies, un dara vienu lietu labi.</p>
+
+<h3 id="folio-for-files">Folio failiem</h3>
+
+<p>Folio ir Omarchy savs failu pārvaldnieks. Tas aizstāj Nautilus katrā instalācijā, arī esošajās, un <code>Super + Shift + F</code> to atver kā agrāk.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio Catppuccin Latte tēmā, kur kolonnu skatā ir mape ar tapetēm un atlasītā attēla priekšskatījums" /></p>
+
+<p>Tu iegūsti režģa, saraksta un kolonnu skatus, plus pilna izmēra priekšskatījumu ar Space attēliem, video, PDF un Markdown. Dropbox, Taildrop, LocalSend un tavi tailnet datori ir viena klikšķa attālumā.</p>
+
+<p>Folio arī apstrādā Open un Save dialogus citām lietotnēm, tāpēc tavs pārlūks un redaktors iegūst tos pašus skatus, sānjoslu un taustiņus.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview attēliem, video un mūzikai</h3>
+
+<p>Omaview ir Omarchy savs attēlu skatītājs un multivides atskaņotājs, un tas aizstāj imv un mpv. Atver foto, video, dziesmu vai veselu mapi vienā logā.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview Everforest tēmā, kur mape ar divpadsmit tapetēm ir parādīta kā režģis" /></p>
+
+<p>Mape atveras kā režģis, kur video zem rādītāja pāršķir kadrus no visa klipa. Video iegūst laika skalu ar priekšskatījuma kadriem un nodaļu atzīmēm, plus subtitrus un audio celiņus pēc valodas.</p>
+
+<h3 id="plain-for-config-files">Plain konfigurācijas failiem</h3>
+
+<p>Jaunas instalācijas atver konfigurācijas un teksta failus Plain: parasti taustiņi kā <code>Ctrl + S</code>, <code>Ctrl + Z</code> un <code>Ctrl + F</code>, tavas tēmas krāsas un saglabāšana, kas nekad nebojā failu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain Gruvbox tēmā, rediģē ~/.config/hypr/hyprland.lua ar mapes citiem konfigurācijas failiem sānjoslā" /></p>
+
+<p>Neovim joprojām ir instalēts, un esošās instalācijas to patur kā savu redaktoru. Lai kuru redaktoru tu izvēlies sadaļā <em>Setup &gt; Defaults &gt; Editor</em>, tas tagad atver teksta failus no katras lietotnes. Un Markdown faili tagad atveras Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi atdzīvina tavas attēlu, video un mūzikas idejas</h3>
+
+<p>Fantasi veido attēlus, video klipus un dziesmas tavā datorā ar Omarchy lokālajiem modeļiem. Apraksti attēlu un skaties, kā tas parādās. Pēc tam maini to, pasakot, kam jāmainās, sāc no sava attēla vai apvieno līdz četriem.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi rāda mājiņu zem ziemeļblāzmas, ar lapsu un bāku vēsturē blakus" /></p>
+
+<p>Tas darbojas ar tiem pašiem lokālajiem modeļiem kā tavi aģenti, un Omarchy piedāvā tos, kuriem tavam datoram pietiek atmiņas:</p>
+
+<ul>
+  <li>Attēli: FLUX.2 Klein 4B vajag 12 GiB, un Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 vajag 25 GiB, tāpēc tas ir datoriem ar 64 GB.</li>
+  <li>Mūzika: ACE-Step 1.5 Turbo vajag 8 GiB, tāpat kā Stable Audio 3 NVIDIA datoros.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes veido mūziku</h3>
+
+<p>Flowtunes atskaņo bezgalīgu mūziku žanrā, ko tu izvēlies, un to tavā datorā veido lokālais mūzikas modelis. Izvēlies Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical vai kādu no citiem, un mūzika nekad neapstājas.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes atskaņo lo-fi melodiju, tās forma ir zīmēta punktos virs ziemeļblāzmas" /></p>
+
+<p>Nākamās divas melodijas vienmēr ir gatavas, tāpēc izlaišana nekad negaida. Ieslēdz vārdus, un melodijas tiek dziedātas tavā valodā.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes ir maza arkāde spēlēm, ko veido tavs aģents, un tā atveras pilnekrānā ar demoscēnas cracktro izvēlnei.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Game Vibes cracktro izvēlne Hackerman tēmā, kur Cards ir atlasīta un Checkmate un citas spēles ir blakus" /></p>
+
+<p>Tā nāk ar četrām spēlēm: Checkmate, 3D šahs ar četriem veidotu figūru komplektiem; Cards, Klondike pasjanss četrās kāršu sērijās; Neon Swarm; un Death Wish, platformas spēle ar desmit istabām.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate Retro 82 tēmā, kur Midnight Atelier figūras ir izkārtotas uz galdiņa" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards White tēmā, ar jaunu Klondike izdalījumu" />
+</div>
+
+<p>Izveido jaunu ar <em>Make something cool &gt; Game</em> aģentu panelī vai instalē kāda cita spēli no git ar <em>Install &gt; Gaming &gt; Game Vibes</em>, tāpat kā tēmu.</p>
+
+<p>Pēc tam turpini pie tās strādāt tiešraidē ar savu aģentu Game Vibes studijā. Tas darbojas arī ar lokālu modeli: palūdz Pong spēli, un Inkling 2 Mini, kas šeit darbojas DGX Spark caur tailnet, to būvē, kamēr studija skaita laiku un pārbauda spēli darba gaitā.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Game Vibes studija veido Pong spēli ar Inkling 2 Mini DGX Spark, spēles veidošanas ekrāns kreisajā pusē un tērzēšana labajā pusē" /></p>
+
+<h2 id="a-new-login-and-boot">Jauna pieteikšanās un sāknēšana</h2>
+
+<p>Sāknēšanas uzplaiksnījumu, kas prasa tava diska paroli, tagad zīmē pats Omarchy, un arī pieteikšanās ekrāns ir jauns. Izslēgšanās izgaist Omarchy zīmē tavas tēmas krāsās.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Jaunais pieteikšanās ekrāns trīs tēmās, Rosé Pine, Ristretto un Nord, katrā Omarchy logotips ir virs paroles lauka" /></p>
+
+<p>Vai darbini serveri vai datoru drošā vietā? <em>Setup &gt; Security &gt; Passwordless Login</em> sāknē šifrētu datoru tieši uz darbvirsmu, bez paroles, ko rakstīt, nākamajai sāknēšanai, nākamajām trim vai vienmēr. Tas aizstāj instalēšanu bez šifrēšanas: katra instalācija tagad ir šifrēta, un tu izlem, kur ir droši izlaist pieprasījumu.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Pirksta nospieduma iestatīšana vienā panelī</h2>
+
+<p>Pirksta nospieduma iestatīšana agrāk notika terminālī. Tagad tas ir pilnekrāna panelis, kas atveroties noskaņojas kā veca pārraide un atkal sabrūk, kad tavs pirksts ir reģistrēts.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instalācijas, kas var sacensties ar F1 pitstopu</h2>
+
+<p>Rekords pilnai Omarchy 4.5 instalācijai bija 7 sekundes. Ātrā aparatūrā 4.6 to izdara 2,51 sekundē.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Instalētāja pēdējais ekrāns: Installed Omarchy in 2.51s, You can now remove the install medium un Reboot Now poga" /></p>
+
+<p><strong>Izmēģini pirms instalē.</strong> Sāknē ISO un nospied Space uz sagaidīšanas ekrāna, lai izmēģinātu pilnu Omarchy darbvirsmu, nepieskaroties saviem diskiem, gan x86, gan ARM. Tava datora aparatūra un draiveri ir iestatīti sesijai, tāpēc tu vari pa īstam testēt Wi-Fi, skaņu, tēmas un lietotnes.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy tagad ir savs izdevums Ķīnai.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Jade Horse noklusējuma fons: zirgi skrien pa miglainu zaļu kalnu ieleju zem pilna mēness" /></p>
+
+<p>Ķīnas ISO:</p>
+
+<ul>
+  <li>Saista Bilibili, Weibo, Qwen, DeepSeek un Amap ar taustiņiem, kas citur atver YouTube, X, ChatGPT, Grok un Maps.</li>
+  <li>Slēpj pakalpojumus, ko tur nevar sasniegt.</li>
+  <li>Apmaina Slack pret DingTalk un Cloudflare DNS pret AliDNS.</li>
+  <li>Lejupielādē Omarchy savas pakotnes, ARM ieskaitot, no spoguļiem Ķīnā un arī npm, Go, Rust, Python, Ruby, Elixir un PHP pakotnes norāda uz lokāliem spoguļiem.</li>
+  <li>Sākas ar Jade Horse tēmu.</li>
+</ul>
+
+<p>Jau instalēts? <em>Setup &gt; Region &gt; Edition</em> pārslēdz datoru starp Ķīnas un globālo izdevumu bez pārinstalēšanas.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome ir jaunais noklusējuma pārlūks</h2>
+
+<p>Jaunas instalācijas tagad iegūst Google Chrome, nevis Chromium. Tas atveras tieši pārlūka logā, bez sagaidīšanas ekrāniem un ar Omarchy paplašinājumiem jau vietā.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome jaunā instalācijā, atvērts omarchy.org, ar Omarchy paplašinājumiem rīkjoslā" /></p>
+
+<ul>
+  <li>Tas ir ātrāks, jo Google to būvē ar profila vadītu optimizāciju: Speedometer 32 pret 25 Ryzen AI Max+.</li>
+  <li>Pieteikšanās, lai sinhronizētu grāmatzīmes un paroles, vienkārši darbojas.</li>
+  <li>Netflix un citi DRM video beidzot atskaņojas.</li>
+  <li>Jauni logi atveras krietni zem desmitdaļas sekundes.</li>
+  <li>Video atskaņojas un ierakstās ar aparatūras paātrinājumu.</li>
+</ul>
+
+<p>Jau lieto Chromium? Tev vienu reizi pēc atjauninājuma piedāvās pārslēgties. Ladybird ir sadaļā <em>Install &gt; Browser</em> ziņkārīgajiem.</p>
+
+<h2 id="themes-that-move">Tēmas, kas kustas</h2>
+
+<p>Tēmu intro tagad nāk savā pakotnē, ar jauniem Gruvbox, Kanagawa, Lupine un Solitude. Fonu pārslēgšana atskaņo jaunā intro un slīd pa katru monitoru bez melna uzplaiksnījuma.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Astoņām tēmām tagad ir arī dzīva fona cilpa, kas atskaņojas nekustīgā attēla vietā, kad animācijas ir ieslēgtas: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack un White. Uz akumulatora tās rāda nekustīgo attēlu, lai taupītu enerģiju.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Jauni paneļi</h2>
+
+<p><strong>Displeji.</strong> Displeja panelis tagad rāda vienu monitoru vienlaikus, ar tā spilgtumu, mērogu, izšķirtspēju un atsvaidzes intensitāti. Zem tā ir visu tavu displeju karte to īstajos relatīvajos izmēros. Velc vienu blakus citam, un tas pieķeras vietā, ar labo pogu noklikšķini, lai to pagrieztu, vai apmaini visu iestatījumu starp Extend un Mirror.</p>
+
+<p><strong>Enerģija.</strong> Enerģijas panelis rāda tava akumulatora izmēru un veselību, pēdējās 24 stundas un to, cik ilgi ekrāns bija ieslēgts, ar akumulatora taupītāju. Tas rāda arī, cik daudz akumulatora patērēja pēdējais miegs. Atbalstītos klēpjdatoros tas iestata arī uzlādes limitu, ar uzpildīšanu līdz 100% ceļojumiem.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Displeja panelis Lumon tēmā, ar teksta izmēru un mērogu atlasītajam displejam un divu displeju izkārtojuma karti" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Enerģijas panelis ar pilnu akumulatoru, tā izmēru un veselību, 24 stundu akumulatora vēsturi, ekrāna ieslēgšanas laiku un enerģijas profiliem" />
+</div>
+
+<p>Tavas displeja izvēles tagad tiek saglabātas pēc fiziskā monitora, nevis pēc porta. Tāpēc, kad tavs doks izlemj, ka tavs ārējais displejs šodien ir DP-3, nevis DP-1, tas joprojām parādās tieši tā, kā tu to atstāji. Iestatījumi, kas agrāk dzīvoja <code>~/.config/hypr/monitors.lua</code>, automātiski pārvietojas uz paneli.</p>
+
+<p>Ir vēl vairāk:</p>
+
+<ul>
+  <li>Kameras panelis, lai noskaņotu tavas tīmekļa kameras attēlu.</li>
+  <li>Panelis Shure MV7+ mikrofonam.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> un <code>omarchy bluetooth</code> terminālim un <code>omarchy rollcall</code>, lai pārbaudītu, vai visa tava aparatūra darbojas.</li>
+  <li>GitHub pieteikšanās no <em>Setup &gt; Git</em>, ar tokena lapu, kas aizpildīta tev.</li>
+</ul>
+
+<h2 id="faster-everywhere">Ātrāk visur</h2>
+
+<p>Darbvirsma tagad paliek gluda zem atmiņas spiediena. Hyprland un čaula nekad netiek izstumti apmaiņas atmiņā un iegūst prioritāti pār lietotnēm, un zram ir ierobežots līdz 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Diagramma par sliktāko kadra aizturi zem atmiņas spiediena: 160 ms pirms, 17 ms pēc" /></p>
+
+<ul>
+  <li>Sāknēšana vairs negaida tīklu vai ugunsmūri, un aiztures pēc atjauninājuma ir pazudušas. Tas ietaupa sekundi vai divas katrā sāknēšanā, un NVIDIA datori sāknējas vēl par aptuveni 1,5 sekundēm ātrāk.</li>
+  <li>Izslēgšana un pārstartēšana arī ir ātrāka, lietotāja pakalpojumiem dodot 2 sekundes apstāties 5 vietā.</li>
+  <li>Termināļi, Bash un pati sesija sākas ātrāk, un fonu atlasītājs atveras uzreiz.</li>
+  <li>Datori ar 8 GB iegūst savu atmiņas noskaņošanu.</li>
+  <li>Integrētās AMD un Intel GPU tagad var lietot visu tavu RAM, izņemot 8 GiB, nevis pusi, kas lokāliem modeļiem dod vairāk vietas.</li>
+  <li>Diski tiek pievienoti ar vietējo automātisko pievienotāju, drukāšana sākas tikai tad, kad tu drukā, un Omarchy tev pasaka, kad lietotnei beidzas atmiņa.</li>
+  <li>Instalācijas ir ātrākas, ar aparatūras pakotnēm vienā partijā un iepriekš būvētiem draiveriem kompilēšanas vietā. Arī ISO ir mazāks.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Snapdragon klēpjdatori</h2>
+
+<p>Snapdragon klēpjdatori tagad ir lieliski Omarchy datori, un ar katru izlaidumu vēl vairāk no tiem vienkārši darbojas.</p>
+
+<p>ASUS Zenbook A14 un Zenbook A16 ir mūsu vadošās integrācijas. Instalē Omarchy jebkurā no tiem, un viss darbojas no pirmās sāknēšanas.</p>
+
+<p>Lenovo Yoga Slim 7x ir tieši aiz tiem, tagad ar uzticamu miegu un hibernāciju.</p>
+
+<p>Šie arī vienkārši darbojas:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 un S 16 un ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x un IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” un 15”) un Surface Pro 11 (OLED un LCD)</li>
+  <li>HP: OmniBook X 14 un OmniBook 3</li>
+  <li>Acer Aspire 16 AI un Samsung Galaxy Book4 Edge 14</li>
+  <li>Snapdragon X2 klēpjdatori, piemēram, Lenovo ThinkPad T14s Gen 7 un HP OmniBook X16</li>
+</ul>
+
+<p>Arī Anduril BlueChip ir atbalstīts.</p>
+
+<p>Arī vecāki Snapdragon 8cx, 850, 835 un 7c klēpjdatori sāknējas.</p>
+
+<p>Omarchy arī instalē programmaparatūras pakotni katram no 33 Snapdragon datoriem. Tāpēc dators, kurā nekad nav bijis Windows, joprojām iegūst skaņu, akumulatora rādījumus un GPU paātrinājumu.</p>
+
+<h2 id="more-hardware">Vairāk aparatūras</h2>
+
+<ul>
+  <li>NVIDIA datori ar Omarchy kodolu tagad lieto iepriekš būvētus draivera moduļus, tāpēc kodola atjauninājumi vairs neapstājas, lai kompilētu draiveri. NVIDIA klēpjdatori iegūst Dynamic Boost.</li>
+  <li>Apple Silicon Mac datori tagad var izvēlēties stabilo kanālu sadaļā <em>Update &gt; Channel</em>, un Omarchy piegādā savas Mac atbalsta pakotņu versijas.</li>
+  <li>Plata gammas displeji, piemēram, Pro Display XDR, vairs nerāda pārsātinātas krāsas Apple Silicon, un Intel Mac iegūst savu FaceTime HD kameru.</li>
+  <li>HP ZBook Ultra G3a iegūst strādājošus skaļruņus, mikrofonus un pirksta nospieduma reģistrēšanu un vairs nesasalst 80 sekundes, mostoties no miega.</li>
+  <li>HP OmniBook Ultra 14 iegūst strādājošu skaņu.</li>
+  <li>ASUS Zenbook A16 atkal uzticami guļ, un Zenbook 14 iegūst dziļu miegu.</li>
+  <li>Raspberry Pi 4 iegūst Bluetooth un 1440p, ChromeOS klēpjdatori, piemēram, Googlebooks, apstrādā savu vāku, un FocalTech pirksta nospieduma lasītāji tagad darbojas.</li>
+  <li>Razer tastatūras iedegas tavas tēmas krāsās.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Mainīti noklusējumi un karstie taustiņi</h2>
+
+<ul>
+  <li>Skārienpaliktņa žesti ir ieslēgti pēc noklusējuma: trīs pirksti pa kreisi vai pa labi pārslēdz darbvietu, uz augšu pārslēdz aģenta konsoli un uz leju atver Omarchy izvēlni. Četri pirksti pa kreisi vai pa labi pārvieto logu uz nākamo darbvietu, un uz leju pārslēdz pilnekrānu. Vai jau iestatīji savus? Atjauninājums tavus atstāj mierā. Vai labāk negribi nevienu? Iestati <code>omarchy_default_gestures = false</code> failā <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> atver aģentu paneli. Ja tev tas joprojām bija piesaistīts diktēšanai no vecākas instalācijas, atjauninājums to pārvieto, lai abi neiedarbotos kopā.</li>
+  <li><code>Super + Shift + Ctrl + A</code> atver tavu noklusējuma aģentu.</li>
+  <li><code>Super + Alt + Space</code> atver lietotņu režģi.</li>
+  <li><code>Super + L</code> tagad cikliski pārslēdz flīzēšanas, peldošo un ritināšanas izkārtojumus tādā secībā, un <code>Super + P</code> ir pazudis.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> ieraksta ekrānu bez audio.</li>
+  <li>Turi Alt izvēlnē System, lai Reboot pārvērstu par Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> maina tavu pieteikšanās un diska paroles kopā.</li>
+  <li>Jaunas instalācijas iegūst pārskatāmu izvēļņu joslu.</li>
+  <li>Paziņojumi klusē, kamēr logs ir pilnekrānā.</li>
+  <li>Aizvērts klēpjdators ar ārēju barošanu vairs neiet miega režīmā.</li>
+  <li>Jaunas instalācijas sāk ASUS un Apple stila tastatūru augšējo rindu ar multivides taustiņiem. Turi Fn, lai iegūtu F1 līdz F12, vai palaid <code>omarchy device keyboard toprow fnkeys</code>, lai funkciju taustiņi būtu noklusējums. Visi tastatūras iestatījumi tagad dzīvo sadaļā <em>Setup &gt; Keyboard</em>.</li>
+  <li>Karstie taustiņi seko tavam tastatūras izkārtojumam: piesaistes uz / un . darbojas izkārtojumos, kuriem tiem vajag Shift, taustiņu piesaistu izvēlne nosauc taustiņus tā, kā tie ir uzdrukāti, un Right Alt turēšana, lai diktētu, darbojas izkārtojumos, kas to lieto kā AltGr.</li>
+  <li>Displeja taustiņš (klēpjdatoros, piemēram, Zenbook A16) cikliski pārslēdz darbvietas izkārtojumu, tāpat kā <code>Super + L</code>.</li>
+  <li>Papers aizstāj Evince kā dokumentu skatītājs. Papers neatver PostScript vai DVI failus.</li>
+  <li>iA Writer fonti vairs netiek instalēti. Omawrite tagad lieto IBM Plex Mono.</li>
+  <li>Moonlight vairs nav iepriekš instalēts. Tas ir sadaļā <em>Install &gt; Gaming</em>, un esošās instalācijas to patur.</li>
+</ul>
+
+<h2 id="more-features">Vairāk funkciju</h2>
+
+<ul>
+  <li>Pievienot <em>Setup &gt; Region</em> ar Language, Timezone un jaunu Formats iestatījumu datumiem, skaitļiem, naudai, mērvienībām un papīra izmēram, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Atvērt rokasgrāmatu tavā valodā no <em>Learn &gt; Omarchy</em> un tulkot to, ko saka <code>omarchy update</code>, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> un <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Pievienot Hex kā lokālu diktēšanas dzinēju blakus Superwhisper un Voxtype, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Pievienot Herdr darbvirsmas lietotni sadaļā <em>Install &gt; AI</em> ar tavu tēmu un tām pašām taustiņu piesaistēm kā termināļa herdr, autori <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> un <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> un <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Pievienot Antigravity sadaļā <em>Install &gt; AI</em>, autors <a href="https://github.com/pranavb">@pranavb</a> <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Pievienot Notion un WeChat sadaļā <em>Install &gt; Service</em>, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> un <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Pievienot MangoHud, Gamescope un GameMode kā Gaming Tools, ar kontroliera atbalstu katram palaidējam, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Pievienot Terminal, Browser un Activity Monitor lietotņu palaidējam un rādīt tur fokusētās lietotnes versiju, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> un <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Padarīt Glassy logus piemērojamus katram logam, termināļus un peldošās darbvietas ieskaitot, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Rādīt Dropbox sinhronizācijas gaitu un pārsūtīšanas ātrumu tā panelī, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Rādīt mikrofona līmeni uz ekrāna ierakstīšanas indikatora, autors <a href="https://github.com/jankeesvw">@jankeesvw</a> <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Pārdēvēt Tailscale savienojumus no paneļa un apzīmēt tos pēc tailnet, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> un <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Rādīt Wi-Fi paroli kā punktus ar atstarpēm, ar pārslēgu tās parādīšanai, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Rādīt pirmo atjauninājumu kā joslas atjauninājuma ikonu paziņojuma vietā, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Aicināt tevi iestatīt aģentu un pirksta nospiedumu, tiklīdz tu esi tiešsaistē, nevis pēc pirmā atjauninājuma, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Kratīt bloķēšanas ekrāna paroles lauku pie nepareizas paroles, autors <a href="https://github.com/jankeesvw">@jankeesvw</a> <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Rādīt, no kura aģenta nāk paroles pieprasījums, autors <a href="https://github.com/jankeesvw">@jankeesvw</a> <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Rādīt uznirstošos padomus uz joslas indikatora ikonām, autors <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Izvēlēties globālā ISO reģionu no tavas laika joslas, autors <a href="https://github.com/xdanger">@xdanger</a> <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Atvērt termināli mapē, ko tu skaties Folio, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Lietot sistēmas virsrakstjoslu Chrome un citos Chromium pārlūkos, lai peldoši pārlūka logi iegūtu Omarchy vadīklas, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> un <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Regulēt tastatūras izgaismojumu ar Ctrl un displeja spilgtuma taustiņiem tastatūrās bez izgaismojuma taustiņiem, autors <a href="https://github.com/ludagoo">@ludagoo</a> <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Regulēt tīmekļa kameras attēla iestatījumus un Shure MV7+ iebūvētos efektus no termināļa, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> un <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Rādīt vienu gaitas joslu yt-dlp lejupielādēm un pateikt, kāpēc viena neizdevās, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> un <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Iestatīt hibernāciju atbalstītos ARM datoros bez eksperimentālas atzīmes, autors <a href="https://github.com/birkskyum">@birkskyum</a> <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Taupīt enerģiju Intel klēpjdatoros ar intel-lpmd uz Meteor Lake, Arrow Lake-U un Wildcat Lake un Wi-Fi enerģijas taupīšanu uz Meteor Lake, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> un <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Iegūt pārlūku atjauninājumus, tiklīdz tie iznāk: Omarchy pakotņu repozitorijs tagad atjaunina pārlūkus uzreiz</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Apple Silicon uzlabojumi</h2>
+
+<p>Apple Silicon Mac pāriet uz Linux 7.3 uz jauna pamata, un esošās instalācijas jauninās uz vietas.</p>
+
+<ul>
+  <li>Katrs M1, M2 un M3 Mac, kopā ar MacBook Neo, ir testēts ar vietējo displeja un GPU atbalstu ieslēgtu pēc noklusējuma.</li>
+  <li>Steam un x86 lietotnes darbojas tieši, bez virtuālās mašīnas, kas vispirms jāpalaiž.</li>
+  <li>Plata gammas ekrāni, piemēram, Pro Display XDR un MacBook Liquid Retina XDR, rāda krāsas, kā paredzēts, nevis pārsātinātas.</li>
+  <li>Josla atbrīvo iegriezumu 14 collu un 16 collu MacBook Pro, un ārējie displeji darbojas no pirmās sāknēšanas.</li>
+  <li>Touch ID atkal aktivizējas pēc paroles pieprasījuma terminālī, sistēmas pieprasījumos un pieteikšanās ekrānā.</li>
+  <li>Austiņu mikrofoni darbojas atbalstītos MacBook.</li>
+  <li>btop rāda GPU lietojumu un temperatūras.</li>
+  <li>Mac sākas ātrāk.</li>
+  <li>Iegūsti macOS instalētāju ar <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Instalētājs lejupielādē caur tīklājiem un mērītiem tīkliem un vairs neizdodas pie “Writing boot files”. Daļēju instalāciju vienmēr var noņemt sadaļā <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Labojumi</h2>
+
+<ul>
+  <li>Labot darbvirsmas lietotņu klusu nogalināšanu, dodot PipeWire reāllaika prioritāti caur rtkit, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Padarīt atjauninājumus izturīgākus: iegūt parakstīšanas atslēgas bez publiskiem atslēgu serveriem, restartēt novecojušu čaulu pirms migrācijām un izlaist konfigurācijas kļūdas baneri, kad pats Hyprland tiek jaunināts, autori <a href="https://github.com/emirb">@emirb</a> un <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> un <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Pabeigt <code>omarchy update</code> pat tad, kad AUR pakotne neizdodas, autors <a href="https://github.com/falkoro">@falkoro</a> <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Noņemt .NET 9 izpildlaiku, kas salauza atjauninājumus, autors <a href="https://github.com/jasasonc">@jasasonc</a> <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Apturēt sāknēšanas sasalšanu pēc pareizas diska paroles, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Mēģināt vēlreiz pievienot diskus, kas tikko tika atbloķēti, autors <a href="https://github.com/jasasonc">@jasasonc</a> <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Paturēt termināļus dzīvus, kad kaut kam tajos beidzas atmiņa, autors <a href="https://github.com/birkskyum">@birkskyum</a> <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Neļaut aģentu lietojuma atsvaidzināšanai raustīt spēles, autori <a href="https://github.com/itstxl">@itstxl</a> un <a href="https://github.com/eisen0419">@eisen0419</a> <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> un <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Ļaut pārlūkiem un Steam paturēt ekrānu nomodā, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Apklusināt Hyprland sistēmas zvanu, lai termināļi beigtu zvanīt, autori <a href="https://github.com/dhh">@dhh</a> un <a href="https://github.com/alexissan">@alexissan</a> <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> un <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Izslēgt animācijas, kad Hyprland renderē uz CPU, autors <a href="https://github.com/scottjones">@scottjones</a> <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Paturēt hibernāciju pieejamu, kamēr Bitwarden darbojas šifrētās instalācijās, autors <a href="https://github.com/birkskyum">@birkskyum</a> <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Rādīt Wi-Fi signāla stabiņus, kas saskan savā starpā, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Atsvaidzināt laikapstākļus un atjauninājumu statusu, tiklīdz tīkls ir tiešsaistē, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Labot laikapstākļu prognozi, ko noraidīja Open-Meteo, autors <a href="https://github.com/AnPod">@AnPod</a> <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Piesaistīt Quake konsoli taustiņam virs Tab katrā izkārtojumā, autors <a href="https://github.com/AnPod">@AnPod</a> <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Paturēt bloķēšanas ekrānu tumšu pēc tam, kad multivides taustiņš to pamodina, autors <a href="https://github.com/raffsmagic">@raffsmagic</a> <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Atgūt pieteikšanās ekrānu pēc miega, kad nav lokālas sesijas, autors <a href="https://github.com/Sebo1411">@Sebo1411</a> <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Brīdināt par zemu akumulatoru pat tad, kad ir pievienots vājš lādētājs, autors <a href="https://github.com/sanjyay">@sanjyay</a> <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Atkal aktivizēt dīkstāves taimerus pēc to maiņas, autors <a href="https://github.com/rookepoole">@rookepoole</a> <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Neiekļaut atvienotus mikrofonus audio panelī, autors <a href="https://github.com/jasasonc">@jasasonc</a> <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instalēt Ghostscript, lai printeri bez draiveriem atkal drukātu, autors <a href="https://github.com/jasasonc">@jasasonc</a> <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Uzņemt ekrānuzņēmuma klikšķi jebkurā monitorā, ne tikai fokusētajā, autors <a href="https://github.com/falkoro">@falkoro</a> <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Paturēt uzlādes ikonu stabilu uzreiz pēc pievienošanas, autors <a href="https://github.com/fidecastro">@fidecastro</a> <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Piespiest GL renderētāju GTK4 lietotnēm NVIDIA, autors <a href="https://github.com/gladimdim">@gladimdim</a> <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Izvairīties no GPU iekāršanās AMD Baffin kartēs ekrāna ierakstīšanas laikā, autors <a href="https://github.com/andrewrbrady">@andrewrbrady</a> <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Padarīt Wine paplātes ikonas reaģējošas uz dubultklikšķi un labo klikšķi, autors <a href="https://github.com/ryanrhughes">@ryanrhughes</a> <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Labot GPU iekāršanos MacBookPro16,1, autors <a href="https://github.com/jonreyna">@jonreyna</a> <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Labot HP OmniBook X 14 skaļruņus, autors <a href="https://github.com/kk1987">@kk1987</a> <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Ieslēgt Panel Self Refresh Surface Pro 11 OLED, autors <a href="https://github.com/turbineBMW">@turbineBMW</a> <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Apklusināt ventilatorus T2 Mac datoros un noskaņot Zenbook 14 skaļruņus, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> un <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Labot ukify parakstīšanu un novecojušus sāknēšanas noklusējumus, autors <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> un <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Sakārtot palīdzību, lietojumu un izejas kodus duča komandu garumā, autors <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> un <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Pabeigt jaunināšanu bez failu konflikta starp Nautilus un Folio un paturēt Nautilus, ja cita instalēta lietotne to vēl vajag, autori <a href="https://github.com/kairosci">@kairosci</a> un <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> un <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Apturēt push-to-talk diktēšanu, kad tu atlaiž taustiņu pēc ātra pieskāriena vai displeja pārlādēšanas, autori <a href="https://github.com/ryanrhughes">@ryanrhughes</a> un <a href="https://github.com/seawolf-seno">@seawolf-seno</a> <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> un <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Atgūt darbvietas, ko atstāja atvienots monitors, un atvērt darbvirsmas pārklājumus fokusētajā monitorā, autori <a href="https://github.com/omarchybot">@omarchybot</a> un <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> un <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Labot pievienošanos jauniem ar paroli aizsargātiem Wi-Fi tīkliem, kad savienojuma saglabāšana to bloķēja, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Apturēt horizontālu līniju traucējumus HP ZBook Ultra G3a displejā, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> un <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Padarīt Battle.net atbilstošu displeja mērogam, autors <a href="https://github.com/ryanrhughes">@ryanrhughes</a> <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> un <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Atjaunot Omarchy komplektētos paplašinājumus, pārslēdzoties uz citu Chromium bāzētu pārlūku, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Atbrīvot atjauninājuma slēdzeni, ja tu aizver atjauninājuma termināli, kamēr tas gaida ievadi, autors <a href="https://github.com/shbernal">@shbernal</a> <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Ļaut pilnekrāna ekrāna ierakstiem lietot sistēmas atlasītāju, kad tu to esi ieslēdzis, autors <a href="https://github.com/Literato2">@Literato2</a> <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Tīri apturēt ekrāna ierakstus nekustīgā ekrānā ar rezerves ierakstītāju, autors <a href="https://github.com/omarchybot">@omarchybot</a> <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Paturēt tīmekļa kameras pieejamas Chromium bāzētos pārlūkos Snapdragon klēpjdatoros, autors <a href="https://github.com/birkskyum">@birkskyum</a> <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Padarīt skārienekrāna pārslēgu kontrolējošu īsto skāriena ievadi Surface ierīcēs, autors <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Apturēt World Clock avāriju darbvirsmas čaulā, kad tas ielādē avatarus, autors <a href="https://github.com/emirb">@emirb</a> <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Pievienot čaulas spraudni, neaizverot atvērtus paneļus un nepadarot tapeti tukšu, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Nolikt logu, ko paziņojums atver, priekšā, kad tu uz tā noklikšķini, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Tīri izslēgt MediaTek MT7925 Bluetooth, izslēdzot vai restartējot, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Ierobežot lielus ekrāna ierakstus līdz 4K, lai tie atskaņotos visur, autors <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Rādīt GPU btop Apple Silicon, autors <a href="https://github.com/maralcbr">@maralcbr</a> <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Lietot siltu dzintaru Gruvbox tastatūras izgaismojumam, autors <a href="https://github.com/fldc">@fldc</a> <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Apzīmēt 5120x2160 ultrawide režīmus kā 5K2K, autors <a href="https://github.com/JeppeBylov">@JeppeBylov</a> <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Paturēt redzamus flīzētus logus vietā, kad tu pārslēdz darbvietu uz peldošu, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Ļaut komplektētajām Game Vibes spēlēm darboties bezsaistē, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Uzlabot iebūvētā skaļruņa skaņu Flower Sakura, autors <a href="https://github.com/dhh">@dhh</a> <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Pilns izmaiņu saraksts</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 līdz v4.6.0</a></p>

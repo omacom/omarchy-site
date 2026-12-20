@@ -50,13 +50,17 @@ export function NewsPostPage({ post }: { post: NewsPost }) {
         <header>
           <p className="font-mono text-xs text-text-muted">
             {t('By')}{' '}
-            <a
-              href="https://dhh.dk"
-              rel="author"
-              className="text-text-secondary"
-            >
-              DHH
-            </a>{' '}
+            {post.authorUrl ? (
+              <a
+                href={post.authorUrl}
+                rel="author"
+                className="text-text-secondary"
+              >
+                {post.author}
+              </a>
+            ) : (
+              <span className="text-text-secondary">{post.author}</span>
+            )}{' '}
             {t('on')} <time dateTime={post.date}>{post.dateStr}</time>
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-text">

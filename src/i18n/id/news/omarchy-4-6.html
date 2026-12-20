@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 membawa pulang model terbuka. Agen coding kamu kini bisa berjalan di model yang sepenuhnya hidup di mesinmu sendiri, atau di mesin lain di tailnet kamu, diatur langsung dari panel agen.</p>
+
+<p>Fortnite kini kompatibel dengan Omarchy. Bootloader baru memungkinkan Secure Boot. Laptop NVIDIA RTX Spark dan DGX Spark terasa pas di rumah. Dan ada aplikasi Omarchy baru untuk file, media, konfigurasi, gambar, musik, dan game, semuanya diluncurkan dari dock baru di setiap workspace.</p>
+
+<p>Itu lebih dari 1.000 pull request yang digabungkan dari lebih dari 60 kontributor, hanya dalam empat minggu sejak 4.5.0.</p>
+
+<p>Sudah pakai Omarchy? Jalankan <em>Update &gt; Omarchy</em>. Mesin baru? Ambil ISO-nya. Setiap ISO punya SHA256 di bawahnya:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 untuk x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 untuk ARM</a> (NVIDIA DGX Spark, RTX Spark, dan Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 untuk Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>Dan edisi China:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 untuk x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 untuk ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 untuk Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Model lokal untuk agenmu</h2>
+
+<p>Omarchy adalah OS agentik untuk zaman para agen, dan kini agen-agen itu tidak butuh cloud.</p>
+
+<p>Buka panel agen (<code>Super + Ctrl + X</code>), tekan +, dan lihat di bawah Use a local model. Omarchy mencantumkan model terbuka yang cocok dengan mesin persis milikmu, dan menandai yang direkomendasikannya. Pilih satu, dan model itu terinstal, terunduh, dan mulai berjalan langsung di layar itu.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="Panel agen pada instalasi baru, dengan Inkling 2 Mini ditandai Recommended di bawah Use a local model pada memori 31 GiB, 62 token per detik, dan konteks 256K, dan Qwen3.8 27B sebagai pilihan lain" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="Panel agen sehari-hari yang mencampur cloud dan lokal: Fireworks dengan pengeluaran 30 hari, Grok dan Muse dengan batas sesi dan mingguannya, dan Inkling 2 Mini yang berjalan secara lokal dan dibintangi sebagai default" />
+</div>
+
+<p>Begitu berjalan, model lokal duduk di panel agen tepat di sebelah langganan cloud kamu, dan kamu bisa membintanginya sebagai default kamu.</p>
+
+<p><strong>Mulai dengan Inkling 2 Mini.</strong> Inkling 2 Mini dari Thinking Machines adalah yang direkomendasikan Omarchy di sebagian besar mesin, dari laptop 32 GB dengan grafis AMD atau Intel hingga RTX Spark 64 GB. Model ini benar-benar mumpuni, dan cepat.</p>
+
+<p>Model ini jadi lebih baik lagi dengan semua skill Omarchy di belakangnya. Ia tahu cara membuatkanmu tema, plugin, aplikasi, atau game, dan cara memperbaiki sistemmu saat ada yang rusak.</p>
+
+<p>Ada lebih banyak di katalog, dan Omarchy hanya menawarkan yang cocok dengan mesinmu:</p>
+
+<ul>
+  <li>Qwen3.8 27B, sebagai pilihan kedua di mesin 64 GB.</li>
+  <li>Qwen3.8 Flash Next, yang unggul di mesin dengan 128 GB.</li>
+  <li>DeepSeek V4.1 Flash dan GLM-5.3 Flash untuk sepasang DGX Spark yang terhubung kabel, dengan konteks hingga sejuta token.</li>
+</ul>
+
+<p>Punya satu mesin tangguh dan beberapa yang lebih ringan? Bagikan model lewat Tailscale dengan tombol di barisnya. Setiap mesin Omarchy lain di tailnet kamu kemudian menawarkannya di bawah <em>+ &gt; Use a network model</em>, dan menggunakannya seolah-olah lokal.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot, dan tidak ada lagi BIOS</h2>
+
+<p>Fortnite kini kompatibel dengan Omarchy. Instal Epic Games dari <em>Install &gt; Gaming</em> untuk mendapatkan launcher Linux native dari Epic, yang menyiapkan Proton untukmu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="Lobby Battle Royale Fortnite yang berjalan dalam jendela di desktop Omarchy" /></p>
+
+<p><strong>Bootloader baru.</strong> Yang memungkinkannya adalah systemd-boot, yang kini dipakai untuk boot pada instalasi baru di mesin UEFI. Ia menghadirkan Secure Boot dengan kernel dan bootloader yang ditandatangani oleh Omarchy. Kernel Omarchy dibangun dengan hal-hal yang diperiksa anti-cheat, seperti perlindungan DMA IOMMU dan kernel lockdown.</p>
+
+<p>Sudah terinstal? <em>Setup &gt; Security &gt; Secure Boot</em> memindahkan mesinmu, dengan boot uji coba dulu yang kembali ke bootloader lama jika ada yang salah. Peralihannya satu arah, dan ia menghapus snapshot yang diambil sebelumnya, jadi pastikan kamu tidak membutuhkan salah satunya terlebih dahulu.</p>
+
+<p><strong>Bersihkan kunci sekali, untuk saat ini.</strong> Secure Boot adalah untuk mesin x86 dengan chip TPM 2.0. Untuk saat ini, mengaktifkannya berarti masuk ke BIOS kamu sekali untuk membersihkan kunci Secure Boot-nya, lalu menjalankan <code>sudo omarchy-boot-secure enable</code> untuk menambahkan kunci Omarchy. <a href="/manual/security/#secure-boot">Panduan Secure Boot</a> punya langkah-langkah untuk mesinmu.</p>
+
+<p>Kami akan segera mengajukan shim kami ke Microsoft untuk ditandatangani, dan begitu selesai, itu akan bekerja dengan secure boot langsung sejak awal, tanpa perlu utak-atik BIOS.</p>
+
+<p><strong>Snapshot saat boot.</strong> Tahan Space saat boot, atau pilih <em>System &gt; Snapshots</em>, untuk boot snapshot yang lebih lama sekali. Suka? Jadikan sistem dengan Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark dan DGX Spark</h2>
+
+<p>Omarchy 4.6 kini punya dukungan penuh dan resmi untuk dua laptop RTX Spark: <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> dan <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Kami akan bekerja sama dengan vendor RTX Spark lainnya untuk menawarkan verifikasi serupa.</p>
+
+<p><strong>Model yang disesuaikan dengan memorimu.</strong> Di mesin-mesin ini GPU berbagi satu pool memori besar dengan seluruh komputer, jadi model yang ditawarkan Omarchy tergantung pada berapa banyak RAM yang kamu beli. Setiap pilihan diukur di laptop aslinya:</p>
+
+<ul>
+  <li>Dengan 64 GB, Inkling 2 Mini adalah rekomendasi. Di XPS 16 ia dimuat dalam 33 GiB dan menulis 78 token per detik, dengan konteks 256K.</li>
+  <li>Dengan 128 GB, Qwen3.8 Flash Next memimpin. Di ProArt P14 ia dimuat dalam 82 GiB dan menulis 94 token per detik, dengan konteks 256K.</li>
+</ul>
+
+<p><strong>Dan DGX Spark.</strong> Ini bukan sekadar kotak untuk model: DGX Spark menjalankan desktop Omarchy penuh, jadi ia bisa jadi komputer harianmu juga. Memori yang dilepaskan model kini langsung kembali ke sistem. Hubungkan dua DGX Spark dengan kabel, dan panel agen menawarkan untuk mengaturnya menjalankan DeepSeek V4.1 Flash di keduanya, dengan sejuta token konteks.</p>
+
+<h2 id="a-dock-on-every-workspace">Dock di setiap workspace</h2>
+
+<p>Dock dulu hanya tinggal di workspace floating, kini tiling juga bisa melakukannya. Terintegrasi dengan indah dengan ikon-ikon baru agar cocok dengan latar belakangnya. Dan menjadi berkaca secara otomatis saat visibilitas membutuhkannya.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="Dock di workspace kosong, ikon-ikonnya berdiri polos di wallpaper matahari terbenam dengan seekor rusa di tepi danau pegunungan" /></p>
+
+<p>Buka jendela, dan ikon-ikon berpindah ke rak berkaca.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="Dock di rak berkacanya di bawah Folio dan Neovim, begitu jendela terbuka" /></p>
+
+<p>Klik kanan tombol apps untuk mengubah posisi, tata letak, visibilitas, atau latar belakang dock, atau seret ke tepi layar lain. Tombol apps membuka grid semua aplikasi yang kamu punya, yang juga dibuka oleh <code>Super + Alt + Space</code>.</p>
+
+<h2 id="tiling-refined">Tiling, disempurnakan</h2>
+
+<p>Tiling masih jadi jantung Omarchy, dan kini jendela yang mengambang di atasnya lebih mudah ditangani.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Jendela floating dengan titlebar: btop, Omawrite, YouTube, dan Folio, masing-masing dengan tombol minimize, maximize, tile, dan close" /></p>
+
+<p>Setiap jendela floating mendapat titlebar, di workspace mana pun. Itu berlaku untuk dialog, aplikasi yang terbuka floating, dan apa pun yang kamu keluarkan dengan <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Set ikon dalam warna temamu</h2>
+
+<p>Ikon aplikasi kini hadir sebagai set ikon, dipilih terpisah dari temamu. Tema menyediakan warna tempat set itu digambar.</p>
+
+<p>Pilih satu dari pratinjau di bawah <em>Appearance &gt; Icons</em>, atau instal lebih banyak dari git dengan <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="Grid aplikasi di Last Horizon, dengan setiap aplikasi terinstal digambar dalam set ikon Papercraft dalam warna tema" /></p>
+
+<h2 id="new-omarchy-apps">Aplikasi Omarchy baru</h2>
+
+<p>Omarchy 4.6 menambahkan lima aplikasi miliknya lagi ke yang dibawa 4.5. Seperti Hype, Signed, dan Omawrite, mereka dibangun dengan Qt, mengutamakan keyboard, mengikuti tema dan bahasamu saat kamu beralih, dan melakukan satu hal dengan baik.</p>
+
+<h3 id="folio-for-files">Folio untuk file</h3>
+
+<p>Folio adalah pengelola file milik Omarchy sendiri. Ia menggantikan Nautilus di setiap instalasi, termasuk yang sudah ada, dan <code>Super + Shift + F</code> membukanya seperti sebelumnya.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio di Catppuccin Latte, menampilkan folder wallpaper dalam tampilan kolom dengan pratinjau gambar yang dipilih" /></p>
+
+<p>Kamu mendapatkan tampilan grid, list, dan column, plus pratinjau ukuran penuh dengan Space untuk gambar, video, PDF, dan Markdown. Dropbox, Taildrop, LocalSend, dan mesin tailnet kamu semuanya hanya sekali klik.</p>
+
+<p>Folio juga menangani dialog Open dan Save untuk aplikasi lain, jadi browser dan editor kamu mendapatkan tampilan, sidebar, dan tombol yang sama.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview untuk gambar, video, dan musik</h3>
+
+<p>Omaview adalah penampil gambar dan pemutar media milik Omarchy sendiri, dan ia menggantikan imv dan mpv. Buka foto, video, lagu, atau seluruh folder dalam satu jendela.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview di Everforest, menampilkan folder berisi dua belas wallpaper sebagai grid" /></p>
+
+<p>Folder terbuka sebagai grid, di mana video di bawah pointer membalik-balik frame dari seluruh klip. Video mendapatkan timeline dengan frame pratinjau dan tanda chapter, plus subtitle dan track audio berdasarkan bahasa.</p>
+
+<h3 id="plain-for-config-files">Plain untuk file konfigurasi</h3>
+
+<p>Instalasi baru membuka file konfigurasi dan teks di Plain: tombol reguler seperti <code>Ctrl + S</code>, <code>Ctrl + Z</code>, dan <code>Ctrl + F</code>, warna temamu, dan penyimpanan yang tidak pernah merusak file.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain di Gruvbox, mengedit ~/.config/hypr/hyprland.lua dengan file konfigurasi lain dari folder itu di sidebar" /></p>
+
+<p>Neovim masih terinstal, dan instalasi yang sudah ada tetap menjadikannya editor mereka. Editor apa pun yang kamu pilih di bawah <em>Setup &gt; Defaults &gt; Editor</em> kini membuka file teks dari setiap aplikasi. Dan file Markdown kini terbuka di Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi menghidupkan ide gambar, video, dan musikmu</h3>
+
+<p>Fantasi membuat gambar, klip video, dan lagu di mesinmu sendiri dengan model lokal Omarchy. Jelaskan sebuah gambar dan saksikan ia muncul. Lalu ubah dengan mengatakan apa yang harus berubah, mulai dari gambar milikmu sendiri, atau gabungkan hingga empat gambar.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi menampilkan kabin di bawah cahaya utara, dengan seekor rubah dan mercusuar dalam riwayat di sampingnya" /></p>
+
+<p>Ia berjalan pada model lokal yang sama seperti agenmu, dan Omarchy menawarkan yang memorinya dimiliki mesinmu:</p>
+
+<ul>
+  <li>Gambar: FLUX.2 Klein 4B membutuhkan 12 GiB, dan Z-Image Turbo 15 GiB.</li>
+  <li>Video: MiniMax H3 membutuhkan 25 GiB, jadi untuk mesin dengan 64 GB.</li>
+  <li>Musik: ACE-Step 1.5 Turbo membutuhkan 8 GiB, begitu juga Stable Audio 3 di mesin NVIDIA.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes membuat musik</h3>
+
+<p>Flowtunes memutar musik tanpa henti dalam genre yang kamu pilih, dibuat di mesinmu sendiri oleh model musik lokal. Pilih Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Classical, atau salah satu lainnya, dan musik tidak pernah berhenti.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes memutar lagu lo-fi, bentuknya digambar dalam titik-titik di atas aurora" /></p>
+
+<p>Dua lagu berikutnya selalu siap, jadi melewatkan lagu tidak pernah menunggu. Aktifkan lirik dan lagu-lagu dinyanyikan, dalam bahasamu.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes adalah arcade kecil untuk game yang dibuat agenmu, terbuka layar penuh dengan cracktro demoscene sebagai menu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="Menu cracktro Game Vibes di Hackerman, dengan Cards dipilih dan Checkmate serta game lain di sampingnya" /></p>
+
+<p>Ia dilengkapi empat game: Checkmate, catur 3D dengan empat set pahatan; Cards, Klondike solitaire dalam empat seri kartu; Neon Swarm; dan Death Wish, platformer sepuluh ruangan.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate di Retro 82, dengan bidak Midnight Atelier siap di papan" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards di White, dengan pembagian Klondike baru" />
+</div>
+
+<p>Buat yang baru dengan <em>Make something cool &gt; Game</em> di panel agen, atau instal milik orang lain dari git dengan <em>Install &gt; Gaming &gt; Game Vibes</em>, sama seperti tema.</p>
+
+<p>Lalu terus kerjakan secara langsung dengan agenmu di studio Game Vibes. Ia bekerja dengan model lokal juga: minta game Pong, dan Inkling 2 Mini, yang berjalan di sini di DGX Spark melintasi tailnet, membangunnya sementara studio menghitung waktu dan memeriksa game seiring berjalannya.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="Studio Game Vibes membuat game Pong dengan Inkling 2 Mini di DGX Spark, layar pembuatan game di kiri dan chat di kanan" /></p>
+
+<h2 id="a-new-login-and-boot">Login dan boot baru</h2>
+
+<p>Layar boot yang meminta kata sandi disk kamu kini digambar oleh Omarchy sendiri, dan layar login juga baru. Mematikan memudar ke tanda Omarchy dalam warna temamu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="Layar login baru dalam tiga tema, Rosé Pine, Ristretto, dan Nord, masing-masing dengan logo Omarchy di atas kolom kata sandi" /></p>
+
+<p>Menjalankan server, atau mesin di lokasi aman? <em>Setup &gt; Security &gt; Passwordless Login</em> mem-boot mesin terenkripsi langsung ke desktop, tanpa kata sandi untuk diketik, untuk boot berikutnya, tiga boot berikutnya, atau selalu. Ia menggantikan pemasangan tanpa enkripsi: setiap instalasi kini terenkripsi, dan kamu memutuskan di mana aman untuk melewati prompt itu.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Pengaturan sidik jari dalam satu panel</h2>
+
+<p>Mengatur sidik jari dulu terjadi di terminal. Kini ia adalah panel layar penuh yang menyetel masuk seperti transmisi lama saat terbuka, dan pecah lagi begitu jarimu terdaftar.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instalasi yang bisa menandingi pitstop F1</h2>
+
+<p>Rekor untuk instalasi Omarchy 4.5 penuh adalah 7 detik. Di perangkat keras cepat, 4.6 melakukannya dalam 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="Layar akhir penginstal: Installed Omarchy in 2.51s, You can now remove the install medium, dan tombol Reboot Now" /></p>
+
+<p><strong>Coba sebelum instal.</strong> Boot ISO dan tekan Space di layar sambutan untuk mencoba desktop Omarchy penuh tanpa menyentuh disk-mu, di x86 dan ARM sama. Perangkat keras dan driver mesinmu diatur untuk sesi itu, jadi kamu bisa menguji Wi-Fi, suara, tema, dan aplikasi secara nyata.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy kini punya edisinya sendiri untuk China.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="Latar belakang default Jade Horse: kuda-kuda berlari melintasi lembah pegunungan hijau berkabut di bawah bulan purnama" /></p>
+
+<p>ISO China:</p>
+
+<ul>
+  <li>Mengikat Bilibili, Weibo, Qwen, DeepSeek, dan Amap ke tombol yang membuka YouTube, X, ChatGPT, Grok, dan Maps di tempat lain.</li>
+  <li>Menyembunyikan layanan yang tidak dapat dijangkau di sana.</li>
+  <li>Menukar Slack dengan DingTalk dan Cloudflare DNS dengan AliDNS.</li>
+  <li>Mengunduh paket milik Omarchy sendiri, termasuk ARM, dari mirror di China, dan mengarahkan paket npm, Go, Rust, Python, Ruby, Elixir, dan PHP ke mirror lokal juga.</li>
+  <li>Mulai dengan tema Jade Horse.</li>
+</ul>
+
+<p>Sudah terinstal? <em>Setup &gt; Region &gt; Edition</em> mengalihkan mesin antara edisi China dan global, tanpa instal ulang.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome adalah browser default baru</h2>
+
+<p>Instalasi baru kini mendapatkan Google Chrome, bukan Chromium. Ia terbuka langsung ke jendela browser, tanpa layar sambutan dan ekstensi Omarchy sudah terpasang.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome pada instalasi baru, terbuka di omarchy.org dengan ekstensi Omarchy di toolbar" /></p>
+
+<ul>
+  <li>Lebih cepat, karena Google membangunnya dengan profile-guided optimization: Speedometer 32 vs 25 di Ryzen AI Max+.</li>
+  <li>Masuk untuk menyinkronkan bookmark dan kata sandi langsung bekerja.</li>
+  <li>Netflix dan video DRM lain akhirnya bisa diputar.</li>
+  <li>Jendela baru terbuka dalam waktu jauh di bawah sepersepuluh detik.</li>
+  <li>Video diputar dan direkam dengan akselerasi perangkat keras.</li>
+</ul>
+
+<p>Sudah pakai Chromium? Kamu akan ditawari peralihan sekali, setelah update. Ladybird ada di bawah <em>Install &gt; Browser</em> untuk yang penasaran.</p>
+
+<h2 id="themes-that-move">Tema yang bergerak</h2>
+
+<p>Intro tema kini dikirim dalam paketnya sendiri, dengan yang baru untuk Gruvbox, Kanagawa, Lupine, dan Solitude. Mengganti latar belakang memutar intro yang baru dan meluncur melintasi setiap monitor tanpa kilatan hitam.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Delapan tema kini juga punya loop latar belakang live yang diputar menggantikan gambar diam saat animasi aktif: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack, dan White. Saat baterai, mereka menampilkan gambar diam untuk menghemat daya.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Panel baru</h2>
+
+<p><strong>Displays.</strong> Panel display kini menampilkan satu monitor pada satu waktu, dengan kecerahan, skala, resolusi, dan refresh rate sendiri. Di bawahnya adalah peta semua display kamu pada ukuran relatif aslinya. Seret satu di sebelah yang lain dan ia menempel pada tempatnya, klik kanan untuk memutarnya, atau balik seluruh pengaturan antara Extend dan Mirror.</p>
+
+<p><strong>Power.</strong> Panel power menampilkan ukuran dan kesehatan bateraimu, 24 jam terakhir, dan berapa lama layar menyala, dengan penghemat baterai. Ia juga menampilkan berapa banyak baterai yang dipakai tidur terakhir. Di laptop yang didukung, ia juga mengatur batas pengisian, dengan top-up ke 100% untuk saat kamu bepergian.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="Panel display di Lumon, dengan ukuran teks dan skala untuk display yang dipilih dan peta tata letak dua display" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="Panel power, dengan baterai penuh, ukuran dan kesehatannya, riwayat baterai 24 jam, waktu layar menyala, dan profil daya" />
+</div>
+
+<p>Pilihan display kamu kini disimpan per monitor fisik, bukan per port. Jadi saat dock kamu memutuskan display eksternal kamu hari ini DP-3 bukan DP-1, ia tetap muncul seperti saat kamu meninggalkannya. Pengaturan yang dulu tinggal di <code>~/.config/hypr/monitors.lua</code> berpindah ke panel secara otomatis.</p>
+
+<p>Ada lagi:</p>
+
+<ul>
+  <li>Panel kamera untuk menyetel gambar webcam kamu.</li>
+  <li>Panel untuk mikrofon Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code>, dan <code>omarchy bluetooth</code> untuk terminal, dan <code>omarchy rollcall</code> untuk memeriksa bahwa semua perangkat kerasmu bekerja.</li>
+  <li>Masuk GitHub dari <em>Setup &gt; Git</em>, dengan halaman token terisi untukmu.</li>
+</ul>
+
+<h2 id="faster-everywhere">Lebih cepat di mana-mana</h2>
+
+<p>Desktop kini tetap mulus di bawah tekanan memori. Hyprland dan shell tidak pernah ditukar keluar dan mendapat prioritas di atas aplikasi, dan zram dibatasi pada 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Grafik stall frame terburuk di bawah tekanan memori: 160 ms sebelumnya, 17 ms sesudahnya" /></p>
+
+<ul>
+  <li>Boot tidak lagi menunggu jaringan atau firewall, dan stall setelah update hilang. Itu menghemat satu atau dua detik di setiap boot, dan mesin NVIDIA boot sekitar 1,5 detik lebih cepat lagi.</li>
+  <li>Shutdown dan reboot juga lebih cepat, dengan layanan pengguna diberi 2 detik untuk berhenti bukan 5.</li>
+  <li>Terminal, Bash, dan sesi itu sendiri mulai lebih cepat, dan pemilih latar belakang terbuka seketika.</li>
+  <li>Mesin dengan 8 GB mendapatkan penyetelan memorinya sendiri.</li>
+  <li>GPU AMD dan Intel terintegrasi kini dapat menggunakan semua kecuali 8 GiB dari RAM kamu, bukan setengahnya, yang memberi model lokal lebih banyak ruang.</li>
+  <li>Drive terpasang dengan automounter native, pencetakan mulai hanya saat kamu mencetak, dan Omarchy memberitahumu saat aplikasi kehabisan memori.</li>
+  <li>Instalasi lebih cepat, dengan paket perangkat keras dalam satu batch dan driver prebuilt menggantikan mengompilasinya. ISO-nya juga lebih kecil.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Laptop Snapdragon</h2>
+
+<p>Laptop Snapdragon kini adalah mesin Omarchy yang hebat, dan lebih banyak yang langsung bekerja dengan setiap rilis.</p>
+
+<p>ASUS Zenbook A14 dan Zenbook A16 adalah integrasi unggulan kami. Instal Omarchy di salah satunya, dan semuanya bekerja dari boot pertama.</p>
+
+<p>Lenovo Yoga Slim 7x tepat di belakang mereka, kini dengan tidur dan hibernasi yang andal.</p>
+
+<p>Ini juga langsung bekerja:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 dan S 16, dan ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x dan IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” dan 15”), dan Surface Pro 11 (OLED dan LCD)</li>
+  <li>HP: OmniBook X 14 dan OmniBook 3</li>
+  <li>Acer Aspire 16 AI dan Samsung Galaxy Book4 Edge 14</li>
+  <li>Laptop Snapdragon X2 seperti Lenovo ThinkPad T14s Gen 7 dan HP OmniBook X16</li>
+</ul>
+
+<p>Anduril BlueChip juga didukung.</p>
+
+<p>Laptop Snapdragon 8cx, 850, 835, dan 7c yang lebih lama juga bisa boot.</p>
+
+<p>Omarchy juga menginstal paket firmware untuk masing-masing dari 33 mesin Snapdragon. Jadi mesin yang belum pernah punya Windows tetap mendapatkan suara, pembacaan baterai, dan akselerasi GPU.</p>
+
+<h2 id="more-hardware">Perangkat keras lainnya</h2>
+
+<ul>
+  <li>Mesin NVIDIA di kernel Omarchy kini menggunakan modul driver prebuilt, jadi update kernel tidak lagi berhenti untuk mengompilasi driver. Laptop NVIDIA mendapatkan Dynamic Boost.</li>
+  <li>Mac Apple Silicon kini dapat memilih channel stable di bawah <em>Update &gt; Channel</em>, dan Omarchy mengirim build miliknya sendiri dari paket dukungan Mac.</li>
+  <li>Display wide-gamut seperti Pro Display XDR tidak lagi menampilkan warna oversaturated di Apple Silicon, dan Mac Intel mendapatkan kamera FaceTime HD-nya.</li>
+  <li>HP ZBook Ultra G3a mendapatkan speaker, mikrofon, dan pendaftaran sidik jari yang bekerja, dan tidak lagi membeku selama 80 detik saat bangun dari tidur.</li>
+  <li>HP OmniBook Ultra 14 mendapatkan suara yang bekerja.</li>
+  <li>ASUS Zenbook A16 tidur dengan andal lagi, dan Zenbook 14 mendapatkan deep sleep.</li>
+  <li>Raspberry Pi 4 mendapatkan Bluetooth dan 1440p, laptop ChromeOS seperti Googlebooks menangani tutupnya, dan pembaca sidik jari FocalTech kini bekerja.</li>
+  <li>Keyboard Razer menyala dalam warna temamu.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Default dan hotkey yang berubah</h2>
+
+<ul>
+  <li>Gerakan touchpad aktif secara default: tiga jari ke kiri atau kanan mengganti workspace, ke atas mengaktifkan/menonaktifkan konsol agen, dan ke bawah membuka menu Omarchy. Empat jari ke kiri atau kanan memindahkan jendela ke workspace berikutnya, dan ke bawah mengaktifkan/menonaktifkan fullscreen. Sudah mengatur punyamu sendiri? Update membiarkan punyamu. Lebih suka tidak punya? Atur <code>omarchy_default_gestures = false</code> di <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> membuka panel agen. Jika kamu masih mengikatnya ke dikte dari instalasi lama, update memindahkannya agar keduanya tidak menyala bersamaan.</li>
+  <li><code>Super + Shift + Ctrl + A</code> membuka agen default kamu.</li>
+  <li><code>Super + Alt + Space</code> membuka grid aplikasi.</li>
+  <li><code>Super + L</code> kini berputar antara layout tiling, floating, dan scrolling dalam urutan itu, dan <code>Super + P</code> hilang.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> merekam layar tanpa audio.</li>
+  <li>Tahan Alt di menu System untuk mengubah Reboot menjadi Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> mengubah kata sandi login dan disk kamu bersamaan.</li>
+  <li>Instalasi baru mendapatkan bilah menu yang jelas.</li>
+  <li>Notifikasi tetap diam saat jendela fullscreen.</li>
+  <li>Laptop tertutup dengan daya eksternal tidak lagi suspend.</li>
+  <li>Instalasi baru memulai baris atas keyboard gaya ASUS dan Apple pada tombol media. Tahan Fn untuk F1 hingga F12, atau jalankan <code>omarchy device keyboard toprow fnkeys</code> untuk menjadikan tombol fungsi sebagai default. Semua pengaturan keyboard kini tinggal di bawah <em>Setup &gt; Keyboard</em>.</li>
+  <li>Hotkey mengikuti tata letak keyboard kamu: binding pada / dan . bekerja pada tata letak yang membutuhkan Shift untuknya, menu keybindings menamai tombol seperti yang dicetak, dan menahan Right Alt untuk mendikte bekerja pada tata letak yang menggunakannya sebagai AltGr.</li>
+  <li>Tombol display (di laptop seperti Zenbook A16) berputar layout workspace, seperti <code>Super + L</code>.</li>
+  <li>Papers menggantikan Evince sebagai penampil dokumen. Papers tidak membuka file PostScript atau DVI.</li>
+  <li>Font iA Writer tidak lagi terinstal. Omawrite kini menggunakan IBM Plex Mono.</li>
+  <li>Moonlight tidak lagi terinstal sebelumnya. Ia ada di bawah <em>Install &gt; Gaming</em>, dan instalasi yang sudah ada tetap menyimpannya.</li>
+</ul>
+
+<h2 id="more-features">Fitur lainnya</h2>
+
+<ul>
+  <li>Tambahkan <em>Setup &gt; Region</em> dengan Language, Timezone, dan pengaturan Formats baru untuk tanggal, angka, uang, satuan, dan ukuran kertas oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Buka manual dalam bahasamu dari <em>Learn &gt; Omarchy</em>, dan terjemahkan apa yang dikatakan <code>omarchy update</code>, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> dan <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Tambahkan Hex sebagai mesin dikte lokal di samping Superwhisper dan Voxtype oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Tambahkan aplikasi desktop Herdr ke <em>Install &gt; AI</em>, dengan temamu dan keybinding yang sama seperti herdr terminal, oleh <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> dan <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> dan <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Tambahkan Antigravity ke <em>Install &gt; AI</em> oleh <a href="https://github.com/pranavb">@pranavb</a> di <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Tambahkan Notion dan WeChat ke <em>Install &gt; Service</em> oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> dan <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Tambahkan MangoHud, Gamescope, dan GameMode sebagai Gaming Tools, dengan dukungan controller untuk setiap launcher, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Tambahkan Terminal, Browser, dan Activity Monitor ke launcher aplikasi, dan tampilkan versi aplikasi yang fokus di sana, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> dan <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Buat jendela Glassy berlaku untuk setiap jendela, termasuk terminal dan workspace floating, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Tampilkan progres sinkronisasi Dropbox dan kecepatan transfer di panelnya oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Tampilkan level mikrofon pada indikator perekaman layar oleh <a href="https://github.com/jankeesvw">@jankeesvw</a> di <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Ganti nama koneksi Tailscale dari panel, dan labeli berdasarkan tailnet, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> dan <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Tampilkan kata sandi Wi-Fi sebagai titik berjarak, dengan toggle untuk mengungkapkannya, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Tampilkan update pertama sebagai ikon update bilah, bukan notifikasi oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Undang kamu untuk mengatur agen dan sidik jari begitu kamu online, bukan setelah update pertama, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Goyangkan kolom kata sandi layar kunci pada kata sandi yang salah oleh <a href="https://github.com/jankeesvw">@jankeesvw</a> di <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Tampilkan agen mana prompt kata sandi berasal oleh <a href="https://github.com/jankeesvw">@jankeesvw</a> di <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Tampilkan tooltip pada ikon indikator bilah oleh <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> di <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Pilih wilayah ISO global dari zona waktumu oleh <a href="https://github.com/xdanger">@xdanger</a> di <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Buka terminal di folder yang kamu lihat di Folio oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Gunakan title bar sistem di Chrome dan browser berbasis Chromium lain, jadi jendela browser floating mendapatkan kontrol Omarchy oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> dan <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Sesuaikan backlight keyboard dengan Ctrl dan tombol kecerahan display pada keyboard tanpa tombol backlight oleh <a href="https://github.com/ludagoo">@ludagoo</a> di <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Sesuaikan pengaturan gambar webcam dan efek onboard Shure MV7+ dari terminal oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> dan <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Tampilkan satu progress bar untuk unduhan yt-dlp, dan katakan mengapa satu gagal oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> dan <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Atur hibernasi di mesin ARM yang didukung tanpa flag eksperimental oleh <a href="https://github.com/birkskyum">@birkskyum</a> di <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Hemat daya di laptop Intel dengan intel-lpmd di Meteor Lake, Arrow Lake-U, dan Wildcat Lake, dan hemat daya Wi-Fi di Meteor Lake, oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> dan <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Dapatkan update browser begitu dirilis: repositori paket Omarchy kini memperbarui browser segera</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Peningkatan Apple Silicon</h2>
+
+<p>Mac Apple Silicon berpindah ke Linux 7.3 pada fondasi baru, dan instalasi yang sudah ada upgrade di tempat.</p>
+
+<ul>
+  <li>Setiap Mac M1, M2, dan M3, bersama dengan MacBook Neo, diuji dengan dukungan display dan GPU native aktif secara default.</li>
+  <li>Aplikasi Steam dan x86 berjalan langsung, tanpa mesin virtual untuk dimulai terlebih dahulu.</li>
+  <li>Layar wide-gamut seperti Pro Display XDR dan Liquid Retina XDR MacBook menampilkan warna sebagaimana mestinya, bukan oversaturated.</li>
+  <li>Bilah membersihkan notch pada MacBook Pro 14 inci dan 16 inci, dan display eksternal bekerja dari boot pertama.</li>
+  <li>Touch ID aktif kembali setelah prompt kata sandi, di terminal, di prompt sistem, dan di layar login.</li>
+  <li>Mikrofon headset bekerja di MacBook yang didukung.</li>
+  <li>btop menampilkan penggunaan GPU dan suhu.</li>
+  <li>Mac mulai lebih cepat.</li>
+  <li>Dapatkan installer macOS dengan <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>Installer mengunduh melalui hotspot dan jaringan terukur, dan tidak lagi gagal di “Writing boot files”. Instalasi parsial selalu dapat dihapus di bawah <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Perbaikan</h2>
+
+<ul>
+  <li>Perbaiki aplikasi desktop yang diam-diam terbunuh dengan memberi PipeWire prioritas realtime melalui rtkit oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Buat update lebih kokoh: ambil kunci penandatanganan tanpa public keyserver, restart shell yang basi sebelum migrasi, dan lewati banner kesalahan konfigurasi saat Hyprland sendiri di-upgrade, oleh <a href="https://github.com/emirb">@emirb</a> dan <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> dan <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Selesaikan <code>omarchy update</code> bahkan saat paket AUR gagal oleh <a href="https://github.com/falkoro">@falkoro</a> di <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Hapus runtime .NET 9 yang merusak update oleh <a href="https://github.com/jasasonc">@jasasonc</a> di <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Hentikan boot membeku setelah kata sandi disk yang benar oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Coba lagi memasang drive yang baru saja dibuka kuncinya oleh <a href="https://github.com/jasasonc">@jasasonc</a> di <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Jaga terminal tetap hidup saat sesuatu di dalamnya kehabisan memori oleh <a href="https://github.com/birkskyum">@birkskyum</a> di <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Jaga refresh penggunaan agen agar tidak membuat game tersendat oleh <a href="https://github.com/itstxl">@itstxl</a> dan <a href="https://github.com/eisen0419">@eisen0419</a> di <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> dan <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Biarkan browser dan Steam menjaga layar tetap menyala oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Bisukan bel sistem Hyprland agar terminal berhenti berbunyi oleh <a href="https://github.com/dhh">@dhh</a> dan <a href="https://github.com/alexissan">@alexissan</a> di <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> dan <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Matikan animasi saat Hyprland merender di CPU oleh <a href="https://github.com/scottjones">@scottjones</a> di <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Jaga hibernasi tetap tersedia saat Bitwarden berjalan di instalasi terenkripsi oleh <a href="https://github.com/birkskyum">@birkskyum</a> di <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Tampilkan bar sinyal Wi-Fi yang saling setuju oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Segarkan cuaca dan status update begitu jaringan online oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Perbaiki prakiraan cuaca yang ditolak oleh Open-Meteo oleh <a href="https://github.com/AnPod">@AnPod</a> di <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Ikat konsol Quake ke tombol di atas Tab di setiap tata letak oleh <a href="https://github.com/AnPod">@AnPod</a> di <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Jaga layar kunci tetap gelap setelah tombol media membangunkannya oleh <a href="https://github.com/raffsmagic">@raffsmagic</a> di <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Pulihkan layar login setelah tidur saat tidak ada sesi lokal oleh <a href="https://github.com/Sebo1411">@Sebo1411</a> di <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Peringatkan tentang baterai rendah bahkan saat charger lemah tercolok oleh <a href="https://github.com/sanjyay">@sanjyay</a> di <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Aktifkan kembali timer idle setelah mengubahnya oleh <a href="https://github.com/rookepoole">@rookepoole</a> di <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Tinggalkan mikrofon yang tidak tercolok dari panel audio oleh <a href="https://github.com/jasasonc">@jasasonc</a> di <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instal Ghostscript agar printer tanpa driver mencetak lagi oleh <a href="https://github.com/jasasonc">@jasasonc</a> di <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Jepret klik screenshot di monitor mana pun, bukan hanya yang fokus, oleh <a href="https://github.com/falkoro">@falkoro</a> di <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Jaga ikon pengisian tetap stabil tepat setelah mencolok oleh <a href="https://github.com/fidecastro">@fidecastro</a> di <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Paksa renderer GL untuk aplikasi GTK4 di NVIDIA oleh <a href="https://github.com/gladimdim">@gladimdim</a> di <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Hindari GPU hang di kartu AMD Baffin selama perekaman layar oleh <a href="https://github.com/andrewrbrady">@andrewrbrady</a> di <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Buat ikon tray Wine merespons klik ganda dan klik kanan oleh <a href="https://github.com/ryanrhughes">@ryanrhughes</a> di <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Perbaiki GPU hang di MacBookPro16,1 oleh <a href="https://github.com/jonreyna">@jonreyna</a> di <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Perbaiki speaker HP OmniBook X 14 oleh <a href="https://github.com/kk1987">@kk1987</a> di <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Aktifkan Panel Self Refresh untuk Surface Pro 11 OLED oleh <a href="https://github.com/turbineBMW">@turbineBMW</a> di <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Tenangkan kipas di Mac T2, dan setel speaker Zenbook 14, oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> dan <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Perbaiki penandatanganan ukify dan default boot yang basi oleh <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> di <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> dan <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Rapikan bantuan, penggunaan, dan kode exit di belasan perintah oleh <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> di <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> dan <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Selesaikan upgrade tanpa konflik file antara Nautilus dan Folio, dan simpan Nautilus jika aplikasi terinstal lain masih membutuhkannya oleh <a href="https://github.com/kairosci">@kairosci</a> dan <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> dan <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Hentikan dikte push-to-talk saat kamu melepaskan tombol setelah ketukan cepat atau reload display oleh <a href="https://github.com/ryanrhughes">@ryanrhughes</a> dan <a href="https://github.com/seawolf-seno">@seawolf-seno</a> di <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> dan <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Pulihkan workspace yang ditinggalkan oleh monitor yang terputus, dan buka overlay desktop di monitor yang fokus oleh <a href="https://github.com/omarchybot">@omarchybot</a> dan <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> dan <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Perbaiki bergabung ke jaringan Wi-Fi baru yang dilindungi kata sandi saat menyimpan koneksi memblokirnya oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Hentikan garis horizontal glitching melintasi display HP ZBook Ultra G3a oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> dan <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Buat Battle.net cocok dengan skala display oleh <a href="https://github.com/ryanrhughes">@ryanrhughes</a> di <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> dan <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Pulihkan ekstensi bawaan Omarchy saat beralih ke browser berbasis Chromium lain oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Lepaskan kunci update jika kamu menutup terminal update saat menunggu input oleh <a href="https://github.com/shbernal">@shbernal</a> di <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Biarkan perekaman layar fullscreen menggunakan pemilih sistem saat kamu mengaktifkannya oleh <a href="https://github.com/Literato2">@Literato2</a> di <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Hentikan perekaman layar dengan bersih di layar diam dengan perekam fallback oleh <a href="https://github.com/omarchybot">@omarchybot</a> di <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Jaga webcam tetap tersedia di browser berbasis Chromium di laptop Snapdragon oleh <a href="https://github.com/birkskyum">@birkskyum</a> di <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Buat toggle layar sentuh mengontrol input sentuh nyata di perangkat Surface oleh <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> di <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Hentikan World Clock merusak shell desktop saat memuat avatar oleh <a href="https://github.com/emirb">@emirb</a> di <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Tambahkan plugin shell tanpa menutup panel terbuka atau mengosongkan wallpaper oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Bawa jendela yang dibuka notifikasi ke depan saat kamu mengkliknya oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Matikan Bluetooth MediaTek MT7925 dengan bersih saat mematikan atau restart oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Batasi perekaman layar besar pada 4K agar diputar di mana-mana oleh <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> di <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Tampilkan GPU di btop di Apple Silicon oleh <a href="https://github.com/maralcbr">@maralcbr</a> di <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Gunakan amber hangat untuk backlight keyboard Gruvbox oleh <a href="https://github.com/fldc">@fldc</a> di <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Labeli mode ultrawide 5120x2160 5K2K oleh <a href="https://github.com/JeppeBylov">@JeppeBylov</a> di <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Jaga jendela tiled yang terlihat tetap di tempat saat kamu mengalihkan workspace ke floating oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Biarkan game Game Vibes bawaan berjalan offline oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Tingkatkan suara speaker bawaan di Flower Sakura oleh <a href="https://github.com/dhh">@dhh</a> di <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Catatan Perubahan Lengkap</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 ke v4.6.0</a></p>

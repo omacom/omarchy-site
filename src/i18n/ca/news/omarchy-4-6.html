@@ -1,0 +1,458 @@
+<p>Omarchy 4.6 porta els models oberts a casa. Els teus agents de programació ara poden funcionar amb un model que viu completament a la teva pròpia màquina, o en una altra màquina de la teva tailnet, configurat directament des del panell d’agents.</p>
+
+<p>Fortnite ara és compatible amb Omarchy. Un nou carregador d’arrencada fa possible Secure Boot. Els portàtils NVIDIA RTX Spark i el DGX Spark s’hi senten com a casa. I hi ha noves aplicacions d’Omarchy per a fitxers, multimèdia, configuració, imatges, música i jocs, totes llançades des d’un nou dock a cada espai de treball.</p>
+
+<p>Són més de 1.000 pull requests fusionades de més de 60 col·laboradors, en només les quatre setmanes des de la 4.5.0.</p>
+
+<p>Ja ets a Omarchy? Executa <em>Update &gt; Omarchy</em>. Màquina nova? Agafa una ISO. Cadascuna té el seu SHA256 a sota:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 per a x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 per a ARM</a> (NVIDIA DGX Spark, RTX Spark i Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 per a Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>I les edicions de la Xina:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 per a x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 per a ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 per a Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Models locals per als teus agents</h2>
+
+<p>Omarchy és el sistema operatiu amb agents per a l’era dels agents, i ara els agents no necessiten el núvol.</p>
+
+<p>Obre el panell d’agents (<code>Super + Ctrl + X</code>), prem +, i mira a sota de Use a local model. Omarchy llista els models oberts que encaixen amb la teva màquina exacta, i marca el que recomana. Tria’n un, i s’instal·la, es descarrega i s’inicia just allà, en aquella pantalla.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="El panell d’agents en una instal·lació nova, amb Inkling 2 Mini marcat com a recomanat a la secció d’ús d’un model local amb 31 GiB de memòria, 62 tokens per segon i 256K de context, i Qwen3.8 27B com una altra opció" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="El panell d’agents de cada dia, que barreja núvol i local: Fireworks amb 30 dies de despesa, Grok i Muse amb els seus límits de sessió i setmanals, i Inkling 2 Mini funcionant localment i marcat amb una estrella com a opció per defecte" />
+</div>
+
+<p>Un cop està funcionant, un model local s’asseu al panell d’agents just al costat de les teves subscripcions al núvol, i el pots marcar amb una estrella com a opció per defecte.</p>
+
+<p><strong>Comença amb Inkling 2 Mini.</strong> Inkling 2 Mini de Thinking Machines és el que Omarchy recomana a la majoria de màquines, des d’un portàtil de 32 GB amb gràfics AMD o Intel fins a un RTX Spark de 64 GB. És realment capaç, i ràpid.</p>
+
+<p>Encara millora més amb totes les habilitats d’Omarchy que té darrere. Sap com fer-te un tema, un connector, una aplicació o un joc, i com arreglar el teu sistema quan alguna cosa es trenca.</p>
+
+<p>Hi ha més coses al catàleg, i Omarchy només ofereix el que encaixa amb la teva màquina:</p>
+
+<ul>
+  <li>Qwen3.8 27B, com a segona opció en màquines de 64 GB.</li>
+  <li>Qwen3.8 Flash Next, que lidera en màquines amb 128 GB.</li>
+  <li>DeepSeek V4.1 Flash i GLM-5.3 Flash per a un parell de DGX Spark connectats per cable, amb fins a un milió de tokens de context.</li>
+</ul>
+
+<p>Tens una màquina potent i unes quantes de més lleugeres? Comparteix un model per Tailscale amb el botó de la seva línia. Aleshores, totes les altres màquines Omarchy de la teva tailnet l’ofereixen a <em>+ &gt; Use a network model</em>, i l’utilitzen com si fos local.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot i adéu a la BIOS</h2>
+
+<p>Fortnite ara és compatible amb Omarchy. Instal·la Epic Games des de <em>Install &gt; Gaming</em> per aconseguir el llançador natiu de Linux d’Epic, que et configura Proton.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="El lobby de Battle Royale de Fortnite funcionant en una finestra a l’escriptori d’Omarchy" /></p>
+
+<p><strong>Un nou carregador d’arrencada.</strong> El que ho fa possible és systemd-boot, amb el qual ara arrenquen les instal·lacions noves en màquines UEFI. Porta Secure Boot amb nuclis i carregadors d’arrencada signats per Omarchy. El nucli d’Omarchy està construït amb allò que comprova l’anti-cheat, com la protecció DMA d’IOMMU i el bloqueig del nucli.</p>
+
+<p>Ja l’has instal·lat? <em>Setup &gt; Security &gt; Secure Boot</em> trasllada la teva màquina, amb una arrencada de prova primer que torna al carregador d’arrencada antic si alguna cosa va malament. El canvi és unidireccional, i elimina les instantànies fetes abans, així que primer assegura’t que no en necessites cap.</p>
+
+<p><strong>Esborra les claus una vegada, per ara.</strong> Secure Boot és per a màquines x86 amb un xip TPM 2.0. Per ara, activar-lo vol dir entrar a la teva BIOS una vegada per esborrar-ne les claus de Secure Boot, i després executar <code>sudo omarchy-boot-secure enable</code> per afegir-hi les d’Omarchy. La <a href="/manual/security/#secure-boot">guia de Secure Boot</a> té els passos per a la teva màquina.</p>
+
+<p>Aviat presentarem el nostre shim a Microsoft perquè el signi, i un cop fet això, funcionarà amb secure boot des del primer moment, sense haver de trastejar amb la BIOS.</p>
+
+<p><strong>Instantànies a l’arrencada.</strong> Mantén premuda la tecla Espai a l’arrencada, o tria <em>System &gt; Snapshots</em>, per arrencar una instantània anterior una vegada. T’agrada? Converteix-la en el sistema amb Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark i DGX Spark</h2>
+
+<p>Omarchy 4.6 ara té suport complet i oficial per a dos portàtils RTX Spark: l’<a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> i el <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Treballarem amb la resta de fabricants de RTX Spark per oferir una verificació similar.</p>
+
+<p><strong>Models ajustats a la teva memòria.</strong> En aquestes màquines, la GPU comparteix un gran conjunt de memòria amb la resta de l’ordinador, de manera que els models que ofereix Omarchy depenen de quanta RAM hagis comprat. Cada tria es va mesurar al portàtil real:</p>
+
+<ul>
+  <li>Amb 64 GB, Inkling 2 Mini és la recomanació. A l’XPS 16 es carrega en 33 GiB i escriu 78 tokens per segon, amb 256K de context.</li>
+  <li>Amb 128 GB, Qwen3.8 Flash Next pren el lideratge. Al ProArt P14 es carrega en 82 GiB i escriu 94 tokens per segon, amb 256K de context.</li>
+</ul>
+
+<p><strong>I el DGX Spark.</strong> No és només una caixa per a models: el DGX Spark executa l’escriptori complet d’Omarchy, de manera que també pot ser el teu ordinador de cada dia. La memòria que un model allibera ara torna directament al sistema. Connecta dos DGX Spark amb cable, i el panell d’agents t’ofereix configurar-los per executar DeepSeek V4.1 Flash entre tots dos, amb un milió de tokens de context.</p>
+
+<h2 id="a-dock-on-every-workspace">Un dock a cada espai de treball</h2>
+
+<p>El dock abans només vivia als espais de treball flotants, ara el tiling també ho pot fer. Integrat de meravella amb les noves icones perquè encaixi amb els fons. I per tornar-se vidriós automàticament quan la visibilitat ho exigeix.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="El dock en un espai de treball buit, amb les icones nues sobre un fons de pantalla de posta de sol amb un cérvol al costat d’un llac de muntanya" /></p>
+
+<p>Obre una finestra, i les icones es mouen a una prestatgeria vidriosa.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="El dock a la seva prestatgeria vidriosa a sota de Folio i Neovim, un cop hi ha finestres obertes" /></p>
+
+<p>Fes clic amb el botó dret al botó d’aplicacions per canviar la posició, la disposició, la visibilitat o el fons del dock, o arrossega’l a una altra vora de la pantalla. El botó d’aplicacions obre una quadrícula de totes les aplicacions que tens, que <code>Super + Alt + Space</code> també obre.</p>
+
+<h2 id="tiling-refined">El tiling, refinat</h2>
+
+<p>El tiling continua sent el cor d’Omarchy, i ara les finestres que floten a sobre són més fàcils de manejar.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Finestres flotants amb barres de títol: btop, Omawrite, YouTube i Folio, cadascuna amb botons de minimitzar, maximitzar, posar en mosaic i tancar" /></p>
+
+<p>Totes les finestres flotants reben una barra de títol, a qualsevol espai de treball. Això val per a diàlegs, aplicacions que s’obren flotants i qualsevol cosa que facis sortir amb <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Conjunts d’icones amb els colors del teu tema</h2>
+
+<p>Les icones de les aplicacions ara vénen com un conjunt d’icones, triat separatament del teu tema. El tema proporciona els colors amb què es dibuixa el conjunt.</p>
+
+<p>Tria’n un a partir de les previsualitzacions a <em>Appearance &gt; Icons</em>, o instal·la’n més des de git amb <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="La quadrícula d’aplicacions a Last Horizon, amb totes les aplicacions instal·lades dibuixades amb el conjunt d’icones Papercraft amb els colors del tema" /></p>
+
+<h2 id="new-omarchy-apps">Noves aplicacions d’Omarchy</h2>
+
+<p>Omarchy 4.6 afegeix cinc aplicacions pròpies més a les que va portar la 4.5. Com Hype, Signed i Omawrite, estan construïdes en Qt, pensades primer per al teclat, segueixen el teu tema i la teva llengua mentre els canvies, i fan bé una sola cosa.</p>
+
+<h3 id="folio-for-files">Folio per a fitxers</h3>
+
+<p>Folio és el gestor de fitxers propi d’Omarchy. Substitueix Nautilus a totes les instal·lacions, incloses les existents, i <code>Super + Shift + F</code> l’obre com abans.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="Folio a Catppuccin Latte, que mostra una carpeta de fons de pantalla en vista de columnes amb una previsualització de la imatge seleccionada" /></p>
+
+<p>Tens vistes de quadrícula, llista i columnes, a més d’una previsualització a mida completa amb Espai per a imatges, vídeo, PDF i Markdown. Dropbox, Taildrop, LocalSend i les màquines de la teva tailnet són a un clic.</p>
+
+<p>Folio també gestiona els diàlegs d’Obrir i Desar d’altres aplicacions, de manera que el teu navegador i el teu editor tenen les mateixes vistes, barra lateral i tecles.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview per a imatges, vídeo i música</h3>
+
+<p>Omaview és el visor d’imatges i reproductor multimèdia propi d’Omarchy, i substitueix imv i mpv. Obre una foto, un vídeo, una cançó o una carpeta sencera en una sola finestra.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="Omaview a Everforest, que mostra una carpeta de dotze fons de pantalla com una quadrícula" /></p>
+
+<p>Una carpeta s’obre com una quadrícula, on el vídeo que hi ha sota el punter va passant fotogrames de tot el clip. Els vídeos tenen una línia de temps amb fotogrames de previsualització i marques de capítols, a més de subtítols i pistes d’àudio per llengua.</p>
+
+<h3 id="plain-for-config-files">Plain per a fitxers de configuració</h3>
+
+<p>Les instal·lacions noves obren els fitxers de configuració i de text a Plain: tecles normals com <code>Ctrl + S</code>, <code>Ctrl + Z</code> i <code>Ctrl + F</code>, els colors del teu tema i desats que mai fan malbé un fitxer.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="Plain a Gruvbox, editant ~/.config/hypr/hyprland.lua amb els altres fitxers de configuració de la carpeta a la barra lateral" /></p>
+
+<p>Neovim continua instal·lat, i les instal·lacions existents el mantenen com a editor seu. L’editor que triïs a <em>Setup &gt; Defaults &gt; Editor</em> ara obre fitxers de text des de totes les aplicacions. I els fitxers Markdown ara s’obren a Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">Fantasi fa realitat les teves idees d’imatges, vídeos i música</h3>
+
+<p>Fantasi fa imatges, clips de vídeo i cançons a la teva pròpia màquina amb els models locals d’Omarchy. Descriu una imatge i mira com apareix. Després canvia-la dient què ha de canviar, parteix d’una imatge teva, o combina’n fins a quatre.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="Fantasi que mostra una cabana sota les aurores boreals, amb una guineu i un far a l’historial del costat" /></p>
+
+<p>Funciona amb els mateixos models locals que els teus agents, i Omarchy ofereix els que la teva màquina té memòria per fer funcionar:</p>
+
+<ul>
+  <li>Imatges: FLUX.2 Klein 4B necessita 12 GiB, i Z-Image Turbo 15 GiB.</li>
+  <li>Vídeo: MiniMax H3 necessita 25 GiB, així que és per a màquines amb 64 GB.</li>
+  <li>Música: ACE-Step 1.5 Turbo necessita 8 GiB, igual que Stable Audio 3 en màquines NVIDIA.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">Flowtunes fa música</h3>
+
+<p>Flowtunes reprodueix música sense fi del gènere que triïs, feta a la teva pròpia màquina pel model local de música. Tria Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Clàssica o un dels altres, i la música no s’atura mai.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="Flowtunes reproduint una melodia lo-fi, amb la forma dibuixada en punts sobre una aurora" /></p>
+
+<p>Les dues melodies següents sempre estan a punt, de manera que saltar-ne una mai no fa esperar. Activa les lletres i les melodies es canten, en la teva llengua.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>Game Vibes és una petita sala de jocs per als jocs que fa el teu agent, que s’obre a pantalla completa amb una cracktro de la demoscene com a menú.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="El menú cracktro de Game Vibes a Hackerman, amb Cards seleccionat i Checkmate i els altres jocs al costat" /></p>
+
+<p>Ve amb quatre jocs: Checkmate, escacs en 3D amb quatre conjunts esculpits; Cards, el solitari Klondike en quatre sèries de cartes; Neon Swarm; i Death Wish, un joc de plataformes de deu habitacions.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate a Retro 82, amb les peces Midnight Atelier col·locades al tauler" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards a White, amb una nova repartida de Klondike" />
+</div>
+
+<p>Fes-ne un de nou amb <em>Make something cool &gt; Game</em> al panell d’agents, o instal·la el d’algú altre des de git amb <em>Install &gt; Gaming &gt; Game Vibes</em>, igual que un tema.</p>
+
+<p>Després continua treballant-hi en directe amb el teu agent a l’estudi de Game Vibes. També funciona amb un model local: demana un joc de Pong, i Inkling 2 Mini, funcionant aquí en un DGX Spark a través de la tailnet, el construeix mentre l’estudi compta el temps i va comprovant el joc.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="L’estudi de Game Vibes fent un joc de Pong amb Inkling 2 Mini en un DGX Spark, amb la pantalla de com s’ha fet el joc a l’esquerra i el xat a la dreta" /></p>
+
+<h2 id="a-new-login-and-boot">Un nou inici de sessió i arrencada</h2>
+
+<p>La pantalla d’arrencada que demana la contrasenya del disc ara la dibuixa el mateix Omarchy, i la pantalla d’inici de sessió també és nova. En apagar-se, es fon cap a la marca d’Omarchy amb els colors del teu tema.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="La nova pantalla d’inici de sessió en tres temes, Rosé Pine, Ristretto i Nord, cadascun amb el logotip d’Omarchy a sobre del camp de contrasenya" /></p>
+
+<p>Fas servir un servidor, o una màquina en un lloc segur? <em>Setup &gt; Security &gt; Passwordless Login</em> arrenca una màquina xifrada directament a l’escriptori, sense cap contrasenya per escriure, per a l’arrencada següent, les tres següents o sempre. Substitueix instal·lar sense xifratge: ara totes les instal·lacions van xifrades, i tu decideixes on és segur saltar-se la petició.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Configuració d’empremta digital en un sol panell</h2>
+
+<p>Configurar l’empremta digital abans es feia en un terminal. Ara és un panell a pantalla completa que es sintonitza com una transmissió antiga quan s’obre, i es torna a desfer un cop el dit està registrat.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instal·lacions que poden igualar una aturada a boxes de la F1</h2>
+
+<p>El rècord d’una instal·lació completa d’Omarchy 4.5 va ser de 7 segons. Amb maquinari ràpid, la 4.6 ho fa en 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="La pantalla final de l’instal·lador: Omarchy instal·lat en 2,51 s, ja pots retirar el mitjà d’instal·lació, i un botó per reiniciar ara" /></p>
+
+<p><strong>Prova abans d’instal·lar.</strong> Arrenca la ISO i prem Espai a la pantalla de benvinguda per provar l’escriptori complet d’Omarchy sense tocar els teus discs, tant en x86 com en ARM. El maquinari i els controladors de la teva màquina es configuren per a la sessió, així que pots provar de debò el Wi-Fi, el so, els temes i les aplicacions.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>Omarchy ara té la seva pròpia edició per a la Xina.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="El fons per defecte de Jade Horse: cavalls corrent per una vall de muntanya verda i boirosa sota la lluna plena" /></p>
+
+<p>La ISO de la Xina:</p>
+
+<ul>
+  <li>Vincula Bilibili, Weibo, Qwen, DeepSeek i Amap a les tecles que en altres llocs obren YouTube, X, ChatGPT, Grok i Maps.</li>
+  <li>Amaga els serveis als quals no es pot accedir allà.</li>
+  <li>Canvia Slack per DingTalk i el DNS de Cloudflare per AliDNS.</li>
+  <li>Descarrega els paquets propis d’Omarchy, ARM inclòs, des de miralls de la Xina, i també apunta els paquets de npm, Go, Rust, Python, Ruby, Elixir i PHP a miralls locals.</li>
+  <li>Comença amb el tema Jade Horse.</li>
+</ul>
+
+<p>Ja l’has instal·lat? <em>Setup &gt; Region &gt; Edition</em> canvia una màquina entre les edicions de la Xina i la global, sense reinstal·lar.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">Google Chrome és el nou navegador per defecte</h2>
+
+<p>Les instal·lacions noves ara reben Google Chrome en lloc de Chromium. S’obre directament en una finestra de navegador, sense pantalles de benvinguda i amb les extensions d’Omarchy ja col·locades.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="Google Chrome en una instal·lació nova, obert a omarchy.org amb les extensions d’Omarchy a la barra d’eines" /></p>
+
+<ul>
+  <li>És més ràpid, perquè Google el construeix amb optimització guiada per perfils: Speedometer 32 enfront de 25 en un Ryzen AI Max+.</li>
+  <li>Iniciar sessió per sincronitzar els marcadors i les contrasenyes funciona sense més.</li>
+  <li>Netflix i altres vídeos amb DRM per fi es reprodueixen.</li>
+  <li>Les finestres noves s’obren en molt menys d’una dècima de segon.</li>
+  <li>El vídeo es reprodueix i s’enregistra amb acceleració per maquinari.</li>
+</ul>
+
+<p>Encara ets a Chromium? Se t’oferirà el canvi una vegada, després de l’actualització. Ladybird és a <em>Install &gt; Browser</em> per als curiosos.</p>
+
+<h2 id="themes-that-move">Temes que es mouen</h2>
+
+<p>Les introduccions dels temes ara s’envien en el seu propi paquet, amb de noves per a Gruvbox, Kanagawa, Lupine i Solitude. Canviar de fons reprodueix la introducció del nou i es desplaça per tots els monitors sense cap flaix negre.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Vuit temes ara també tenen un bucle de fons en directe que es reprodueix en lloc de la imatge fixa quan les animacions estan activades: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack i White. Amb bateria, mostren la imatge fixa per estalviar energia.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Panells nous</h2>
+
+<p><strong>Pantalles.</strong> El panell de pantalles ara mostra un monitor a la vegada, amb la seva pròpia brillantor, escala, resolució i freqüència de refresc. A sota hi ha un mapa de totes les pantalles amb les seves mides relatives reals. Arrossega’n una al costat d’una altra i encaixa al seu lloc, fes clic amb el botó dret per girar-la, o capgira tota la configuració entre Extend i Mirror.</p>
+
+<p><strong>Energia.</strong> El panell d’energia mostra la mida i la salut de la teva bateria, les últimes 24 hores i quant de temps la pantalla ha estat encesa, amb un estalviador de bateria. També mostra quanta bateria ha fet servir l’última suspensió. En portàtils compatibles, també estableix un límit de càrrega, amb una càrrega completa fins al 100% per quan viatges.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="El panell de pantalles a Lumon, amb la mida del text i l’escala per a la pantalla seleccionada i un mapa de disposició de dues pantalles" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="El panell d’energia, amb una bateria plena, la seva mida i salut, 24 hores d’historial de bateria, temps de pantalla encesa i els perfils d’energia" />
+</div>
+
+<p>Les teves tries de pantalla ara es desen per monitor físic, no per port. Així, quan el teu dock decideix que la pantalla externa avui és DP-3 en lloc de DP-1, continua apareixent tal com la vas deixar. La configuració que abans vivia a <code>~/.config/hypr/monitors.lua</code> es trasllada automàticament al panell.</p>
+
+<p>Hi ha més coses:</p>
+
+<ul>
+  <li>Un panell de càmera per ajustar la imatge de la teva càmera web.</li>
+  <li>Un panell per al micròfon Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> i <code>omarchy bluetooth</code> per al terminal, i <code>omarchy rollcall</code> per comprovar que tot el teu maquinari funciona.</li>
+  <li>Inici de sessió a GitHub des de <em>Setup &gt; Git</em>, amb la pàgina del token ja emplenada per a tu.</li>
+</ul>
+
+<h2 id="faster-everywhere">Més ràpid a tot arreu</h2>
+
+<p>L’escriptori ara es manté fluid sota pressió de memòria. Hyprland i la shell mai s’envien a l’intercanvi i tenen prioritat sobre les aplicacions, i zram té un límit de 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Un gràfic de la pitjor aturada d’un fotograma sota pressió de memòria: 160 ms abans, 17 ms després" /></p>
+
+<ul>
+  <li>L’arrencada ja no espera la xarxa ni el tallafoc, i les aturades després d’una actualització han desaparegut. Això estalvia un segon o dos en cada arrencada, i les màquines NVIDIA arrenquen uns 1,5 segons més ràpid encara.</li>
+  <li>L’apagada i el reinici també són més ràpids, amb 2 segons perquè els serveis d’usuari s’aturin en lloc de 5.</li>
+  <li>Els terminals, Bash i la sessió mateixa comencen més ràpid, i el selector de fons s’obre a l’instant.</li>
+  <li>Les màquines amb 8 GB reben el seu propi ajust de memòria.</li>
+  <li>Les GPU AMD i Intel integrades ara poden fer servir tota la RAM menys 8 GiB, no la meitat, cosa que dona més espai als models locals.</li>
+  <li>Les unitats es munten amb un muntador automàtic natiu, la impressió només comença quan imprimeixes, i Omarchy t’avisa quan una aplicació es queda sense memòria.</li>
+  <li>Les instal·lacions són més ràpides, amb els paquets de maquinari en un sol lot i controladors precompilats en lloc de compilar-los. La ISO també és més petita.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Portàtils Snapdragon</h2>
+
+<p>Els portàtils Snapdragon ara són unes màquines Omarchy excel·lents, i amb cada llançament n’hi ha més que funcionen sense més.</p>
+
+<p>L’ASUS Zenbook A14 i el Zenbook A16 són les nostres integracions insígnia. Instal·la Omarchy en qualsevol dels dos, i tot funciona des de la primera arrencada.</p>
+
+<p>El Lenovo Yoga Slim 7x els va just darrere, ara amb suspensió i hibernació fiables.</p>
+
+<p>Aquests també funcionen sense més:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 i S 16, i ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x i IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13,8” i 15”), i Surface Pro 11 (OLED i LCD)</li>
+  <li>HP: OmniBook X 14 i OmniBook 3</li>
+  <li>Acer Aspire 16 AI i Samsung Galaxy Book4 Edge 14</li>
+  <li>Portàtils Snapdragon X2 com el Lenovo ThinkPad T14s Gen 7 i l’HP OmniBook X16</li>
+</ul>
+
+<p>L’Anduril BlueChip també té suport.</p>
+
+<p>Els portàtils més antics amb Snapdragon 8cx, 850, 835 i 7c també arrenquen.</p>
+
+<p>Omarchy també instal·la un paquet de firmware per a cadascuna de 33 màquines Snapdragon. Així, una màquina que mai ha tingut Windows continua tenint so, lectures de bateria i acceleració de GPU.</p>
+
+<h2 id="more-hardware">Més maquinari</h2>
+
+<ul>
+  <li>Les màquines NVIDIA amb el nucli d’Omarchy ara fan servir mòduls de controlador precompilats, de manera que les actualitzacions del nucli ja no s’aturen a compilar el controlador. Els portàtils NVIDIA reben Dynamic Boost.</li>
+  <li>Els Mac amb Apple Silicon ara poden triar el canal estable a <em>Update &gt; Channel</em>, i Omarchy distribueix les seves pròpies compilacions dels paquets de suport per a Mac.</li>
+  <li>Les pantalles de gamma cromàtica àmplia com la Pro Display XDR ja no mostren colors sobresaturats en Apple Silicon, i els Mac Intel reben la seva càmera FaceTime HD.</li>
+  <li>L’HP ZBook Ultra G3a aconsegueix altaveus, micròfons i registre d’empremta digital funcionals, i ja no es congela durant 80 segons en despertar-se de la suspensió.</li>
+  <li>L’HP OmniBook Ultra 14 aconsegueix so funcional.</li>
+  <li>L’ASUS Zenbook A16 torna a dormir de manera fiable, i el Zenbook 14 aconsegueix un son profund.</li>
+  <li>El Raspberry Pi 4 aconsegueix Bluetooth i 1440p, els portàtils ChromeOS com els Googlebooks gestionen la seva tapa, i els lectors d’empremta digital FocalTech ara funcionen.</li>
+  <li>Els teclats Razer s’il·luminen amb els colors del teu tema.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Valors per defecte i dreceres de teclat canviats</h2>
+
+<ul>
+  <li>Els gestos del touchpad estan activats per defecte: tres dits a l’esquerra o a la dreta canvien d’espai de treball, amunt alterna la consola de l’agent, i avall obre el menú d’Omarchy. Quatre dits a l’esquerra o a la dreta mouen la finestra a l’espai de treball següent, i avall alterna la pantalla completa. Ja n’has configurat de teus? L’actualització deixa els teus tranquils. Prefereixes no tenir-ne cap? Estableix <code>omarchy_default_gestures = false</code> a <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> obre el panell d’agents. Si encara el tenies vinculat al dictat d’una instal·lació més antiga, l’actualització ho trasllada perquè tots dos no es disparin junts.</li>
+  <li><code>Super + Shift + Ctrl + A</code> obre el teu agent per defecte.</li>
+  <li><code>Super + Alt + Space</code> obre la quadrícula d’aplicacions.</li>
+  <li><code>Super + L</code> ara recorre les disposicions de tiling, flotant i desplaçament en aquest ordre, i <code>Super + P</code> ha desaparegut.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> enregistra la pantalla sense àudio.</li>
+  <li>Mantén premuda Alt al menú System per convertir Reboot en Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> canvia les teves contrasenyes d’inici de sessió i de disc juntes.</li>
+  <li>Les instal·lacions noves reben una barra de menús transparent.</li>
+  <li>Les notificacions es mantenen en silenci mentre una finestra és a pantalla completa.</li>
+  <li>Un portàtil tancat connectat a l’alimentació externa ja no se suspèn.</li>
+  <li>Les instal·lacions noves comencen la fila superior dels teclats tipus ASUS i Apple amb les tecles multimèdia. Mantén premuda Fn per a F1 a F12, o executa <code>omarchy device keyboard toprow fnkeys</code> perquè les tecles de funció siguin les per defecte. Tota la configuració del teclat ara viu a <em>Setup &gt; Keyboard</em>.</li>
+  <li>Les dreceres de teclat segueixen la disposició del teu teclat: les vinculacions a / i . funcionen en disposicions que necessiten Shift per a elles, el menú de vinculacions de tecles anomena les tecles tal com estan impreses, i mantenir premuda Alt dreta per dictar funciona en disposicions que la fan servir com a AltGr.</li>
+  <li>La tecla de pantalla (en portàtils com el Zenbook A16) recorre la disposició de l’espai de treball, com <code>Super + L</code>.</li>
+  <li>Papers substitueix Evince com a visor de documents. Papers no obre fitxers PostScript ni DVI.</li>
+  <li>Els tipus de lletra d’iA Writer ja no s’instal·len. Omawrite ara fa servir IBM Plex Mono.</li>
+  <li>Moonlight ja no ve preinstal·lat. És a <em>Install &gt; Gaming</em>, i les instal·lacions existents el mantenen.</li>
+</ul>
+
+<h2 id="more-features">Més funcions</h2>
+
+<ul>
+  <li>Afegeix <em>Setup &gt; Region</em> amb Language, Timezone i una nova opció Formats per a dates, números, diners, unitats i mida del paper, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Obre el manual en la teva llengua des de <em>Learn &gt; Omarchy</em>, i tradueix el que diu <code>omarchy update</code>, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> i <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Afegeix Hex com a motor de dictat local al costat de Superwhisper i Voxtype, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Afegeix l’aplicació d’escriptori Herdr a <em>Install &gt; AI</em>, amb el teu tema i les mateixes vinculacions de tecles que el herdr del terminal, per <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> i <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> i <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Afegeix Antigravity a <em>Install &gt; AI</em>, per <a href="https://github.com/pranavb">@pranavb</a> a <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Afegeix Notion i WeChat a <em>Install &gt; Service</em>, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> i <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Afegeix MangoHud, Gamescope i GameMode com a Gaming Tools, amb suport de comandament per a cada llançador, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Afegeix Terminal, Browser i Activity Monitor al llançador d’aplicacions, i mostra-hi la versió de l’aplicació enfocada, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> i <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Fes que les finestres Glassy s’apliquin a totes les finestres, inclosos els terminals i els espais de treball flotants, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Mostra el progrés de sincronització de Dropbox i la velocitat de transferència al seu panell, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Mostra el nivell del micròfon a l’indicador d’enregistrament de pantalla, per <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Canvia el nom de les connexions de Tailscale des del panell, i etiqueta-les per tailnet, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> i <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Mostra la contrasenya del Wi-Fi com a punts espaiats, amb un commutador per revelar-la, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Mostra la primera actualització com la icona d’actualització de la barra en lloc d’una notificació, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Et convida a configurar un agent i l’empremta digital tan aviat com estàs en línia, en lloc de després de la primera actualització, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Sacseja el camp de contrasenya de la pantalla de bloqueig quan la contrasenya és incorrecta, per <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Mostra de quin agent prové una petició de contrasenya, per <a href="https://github.com/jankeesvw">@jankeesvw</a> a <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Mostra descripcions emergents a les icones indicadores de la barra, per <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> a <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Tria la regió de la ISO global a partir de la teva zona horària, per <a href="https://github.com/xdanger">@xdanger</a> a <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Obre un terminal a la carpeta que estàs veient a Folio, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Fes servir la barra de títol del sistema a Chrome i en altres navegadors basats en Chromium, perquè les finestres flotants del navegador tinguin els controls d’Omarchy, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> i <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Ajusta la retroil·luminació del teclat amb Ctrl i les tecles de brillantor de la pantalla en teclats sense tecles de retroil·luminació, per <a href="https://github.com/ludagoo">@ludagoo</a> a <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Ajusta la configuració d’imatge de la càmera web i els efectes integrats del Shure MV7+ des del terminal, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> i <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Mostra una sola barra de progrés per a les descàrregues de yt-dlp, i digues per què n’ha fallat una, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> i <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Configura la hibernació en màquines ARM compatibles sense cap opció experimental, per <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Estalvia energia en portàtils Intel amb intel-lpmd en Meteor Lake, Arrow Lake-U i Wildcat Lake, i amb l’estalvi d’energia del Wi-Fi en Meteor Lake, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> i <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Rep les actualitzacions del navegador tan aviat com surten: el repositori de paquets d’Omarchy ara actualitza els navegadors immediatament</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Millores en Apple Silicon</h2>
+
+<p>Els Mac amb Apple Silicon passen a Linux 7.3 sobre una base nova, i les instal·lacions existents s’actualitzen al mateix lloc.</p>
+
+<ul>
+  <li>Tots els Mac M1, M2 i M3, juntament amb el MacBook Neo, s’han provat amb el suport natiu de pantalla i GPU activat per defecte.</li>
+  <li>Steam i les aplicacions x86 s’executen directament, sense cap màquina virtual que calgui iniciar primer.</li>
+  <li>Les pantalles de gamma cromàtica àmplia com la Pro Display XDR i la Liquid Retina XDR del MacBook mostren els colors com cal en lloc de sobresaturats.</li>
+  <li>La barra deixa espai per a l’osca als MacBook Pro de 14 polzades i 16 polzades, i les pantalles externes funcionen des de la primera arrencada.</li>
+  <li>Touch ID es reactiva després d’una petició de contrasenya, al terminal, a les peticions del sistema i a la pantalla d’inici de sessió.</li>
+  <li>Els micròfons dels auriculars funcionen en els MacBook compatibles.</li>
+  <li>btop mostra l’ús i les temperatures de la GPU.</li>
+  <li>Els Mac comencen més ràpid.</li>
+  <li>Aconsegueix l’instal·lador de macOS amb <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>L’instal·lador es descarrega mitjançant punts d’accés i xarxes amb mesurament, i ja no falla a “Writing boot files”. Una instal·lació parcial sempre es pot eliminar a <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Correccions</h2>
+
+<ul>
+  <li>Corregeix que les aplicacions d’escriptori es tanquin silenciosament donant prioritat en temps real a PipeWire mitjançant rtkit, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Fes les actualitzacions més robustes: obté les claus de signatura sense servidors públics de claus, reinicia una shell obsoleta abans de les migracions i omet el bàner d’error de configuració quan s’actualitza el mateix Hyprland, per <a href="https://github.com/emirb">@emirb</a> i <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> i <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Acaba <code>omarchy update</code> fins i tot quan falla un paquet de l’AUR, per <a href="https://github.com/falkoro">@falkoro</a> a <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Elimina l’entorn d’execució .NET 9 que trencava les actualitzacions, per <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Evita que l’arrencada es congeli després d’una contrasenya de disc correcta, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Torna a intentar muntar les unitats que s’acaben de desbloquejar, per <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Manté els terminals vius quan alguna cosa que hi ha a dins es queda sense memòria, per <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Evita que l’actualització de l’ús dels agents faci anar a trompicons els jocs, per <a href="https://github.com/itstxl">@itstxl</a> i <a href="https://github.com/eisen0419">@eisen0419</a> a <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> i <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Permet que els navegadors i Steam mantinguin la pantalla desperta, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Silencia la campana del sistema de Hyprland perquè els terminals deixin de sonar, per <a href="https://github.com/dhh">@dhh</a> i <a href="https://github.com/alexissan">@alexissan</a> a <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> i <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Desactiva les animacions quan Hyprland renderitza amb la CPU, per <a href="https://github.com/scottjones">@scottjones</a> a <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Manté la hibernació disponible mentre Bitwarden funciona en instal·lacions xifrades, per <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Mostra barres de senyal Wi-Fi que concorden entre elles, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Actualitza el temps meteorològic i l’estat de les actualitzacions tan aviat com la xarxa es connecta, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Corregeix que Open-Meteo rebutgés la previsió meteorològica, per <a href="https://github.com/AnPod">@AnPod</a> a <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Vincula la consola Quake a la tecla de sobre de Tab en totes les disposicions, per <a href="https://github.com/AnPod">@AnPod</a> a <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Manté la pantalla de bloqueig fosca després que una tecla multimèdia la desperti, per <a href="https://github.com/raffsmagic">@raffsmagic</a> a <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Recupera la pantalla d’inici de sessió després de la suspensió quan no existeix cap sessió local, per <a href="https://github.com/Sebo1411">@Sebo1411</a> a <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Avisa de bateria baixa fins i tot quan hi ha un carregador feble connectat, per <a href="https://github.com/sanjyay">@sanjyay</a> a <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Reactiva els temporitzadors d’inactivitat després de canviar-los, per <a href="https://github.com/rookepoole">@rookepoole</a> a <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Deixa fora del panell d’àudio els micròfons desconnectats, per <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instal·la Ghostscript perquè les impressores sense controlador tornin a imprimir, per <a href="https://github.com/jasasonc">@jasasonc</a> a <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Permet fer clic per a una captura de pantalla en qualsevol monitor, no només en el que té el focus, per <a href="https://github.com/falkoro">@falkoro</a> a <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Manté estable la icona de càrrega just després de connectar, per <a href="https://github.com/fidecastro">@fidecastro</a> a <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Força el renderitzador GL per a les aplicacions GTK4 en NVIDIA, per <a href="https://github.com/gladimdim">@gladimdim</a> a <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Evita penjades de la GPU en targetes AMD Baffin durant l’enregistrament de pantalla, per <a href="https://github.com/andrewrbrady">@andrewrbrady</a> a <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Fes que les icones de la safata de Wine responguin al doble clic i al clic amb el botó dret, per <a href="https://github.com/ryanrhughes">@ryanrhughes</a> a <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Corregeix les penjades de la GPU en el MacBookPro16,1, per <a href="https://github.com/jonreyna">@jonreyna</a> a <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Corregeix els altaveus de l’HP OmniBook X 14, per <a href="https://github.com/kk1987">@kk1987</a> a <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Activa Panel Self Refresh per al Surface Pro 11 OLED, per <a href="https://github.com/turbineBMW">@turbineBMW</a> a <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Fes més silenciosos els ventiladors en els Mac T2, i ajusta els altaveus del Zenbook 14, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> i <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Corregeix la signatura d’ukify i els valors per defecte d’arrencada obsolets, per <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> a <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> i <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Endreça l’ajuda, l’ús i els codis de sortida en una dotzena d’ordres, per <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> a <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> i <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Acaba l’actualització sense cap conflicte de fitxers entre Nautilus i Folio, i manté Nautilus si una altra aplicació instal·lada encara el necessita, per <a href="https://github.com/kairosci">@kairosci</a> i <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> i <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Atura el dictat de prémer per parlar quan deixes anar la tecla després d’un toc ràpid o d’una recàrrega de pantalla, per <a href="https://github.com/ryanrhughes">@ryanrhughes</a> i <a href="https://github.com/seawolf-seno">@seawolf-seno</a> a <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> i <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Recupera els espais de treball deixats enrere per un monitor desconnectat, i obre les capes superposades de l’escriptori al monitor enfocat, per <a href="https://github.com/omarchybot">@omarchybot</a> i <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> i <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Corregeix la connexió a xarxes Wi-Fi noves protegides amb contrasenya quan desar la connexió la bloquejava, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Evita que línies horitzontals facin errors visuals per la pantalla de l’HP ZBook Ultra G3a, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> i <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Fes que Battle.net s’ajusti a l’escala de la pantalla, per <a href="https://github.com/ryanrhughes">@ryanrhughes</a> a <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> i <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Restaura les extensions incloses d’Omarchy en canviar a un altre navegador basat en Chromium, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Allibera el bloqueig de l’actualització si tanques el terminal d’actualització mentre espera una entrada, per <a href="https://github.com/shbernal">@shbernal</a> a <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Permet que els enregistraments de pantalla a pantalla completa facin servir el selector del sistema quan l’has activat, per <a href="https://github.com/Literato2">@Literato2</a> a <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Atura nets els enregistraments de pantalla en una pantalla estàtica amb l’enregistrador de reserva, per <a href="https://github.com/omarchybot">@omarchybot</a> a <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Manté les càmeres web disponibles en navegadors basats en Chromium en portàtils Snapdragon, per <a href="https://github.com/birkskyum">@birkskyum</a> a <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Fes que el commutador de pantalla tàctil controli l’entrada tàctil real en dispositius Surface, per <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> a <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Evita que World Clock faci fallar la shell de l’escriptori quan carrega avatars, per <a href="https://github.com/emirb">@emirb</a> a <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Afegeix un connector de shell sense tancar els panells oberts ni deixar el fons de pantalla en blanc, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Porta al davant la finestra que obre una notificació quan hi fas clic, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Apaga netament el Bluetooth MediaTek MT7925 en apagar o reiniciar, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Limita els enregistraments de pantalla grans a 4K perquè es reprodueixin a tot arreu, per <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> a <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Mostra la GPU a btop en Apple Silicon, per <a href="https://github.com/maralcbr">@maralcbr</a> a <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Fes servir un ambre càlid per a la retroil·luminació del teclat de Gruvbox, per <a href="https://github.com/fldc">@fldc</a> a <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Etiqueta els modes ultraamplos 5120x2160 com a 5K2K, per <a href="https://github.com/JeppeBylov">@JeppeBylov</a> a <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Manté al seu lloc les finestres en mosaic visibles quan canvies un espai de treball a flotant, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Permet que els jocs de Game Vibes inclosos funcionin sense connexió, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Millora el so de l’altaveu integrat en el Flower Sakura, per <a href="https://github.com/dhh">@dhh</a> a <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Registre complet de canvis</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 a v4.6.0</a></p>

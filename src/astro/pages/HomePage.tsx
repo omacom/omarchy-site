@@ -9,20 +9,19 @@ import {
   BankIcon,
   CalendarFilledIcon,
   DiscordIcon,
-  DisplayIcon,
   DownloadIcon,
   GithubIcon,
   UsbIcon,
   PlayIcon,
   WindowsIcon,
 } from '@/components/icons'
+import { GlobeIcon } from '@/components/icons/GlobeIcon'
 import { OmarchyWordmark, WORDMARK_BANDS } from '@/components/Brand'
 import { HeroNavGhost } from '@/components/SiteHeader'
 import { HeroShader } from '@/components/HeroShader'
 import { EtchPicker } from '@/components/EtchPicker'
 import { CardRail } from '@/components/CardRail'
 import { Figures } from '@/components/Figures'
-import { HardwareShowcase } from '@/components/HardwareShowcase'
 import { AgentShowcase } from '@/components/AgentShowcase'
 import { WindowsShowcase } from '@/components/WindowsShowcase'
 import { GamingShowcase } from '@/components/GamingShowcase'
@@ -41,8 +40,15 @@ import { ThemeShowcase } from '@/components/ThemeShowcase'
 import { VideoCarousel } from '@/components/VideoCarousel'
 import { Voices } from '@/components/Voices'
 import { Button } from '@/components/ui/button'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import { useHashLink } from '@/lib/hash-scroll'
 import { cn } from '@/lib/utils'
+import { isoArch, isoLinks, type ArchHints, type IsoArch } from '@/lib/iso-arch'
 import bannerData from '@/data/banner.json'
 import type { CatalogueEntry } from '@/lib/plugin-filter'
 import type { NewsSummary } from '@/lib/news'
@@ -52,32 +58,247 @@ export interface HomeData {
   total: number
   news: Array<NewsSummary>
 }
-import release from '@/data/version.json'
+import releaseData from '@/data/version.json'
 
-const TRY = {
-  mac: {
-    label: t('Try on Mac'),
-    href: 'https://github.com/omacom/try-omarchy',
+/** The release and its ISOs by architecture, for the global edition and
+ *  the China edition. The refresh lists an architecture once its ISO is
+ *  served, and its button appears with it. */
+type Download = { url: string; sha256?: string | null }
+const release: {
+  version: string
+  isos: Record<string, Download>
+  cn?: Record<string, Download>
+  mac?: Download & { version: string }
+} = releaseData
+// omarchy.cn's build names its own ISO host, and offers the China edition
+// once its ISOs are served.
+const ISO_ORIGIN = import.meta.env?.PUBLIC_ISO_ORIGIN
+const RELEASE_ISOS =
+  ISO_ORIGIN && release.cn && Object.keys(release.cn).length
+    ? release.cn
+    : release.isos
+const ISOS = isoLinks(RELEASE_ISOS, ISO_ORIGIN)
+const ISO_LABEL: Record<string, string> = {
+  x86_64: 'x86',
+  aarch64: 'ARM',
+  snapdragon: 'Snapdragon',
+}
+
+type TryOption = {
+  key: string
+  icon: React.ComponentType<{ className?: string }>
+  title: string
+  platform: string
+  lead: string
+  action: { label: string; href: string; icon: typeof DownloadIcon }
+  links: ReadonlyArray<{ label: string; href: string }>
+}
+
+/** Ways to try Omarchy without installing it: the Try Omarchy apps from
+ *  tryomarchy.com, and a desktop streamed to a browser tab from
+ *  tryomarchy.dev. */
+const TRY: ReadonlyArray<TryOption> = [
+  {
+    key: 'mac',
     icon: AppleIcon,
+    title: t('Mac'),
+    platform: t('Apple Silicon · macOS 15+'),
+    lead: t(
+      'A native app with accelerated graphics and a shared clipboard. Needs about 15 GB free.',
+    ),
+    action: {
+      label: t('Try on Mac'),
+      href: 'https://github.com/omacom/try-omarchy/releases/latest',
+      icon: DownloadIcon,
+    },
+    links: [
+      {
+        label: t('Quick start'),
+        href: 'https://tryomarchy.com/#mac-quick-start',
+      },
+      { label: t('Source'), href: 'https://github.com/omacom/try-omarchy' },
+    ],
   },
-  windows: {
-    label: t('Try on Windows'),
-    href: 'https://github.com/omacom/try-omarchy-windows',
+  {
+    key: 'windows',
     icon: WindowsIcon,
+    title: t('Windows'),
+    platform: t('Windows 10 & 11 · x86_64'),
+    lead: t(
+      'Guided setup with GPU acceleration. Needs hardware virtualization and about 2 GB.',
+    ),
+    action: {
+      label: t('Try on Windows'),
+      href: 'https://github.com/omacom/try-omarchy-windows/releases/latest/download/TryOmarchy.exe',
+      icon: DownloadIcon,
+    },
+    links: [
+      {
+        label: t('Quick start'),
+        href: 'https://tryomarchy.com/#windows-quick-start',
+      },
+      {
+        label: t('Source'),
+        href: 'https://github.com/omacom/try-omarchy-windows',
+      },
+    ],
   },
-} as const
+  {
+    key: 'web',
+    icon: GlobeIcon,
+    title: t('Web'),
+    platform: t('Any desktop browser'),
+    lead: t(
+      'A fresh Omarchy streamed to your tab. Nothing to install, gone when you close it.',
+    ),
+    action: {
+      label: t('Try on Web'),
+      href: 'https://tryomarchy.dev/',
+      icon: PlayIcon,
+    },
+    links: [],
+  },
+]
 
-/** Which of the two the visitor is most likely on, read after mount so the
- *  server and the first paint agree; null on Linux and on anything unsure. */
-function useTryDevice() {
-  const [device, setDevice] = useState<keyof typeof TRY | null>(null)
+/** One way into Omarchy, as a compact card: what it is, a single button,
+ *  and a row of small links beneath. Cards sit in an OptionGrid, whose
+ *  subgrid lines their headers, leads, buttons, and links up across a row
+ *  however long each one's copy runs. */
+function OptionCard({
+  icon: Icon,
+  title,
+  platform,
+  lead,
+  action,
+  footer,
+  heading: Heading = 'h4',
+}: {
+  heading?: 'h4' | 'h5'
+  icon: React.ComponentType<{ className?: string }>
+  title: string
+  platform: string
+  lead: React.ReactNode
+  action: React.ReactNode
+  footer: React.ReactNode
+}) {
+  return (
+    <article className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0 border border-border-subtle bg-bg p-5">
+      <div className="flex items-center gap-2.5">
+        <Icon className="size-5 shrink-0 text-brand" />
+        <Heading className="text-base font-semibold text-text">{title}</Heading>
+        <p className="ml-auto truncate text-xs text-text-muted">{platform}</p>
+      </div>
+      <p className="mt-3 text-[13px] leading-relaxed text-text-secondary [text-wrap:pretty]">
+        {lead}
+      </p>
+      <div className="mt-4">{action}</div>
+      <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-text-muted">
+        {footer}
+      </div>
+    </article>
+  )
+}
+
+/** An install card's button. Four cards share a row on wide screens, so it
+ *  is set a little tighter than a default button to keep the longest label,
+ *  Omarchy Snapdragon ISO, inside its card. */
+const installButton =
+  'w-full px-2 text-[13px] has-data-[icon=inline-start]:pl-2'
+
+function OptionGrid({
+  columns = 3,
+  children,
+}: {
+  columns?: 3 | 4
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        'mt-6 grid gap-4 lg:mt-8',
+        columns === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3',
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+/** Omarchy without installing it: an app on the Mac or Windows PC you
+ *  already have, or a desktop streamed to a browser tab. Sits under the
+ *  install cards, in the same section. */
+function TryOmarchy() {
+  return (
+    <div id="try" className="mt-12 scroll-mt-24 lg:mt-16">
+      <h4 className="text-lg font-semibold tracking-tight text-text">
+        {t('Try it first')}
+      </h4>
+      <p className="mt-1 text-[15px] leading-relaxed text-text-secondary [text-wrap:pretty]">
+        {t(
+          'Get a taste of Omarchy without leaving the computer you already use.',
+        )}
+      </p>
+      <OptionGrid>
+        {TRY.map((app) => (
+          <OptionCard
+            key={app.key}
+            heading="h5"
+            icon={app.icon}
+            title={app.title}
+            platform={app.platform}
+            lead={app.lead}
+            action={
+              <Button
+                variant="outline"
+                nativeButton={false}
+                render={<a href={app.action.href} />}
+                className="w-full"
+              >
+                <app.action.icon
+                  data-icon="inline-start"
+                  className={
+                    app.action.icon === PlayIcon ? 'size-4' : undefined
+                  }
+                />
+                {app.action.label}
+              </Button>
+            }
+            footer={app.links.map((link) => (
+              <a key={link.href} className={smallLink} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          />
+        ))}
+      </OptionGrid>
+    </div>
+  )
+}
+
+/** The release's ISOs with the visitor's own first, then the other ISO for
+ *  the same kind of CPU, read after mount; x86_64 first until then. */
+function useIsos() {
+  const [arch, setArch] = useState<IsoArch>('x86_64')
   useEffect(() => {
+    if (ISOS.length < 2) return
     const ua = navigator.userAgent
-    if (/iPhone|iPad/.test(ua)) return
-    if (/Mac/.test(ua)) setDevice('mac')
-    else if (/Win/.test(ua)) setDevice('windows')
+    const hints = (
+      navigator as Navigator & {
+        userAgentData?: {
+          getHighEntropyValues(keys: Array<string>): Promise<ArchHints>
+        }
+      }
+    ).userAgentData
+    setArch(isoArch(ua))
+    hints?.getHighEntropyValues(['architecture', 'bitness']).then(
+      (values) => setArch(isoArch(ua, values)),
+      () => {},
+    )
   }, [])
-  return device
+  const isArm = (key: string) => key !== 'x86_64'
+  const rank = (key: string) =>
+    key === arch ? 2 : isArm(key) === isArm(arch) ? 1 : 0
+  return [...ISOS].sort(([a], [b]) => rank(b) - rank(a))
 }
 
 const FIXES = [
@@ -86,12 +307,6 @@ const FIXES = [
   t(' incompatibility.'),
   t(' paper cut.'),
 ] as const
-// A build can name the host the ISO comes from: omarchy.cn's copy of the zh-CN
-// edition serves mainland China, so it links the ISO served from there.
-const ISO_URL = new URL(
-  new URL(release.isoUrl).pathname,
-  import.meta.env?.PUBLIC_ISO_ORIGIN || release.isoUrl,
-).href
 
 /**
  * Han and kana editions set no space between words and close a sentence with
@@ -107,6 +322,52 @@ const noteLink =
 
 const sectionLink =
   'inline-flex min-h-10 shrink-0 items-center justify-center gap-2 py-2 text-sm font-medium whitespace-nowrap text-text underline decoration-current underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [&_svg]:size-5 [&_svg]:shrink-0'
+
+const smallLink =
+  'cursor-pointer underline decoration-border-strong underline-offset-4 transition-colors duration-150 ease-out hover:text-text hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+
+/** Under a download: copy its SHA-256, and fetch its signature when it has
+ *  one. Each says what it does on hover, so the hash itself stays out of
+ *  sight until someone wants it. */
+function Verify({ sha256, sig }: { sha256?: string | null; sig?: string }) {
+  const [copied, setCopied] = useState(false)
+  if (!sha256 && !sig) return null
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(sha256 ?? '')
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      // Clipboard unavailable (permissions, http): nothing to copy into.
+    }
+  }
+
+  return (
+    <span className="flex gap-4">
+      {sha256 ? (
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <button type="button" onClick={copy} className={smallLink} />
+            }
+          >
+            {copied ? t('Copied') : 'SHA-256'}
+          </TooltipTrigger>
+          <TooltipContent>{t('Copy the SHA-256 checksum')}</TooltipContent>
+        </Tooltip>
+      ) : null}
+      {sig ? (
+        <Tooltip>
+          <TooltipTrigger render={<a href={sig} className={smallLink} />}>
+            {t('Signature')}
+          </TooltipTrigger>
+          <TooltipContent>{t('Download the GPG signature')}</TooltipContent>
+        </Tooltip>
+      ) : null}
+    </span>
+  )
+}
 
 function ManualLink({
   slug,
@@ -244,7 +505,7 @@ function HeroCallout({ href, html }: { href: string; html: string }) {
 
 export function HomePage({ data }: { data: HomeData }) {
   const { top, news } = data
-  const device = useTryDevice()
+  const isos = useIsos()
   const [intro, setIntro] = useState(false)
   const installLink = useHashLink('install')
   const watchLink = useHashLink('watch')
@@ -335,7 +596,7 @@ export function HomePage({ data }: { data: HomeData }) {
   )
 
   return (
-    <main>
+    <main className="home">
       <section
         id="home"
         data-hero-sentinel
@@ -557,95 +818,96 @@ export function HomePage({ data }: { data: HomeData }) {
           <SectionHeading
             level={3}
             anchor="install"
-            title={t('Install Omarchy')}
+            roomy
+            title={t('Install Omarchy (or try it first)')}
             description={t(
-              'Be up and running in as little as 35 seconds on the fastest machines, and in less than two minutes on the majority of computers.',
+              'Be up and running in as little as seven seconds on the fastest machines, and in less than two minutes on the majority of computers.',
             )}
             action={installGuide}
           />
 
-          <div className="mt-6 lg:mt-10 grid gap-4 md:grid-cols-2">
-            <div className="@container ring-elevation flex min-w-0 flex-col bg-surface p-6">
-              <div className="flex items-center gap-2.5">
-                <UsbIcon className="size-5 text-brand" />
-                <h4 className="text-lg font-medium tracking-tight text-text">
-                  {t('Full-disk or dual-boot installation')}
-                </h4>
-              </div>
-              <p className="mt-3 text-[15px] leading-relaxed text-text-secondary [text-wrap:pretty]">
-                {t(
-                  'Write the ISO to a USB stick and answer five questions. It hands back a finished desktop.',
-                )}
-              </p>
-              <div className="mt-auto pt-6">
-                <Button
-                  size="lg"
-                  nativeButton={false}
-                  render={<a href={ISO_URL} />}
-                >
-                  <DownloadIcon data-icon="inline-start" />
-                  {t('Download Omarchy')} {release.version}
-                </Button>
-                <p className="mt-2.5 text-[13px] text-text-muted">
-                  {t('Under a minute from stick to desktop.')}{' '}
-                  <span className="block @min-[44rem]:inline">
-                    {t('Verify the file:')}{' '}
-                    <a
-                      href={`${ISO_URL}.sha256`}
-                      className={`${noteLink} whitespace-nowrap`}
-                    >
-                      SHA-256
-                    </a>
-                    {ideographic ? '、' : ', '}
-                    <a href={`${ISO_URL}.sig`} className={noteLink}>
-                      {t('signature')}
-                    </a>
-                    {ideographic ? '。' : '.'}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            <div className="ring-elevation flex min-w-0 flex-col bg-surface p-6">
-              <div className="flex items-center gap-2.5">
-                <DisplayIcon className="size-5 text-brand" />
-                <h4 className="text-lg font-medium tracking-tight text-text">
-                  {t('Try it first')}
-                </h4>
-              </div>
-              <p className="mt-3 text-[15px] leading-relaxed text-text-secondary [text-wrap:pretty]">
-                {t(
-                  'All of Omarchy running in a virtual machine, so you can get a taste first.',
-                )}
-              </p>
-              <div className="mt-auto pt-6">
-                <div className="flex flex-wrap gap-2">
-                  {(['mac', 'windows'] as const).map((key) => {
-                    const Mark = TRY[key].icon
-                    return (
-                      <Button
-                        key={key}
-                        size="lg"
-                        variant={device === key ? 'default' : 'outline'}
-                        nativeButton={false}
-                        render={<a href={TRY[key].href} />}
-                      >
-                        <Mark data-icon="inline-start" />
-                        {TRY[key].label}
-                        <ArrowUpRightIcon data-icon="inline-end" />
-                      </Button>
+          {/* Each way in as a card, the visitor's own architecture first,
+              with the ways to try it first in the same cards beneath. */}
+          <TooltipProvider delay={300}>
+            <OptionGrid
+              columns={isos.length + (release.mac ? 1 : 0) > 3 ? 4 : 3}
+            >
+              {isos.map(([arch, iso]) => (
+                <OptionCard
+                  key={arch}
+                  icon={UsbIcon}
+                  title={
+                    arch === 'snapdragon'
+                      ? t('Snapdragon PCs')
+                      : arch === 'aarch64'
+                        ? t('ARM PCs')
+                        : t('x86 PCs')
+                  }
+                  platform={release.version}
+                  lead={
+                    arch === 'snapdragon' ? (
+                      <>
+                        {t(
+                          'For the ASUS Zenbook A14 and A16, Lenovo Yoga Slim 7x, Surface Laptop, and more.',
+                        )}{' '}
+                        <a
+                          className={smallLink}
+                          href="https://arewearmyet.com/"
+                        >
+                          {t('Check your machine.')}
+                        </a>
+                      </>
+                    ) : arch === 'aarch64' ? (
+                      t(
+                        'For NVIDIA DGX Spark, RTX Spark (ASUS + Dell), and Raspberry Pi 4.',
+                      )
+                    ) : (
+                      t(
+                        'Write the ISO to a USB stick and answer five questions. Full-disk or dual-boot, it hands back a finished desktop.',
+                      )
                     )
-                  })}
-                </div>
-                <p className="mt-2.5 text-[13px] text-text-muted">
-                  {t('Apple Silicon Macs, Windows 10 and 11.')}
-                  <span className="block">
-                    {t('On Linux, the ISO is the way in.')}
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
+                  }
+                  action={
+                    <Button
+                      nativeButton={false}
+                      render={<a href={iso.url} />}
+                      className={installButton}
+                    >
+                      <DownloadIcon data-icon="inline-start" />
+                      Omarchy {ISO_LABEL[arch] ?? arch} ISO
+                    </Button>
+                  }
+                  footer={
+                    <Verify
+                      sha256={RELEASE_ISOS[arch]?.sha256}
+                      sig={`${iso.url}.sig`}
+                    />
+                  }
+                />
+              ))}
+              {release.mac ? (
+                <OptionCard
+                  icon={AppleIcon}
+                  title={t('Apple Silicon')}
+                  platform={release.mac.version}
+                  lead={t(
+                    'For M1, M2, M3, and Neo Macs. The native Omarchy M installer puts Omarchy right next to macOS. No USB stick needed.',
+                  )}
+                  action={
+                    <Button
+                      nativeButton={false}
+                      render={<a href={release.mac.url} />}
+                      className={installButton}
+                    >
+                      <DownloadIcon data-icon="inline-start" />
+                      {t('Omarchy M Installer')}
+                    </Button>
+                  }
+                  footer={<Verify sha256={release.mac.sha256} />}
+                />
+              ) : null}
+            </OptionGrid>
+          </TooltipProvider>
 
           <p className="mt-6 text-[13px] leading-relaxed text-text-muted [text-wrap:pretty]">
             {t('The manual also covers')}{' '}
@@ -658,16 +920,8 @@ export function HomePage({ data }: { data: HomeData }) {
             </ManualLink>
             {ideographic ? t(' detailed guides.') : '.'}
           </p>
+          <TryOmarchy />
           <SectionActions>{installGuide}</SectionActions>
-        </div>
-      </section>
-
-      <section
-        id="hardware"
-        className="border-t border-border-subtle bg-bg-deep"
-      >
-        <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
-          <HardwareShowcase />
         </div>
       </section>
 
@@ -691,7 +945,7 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section id="agents" className="border-t border-border-subtle bg-bg-deep">
+      <section id="agents" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <AgentShowcase />
         </div>
@@ -730,10 +984,7 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section
-        id="developers"
-        className="border-t border-border-subtle bg-bg-deep"
-      >
+      <section id="developers" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <DeveloperShowcase />
         </div>
@@ -745,10 +996,7 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section
-        id="windows"
-        className="border-t border-border-subtle bg-bg-deep"
-      >
+      <section id="windows" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <WindowsShowcase />
         </div>
@@ -799,10 +1047,7 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section
-        id="figures"
-        className="border-t border-border-subtle bg-bg-deep"
-      >
+      <section id="figures" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <SectionHeading
             anchor="figures"
@@ -833,7 +1078,7 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section id="teams" className="border-t border-border-subtle bg-bg-deep">
+      <section id="teams" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <SectionHeading
             anchor="teams"
@@ -865,7 +1110,7 @@ export function HomePage({ data }: { data: HomeData }) {
 
       <section
         id="meetups"
-        className="border-t border-border-subtle bg-bg-deep py-12 lg:py-24"
+        className="border-t border-border-subtle py-12 lg:py-24"
       >
         <MeetupShowcase action={allMeetups} />
       </section>

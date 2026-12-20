@@ -29,11 +29,23 @@ export const WORDMARK_GLYPH: FieldGlyph = {
   height: WORDMARK_HEIGHT,
 }
 
+/** A CSS colour as #rrggbb, as the canvas reads it back: the minifier
+ *  writes custom properties as #fff, red or gold, which the field's own
+ *  parsing reads only as six hex digits. */
+let probe: CanvasRenderingContext2D | null | undefined
+function sixDigit(css: string) {
+  probe ??= document.createElement('canvas').getContext('2d')
+  if (!probe) return css
+  probe.fillStyle = '#000000'
+  probe.fillStyle = css
+  return probe.fillStyle
+}
+
 /** The field's colors come from the active theme's --t-field-* tokens. */
 function readPalette() {
   const style = getComputedStyle(document.documentElement)
   const token = (name: string, fallback: string) =>
-    style.getPropertyValue(name).trim() || fallback
+    sixDigit(style.getPropertyValue(name).trim() || fallback)
   return {
     bg: token('--t-field-bg', '#0e0e14'),
     dim: token('--t-field-dim', '#39482e'),
@@ -41,6 +53,8 @@ function readPalette() {
     lit: token('--t-field-lit', '#9ece6a'),
     hover: token('--t-field-hover', '#bbdd97'),
     crest: token('--t-field-crest', '#daecc6'),
+    /** A national theme's flag on the word, cell by cell. */
+    word: style.getPropertyValue('--t-word-grid').trim(),
   }
 }
 
@@ -302,9 +316,6 @@ export function HeroPixelField({
     const jitter = buildJitter(0x0a1f14)
 
     let palette = readPalette()
-    const updatePalette = () =>
-      renderer.setPalette(INKS.map((ink) => palette[ink]))
-    updatePalette()
 
     /** A CSS colour as [r, g, b], or null if it is not a plain hex/rgb. */
     const parse = (css: string): [number, number, number] | null => {
@@ -346,25 +357,39 @@ export function HeroPixelField({
         if (Math.abs(ink.l - l) < Math.abs(best.l - l)) best = ink
       return best.css
     }
-    /** The resting ink of each row of the word, in this theme. A word of
-     *  another height (the 404's) takes the bands in proportion. */
-    let restInks: string[] = []
-    let restColors: number[] = []
-    const buildRestInks = () => {
-      restInks = []
-      restColors = []
-      for (let row = 0; row < glyph.height; row++) {
-        const band = Math.floor((row / glyph.height) * LASER_BANDS.length)
-        restInks.push(palette[LASER_BANDS[band]])
-        restColors.push(INK_INDEX[LASER_BANDS[band]])
+    /** Share one palette between the retained field and the etch surface.
+     *  A national theme appends up to 52 flag inks after the field inks. */
+    let colors: string[]
+    const restColors = new Uint8Array(isHero ? glyph.width * glyph.height : 0)
+    const updatePalette = () => {
+      colors = INKS.map((ink) => palette[ink])
+      if (isHero) {
+        // --t-word-grid encodes the colours, a slash, then a letter per
+        // cell indexing those colours (scripts/lib/national-palette.mjs).
+        const [inks, rows] = palette.word.split(' / ')
+        const lines = rows?.split(' ')
+        const letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        if (lines) colors.push(...inks.split(' ').map(sixDigit))
+
+        // Scale the flag or the usual bands to the glyph, including the 404.
+        for (let row = 0; row < glyph.height; row++) {
+          const start = row * glyph.width
+          const y = row / glyph.height
+          if (lines) {
+            const line = lines[Math.floor(y * lines.length)]
+            for (let col = 0; col < glyph.width; col++) {
+              const letter = line[Math.floor((col / glyph.width) * line.length)]
+              restColors[start + col] = INKS.length + letters.indexOf(letter)
+            }
+          } else {
+            const band = LASER_BANDS[Math.floor(y * LASER_BANDS.length)]
+            restColors.fill(INK_INDEX[band], start, start + glyph.width)
+          }
+        }
       }
+      renderer.setPalette(colors)
     }
-    buildRestInks()
-    /** The resting ink at a device-px height within the word. */
-    const restInkAt = (cy: number) => {
-      const row = Math.floor((cy - wmY) / wmCH)
-      return restInks[Math.max(0, Math.min(restInks.length - 1, row))]
-    }
+    updatePalette()
     /** A colour part way from one CSS colour to another. */
     const mix = (from: string, to: string, t: number) => {
       if (t <= 0) return from
@@ -435,7 +460,6 @@ export function HeroPixelField({
       palette = readPalette()
       updatePalette()
       buildRamp()
-      buildRestInks()
       wake()
       if (!reducedMotion && isHero) {
         if (pickerOpen) etchPending = true
@@ -961,7 +985,7 @@ export function HeroPixelField({
        * metal the laser has cut, so the word answers the pointer while it
        * is still being made.
        */
-      const wordmarkColor = (cx: number, cy: number) => {
+      const wordmarkColor = (cx: number, cy: number, rest: number) => {
         let crest = stamps.length > 0 ? stampAt(cx, cy) : 0
 
         for (const glow of glowsOnWordmark) {
@@ -976,42 +1000,24 @@ export function HeroPixelField({
         }
 
         return crest > 0.45
-          ? 5
+          ? INK_INDEX.crest
           : crest > 0.12
-            ? 4
-            : restColors[
-                Math.max(
-                  0,
-                  Math.min(
-                    restColors.length - 1,
-                    Math.floor((cy - wmY) / wmCH),
-                  ),
-                )
-              ]
+            ? INK_INDEX.hover
+            : rest
       }
-      const wordmarkInk = (cx: number, cy: number) =>
-        palette[INKS[wordmarkColor(cx, cy)]]
 
-      // Cell edges snap to whole device px with rounding against the shared
-      // fractional grid, so adjacent cells always meet exactly: no seams
-      // inside letters, and the outer edge lands on the same pixels as the
-      // SSR fallback the canvas replaces.
+      const responding = stamps.length > 0 || cursorOnWordmark
       for (let row = 0; isHero && !etching && row < glyph.height; row++) {
         const bits = glyph.rows[row]
-        const yTop = wmY + row * wmCH
-
+        const cy = wmY + (row + 0.5) * wmCH
         for (let col = 0; col < glyph.width; col++) {
           if (bits[col] !== '1') continue
-          const xLeft = wmX + col * wmCW
-
-          const cx = xLeft + wmCW / 2
-          const cy = yTop + wmCH / 2
-
+          const rest = restColors[row * glyph.width + col]
           renderer.cell(
             (row - rMin) * cols + col - cMin,
-            stamps.length === 0 && !cursorOnWordmark
-              ? restColors[row]
-              : wordmarkColor(cx, cy),
+            responding
+              ? wordmarkColor(wmX + (col + 0.5) * wmCW, cy, rest)
+              : rest,
           )
         }
       }
@@ -1035,8 +1041,13 @@ export function HeroPixelField({
           const y = Math.round(yTop)
           const cw = Math.round(xLeft + wmCW) - x
           const ch = Math.round(yTop + wmCH) - y
-          const rest = restInkAt(yTop + wmCH / 2)
-          const resting = wordmarkInk(xLeft + wmCW / 2, yTop + wmCH / 2)
+          // Sparks beyond the glyph take the nearest edge cell's colour.
+          const row = Math.max(0, Math.min(glyph.height - 1, cell.row))
+          const col = Math.max(0, Math.min(glyph.width - 1, cell.col))
+          const index = restColors[row * glyph.width + col]
+          const rest = colors[index]
+          const resting =
+            colors[wordmarkColor(xLeft + wmCW / 2, yTop + wmCH / 2, index)]
           const effectInk = themeInk(cell.rgb)
           const ink =
             cell.kind === 'block' && resting !== rest

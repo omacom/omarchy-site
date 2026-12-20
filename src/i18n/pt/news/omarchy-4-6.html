@@ -1,0 +1,458 @@
+<p>O Omarchy 4.6 traz os modelos abertos para casa. Os teus agentes de programação podem agora funcionar com um modelo que vive inteiramente na tua própria máquina, ou noutra máquina na tua tailnet, configurado diretamente a partir do painel de agentes.</p>
+
+<p>O Fortnite é agora compatível com o Omarchy. Um novo bootloader torna o Secure Boot possível. Os portáteis NVIDIA RTX Spark e o DGX Spark sentem-se em casa. E há novas aplicações Omarchy para ficheiros, multimédia, configuração, imagens, música e jogos, todas lançadas a partir de uma nova dock em cada workspace.</p>
+
+<p>São mais de 1 000 pull requests integrados de mais de 60 colaboradores, em apenas quatro semanas desde a 4.5.0.</p>
+
+<p>Já usas o Omarchy? Executa <em>Update &gt; Omarchy</em>. Máquina nova? Obtém uma ISO. Cada uma tem o respetivo SHA256 por baixo:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">Omarchy 4.6.0 para x86</a><br />
+<code>84fcde71310d0e121099653788a5e36f7d46658fcbfbb94fa7fbf4462f1b1c55</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-aarch64.iso">Omarchy 4.6.0 para ARM</a> (NVIDIA DGX Spark, RTX Spark e Raspberry Pi 4)<br />
+<code>c0a0414dc6f56cd7c2e05f7fac3eab8d60cfdb3282f2e184374417527e999272</code></li>
+  <li><a href="https://iso.omarchy.org/omarchy-4.6.0-snapdragon.iso">Omarchy 4.6.0 para Snapdragon</a><br />
+<code>02fcac84ad4d85a1c5e001e711b9c509f399684d7723b2e37afb0fbd558edabf</code></li>
+</ul>
+
+<p>E as edições para a China:</p>
+
+<ul>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-x86.iso">Omarchy China 4.6.0 para x86</a><br />
+<code>742385a3b4ff3dd63c213475daaf58ea455cfa5c22096b789ef8a1f1e4c75784</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-aarch64.iso">Omarchy China 4.6.0 para ARM</a><br />
+<code>2ee21aa21ff1135b7ccaf09a71e90e9c94ded3d0a2f36ee3e4bd5f28e1e5bfcd</code></li>
+  <li><a href="https://iso.omarchy.cn/omarchy-cn-4.6.0-snapdragon.iso">Omarchy China 4.6.0 para Snapdragon</a><br />
+<code>b8423028889051fd2f4f96ee03671084855e0a66bc5095bda1b7b815f0673ff7</code></li>
+</ul>
+
+<h2 id="local-models-for-your-agents">Modelos locais para os teus agentes</h2>
+
+<p>O Omarchy é o sistema operativo com agentes, e agora os agentes não precisam da nuvem.</p>
+
+<p>Abre o painel de agentes (<code>Super + Ctrl + X</code>), carrega em + e procura em Use a local model. O Omarchy lista os modelos abertos que cabem na tua máquina exata e marca aquele que recomenda. Escolhe um e ele instala-se, é transferido e arranca logo nesse ecrã.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-local-models.webp" alt="O painel de agentes numa instalação nova, com o Inkling 2 Mini marcado como Recomendado em Use a local model, com 31 GiB de memória, 62 tokens por segundo e 256K de contexto, e o Qwen3.8 27B como outra opção" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-agents-panel.webp" alt="O painel de agentes do dia a dia, a misturar nuvem e local: Fireworks com 30 dias de gastos, Grok e Muse com os respetivos limites de sessão e semanais, e o Inkling 2 Mini a executar localmente e marcado com estrela como predefinição" />
+</div>
+
+<p>Quando está a funcionar, um modelo local fica no painel de agentes mesmo ao lado das tuas subscrições na nuvem, e podes marcá-lo com uma estrela como a tua predefinição.</p>
+
+<p><strong>Começa com o Inkling 2 Mini.</strong> O Inkling 2 Mini da Thinking Machines é o que o Omarchy recomenda na maioria das máquinas, desde um portátil de 32 GB com gráficos AMD ou Intel até um RTX Spark de 64 GB. É genuinamente capaz, e rápido.</p>
+
+<p>Fica ainda melhor com todas as skills do Omarchy por trás. Sabe como te fazer um tema, um plugin, uma aplicação ou um jogo, e como reparar o teu sistema quando alguma coisa avaria.</p>
+
+<p>Há mais no catálogo, e o Omarchy só oferece o que cabe na tua máquina:</p>
+
+<ul>
+  <li>Qwen3.8 27B, como segunda opção em máquinas de 64 GB.</li>
+  <li>Qwen3.8 Flash Next, que fica à frente em máquinas com 128 GB.</li>
+  <li>DeepSeek V4.1 Flash e GLM-5.3 Flash para um par de DGX Sparks ligados por cabo, com até um milhão de tokens de contexto.</li>
+</ul>
+
+<p>Tens uma máquina potente e algumas mais leves? Partilha um modelo através do Tailscale com o botão na linha dele. Todas as outras máquinas Omarchy na tua tailnet passam então a oferecê-lo em <em>+ &gt; Use a network model</em> e a usá-lo como se fosse local.</p>
+
+<h2 id="fortnite-secure-boot-and-no-more-bios">Fortnite, Secure Boot e nada de BIOS</h2>
+
+<p>O Fortnite é agora compatível com o Omarchy. Instala a Epic Games a partir de <em>Install &gt; Gaming</em> para obteres o launcher nativo da Epic para Linux, que te configura o Proton.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fortnite.webp" alt="O lobby Battle Royale do Fortnite a executar numa janela no ambiente de trabalho do Omarchy" /></p>
+
+<p><strong>Um novo bootloader.</strong> O que o torna possível é o systemd-boot, com o qual as novas instalações em máquinas UEFI agora arrancam. Traz Secure Boot com kernels e bootloaders assinados pelo Omarchy. O kernel do Omarchy é construído com aquilo que as verificações anti-cheat procuram, como a proteção IOMMU DMA e o kernel lockdown.</p>
+
+<p>Já tens instalado? <em>Setup &gt; Security &gt; Secure Boot</em> muda a tua máquina, com um arranque de teste primeiro que recua para o bootloader antigo se alguma coisa correr mal. A mudança é num só sentido e remove os snapshots feitos antes dela, por isso certifica-te primeiro de que não precisas de nenhum deles.</p>
+
+<p><strong>Limpa as chaves uma vez, por agora.</strong> O Secure Boot é para máquinas x86 com um chip TPM 2.0. Por agora, ativá-lo significa ires à BIOS uma vez para limpares as suas chaves de Secure Boot, e depois executares <code>sudo omarchy-boot-secure enable</code> para adicionares as do Omarchy. O <a href="/manual/security/#secure-boot">guia Secure Boot</a> tem os passos para a tua máquina.</p>
+
+<p>Vamos submeter em breve o nosso shim à Microsoft para assinatura e, quando isso estiver feito, vai funcionar com Secure Boot logo de origem, sem ser preciso mexer na BIOS.</p>
+
+<p><strong>Snapshots no arranque.</strong> Mantém premido Espaço no arranque, ou escolhe <em>System &gt; Snapshots</em>, para arrancares um snapshot anterior uma vez. Gostas dele? Torna-o o sistema com Restore This Snapshot.</p>
+
+<h2 id="nvidia-rtx-spark-and-dgx-spark">NVIDIA RTX Spark e DGX Spark</h2>
+
+<p>O Omarchy 4.6 tem agora suporte completo e oficial para dois portáteis RTX Spark: o <a href="https://eshop.asus.com/us/31148-us-cnf-auto.html">ASUS ProArt P14</a> e o <a href="https://www.dell.com/en-us/shop/laptop-computers/spd/xps16dx16263">Dell XPS 16 Creator Edition</a>. Vamos trabalhar com os restantes fabricantes de RTX Sparks para oferecer uma verificação semelhante.</p>
+
+<p><strong>Modelos afinados para a tua memória.</strong> Nestas máquinas, a GPU partilha um grande conjunto único de memória com o resto do computador, por isso os modelos que o Omarchy oferece dependem da quantidade de RAM que compraste. Cada escolha foi medida no portátil real:</p>
+
+<ul>
+  <li>Com 64 GB, o Inkling 2 Mini é a recomendação. No XPS 16, carrega em 33 GiB e escreve 78 tokens por segundo, com 256K de contexto.</li>
+  <li>Com 128 GB, o Qwen3.8 Flash Next assume a liderança. No ProArt P14, carrega em 82 GiB e escreve 94 tokens por segundo, com 256K de contexto.</li>
+</ul>
+
+<p><strong>E o DGX Spark.</strong> Não é só uma caixa para modelos: o DGX Spark executa o ambiente de trabalho completo do Omarchy, por isso também pode ser o teu computador do dia a dia. A memória que um modelo liberta volta agora diretamente para o sistema. Liga dois DGX Sparks por cabo e o painel de agentes propõe configurá-los para executarem o DeepSeek V4.1 Flash nos dois, com um milhão de tokens de contexto.</p>
+
+<h2 id="a-dock-on-every-workspace">Uma dock em cada workspace</h2>
+
+<p>A dock vivia antes só nos workspaces flutuantes; agora o tiling também a pode ter. Lindamente integrada com os novos ícones para combinar com os fundos. E para ficar vidrada automaticamente quando a visibilidade o exige.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock.webp" alt="A dock num workspace vazio, com os seus ícones nus sobre um papel de parede ao pôr do sol, com um veado junto a um lago de montanha" /></p>
+
+<p>Abre uma janela e os ícones passam para uma prateleira vidrada.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-dock-windows.webp" alt="A dock na sua prateleira vidrada por baixo do Folio e do Neovim, depois de abertas janelas" /></p>
+
+<p>Clica com o botão direito no botão de aplicações para mudares a posição, o layout, a visibilidade ou o fundo da dock, ou arrasta-a para outra extremidade do ecrã. O botão de aplicações abre uma grelha com todas as aplicações que tens, que <code>Super + Alt + Space</code> também abre.</p>
+
+<h2 id="tiling-refined">Tiling, refinado</h2>
+
+<p>O tiling continua a ser o coração do Omarchy, e agora as janelas que flutuam por cima dele são mais fáceis de gerir.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-floating-windows.webp" alt="Janelas flutuantes com barras de título: btop, Omawrite, YouTube e Folio, cada uma com botões de minimizar, maximizar, colocar em mosaico e fechar" /></p>
+
+<p>Todas as janelas flutuantes têm uma barra de título, em qualquer workspace. Isso aplica-se a diálogos, aplicações que abrem flutuantes e tudo o que destacares com <code>Super + T</code>.</p>
+
+<h2 id="icon-sets-in-your-themes-colors">Conjuntos de ícones nas cores do teu tema</h2>
+
+<p>Os ícones das aplicações vêm agora como um conjunto de ícones, escolhido separadamente do teu tema. O tema fornece as cores com que o conjunto é desenhado.</p>
+
+<p>Escolhe um a partir das pré-visualizações em <em>Appearance &gt; Icons</em>, ou instala mais a partir do git com <em>Install &gt; Style &gt; Icons</em>.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-apps-grid.webp" alt="A grelha de aplicações em Last Horizon, com todas as aplicações instaladas desenhadas no conjunto de ícones Papercraft nas cores do tema" /></p>
+
+<h2 id="new-omarchy-apps">Novas aplicações do Omarchy</h2>
+
+<p>O Omarchy 4.6 acrescenta mais cinco aplicações próprias às que o 4.5 trouxe. Tal como o Hype, o Signed e o Omawrite, são construídas em Qt, pensadas primeiro para o teclado, seguem o teu tema e idioma à medida que mudas, e fazem bem uma coisa.</p>
+
+<h3 id="folio-for-files">Folio para ficheiros</h3>
+
+<p>O Folio é o gestor de ficheiros próprio do Omarchy. Substitui o Nautilus em todas as instalações, incluindo as existentes, e <code>Super + Shift + F</code> abre-o como antes.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-folio.webp" alt="O Folio em Catppuccin Latte, a mostrar uma pasta de papéis de parede na vista de colunas, com uma pré-visualização da imagem selecionada" /></p>
+
+<p>Tens vistas em grelha, lista e colunas, além de uma pré-visualização em tamanho completo com Espaço para imagens, vídeo, PDFs e Markdown. Dropbox, Taildrop, LocalSend e as máquinas da tua tailnet estão todos a um clique de distância.</p>
+
+<p>O Folio também trata dos diálogos Open e Save de outras aplicações, por isso o teu navegador e editor têm as mesmas vistas, barra lateral e teclas.</p>
+
+<h3 id="omaview-for-pictures-video-and-music">Omaview para imagens, vídeo e música</h3>
+
+<p>O Omaview é o visualizador de imagens e leitor multimédia próprio do Omarchy e substitui o imv e o mpv. Abre uma fotografia, um vídeo, uma música ou uma pasta inteira numa só janela.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-omaview.webp" alt="O Omaview em Everforest, a mostrar uma pasta de doze papéis de parede como uma grelha" /></p>
+
+<p>Uma pasta abre como uma grelha, onde o vídeo por baixo do ponteiro percorre fotogramas de todo o clip. Os vídeos têm uma linha temporal com fotogramas de pré-visualização e marcas de capítulos, além de legendas e faixas de áudio por idioma.</p>
+
+<h3 id="plain-for-config-files">Plain para ficheiros de configuração</h3>
+
+<p>As novas instalações abrem ficheiros de configuração e de texto no Plain: teclas normais como <code>Ctrl + S</code>, <code>Ctrl + Z</code> e <code>Ctrl + F</code>, as cores do teu tema e gravações que nunca danificam um ficheiro.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-plain.webp" alt="O Plain em Gruvbox, a editar ~/.config/hypr/hyprland.lua, com os outros ficheiros de configuração da pasta na barra lateral" /></p>
+
+<p>O Neovim continua instalado, e as instalações existentes mantêm-no como editor. O editor que escolheres em <em>Setup &gt; Defaults &gt; Editor</em> abre agora ficheiros de texto a partir de todas as aplicações. E os ficheiros Markdown abrem agora no Omawrite.</p>
+
+<h3 id="fantasi-makes-your-images-videos-and-music-ideas-come-to-life">O Fantasi dá vida às tuas ideias de imagens, vídeos e música</h3>
+
+<p>O Fantasi faz imagens, clips de vídeo e músicas na tua própria máquina com os modelos locais do Omarchy. Descreve uma imagem e vê-a aparecer. Depois altera-a dizendo o que deve mudar, começa a partir de uma imagem tua, ou combina até quatro.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-fantasi.webp" alt="O Fantasi a mostrar uma cabana sob as luzes do norte, com uma raposa e um farol no histórico ao lado" /></p>
+
+<p>Funciona com os mesmos modelos locais dos teus agentes, e o Omarchy oferece aqueles para os quais a tua máquina tem memória:</p>
+
+<ul>
+  <li>Imagens: o FLUX.2 Klein 4B precisa de 12 GiB e o Z-Image Turbo de 15 GiB.</li>
+  <li>Vídeo: o MiniMax H3 precisa de 25 GiB, por isso é para máquinas com 64 GB.</li>
+  <li>Música: o ACE-Step 1.5 Turbo precisa de 8 GiB, tal como o Stable Audio 3 em máquinas NVIDIA.</li>
+</ul>
+
+<h3 id="flowtunes-makes-music">O Flowtunes faz música</h3>
+
+<p>O Flowtunes reproduz música sem fim no género que escolheres, feita na tua própria máquina pelo modelo de música local. Escolhe Lo-fi, Ambient, Synthwave, Deep House, Techno, Jazz, Clássica ou um dos outros, e a música nunca para.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-flowtunes.webp" alt="O Flowtunes a tocar um tema lo-fi, com a sua forma desenhada em pontos sobre uma aurora" /></p>
+
+<p>Os dois temas seguintes estão sempre prontos, por isso saltar nunca espera. Ativa as letras e os temas são cantados, no teu idioma.</p>
+
+<h3 id="game-vibes">Game Vibes</h3>
+
+<p>O Game Vibes é uma pequena arcada para os jogos que o teu agente faz, que abre em ecrã inteiro com um cracktro da demoscene como menu.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-gamevibes.webp" alt="O menu cracktro do Game Vibes em Hackerman, com Cards selecionado e Checkmate e os outros jogos ao lado" /></p>
+
+<p>Vem com quatro jogos: Checkmate, xadrez 3D com quatro conjuntos esculpidos; Cards, solitário Klondike em quatro séries de cartas; Neon Swarm; e Death Wish, um jogo de plataformas com dez salas.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-checkmate.webp" alt="Checkmate em Retro 82, com as peças Midnight Atelier montadas no tabuleiro" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-cards.webp" alt="Cards em White, com uma nova distribuição Klondike" />
+</div>
+
+<p>Cria um novo com <em>Make something cool &gt; Game</em> no painel de agentes, ou instala o de outra pessoa a partir do git com <em>Install &gt; Gaming &gt; Game Vibes</em>, tal como um tema.</p>
+
+<p>Depois continua a trabalhar nele ao vivo com o teu agente no estúdio do Game Vibes. Também funciona com um modelo local: pede um jogo Pong e o Inkling 2 Mini, aqui a executar num DGX Spark através da tailnet, constrói-o enquanto o estúdio conta o tempo e verifica o jogo pelo caminho.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-game-vibes-studio.webp" alt="O estúdio do Game Vibes a fazer um jogo Pong com o Inkling 2 Mini num DGX Spark, com o ecrã de making-of do jogo à esquerda e o chat à direita" /></p>
+
+<h2 id="a-new-login-and-boot">Um novo início de sessão e arranque</h2>
+
+<p>O ecrã de arranque que pede a palavra-passe do disco é agora desenhado pelo próprio Omarchy, e o ecrã de início de sessão também é novo. Ao encerrar, tudo desvanece para a marca Omarchy nas cores do teu tema.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-login.webp" alt="O novo ecrã de início de sessão em três temas, Rosé Pine, Ristretto e Nord, cada um com o logótipo Omarchy por cima do campo da palavra-passe" /></p>
+
+<p>Tens um servidor, ou uma máquina num local seguro? <em>Setup &gt; Security &gt; Passwordless Login</em> arranca uma máquina encriptada diretamente para o ambiente de trabalho, sem palavra-passe para escrever, no próximo arranque, nos próximos três, ou sempre. Substitui a instalação sem encriptação: agora todas as instalações são encriptadas, e tu decides onde é seguro saltar o pedido.</p>
+
+<h2 id="fingerprint-setup-in-one-panel">Configuração da impressão digital num só painel</h2>
+
+<p>Configurar a tua impressão digital fazia-se antes num terminal. Agora é um painel em ecrã inteiro que sintoniza como uma transmissão antiga quando abre, e se desfaz outra vez quando o teu dedo fica registado.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-fingerprint.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The fingerprint panel in Ristretto tuning in, enrolling a finger, and breaking up again when it's done"></video>
+
+<h2 id="installations-that-can-match-an-f1-pitstop">Instalações ao nível de uma paragem nas boxes da F1</h2>
+
+<p>O recorde de uma instalação completa do Omarchy 4.5 foi de 7 segundos. Em hardware rápido, o 4.6 fá-lo em 2,51.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-installed.webp" alt="O ecrã final do instalador: Installed Omarchy in 2.51s, You can now remove the install medium e um botão Reboot Now" /></p>
+
+<p><strong>Experimenta antes de instalar.</strong> Arranca a ISO e prime Espaço no ecrã de boas-vindas para experimentares o ambiente de trabalho completo do Omarchy sem tocares nos teus discos, tanto em x86 como em ARM. O hardware e os drivers da tua máquina são configurados para a sessão, para poderes testar Wi-Fi, som, temas e aplicações a sério.</p>
+
+<h2 id="omarchy-china">Omarchy China</h2>
+
+<p>O Omarchy tem agora a sua própria edição para a China.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-jade-horse.webp" alt="O fundo predefinido de Jade Horse: cavalos a correr por um vale de montanha verde e enevoado sob uma lua cheia" /></p>
+
+<p>A ISO para a China:</p>
+
+<ul>
+  <li>Associa Bilibili, Weibo, Qwen, DeepSeek e Amap às teclas que noutros locais abrem YouTube, X, ChatGPT, Grok e Maps.</li>
+  <li>Esconde os serviços que não podem ser acedidos lá.</li>
+  <li>Troca o Slack pelo DingTalk e o Cloudflare DNS pelo AliDNS.</li>
+  <li>Transfere os pacotes próprios do Omarchy, incluindo ARM, a partir de mirrors na China, e aponta também os pacotes npm, Go, Rust, Python, Ruby, Elixir e PHP para mirrors locais.</li>
+  <li>Começa com o tema Jade Horse.</li>
+</ul>
+
+<p>Já tens instalado? <em>Setup &gt; Region &gt; Edition</em> muda uma máquina entre as edições China e global, sem reinstalar.</p>
+
+<h2 id="google-chrome-is-the-new-default-browser">O Google Chrome é o novo navegador predefinido</h2>
+
+<p>As novas instalações recebem agora o Google Chrome em vez do Chromium. Abre diretamente para uma janela do navegador, sem ecrãs de boas-vindas e com as extensões do Omarchy já no sítio.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-chrome.webp" alt="O Google Chrome numa instalação nova, aberto em omarchy.org com as extensões do Omarchy na barra de ferramentas" /></p>
+
+<ul>
+  <li>É mais rápido, porque a Google o constrói com otimização guiada por perfil: Speedometer 32 contra 25 num Ryzen AI Max+.</li>
+  <li>Iniciar sessão para sincronizar favoritos e palavras-passe simplesmente funciona.</li>
+  <li>Netflix e outros vídeos com DRM finalmente reproduzem.</li>
+  <li>As novas janelas abrem em bem menos de um décimo de segundo.</li>
+  <li>O vídeo reproduz e grava com aceleração de hardware.</li>
+</ul>
+
+<p>Já usas Chromium? A mudança ser-te-á proposta uma vez, depois da atualização. O Ladybird está em <em>Install &gt; Browser</em> para os curiosos.</p>
+
+<h2 id="themes-that-move">Temas que se mexem</h2>
+
+<p>As introduções dos temas vêm agora no seu próprio pacote, com novas para Gruvbox, Kanagawa, Lupine e Solitude. Mudar de fundo reproduz a introdução do novo e desliza por todos os monitores sem um clarão preto.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-last-horizon-intro.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="The Last Horizon intro, where she opens her eyes"></video>
+
+<p>Oito temas têm agora também um fundo animado em loop que reproduz em vez da imagem fixa quando as animações estão ligadas: Catppuccin, Catppuccin Latte, Hackerman, Lumon, Ristretto, Rosé Pine, Vantablack e White. Com bateria, mostram a imagem fixa para poupar energia.</p>
+
+<video src="/news/2026/12/omarchy-4-6/omarchy-4-6-catppuccin-loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-label="Catppuccin's live background loop"></video>
+
+<h2 id="new-panels">Novos painéis</h2>
+
+<p><strong>Ecrãs.</strong> O painel de ecrãs mostra agora um monitor de cada vez, com o seu brilho, escala, resolução e taxa de atualização. Abaixo está um mapa de todos os teus ecrãs com os seus tamanhos relativos reais. Arrasta um para junto de outro e ele encaixa no sítio, clica com o botão direito para o rodar, ou inverte toda a configuração entre Extend e Mirror.</p>
+
+<p><strong>Energia.</strong> O painel de energia mostra o tamanho e a saúde da tua bateria, as últimas 24 horas e quanto tempo o ecrã esteve ligado, com um modo de poupança de bateria. Também mostra quanta bateria o último estado de suspensão consumiu. Em portáteis suportados, define também um limite de carga, com um reforço até 100% para quando viajas.</p>
+
+<div class="pair">
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-display-panel.webp" alt="O painel de ecrãs em Lumon, com o tamanho do texto e a escala do ecrã selecionado e um mapa de disposição de dois ecrãs" />
+<img src="/news/2026/12/omarchy-4-6/omarchy-4-6-power-panel.webp" alt="O painel de energia, com uma bateria cheia, o seu tamanho e saúde, 24 horas de histórico da bateria, tempo de ecrã ligado e os perfis de energia" />
+</div>
+
+<p>As tuas escolhas de ecrã são agora guardadas por monitor físico, não por porta. Por isso, quando a tua dock decide que o ecrã externo hoje é DP-3 em vez de DP-1, ele continua a surgir tal como o deixaste. As definições que viviam em <code>~/.config/hypr/monitors.lua</code> passam automaticamente para o painel.</p>
+
+<p>Há mais:</p>
+
+<ul>
+  <li>Um painel de câmara para afinares a imagem da tua webcam.</li>
+  <li>Um painel para o microfone Shure MV7+.</li>
+  <li><code>omarchy network wifi</code>, <code>omarchy network ethernet</code> e <code>omarchy bluetooth</code> para o terminal, e <code>omarchy rollcall</code> para verificares se todo o teu hardware está a funcionar.</li>
+  <li>Início de sessão no GitHub a partir de <em>Setup &gt; Git</em>, com a página do token preenchida para ti.</li>
+</ul>
+
+<h2 id="faster-everywhere">Mais rápido em todo o lado</h2>
+
+<p>O ambiente de trabalho mantém-se fluido sob pressão de memória. O Hyprland e a shell nunca são transferidos para swap e têm prioridade sobre as aplicações, e o zram está limitado a 8 GiB.</p>
+
+<p><img src="/news/2026/12/omarchy-4-6/omarchy-4-6-frame-stalls.webp" alt="Um gráfico do pior bloqueio de fotograma sob pressão de memória: 160 ms antes, 17 ms depois" /></p>
+
+<ul>
+  <li>O arranque já não espera pela rede nem pela firewall, e os bloqueios depois de uma atualização desapareceram. Isso poupa um ou dois segundos em cada arranque, e as máquinas NVIDIA arrancam cerca de 1,5 segundos mais depressa outra vez.</li>
+  <li>Encerrar e reiniciar também são mais rápidos, com os serviços do utilizador a terem 2 segundos para parar em vez de 5.</li>
+  <li>Os terminais, o Bash e a própria sessão arrancam mais depressa, e o seletor de fundos abre instantaneamente.</li>
+  <li>As máquinas com 8 GB têm a sua própria afinação de memória.</li>
+  <li>As GPUs AMD e Intel integradas podem agora usar toda a tua RAM menos 8 GiB, e não metade, o que dá mais espaço aos modelos locais.</li>
+  <li>As unidades montam com um montador automático nativo, a impressão só arranca quando imprimes, e o Omarchy avisa-te quando uma aplicação fica sem memória.</li>
+  <li>As instalações são mais rápidas, com pacotes de hardware num só lote e drivers pré-compilados em vez de compilados. A ISO também é mais pequena.</li>
+</ul>
+
+<h2 id="snapdragon-laptops">Portáteis Snapdragon</h2>
+
+<p>Os portáteis Snapdragon são agora ótimas máquinas Omarchy, e mais deles simplesmente funcionam a cada lançamento.</p>
+
+<p>O ASUS Zenbook A14 e o Zenbook A16 são as nossas integrações de referência. Instala o Omarchy em qualquer um deles e tudo funciona desde o primeiro arranque.</p>
+
+<p>O Lenovo Yoga Slim 7x está mesmo atrás deles, agora com suspensão e hibernação fiáveis.</p>
+
+<p>Estes também simplesmente funcionam:</p>
+
+<ul>
+  <li>ASUS: Zenbook 14, Vivobook S 15 e S 16 e ProArt PZ13</li>
+  <li>Lenovo: IdeaPad Slim 5x e IdeaCentre Mini</li>
+  <li>Microsoft: Surface Laptop 8, Surface Laptop 7 (13.8” e 15”) e Surface Pro 11 (OLED e LCD)</li>
+  <li>HP: OmniBook X 14 e OmniBook 3</li>
+  <li>Acer Aspire 16 AI e Samsung Galaxy Book4 Edge 14</li>
+  <li>Portáteis Snapdragon X2 como o Lenovo ThinkPad T14s Gen 7 e o HP OmniBook X16</li>
+</ul>
+
+<p>O Anduril BlueChip também é suportado.</p>
+
+<p>Portáteis mais antigos com Snapdragon 8cx, 850, 835 e 7c também arrancam.</p>
+
+<p>O Omarchy instala também um pacote de firmware para cada uma de 33 máquinas Snapdragon. Assim, uma máquina que nunca teve Windows continua a ter som, leituras de bateria e aceleração GPU.</p>
+
+<h2 id="more-hardware">Mais hardware</h2>
+
+<ul>
+  <li>As máquinas NVIDIA com o kernel Omarchy usam agora módulos de driver pré-compilados, por isso as atualizações do kernel já não param para compilar o driver. Os portáteis NVIDIA recebem Dynamic Boost.</li>
+  <li>Os Macs Apple Silicon podem agora escolher o canal estável em <em>Update &gt; Channel</em>, e o Omarchy disponibiliza as suas próprias compilações dos pacotes de suporte para Mac.</li>
+  <li>Ecrãs de gama ampla como o Pro Display XDR já não mostram cores demasiado saturadas em Apple Silicon, e os Macs Intel recebem a sua câmara FaceTime HD.</li>
+  <li>O HP ZBook Ultra G3a recebe altifalantes, microfones e registo de impressão digital a funcionar, e já não congela durante 80 segundos ao acordar da suspensão.</li>
+  <li>O HP OmniBook Ultra 14 recebe som a funcionar.</li>
+  <li>O ASUS Zenbook A16 volta a suspender de forma fiável, e o Zenbook 14 recebe suspensão profunda.</li>
+  <li>O Raspberry Pi 4 recebe Bluetooth e 1440p, portáteis ChromeOS como os Googlebooks tratam da sua tampa, e os leitores de impressão digital FocalTech funcionam agora.</li>
+  <li>Os teclados Razer acendem nas cores do teu tema.</li>
+</ul>
+
+<h2 id="changed-defaults-and-hotkeys">Predefinições e atalhos alterados</h2>
+
+<ul>
+  <li>Os gestos do touchpad estão ligados por predefinição: três dedos para a esquerda ou direita muda de workspace, para cima alterna a consola do agente e para baixo abre o menu Omarchy. Quatro dedos para a esquerda ou direita move a janela para o workspace seguinte, e para baixo alterna o ecrã inteiro. Já configuraste os teus? A atualização deixa os teus em paz. Preferes não ter nenhum? Define <code>omarchy_default_gestures = false</code> em <code>~/.config/hypr/hyprland.lua</code>.</li>
+  <li><code>Super + Ctrl + X</code> abre o painel de agentes. Se ainda o tinhas associado a ditado numa instalação mais antiga, a atualização move isso para os dois não dispararem juntos.</li>
+  <li><code>Super + Shift + Ctrl + A</code> abre o teu agente predefinido.</li>
+  <li><code>Super + Alt + Space</code> abre a grelha de aplicações.</li>
+  <li><code>Super + L</code> agora percorre os layouts tiling, flutuante e scrolling por essa ordem, e <code>Super + P</code> desapareceu.</li>
+  <li><code>Super + Shift + Ctrl + Alt + C</code> grava o ecrã sem áudio.</li>
+  <li>Mantém premido Alt no menu System para transformares Reboot em Reboot to BIOS.</li>
+  <li><em>Update &gt; Password</em> altera as tuas palavras-passe de início de sessão e de disco em conjunto.</li>
+  <li>As novas instalações recebem uma barra de menus clara.</li>
+  <li>As notificações mantêm-se silenciosas enquanto uma janela está em ecrã inteiro.</li>
+  <li>Um portátil fechado com alimentação externa já não suspende.</li>
+  <li>As novas instalações começam a linha superior dos teclados ASUS e estilo Apple nas teclas multimédia. Mantém premido Fn para F1 a F12, ou executa <code>omarchy device keyboard toprow fnkeys</code> para tornares as teclas de função a predefinição. Todas as definições do teclado vivem agora em <em>Setup &gt; Keyboard</em>.</li>
+  <li>Os atalhos seguem o layout do teu teclado: as associações em / e . funcionam em layouts que precisam de Shift para elas, o menu de atalhos nomeia as teclas tal como estão impressas, e manter premido Right Alt para ditar funciona em layouts que o usam como AltGr.</li>
+  <li>A tecla de ecrã (em portáteis como o Zenbook A16) percorre o layout do workspace, como <code>Super + L</code>.</li>
+  <li>O Papers substitui o Evince como visualizador de documentos. O Papers não abre ficheiros PostScript nem DVI.</li>
+  <li>As fontes iA Writer já não são instaladas. O Omawrite usa agora IBM Plex Mono.</li>
+  <li>O Moonlight já não vem pré-instalado. Está em <em>Install &gt; Gaming</em>, e as instalações existentes mantêm-no.</li>
+</ul>
+
+<h2 id="more-features">Mais funcionalidades</h2>
+
+<ul>
+  <li>Adiciona <em>Setup &gt; Region</em> com Language, Timezone e uma nova definição Formats para datas, números, dinheiro, unidades e tamanho de papel, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19358">#19358</a></li>
+  <li>Abre o manual no teu idioma a partir de <em>Learn &gt; Omarchy</em> e traduz o que <code>omarchy update</code> diz, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19659">#19659</a> e <a href="https://github.com/omacom/omarchy/pull/19649">#19649</a></li>
+  <li>Adiciona o Hex como motor de ditado local ao lado do Superwhisper e do Voxtype, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/17186">#17186</a></li>
+  <li>Adiciona a aplicação de ambiente de trabalho Herdr a <em>Install &gt; AI</em>, com o teu tema e os mesmos atalhos do herdr no terminal, por <a href="https://github.com/jankeesvw">@jankeesvw</a>, <a href="https://github.com/claytonfaria">@claytonfaria</a> e <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/17132">#17132</a>, <a href="https://github.com/omacom/omarchy/pull/17118">#17118</a> e <a href="https://github.com/omacom/omarchy/pull/18073">#18073</a></li>
+  <li>Adiciona o Antigravity a <em>Install &gt; AI</em>, por <a href="https://github.com/pranavb">@pranavb</a> em <a href="https://github.com/omacom/omarchy/pull/19557">#19557</a></li>
+  <li>Adiciona Notion e WeChat a <em>Install &gt; Service</em>, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/17557">#17557</a> e <a href="https://github.com/omacom/omarchy/pull/19654">#19654</a></li>
+  <li>Adiciona MangoHud, Gamescope e GameMode como Gaming Tools, com suporte de comando para todos os launchers, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20586">#20586</a></li>
+  <li>Adiciona Terminal, Browser e Activity Monitor ao lançador de aplicações e mostra lá a versão da aplicação focada, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18658">#18658</a>, <a href="https://github.com/omacom/omarchy/pull/18764">#18764</a> e <a href="https://github.com/omacom/omarchy/pull/18647">#18647</a></li>
+  <li>Faz com que as janelas Glassy se apliquem a todas as janelas, incluindo terminais e workspaces flutuantes, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18186">#18186</a></li>
+  <li>Mostra o progresso da sincronização e a velocidade de transferência do Dropbox no seu painel, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18356">#18356</a></li>
+  <li>Mostra o nível do microfone no indicador de gravação do ecrã, por <a href="https://github.com/jankeesvw">@jankeesvw</a> em <a href="https://github.com/omacom/omarchy/pull/18359">#18359</a></li>
+  <li>Muda o nome das ligações Tailscale a partir do painel e etiqueta-as por tailnet, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18615">#18615</a> e <a href="https://github.com/omacom/omarchy/pull/18614">#18614</a></li>
+  <li>Mostra a palavra-passe Wi-Fi como pontos espaçados, com um interruptor para a revelar, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19103">#19103</a></li>
+  <li>Mostra a primeira atualização como o ícone de atualização da barra, em vez de uma notificação, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19644">#19644</a></li>
+  <li>Convida-te a configurar um agente e a impressão digital assim que estiveres online, em vez de depois da primeira atualização, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/17628">#17628</a></li>
+  <li>Abana o campo da palavra-passe do ecrã de bloqueio quando a palavra-passe está errada, por <a href="https://github.com/jankeesvw">@jankeesvw</a> em <a href="https://github.com/omacom/omarchy/pull/20682">#20682</a></li>
+  <li>Mostra de que agente vem um pedido de palavra-passe, por <a href="https://github.com/jankeesvw">@jankeesvw</a> em <a href="https://github.com/omacom/omarchy/pull/20103">#20103</a></li>
+  <li>Mostra dicas nos ícones indicadores da barra, por <a href="https://github.com/abdulkalam1233">@abdulkalam1233</a> em <a href="https://github.com/omacom/omarchy/pull/19205">#19205</a></li>
+  <li>Escolhe a região da ISO global a partir do teu fuso horário, por <a href="https://github.com/xdanger">@xdanger</a> em <a href="https://github.com/omacom/omarchy/pull/20209">#20209</a></li>
+  <li>Abre um terminal na pasta que estás a ver no Folio, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18459">#18459</a></li>
+  <li>Usa a barra de título do sistema no Chrome e noutros navegadores baseados em Chromium, para que as janelas flutuantes do navegador tenham os controlos do Omarchy, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20557">#20557</a>, <a href="https://github.com/omacom/omarchy/pull/20642">#20642</a> e <a href="https://github.com/omacom/omarchy/pull/20776">#20776</a></li>
+  <li>Ajusta a retroiluminação do teclado com Ctrl e as teclas de brilho do ecrã em teclados sem teclas de retroiluminação, por <a href="https://github.com/ludagoo">@ludagoo</a> em <a href="https://github.com/omacom/omarchy/pull/16650">#16650</a></li>
+  <li>Ajusta as definições de imagem da webcam e os efeitos integrados do Shure MV7+ a partir do terminal, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20311">#20311</a> e <a href="https://github.com/omacom/omarchy/pull/20319">#20319</a></li>
+  <li>Mostra uma única barra de progresso para transferências yt-dlp e diz por que razão uma falhou, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18648">#18648</a> e <a href="https://github.com/omacom/omarchy/pull/19883">#19883</a></li>
+  <li>Configura a hibernação em máquinas ARM suportadas sem uma flag experimental, por <a href="https://github.com/birkskyum">@birkskyum</a> em <a href="https://github.com/omacom/omarchy/pull/20076">#20076</a></li>
+  <li>Poupa energia em portáteis Intel com intel-lpmd em Meteor Lake, Arrow Lake-U e Wildcat Lake, e poupança de energia Wi-Fi em Meteor Lake, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20393">#20393</a>, <a href="https://github.com/omacom/omarchy/pull/20397">#20397</a> e <a href="https://github.com/omacom/omarchy/pull/20394">#20394</a></li>
+  <li>Recebe atualizações do navegador assim que saem: o repositório de pacotes do Omarchy atualiza agora os navegadores imediatamente</li>
+</ul>
+
+<h2 id="apple-silicon-improvements">Melhorias Apple Silicon</h2>
+
+<p>Os Macs Apple Silicon passam para Linux 7.3 numa nova base, e as instalações existentes atualizam no local.</p>
+
+<ul>
+  <li>Todos os Macs M1, M2 e M3, juntamente com o MacBook Neo, são testados com suporte nativo de ecrã e GPU ligado por predefinição.</li>
+  <li>O Steam e as aplicações x86 executam diretamente, sem uma máquina virtual para arrancar primeiro.</li>
+  <li>Ecrãs de gama ampla como o Pro Display XDR e o Liquid Retina XDR do MacBook mostram as cores como pretendido, em vez de demasiado saturadas.</li>
+  <li>A barra evita o notch no MacBook Pro de 14 polegadas e 16 polegadas, e os ecrãs externos funcionam desde o primeiro arranque.</li>
+  <li>O Touch ID volta a armar-se depois de um pedido de palavra-passe, no terminal, nos pedidos do sistema e no ecrã de início de sessão.</li>
+  <li>Os microfones de headsets funcionam em MacBooks suportados.</li>
+  <li>O btop mostra a utilização e as temperaturas da GPU.</li>
+  <li>Os Macs arrancam mais depressa.</li>
+  <li>Obtém o instalador para macOS com <code>brew install omacom/mac/omarchy</code>.</li>
+  <li>O instalador faz transferências através de hotspots e redes com limite de dados e já não falha em “Writing boot files”. Uma instalação parcial pode sempre ser removida em <em>Installation &gt; Remove Omarchy</em>.</li>
+</ul>
+
+<h2 id="fixes">Correções</h2>
+
+<ul>
+  <li>Corrige aplicações de ambiente de trabalho serem terminadas silenciosamente ao dar prioridade em tempo real ao PipeWire através do rtkit, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/16824">#16824</a></li>
+  <li>Torna as atualizações mais robustas: obtém as chaves de assinatura sem servidores públicos de chaves, reinicia uma shell antiga antes das migrações e salta o banner de erro de configuração quando o próprio Hyprland é atualizado, por <a href="https://github.com/emirb">@emirb</a> e <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18508">#18508</a>, <a href="https://github.com/omacom/omarchy/pull/17524">#17524</a> e <a href="https://github.com/omacom/omarchy/pull/17553">#17553</a></li>
+  <li>Termina <code>omarchy update</code> mesmo quando um pacote AUR falha, por <a href="https://github.com/falkoro">@falkoro</a> em <a href="https://github.com/omacom/omarchy/pull/18279">#18279</a></li>
+  <li>Remove o runtime .NET 9 que quebrava as atualizações, por <a href="https://github.com/jasasonc">@jasasonc</a> em <a href="https://github.com/omacom/omarchy/pull/20447">#20447</a></li>
+  <li>Impede que os arranques congelem depois da palavra-passe de disco correta, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/20909">#20909</a></li>
+  <li>Volta a tentar montar unidades que acabaram de ser desbloqueadas, por <a href="https://github.com/jasasonc">@jasasonc</a> em <a href="https://github.com/omacom/omarchy/pull/21151">#21151</a></li>
+  <li>Mantém os terminais vivos quando alguma coisa dentro deles fica sem memória, por <a href="https://github.com/birkskyum">@birkskyum</a> em <a href="https://github.com/omacom/omarchy/pull/21315">#21315</a></li>
+  <li>Impede que a atualização do uso dos agentes cause soluços nos jogos, por <a href="https://github.com/itstxl">@itstxl</a> e <a href="https://github.com/eisen0419">@eisen0419</a> em <a href="https://github.com/omacom/omarchy/pull/19831">#19831</a> e <a href="https://github.com/omacom/omarchy/pull/19026">#19026</a></li>
+  <li>Permite que navegadores e o Steam mantenham o ecrã acordado, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/20606">#20606</a></li>
+  <li>Silencia a campainha de sistema do Hyprland para os terminais pararem de tocar, por <a href="https://github.com/dhh">@dhh</a> e <a href="https://github.com/alexissan">@alexissan</a> em <a href="https://github.com/omacom/omarchy/pull/17152">#17152</a> e <a href="https://github.com/omacom/omarchy/pull/18047">#18047</a></li>
+  <li>Desliga as animações quando o Hyprland renderiza na CPU, por <a href="https://github.com/scottjones">@scottjones</a> em <a href="https://github.com/omacom/omarchy/pull/17035">#17035</a></li>
+  <li>Mantém a hibernação disponível enquanto o Bitwarden funciona em instalações encriptadas, por <a href="https://github.com/birkskyum">@birkskyum</a> em <a href="https://github.com/omacom/omarchy/pull/16212">#16212</a></li>
+  <li>Mostra barras de sinal Wi-Fi coerentes entre si, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/18091">#18091</a></li>
+  <li>Atualiza o tempo e o estado das atualizações assim que a rede fica online, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18083">#18083</a></li>
+  <li>Corrige a previsão do tempo estar a ser recusada pelo Open-Meteo, por <a href="https://github.com/AnPod">@AnPod</a> em <a href="https://github.com/omacom/omarchy/pull/19133">#19133</a></li>
+  <li>Associa a consola Quake à tecla acima de Tab em todos os layouts, por <a href="https://github.com/AnPod">@AnPod</a> em <a href="https://github.com/omacom/omarchy/pull/17708">#17708</a></li>
+  <li>Mantém o ecrã de bloqueio escuro depois de uma tecla multimédia o acordar, por <a href="https://github.com/raffsmagic">@raffsmagic</a> em <a href="https://github.com/omacom/omarchy/pull/18595">#18595</a></li>
+  <li>Recupera o ecrã de início de sessão depois da suspensão quando não existe sessão local, por <a href="https://github.com/Sebo1411">@Sebo1411</a> em <a href="https://github.com/omacom/omarchy/pull/19273">#19273</a></li>
+  <li>Avisa sobre bateria fraca mesmo quando um carregador fraco está ligado, por <a href="https://github.com/sanjyay">@sanjyay</a> em <a href="https://github.com/omacom/omarchy/pull/11161">#11161</a></li>
+  <li>Volta a armar os temporizadores de inatividade depois de os alterar, por <a href="https://github.com/rookepoole">@rookepoole</a> em <a href="https://github.com/omacom/omarchy/pull/9570">#9570</a></li>
+  <li>Deixa microfones desligados fora do painel de áudio, por <a href="https://github.com/jasasonc">@jasasonc</a> em <a href="https://github.com/omacom/omarchy/pull/18725">#18725</a></li>
+  <li>Instala o Ghostscript para que impressoras sem driver voltem a imprimir, por <a href="https://github.com/jasasonc">@jasasonc</a> em <a href="https://github.com/omacom/omarchy/pull/18472">#18472</a></li>
+  <li>Encaixa um clique de captura de ecrã em qualquer monitor, não apenas no focado, por <a href="https://github.com/falkoro">@falkoro</a> em <a href="https://github.com/omacom/omarchy/pull/19030">#19030</a></li>
+  <li>Mantém o ícone de carregamento estável logo depois de ligar, por <a href="https://github.com/fidecastro">@fidecastro</a> em <a href="https://github.com/omacom/omarchy/pull/19046">#19046</a></li>
+  <li>Força o renderizador GL para aplicações GTK4 em NVIDIA, por <a href="https://github.com/gladimdim">@gladimdim</a> em <a href="https://github.com/omacom/omarchy/pull/9814">#9814</a></li>
+  <li>Evita bloqueios da GPU em placas AMD Baffin durante a gravação do ecrã, por <a href="https://github.com/andrewrbrady">@andrewrbrady</a> em <a href="https://github.com/omacom/omarchy/pull/10125">#10125</a></li>
+  <li>Faz com que os ícones Wine na bandeja respondam a duplo clique e clique direito, por <a href="https://github.com/ryanrhughes">@ryanrhughes</a> em <a href="https://github.com/omacom/omarchy/pull/18597">#18597</a></li>
+  <li>Corrige bloqueios da GPU no MacBookPro16,1, por <a href="https://github.com/jonreyna">@jonreyna</a> em <a href="https://github.com/omacom/omarchy/pull/20856">#20856</a></li>
+  <li>Corrige os altifalantes do HP OmniBook X 14, por <a href="https://github.com/kk1987">@kk1987</a> em <a href="https://github.com/omacom/omarchy/pull/17664">#17664</a></li>
+  <li>Ativa o Panel Self Refresh para o Surface Pro 11 OLED, por <a href="https://github.com/turbineBMW">@turbineBMW</a> em <a href="https://github.com/omacom/omarchy/pull/20477">#20477</a></li>
+  <li>Silencia as ventoinhas em Macs T2 e afina os altifalantes do Zenbook 14, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/21316">#21316</a> e <a href="https://github.com/omacom/omarchy/pull/20541">#20541</a></li>
+  <li>Corrige a assinatura ukify e predefinições de arranque antigas, por <a href="https://github.com/stphliyz-lgtm">@stphliyz-lgtm</a> em <a href="https://github.com/omacom/omarchy/pull/21084">#21084</a> e <a href="https://github.com/omacom/omarchy/pull/21087">#21087</a></li>
+  <li>Organiza a ajuda, a utilização e os códigos de saída em uma dúzia de comandos, por <a href="https://github.com/ThePrimeagen">@ThePrimeagen</a> em <a href="https://github.com/omacom/omarchy/pull/18790">#18790</a>, <a href="https://github.com/omacom/omarchy/pull/18792">#18792</a>, <a href="https://github.com/omacom/omarchy/pull/18794">#18794</a>, <a href="https://github.com/omacom/omarchy/pull/18797">#18797</a>, <a href="https://github.com/omacom/omarchy/pull/18806">#18806</a>, <a href="https://github.com/omacom/omarchy/pull/18815">#18815</a> e <a href="https://github.com/omacom/omarchy/pull/18819">#18819</a></li>
+  <li>Termina a atualização sem um conflito de ficheiros entre Nautilus e Folio e mantém o Nautilus se outra aplicação instalada ainda precisar dele, por <a href="https://github.com/kairosci">@kairosci</a> e <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/19978">#19978</a> e <a href="https://github.com/omacom/omarchy/pull/20075">#20075</a></li>
+  <li>Para o ditado push-to-talk quando soltas a tecla depois de um toque rápido ou de um recarregamento do ecrã, por <a href="https://github.com/ryanrhughes">@ryanrhughes</a> e <a href="https://github.com/seawolf-seno">@seawolf-seno</a> em <a href="https://github.com/omacom/omarchy/pull/17827">#17827</a> e <a href="https://github.com/omacom/omarchy/pull/19379">#19379</a></li>
+  <li>Recupera workspaces deixados para trás por um monitor desligado e abre sobreposições do ambiente de trabalho no monitor focado, por <a href="https://github.com/omarchybot">@omarchybot</a> e <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/20185">#20185</a> e <a href="https://github.com/omacom/omarchy/pull/20622">#20622</a></li>
+  <li>Corrige a adesão a novas redes Wi-Fi protegidas por palavra-passe quando guardar a ligação a bloqueava, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/20351">#20351</a></li>
+  <li>Impede que linhas horizontais falhem por todo o ecrã do HP ZBook Ultra G3a, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19697">#19697</a> e <a href="https://github.com/omacom/omarchy/pull/19761">#19761</a></li>
+  <li>Faz com que o Battle.net corresponda à escala do ecrã, por <a href="https://github.com/ryanrhughes">@ryanrhughes</a> em <a href="https://github.com/omacom/omarchy/pull/17418">#17418</a> e <a href="https://github.com/omacom/omarchy/pull/18286">#18286</a></li>
+  <li>Repõe as extensões incluídas do Omarchy ao mudar para outro navegador baseado em Chromium, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18735">#18735</a></li>
+  <li>Liberta o bloqueio da atualização se fechares o terminal de atualização enquanto ele espera por entrada, por <a href="https://github.com/shbernal">@shbernal</a> em <a href="https://github.com/omacom/omarchy/pull/16045">#16045</a></li>
+  <li>Permite que gravações de ecrã em ecrã inteiro usem o seletor do sistema quando o ativaste, por <a href="https://github.com/Literato2">@Literato2</a> em <a href="https://github.com/omacom/omarchy/pull/7188">#7188</a></li>
+  <li>Para as gravações de ecrã de forma limpa num ecrã parado com o gravador alternativo, por <a href="https://github.com/omarchybot">@omarchybot</a> em <a href="https://github.com/omacom/omarchy/pull/18551">#18551</a></li>
+  <li>Mantém as webcams disponíveis em navegadores baseados em Chromium em portáteis Snapdragon, por <a href="https://github.com/birkskyum">@birkskyum</a> em <a href="https://github.com/omacom/omarchy/pull/19498">#19498</a></li>
+  <li>Faz com que o interruptor do ecrã tátil controle a entrada tátil real em dispositivos Surface, por <a href="https://github.com/FoxesRCool1">@FoxesRCool1</a> em <a href="https://github.com/omacom/omarchy/pull/19764">#19764</a></li>
+  <li>Impede que o World Clock bloqueie a shell do ambiente de trabalho ao carregar avatares, por <a href="https://github.com/emirb">@emirb</a> em <a href="https://github.com/omacom/omarchy/pull/21000">#21000</a></li>
+  <li>Adiciona um plugin de shell sem fechar painéis abertos nem deixar o papel de parede em branco, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/18198">#18198</a></li>
+  <li>Traz para a frente a janela que uma notificação abre quando clicas nela, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/21125">#21125</a></li>
+  <li>Desliga o Bluetooth MediaTek MT7925 de forma limpa ao encerrar ou reiniciar, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19939">#19939</a></li>
+  <li>Limita gravações de ecrã grandes a 4K para reproduzirem em todo o lado, por <a href="https://github.com/jorgemanrubia">@jorgemanrubia</a> em <a href="https://github.com/omacom/omarchy/pull/20105">#20105</a></li>
+  <li>Mostra a GPU no btop em Apple Silicon, por <a href="https://github.com/maralcbr">@maralcbr</a> em <a href="https://github.com/omacom/omarchy/pull/21186">#21186</a></li>
+  <li>Usa âmbar quente para a retroiluminação do teclado Gruvbox, por <a href="https://github.com/fldc">@fldc</a> em <a href="https://github.com/omacom/omarchy/pull/20031">#20031</a></li>
+  <li>Etiqueta os modos ultrawide 5120x2160 como 5K2K, por <a href="https://github.com/JeppeBylov">@JeppeBylov</a> em <a href="https://github.com/omacom/omarchy/pull/20026">#20026</a></li>
+  <li>Mantém as janelas em mosaico visíveis no lugar quando mudas um workspace para flutuante, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20795">#20795</a></li>
+  <li>Permite que os jogos Game Vibes incluídos funcionem offline, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/19669">#19669</a></li>
+  <li>Melhora o som do altifalante integrado no Flower Sakura, por <a href="https://github.com/dhh">@dhh</a> em <a href="https://github.com/omacom/omarchy/pull/20272">#20272</a></li>
+</ul>
+
+<p><strong>Registo completo de alterações</strong>: <a href="https://github.com/omacom/omarchy/compare/v4.5.0...v4.6.0">v4.5.0 para v4.6.0</a></p>

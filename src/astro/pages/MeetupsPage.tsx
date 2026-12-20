@@ -7,7 +7,7 @@ import { MeetupMap, PIN_AT, WHOLE_MAP, boxAround } from '@/components/MeetupMap'
 import { SectionActions } from '@/components/SectionHeading'
 import { ArrowRightIcon } from '@/components/icons'
 import meetups from '@/data/meetups.json'
-import { COUNTRIES_OF, REGIONS, regionOf } from '@/lib/regions'
+import { REGIONS, regionOf } from '@/lib/regions'
 import type { Region } from '@/lib/regions'
 import { cn } from '@/lib/utils'
 
@@ -209,7 +209,7 @@ export function MeetupsPage({ rules }: { rules: string }) {
                   className={cn(
                     'inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-9 duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                     on
-                      ? 'border-brand bg-brand text-brand-ink'
+                      ? 'border-brand bg-brand-fill text-brand-ink'
                       : 'border-border-strong bg-surface text-text hover:bg-surface-2',
                   )}
                 >
@@ -232,10 +232,6 @@ export function MeetupsPage({ rules }: { rules: string }) {
       <MeetupMap
         pins={pins}
         box={box}
-        lit={region ? COUNTRIES_OF(region) : new Set<string>()}
-        withMeetups={
-          new Set(allUpcoming.flatMap((e) => (e.country ? [e.country] : [])))
-        }
         active={active}
         onActive={setActive}
         className="mt-6 hidden sm:block"
