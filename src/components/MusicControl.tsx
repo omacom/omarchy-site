@@ -258,7 +258,8 @@ export function MusicControl({ path = '/' }: { path?: string }) {
       data-hero-quiet
       data-no-stamp
       data-music-control
-      className="group/card pointer-events-auto fixed bottom-5 left-5 z-(--z-dropdown) isolate hidden h-[46px] items-stretch border border-border-subtle sm:flex"
+      // Leave the full 24px MusicBackdrop blur halo inside the hero at rest.
+      className="group/card pointer-events-auto fixed bottom-6 left-6 z-(--z-dropdown) isolate hidden h-[46px] items-stretch border border-border-subtle sm:flex"
     >
       <MusicBackdrop />
       <button
