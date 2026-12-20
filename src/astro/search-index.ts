@@ -1,5 +1,4 @@
 import { manualChapters } from './manual-chapters'
-import themesJson from '../data/themes.json'
 import { loadNews } from '../lib/news'
 import type { NewsPost } from '../lib/news'
 
@@ -21,7 +20,6 @@ export type SearchEntry =
       meta: string
       text: string
     }
-  | { kind: 'theme'; slug: string; title: string; meta: string; text: string }
 
 const ENTITIES: Record<string, string> = {
   amp: '&',
@@ -89,14 +87,6 @@ function newsEntries(posts: Array<NewsPost>): SearchEntry[] {
   }))
 }
 
-function owner(repo: string) {
-  try {
-    return new URL(repo).pathname.split('/').filter(Boolean)[0] ?? 'community'
-  } catch {
-    return 'community'
-  }
-}
-
 export async function buildSearchIndex(): Promise<Array<SearchEntry>> {
   const news = newsEntries(await loadNews())
   const manualPart: SearchEntry[] = []
@@ -107,15 +97,5 @@ export async function buildSearchIndex(): Promise<Array<SearchEntry>> {
   }>) {
     manualPart.push(...manualSections(chapter))
   }
-  const rest: SearchEntry[] = []
-  for (const theme of themesJson as Array<{ name: string; repo: string }>) {
-    rest.push({
-      kind: 'theme',
-      slug: theme.name,
-      title: theme.name,
-      meta: owner(theme.repo),
-      text: owner(theme.repo),
-    })
-  }
-  return [...manualPart, ...news, ...rest]
+  return [...manualPart, ...news]
 }
