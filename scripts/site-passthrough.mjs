@@ -29,13 +29,15 @@ export const WHOLE = [
 export const ASSETS_ONLY = ['news', 'manual', 'omakub', 'brand']
 
 /** Static redirect pages for supported alternate URLs. */
-/** The standalone plugin directory. */
+/** The standalone plugin and theme directories. */
 export const PLUGINS_SITE = 'https://plugins.omarchy.org'
+export const THEMES_SITE = 'https://themes.omarchy.org'
 
 export const REDIRECTS = {
   '/mac/setup/':
     'https://raw.githubusercontent.com/omarchy-mac/omarchy-mac/quattro/bin/omarchy-mac-setup',
   '/manual/toc/': '/manual/',
+  '/themes/': `${THEMES_SITE}/`,
 }
 
 /** Whether a request path is one the checkout answers for. */

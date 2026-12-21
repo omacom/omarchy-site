@@ -75,7 +75,12 @@ const ITEMS: Array<MenuItem> = [
     icon: 'plugins',
     href: 'https://plugins.omarchy.org',
   },
-  { id: 'themes', label: t('Themes'), icon: 'themes', to: '/themes/' },
+  {
+    id: 'themes',
+    label: t('Themes'),
+    icon: 'themes',
+    href: 'https://themes.omarchy.org',
+  },
   { id: 'language', label: t('Language'), icon: 'language' },
   {
     id: 'github',
@@ -234,11 +239,9 @@ export const menuTitle = (menu: string) => {
  * Index entries dressed as menu rows. One row per manual chapter: the index
  * carries an entry per section, and a chapter that opens with a heading has
  * no headingless entry of its own, so the first entry for a slug stands in.
- * Themes are not here: each is one destination, so a submenu of them was a
- * list whose every row went to the same page. Nor is the news: its index page
- * is already the list. Both stay reachable by search, which is where a
- * specific theme or post was always found. Plugins are not searched at all;
- * the directory has a search of its own.
+ * Nor is the news: its index page is already the list, and stays reachable by
+ * search. Plugins and themes are not searched at all; their directories have
+ * searches of their own.
  */
 export function providerRows(
   provider: MenuItem['provider'],

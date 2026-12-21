@@ -11,10 +11,6 @@ repository this script lives in) and writes:
   src/data/pages.json       standalone pages keyed by path {title, html}
   src/data/teams.json       the teams page, parsed into teams and members
   src/data/patrons.json     individual, corporate, and token patrons for the homepage
-  src/data/themes.json      the theme gallery {repo, image, name}, from
-                            themes/index.html - the file a theme pull
-                            request edits, read on every build so a merged
-                            theme is on the next deploy
 
 Nothing is downloaded: the checkout is the source. Links are kept in the
 site's own form (a trailing slash on every page, news at its dated address)
@@ -41,8 +37,7 @@ def page_sources(repo):
     """Discover authored HTML pages instead of maintaining a route allowlist.
 
     Only page trees with a root index.html are traversed. News and the manual
-    have dedicated importers; themes are rendered from structured gallery data.
-    Static redirect pages are excluded.
+    have dedicated importers. Static redirect pages are excluded.
     """
     for directory in sorted(repo.iterdir()):
         if (not directory.is_dir() or directory.name.startswith('.')
@@ -297,22 +292,6 @@ def main() -> None:
     print(f'pages.json: {len(pages)} pages')
 
     # ----------------------------------------------------------------- teams
-    # ---------------------------------------------------------------- themes
-    # The gallery is the figure blocks contributors add to themes/index.html
-    # by hand, in the shape the README documents. Read here, at build time,
-    # rather than on the refresh schedule: a merged theme has to be on the
-    # site the next time it deploys, the way it always has been.
-    themes_html = (repo / 'themes' / 'index.html').read_text()
-    themes = [
-        {'repo': href, 'image': image, 'name': unescape(name.strip())}
-        for href, image, name in re.findall(
-            r'<figure class="themes__theme">.*?<a href="([^"]+)"><img src="([^"]+)".*?'
-            r'<figcaption><a[^>]*>([^<]+)</a></figcaption>',
-            themes_html, re.S)
-    ]
-    (OUT / 'themes.json').write_text(json.dumps(themes, indent=1))
-    print(f'themes.json: {len(themes)} themes')
-
     teams = parse_teams(pages['teams']['html'])
     (OUT / 'teams.json').write_text(json.dumps(teams, indent=1))
     print(f'teams.json: {len(teams)} teams, '
