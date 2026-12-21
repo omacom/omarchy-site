@@ -114,7 +114,7 @@ const TRY: ReadonlyArray<TryOption> = [
     links: [
       {
         label: t('Quick start'),
-        href: 'https://tryomarchy.com/#mac-quick-start',
+        href: '/try/#mac-quick-start',
       },
       { label: t('Source'), href: 'https://github.com/omacom/try-omarchy' },
     ],
@@ -135,7 +135,7 @@ const TRY: ReadonlyArray<TryOption> = [
     links: [
       {
         label: t('Quick start'),
-        href: 'https://tryomarchy.com/#windows-quick-start',
+        href: '/try/#windows-quick-start',
       },
       {
         label: t('Source'),
