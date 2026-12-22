@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { WORDMARK_ROWS } from '../data/wordmark-bitmap.ts'
-import { findPerch, PERCH_COLUMN, PERCH_ROW } from './eagle.ts'
+import { findPerch, PERCH_COLUMN, PERCH_ROW, R, trailOver } from './eagle.ts'
 import { NATIONAL_THEMES } from './national-themes.ts'
 
 test('the eagle stands on a flat top in the flag’s white stripe', () => {
@@ -34,4 +34,32 @@ test('the eagle is as large as fits under the announcement and the bar', () => {
   assert.equal(sizeUnder(88), 2)
   assert.equal(sizeUnder(null, 150), 2)
   assert.equal(sizeUnder(20), 1)
+})
+
+test('the nopal takes the place of the R and of nothing beside it', () => {
+  for (const row of WORDMARK_ROWS)
+    assert.equal(row[R.from - 1] + row[R.to], '00')
+  assert.ok(WORDMARK_ROWS.some((row) => row[R.from] === '1'))
+  assert.ok(WORDMARK_ROWS.some((row) => row[R.to - 1] === '1'))
+})
+
+test('the snake is under the eagle’s feet, by its fore half, at any size', () => {
+  const desktop = { x: 272, y: 333, cw: 11.06, ch: 10.84 }
+  const phone = { x: 90.7, y: 594, cw: 7.4, ch: 7.26 }
+  for (const [word, px] of [
+    [desktop, 3],
+    [desktop, 2],
+    [desktop, 1],
+    [phone, 2],
+  ] as const) {
+    const perch = { ...findPerch(word, []), px }
+    const trail = trailOver(word, perch)
+    const gaps = trail.map(({ x, y }) =>
+      Math.hypot(x - perch.x / px, y - perch.y / px),
+    )
+    const gap = Math.min(...gaps)
+    const toSnout = trail.length - 1 - gaps.indexOf(gap)
+    assert.ok(gap < 4, `${gap}px away at ${px}`)
+    assert.ok(toSnout > 20 && toSnout < 45, `${toSnout}px back at ${px}`)
+  }
 })

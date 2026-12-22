@@ -980,8 +980,10 @@ export function HeroPixelField({
       // fractional grid, so adjacent cells always meet exactly: no seams
       // inside letters, and the outer edge lands on the same pixels as the
       // SSR fallback the canvas replaces.
+      // Where there is an eagle, its nopal takes the place of a letter.
+      const standing = eagle?.rows() ?? glyph.rows
       for (let row = 0; isHero && !etching && row < glyph.height; row++) {
-        const bits = glyph.rows[row]
+        const bits = standing[row]
         const yTop = wmY + row * wmCH
         const y = Math.round(yTop)
         const rowHeight = Math.round(yTop + wmCH) - y
