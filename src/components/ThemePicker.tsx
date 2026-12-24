@@ -186,11 +186,14 @@ export function ThemePicker() {
       } else if (event.key === 'ArrowRight' || event.key === 'Right') {
         event.preventDefault()
         step(1)
-      } else if (
-        event.key === 'Enter' &&
-        // A focused button answers Enter itself.
-        !(event.target instanceof HTMLButtonElement)
-      ) {
+      } else if (event.key === 'Enter') {
+        // Only buttons in the picker should handle Enter themselves.
+        if (
+          event.target instanceof HTMLButtonElement &&
+          dialogRef.current?.contains(event.target)
+        ) {
+          return
+        }
         event.preventDefault()
         choose()
       } else if (event.key === 'Escape') {
@@ -216,9 +219,11 @@ export function ThemePicker() {
         aria-modal="true"
         aria-label={t('Theme picker')}
         tabIndex={-1}
-        // A click leaves focus on the dialog, so Enter after it still takes
-        // the front card; only Tab puts focus on a button.
-        onMouseDown={(event) => event.preventDefault()}
+        // After a click, Enter takes the front card even if Tab had focused an arrow.
+        onMouseDown={(event) => {
+          event.preventDefault()
+          event.currentTarget.focus()
+        }}
         // Swipe walks the deck. Touch only: a mouse drag across the dimmer is
         // how someone closes this, and stepping the cards instead would be a
         // surprise. A swipe that has travelled is not a tap, so the click it
