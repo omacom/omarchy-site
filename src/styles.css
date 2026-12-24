@@ -982,6 +982,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body:has([aria-modal='true']) {
+  overflow: hidden;
+}
+
 /* Sticky stacking contexts prevent blending with the hero; labels blend inside the hero instead. */
 /* The hero field's cell size, derived in pure CSS: the wordmark slot is
    88% of the padded container capped at 896px, split into 81 columns,
