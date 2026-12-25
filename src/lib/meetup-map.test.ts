@@ -6,24 +6,21 @@ const W = 1000
 const H = 440
 
 test('a city in the corner stays on the map', () => {
-  const box = boxAround([{ x: 0, y: 0 }], W, H)
-  assert.ok(box.x >= 0, `x ${box.x}`)
-  assert.ok(box.y >= 0, `y ${box.y}`)
-  assert.ok(box.x + box.width <= W + 1e-9, `right ${box.x + box.width}`)
-  assert.ok(box.y + box.height <= H + 1e-9, `bottom ${box.y + box.height}`)
-  assert.ok(box.x <= 0 && box.y <= 0 + box.height, 'the corner city is inside the frame')
-  assert.ok(0 >= box.x && 0 <= box.x + box.width)
-  assert.ok(0 >= box.y && 0 <= box.y + box.height)
+  assert.deepEqual(boxAround([{ x: 0, y: 0 }], W, H), {
+    x: 0,
+    y: 0,
+    width: 250,
+    height: 110,
+  })
 })
 
 test('a city in the opposite corner stays on the map', () => {
-  const box = boxAround([{ x: W, y: H }], W, H)
-  assert.ok(box.x >= 0)
-  assert.ok(box.y >= 0)
-  assert.ok(box.x + box.width <= W + 1e-9)
-  assert.ok(box.y + box.height <= H + 1e-9)
-  assert.ok(W >= box.x && W <= box.x + box.width)
-  assert.ok(H >= box.y && H <= box.y + box.height)
+  assert.deepEqual(boxAround([{ x: W, y: H }], W, H), {
+    x: 750,
+    y: 330,
+    width: 250,
+    height: 110,
+  })
 })
 
 test('no cities shows the whole map', () => {
@@ -81,8 +78,11 @@ test('a zero-size map is not divided into a frame', () => {
 })
 
 test('two pins in the same state keep their order', () => {
-  assert.equal(
-    pinPaintOrder({ past: false, shown: true }, { past: false, shown: true }),
-    0,
-  )
+  const pins = [
+    { id: 'first', past: false, shown: true },
+    { id: 'second', past: false, shown: true },
+  ]
+  assert.equal(pinPaintOrder(pins[0], pins[1]), 0)
+  const order = pins.sort(pinPaintOrder).map((pin) => pin.id)
+  assert.deepEqual(order, ['first', 'second'])
 })
