@@ -1,6 +1,6 @@
 # Translations
 
-One site, shared components, separate static builds. English remains the source of truth. Each of the 51 editions has one primary address, either a registered domain or a language subdomain under omarchy.org. English uses omarchy.org.
+One site, shared components, separate static builds. English remains the source of truth. Each of the 51 published editions has one primary address, either a registered domain or a language subdomain under omarchy.org. English uses omarchy.org.
 
 ## Build and preview
 
@@ -9,26 +9,27 @@ npm run build                 # English → dist/client
 npm run build:locale -- da    # Danish → dist/da
 npm run dev:da                # Danish preview on port 3114
 npm run check:translations    # Validate UI/prose and completed translations
-npm run parity                # Check every address in dist/client answers
+npm run parity                # Check page URLs and passthrough files in dist/client
 ```
 
-Each output contains its own domain, CNAME, canonical URLs, language metadata, language links, and news RSS feed. It can be uploaded to any static host. The existing English deployment stays unchanged. Domain registration/DNS and hosting for omarchy.dk must be configured separately; building does not publish anything.
+Each output contains its own domain, CNAME, canonical URLs, language metadata, language links, and news RSS feed. It can be uploaded to any static host. Building does not publish anything. A new domain needs separate DNS and hosting setup.
 
 ## Add another language
 
-1. Register its language code, native name (`name`), English name (`englishName`), ISO 15924 script code (`script`: `Latn`, `Cyrl`, `Arab`, `Deva`, `Hans`…), domain, date/number formatting locale (`formatLocale`), Open Graph locale (`ogLocale`), and manual availability (`manual`) in `src/i18n/locales.json`. Use a unique domain. Keep `manual: false` until its manual is translated; an edition with `manual: true` but no `src/i18n/<code>/manual.json` falls back to the English chapters. A right-to-left script (`Arab`, `Hebr`, `Thaa`, `Nkoo`, `Syrc`) must declare `direction: "rtl"`; no other entry sets `direction`. An edition whose domain does not end in a two-letter country code needs an explicit `flag` holding its two-letter country code. Optional `searchTerms` lists other spellings the language switcher should find it by (`["farsi"]`); the native name, English name, code and formatting locale are always searchable, ignoring accents and case. Optional `translationNote` records the edition's variety and style; `scripts/translate-owners.py` puts it in the translator brief. `npm run check:translations` validates the registry fields, including that Node's `Intl` supports the formatting locale.
+1. Register its language code, native name (`name`), English name (`englishName`), ISO 15924 script code (`script`: `Latn`, `Cyrl`, `Arab`, `Deva`, `Hans`…), domain, date/number formatting locale (`formatLocale`), Open Graph locale (`ogLocale`), and manual availability (`manual`) in `src/i18n/locales.json`. Use a unique HTTPS origin such as `https://omarchy.dk`. Keep `manual: false` until its manual is translated; an edition with `manual: true` but no `src/i18n/<code>/manual.json` falls back to the English chapters. A right-to-left script (`Arab`, `Hebr`, `Thaa`, `Nkoo`, `Syrc`) must declare `direction: "rtl"`; no other entry sets `direction`. A non-English edition whose domain does not end in a two-letter country code needs an explicit `flag` holding its two-letter country code. Optional `searchTerms` lists other spellings the language switcher should find it by (`["farsi"]`); the native name, English name, code and formatting locale are always searchable, ignoring accents and case. Optional `translationNote` records the edition's variety and style; `scripts/translate-owners.py` puts it in the translator brief. `npm run check:translations` validates the registry fields, including that Node's `Intl` supports the formatting locale.
 2. Add `src/i18n/messages/<code>.json`. English strings are keys; translations are values. Product names, commands, keyboard shortcuts, URLs, and menu paths shown in the actual Omarchy interface remain unchanged. Start with an empty JSON object and use `npm run site:translate` to populate it from current English sources; review the result.
 3. Add `src/i18n/<code>/blocks.json` for authored HTML prose on the imported main pages. Keys are the original HTML inside prose blocks. Preserve links, IDs, classes, images, and code. This avoids duplicating live patron and team lists.
-4. Add `src/i18n/<code>/news.json` with each article's translated title and `sourceHash`, plus the full article HTML in `news/<original-slug>.html`. Keep original slugs across languages so language switching lands on the same article. The source hash is SHA-256 of the English title, a newline, and the English HTML from `src/data/news-posts.json`.
-5. Run `npm run port`, `npm run check:translations`, and `npm run build:locale -- <code>`. Review the rendered pages at desktop and mobile widths before configuring the domain.
+4. Add `src/i18n/<code>/news.json` with each article's translated title and `sourceHash`, plus the full article HTML in `src/i18n/<code>/news/<original-slug>.html`. Keep original slugs across languages so language switching lands on the same article. The source hash is SHA-256 of the English title, a newline, and the English HTML from `src/data/news-posts.json`.
+5. Run `npm run port` and `npm run check:translations`. Once the three strings in `scripts/lib/social-copy.mjs` are translated, follow the [font setup](../scripts/fonts/social/README.md) and run `.venv-fonts/bin/python scripts/prepare-social-fonts.py`.
+6. Run `npm run build:locale -- <code>`. Review the rendered pages at desktop and mobile widths before configuring the domain. When publishing an edition or changing its address, update the [language table](#language-and-country-editions) and edition counts in this guide to match the registry. Commit the updated font subsets, `scripts/fonts/social/manifest.json` and the cards under `public/brand/social/<code>/` together.
 
-Register a language before its translations are ready by adding `"draft": true` to its entry. A draft is fully translatable and buildable on its own: the pending queues, `translate-news.yml`'s translation matrix, strict checks, `npm run build:locale -- <code>`, `scripts/verify-locales.py <code>` and manual `npm run deploy:locale` all include it, and its own build lists itself in its switcher, footer and alternate links. Nothing else does: every published edition's switcher, footer, `hreflang` links, social-card set and deployment matrix skip drafts, so readers never reach an unfinished site. Drop the flag once `npm run check:translations -- --strict-site --strict-news <code>` passes and the domain is ready; the next workflow run deploys it and every other edition starts linking to it. In code, `publishedLocales` is the registry without drafts, `locales` and `sortedLocales` are what the current build links to (published, plus itself when it is a draft) and `allLocales` is the registry as written.
+To register a language before its translations are ready, add `"draft": true` to its entry. The pending queues, translation matrix and strict checks include drafts. Once its social-card text and fonts are ready, build a draft with `npm run build:locale -- <code>`, check it with `python3 scripts/verify-locales.py <code>` and optionally preview it with `npm run deploy:locale -- <code>`. Its own build lists it in the switcher, footer and alternate links. Published editions and the automatic deployment matrix skip drafts. Drop the flag once `npm run check:translations -- --strict-site --strict-news <code>` passes and the domain is ready; the next successful deployment publishes it and updates links across the other editions. In code, `publishedLocales` is the registry without drafts, `locales` and `sortedLocales` are what the current build links to (published, plus itself when it is a draft) and `allLocales` is the registry as written.
 
 The registry also controls the globe switcher beside the theme button, the footer language switch and search-engine alternate links. A translation build whose `manual` is false redirects manual URLs to the English domain, preserving the chapter path; an edition with a translated manual serves its own chapters.
 
 ## Updating copy
 
-Use `t('English source copy')` for shared interface text. Push English edits normally; UI copy, imported prose, and news translations are filled in after English deploys. Missing or outdated translations use the current English title and body until the background workflow fills them in. Run `npm run news:pending` to see the queue, or `npm run check:translations -- --strict-news` to require complete, current news translations. Never update a source hash without translating or reviewing the new source.
+Use `t('English source copy')` for shared interface text. After English deploys, the workflow fills in UI copy, imported prose and news translations. Articles with missing or stale translations show the current English title and body in the meantime. Run `npm run news:pending` to see the queue, or `npm run check:translations -- --strict-news` to require complete, current news translations. Never update a source hash without translating or reviewing the new source.
 
 Imported main-page prose uses exact English HTML keys. Changing the source creates a new translation task; old translations are never reused for changed copy. Missing UI/prose uses English while Muse catches up. Existing nonempty translations are preserved, including human-reviewed edits. The extractor in `scripts/translation-sources.mjs` reads literal `t()` calls and maintained adapters for dynamic copy such as team descriptions, page prose, SEO, banners, and featured plugin descriptions. New dynamic `t(variable)` sources need an extractor adapter and a test. Use `npm run site:pending` to inspect current gaps, or `npm run check:translations -- --strict-site` to require complete UI/prose coverage.
 
@@ -38,46 +39,32 @@ The separate `translate-news.yml` workflow runs after a successful English deplo
 
 ## One Muse owner per language
 
-For a large catch-up, such as adding many editions at once, `scripts/translate-owners.py`
-starts one headless Muse session per language instead of one request per batch.
-Each owner gets a workspace outside the repository (under
-`~/.local/state/omarchy-owners/<repo>/<code>/`) holding a frozen snapshot of the
-English sources, copies of the repository validators as `tools/validate.py`, and
-its output files. The session translates UI strings, page blocks, and every
-article over many steps, validating its own work as it goes. It cannot see the
-repository, has no network, and cannot delegate to other agents.
+For a large catch-up, `scripts/translate-owners.py` starts one headless Muse session per language. Each owner gets a frozen snapshot of the English sources, validators (`tools/validate.py`) and output files under `~/.local/state/omarchy-owners/<repo>/<code>/` by default. The launcher disables web tools and asks each owner to work in its own output directory without delegating.
+
+To work on one registered language, use its code in place of `de`. Install and authenticate the Muse CLI first. For `publish`, set up `.venv-fonts` and the Noto fonts as described in [Social card fonts](../scripts/fonts/social/README.md).
 
 ```sh
-scripts/translate-owners.py prepare --roster        # seed roster editions as drafts and build workspaces
-scripts/translate-owners.py run                     # launch every owner, supervise, retry, resume
-scripts/translate-owners.py status
-scripts/translate-owners.py collect                 # validate again and write into src/i18n
-scripts/translate-owners.py publish --locale de     # strict check, social fonts, build, verify, then drop draft
+mkdir -p "${OMARCHY_OWNERS_DIR:-$HOME/.local/state/omarchy-owners}"
+python3 scripts/translate-owners.py prepare --locale de
+python3 scripts/translate-owners.py run --locale de
+python3 scripts/translate-owners.py status
+python3 scripts/translate-owners.py collect --locale de
+python3 scripts/translate-owners.py publish --locale de
 ```
 
-`prepare --roster` reads `plans/100-languages-roster.json` (generated by
-`scripts/language-roster.py`) and adds each edition to the registry with
-`draft: true` and empty catalogues. An entry's `translationNote` becomes the
-variety and style brief in its workspace prompt. `run` resumes: complete owners
-are skipped, incomplete or dead ones restart with a prompt pointing them at
-their own validator output, and rate-limited sessions back off. `collect` only
-writes translations that pass the same validators the workflow uses, keeps
-existing reviewed values, and skips articles whose English changed after the
-snapshot so the hourly workflow retranslates them. Review, run
-`npm run check:translations`, build the edition, and remove `draft` when it is
-ready to publish.
+For a batch, `prepare --roster` reads `plans/100-languages-roster.json` (generated by `scripts/language-roster.py`). It adds missing editions as drafts and creates missing catalogues. The roster covers the original 100-language plan. Omit `--locale` from `run` to supervise all prepared languages. An entry's `translationNote` supplies the variety and style brief. The supervisor skips completed owners, retries incomplete sessions up to the attempt limit and backs off on rate limits.
+
+`collect` validates translations, preserves existing nonempty site copy and skips articles whose English changed after the snapshot. Review the results before running `publish`. It collects again, checks site and news coverage, regenerates and checks social fonts, builds and verifies the edition, then removes its draft flag if present. Review and commit the changes to publish them.
 
 ## Publish to Cloudflare
 
-`npm run deploy:locale -- da` uploads the already-built Danish output to an `omarchy-da` Worker and prints its workers.dev URL. Set `CLOUDFLARE_ACCOUNT_ID` and authenticate Wrangler first. With the local `cf` wrapper's keyring connection:
+Set `CLOUDFLARE_ACCOUNT_ID` in your environment and authenticate Wrangler. Build the Danish site, check the deployment configuration without uploading, then deploy to the `omarchy-da` Worker for a workers.dev preview.
 
 ```sh
 npm run build:locale -- da
-export CLOUDFLARE_ACCOUNT_ID=<your-account-id>
-CLOUDFLARE_API_TOKEN="$(secret-tool lookup service cloudflare account api-token)" npm run deploy:locale -- da
+npm run deploy:locale -- da --dry-run
+npm run deploy:locale -- da
 ```
-
-The token stays in the child process environment and is never written to the repository. Use `--dry-run` to validate deployment configuration without uploading.
 
 To connect the registered domain, create its Cloudflare zone, preserve any existing DNS records, and set the assigned nameservers through the registrar. Once the zone is active, run the same deployment command with `--domain`. It attaches the language’s primary domain from the locale registry, and Cloudflare provisions HTTPS. This is a separate step from deploying the workers.dev preview.
 
@@ -87,7 +74,7 @@ The `zh-CN` edition has a second, mainland mirror. `.github/workflows/deploy-zh-
 
 ## Language and country editions
 
-Every current edition is a language edition: English plus 50 languages. The English country editions were removed so English has one address on omarchy.org. A country edition remains expressible with `contentLocale`: it reuses another edition's catalogues while keeping its own domain, formatting locale, flag, and deployment, which is how a country-specific build can be added without duplicating translations. `contentLocale` defaults to the edition's own code, and no current entry sets it. Keep one primary address per language; do not add an alias or another edition for a regional variant. Propose wording improvements to the existing edition instead.
+The site publishes English and 50 translated editions. The English country editions were removed so English has one address on omarchy.org. A country edition remains expressible with `contentLocale`: it reuses another edition's catalogues while keeping its own domain, formatting locale, flag, and deployment, which is how a country-specific build can be added without duplicating translations. `contentLocale` defaults to the edition's own code, and no current entry sets it. Keep one primary address per language. Do not add an alias or another edition for a regional variant. Propose wording improvements to the existing edition instead.
 
 The language menu shows colored country flags and preserves the current pathname, query and fragment when the destination has a translation. Otherwise it opens that language’s home page. Labels use native names, and English uses a globe. The `flag` field supplies the two-letter country code when needed. Arabic, Urdu, Persian and Hebrew declare `direction: "rtl"`. `aliases` lists extra hostnames a Worker custom domain should also answer on; no current edition sets it.
 
@@ -170,27 +157,26 @@ A DNS CNAME pointing an arbitrary domain at an omarchy.org hostname is not suffi
 
 ## Translating the manual
 
-`bin/build-manual` renders omarchy’s English manual into `manual/` and every translation in the source’s `manual/<code>/` folders into `manual-translations/<code>/`, which the site never serves. `scripts/port_content.py` reads each of those trees into `src/i18n/<code>/manual.json`, and `src/astro/manual-chapters.ts` shows that edition’s chapters in place of the English ones. Set `manual: true` once the translated chapters exist; without a `manual.json`, the edition shows the English chapters.
+`bin/build-manual` renders omarchy’s English manual into `manual/` and every translation in the source’s `manual/<code>/` folders into `manual-translations/<code>/`, which the site never serves. `scripts/port_content.py` reads each of those trees into `src/i18n/<code>/manual.json`, and `src/astro/manual-chapters.ts` shows that edition’s chapters in place of the English ones. Set `manual: true` once the translated chapters exist; without a `manual.json`, that setting shows the English chapters.
 
-`.github/workflows/refresh-manual.yml` runs `bin/build-manual` daily against omarchy’s latest release, commits changed chapters and `src/i18n/*/manual.json`, and starts the English deploy. A chapter or image that disappears fails the run rather than silently breaking links.
+Each day `.github/workflows/refresh-manual.yml` runs `bin/build-manual` against Omarchy’s latest release or the commit pinned by `bin/manual-ref`. Removing a tracked chapter stops the refresh. The deletion check excludes `manual/images/`. When `manual/` changes, the workflow builds the site, checks parity, commits the manual and generated chapter data, and starts the English deploy.
 
-To refresh the manual by hand, run `bin/build-manual [path/to/omarchy/manual]`, then `npm run port`. The render needs Ruby with `kramdown` and `kramdown-parser-gfm` (the script installs them if missing) and ImageMagick 7’s `magick` for theme previews. Preserve executable commands, filenames and the interface’s actual menu labels; when a source chapter changes, review only the affected sections. Never leave installation instructions missing: an untranslated or outdated chapter falls back to its English source.
+To refresh by hand, run `bin/build-manual` (optionally passing a local path to Omarchy’s `manual/` directory), then `npm run port`. The render needs Ruby with `kramdown` and `kramdown-parser-gfm` (the script installs them if missing) and ImageMagick 7’s `magick` for theme previews. Preserve commands, filenames and menu labels. Check every changed chapter against the English source. The fallback applies to the whole manual. A translated manual gets no automatic replacement for a missing or outdated chapter.
 
 ## Publish English first, translate afterward
 
-Push English component, prose, or Markdown news changes to master. The Pages workflow renders the Markdown and deploys English without waiting for any translations. After that deployment succeeds, the translation workflow regenerates the same English source, finds missing UI/prose keys and missing or stale news by source hash, and starts a separate GitHub Actions runner for each language with pending work. Each runner processes only that language, with the site and news queues running concurrently and up to two Muse requests per queue (four per runner). Languages without pending translations do not start a Muse runner. GitHub runs the language matrix in parallel up to the account’s runner capacity; Muse rate limits can also affect throughput. News does not wait behind site-copy translations. UI/prose batches contain at most 20 strings or 8,000 source characters (an indivisible longer HTML block remains intact). Each result must preserve HTML structure and links before it is saved; UI/prose also validates placeholders, numeric values, and command literals. Shared layout, styling, images, and code changes reach every language through the same builds without requiring translation. Runners upload only their own language changes as artifacts from the same source revision. One collection job validates and commits the combined results, so language runners never compete to push to master. Successful translations are committed by the Actions bot; failed items remain queued for the hourly retry. A newer English edit invalidates older translations automatically.
+When English component, prose or Markdown news changes land on master, the site publishes in two stages. The Pages workflow renders the Markdown and deploys English without waiting for any translations. After that deployment succeeds, the translation workflow checks out master and regenerates the English source, finds missing UI/prose keys and missing or stale news by source hash, and starts a separate GitHub Actions runner for each language with pending work. Each runner processes only that language, with the site and news queues running concurrently and up to two Muse requests per queue (four per runner). Languages without pending translations do not start a Muse runner. GitHub runs the language matrix in parallel up to the account’s runner capacity; Muse rate limits can also affect throughput. News does not wait behind site-copy translations. UI/prose batches contain at most 20 strings or 8,000 source characters (an indivisible longer HTML block remains intact). Each result must preserve HTML structure and links before it is saved; UI/prose also validates placeholders, numeric values, and command literals. Shared layout, styling, images, and code changes reach every language through the same builds without requiring translation. Runners upload only their own language changes as artifacts from the same source revision. One collection job validates and commits the combined results, so language runners never compete to push to master. Successful translations are committed by the Actions bot; failed items remain queued for the hourly retry. A newer English edit invalidates older translations automatically.
 
 The workflow builds and deploys language sites in a separate deploy matrix capped at `LANGUAGE_DEPLOY_PARALLEL` runners (default 6). A model failure does not roll back English publication. If a language deployment fails, the hourly run retries deployment; you can also rerun failed jobs or manually dispatch the workflow. Concurrent runs are serialized; if a rebase conflicts with an editorial change, no forced push is attempted and the next run starts from current master.
 
-Configure these repository Actions settings:
+Configure these repository Actions settings.
 
-- Secret `MUSE_API_KEY`: Muse provider key.
-- Secret `CLOUDFLARE_DEPLOY_API_TOKEN`: Workers deployment and custom-domain permissions; separate from the analytics token.
-- Variable `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account hosting the language Workers.
-- Optional variable `MUSE_MODEL`: defaults to `muse-wonder-1.0`.
-- Optional variable `LANGUAGE_DEPLOY_PARALLEL`: how many language builds deploy at once (default 6). GitHub-hosted runners on the Free plan allow 20 concurrent jobs for the whole account, shared with the translation matrix and the English deploy.
-- Optional variable and secrets for `deploy-zh-cn.yml`: `OMARCHY_CN_OSS_HOST`, `OMARCHY_CN_ACCESS_KEY` and `OMARCHY_CN_SECRET_KEY`. Without them the mainland mirror job stays inert.
+- Set the `MUSE_API_KEY` secret for the Muse provider.
+- Set the `CLOUDFLARE_ACCOUNT_ID` variable and the `CLOUDFLARE_DEPLOY_API_TOKEN` secret for Worker inventory, deployment and custom domains.
+- The optional `MUSE_MODEL` variable defaults to `muse-wonder-1.0`.
+- Set `LANGUAGE_DEPLOY_PARALLEL` to change the deployment limit on the Namespace runners.
+- For `deploy-zh-cn.yml`, set the `OMARCHY_CN_OSS_HOST` variable and the `OMARCHY_CN_ACCESS_KEY` and `OMARCHY_CN_SECRET_KEY` secrets. The build runs on pull requests too. Deployment requires the host variable and a push or manual dispatch on master.
 
-The repository must allow GitHub Actions to write commits to master (or grant the bot the appropriate ruleset bypass). The workers only run on trusted master after the English workflow, never on pull-request code. Bot translation commits do not trigger the English workflow again; the same translation run publishes its own results.
+The translation workflow checks out master and needs permission to commit translations there. Its bot commits do not trigger the English workflow again. The same run publishes the language sites and explicitly starts the mainland mirror workflow after a translation commit.
 
 For a local catch-up, run `bin/build-news`, `npm run port`, then `npm run site:translate` and `npm run news:translate`. The Muse CLI must be installed and authenticated. `npm run site:pending` and `npm run news:pending` report remaining queues without invoking a model. Pass `-- --locale da` to either translation command to process just Danish; `--limit` is applied after language selection. Use `npm run check:translations -- --strict-site --strict-news` after a full catch-up. The manual is refreshed separately by `refresh-manual.yml`; its translations follow the same `manual-translations/` path.
