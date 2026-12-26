@@ -94,7 +94,7 @@ registry = json.loads(Path('src/i18n/locales.json').read_text())
 published = {code: locale for code, locale in registry.items() if not locale.get('draft')}
 posts = json.loads(Path('src/data/news-posts.json').read_text())
 ported = json.loads(Path('src/data/pages.json').read_text())
-paths = ['/', '/news/', '/themes/'] + [f'/{path}/' for path in ported]
+paths = ['/', '/news/'] + [f'/{path}/' for path in ported]
 paths += [post['path'] for post in posts]
 # Drafts are verified only by name: nothing deploys them until published.
 codes = sys.argv[1:] or [code for code in published if code != 'en']

@@ -26,7 +26,7 @@ Development serves the same installers, downloads, legacy pages, and redirects
 as the assembled site. Page components have separate browser entries so a
 manual or news visit does not load the homepage's interactive showcases.
 
-The HTML under the standalone page directories, `themes/`, `manual/`, and
+The HTML under the standalone page directories, `manual/`, and
 dated `news/` directories is **content input**, not a second site design.
 `scripts/port_content.py` extracts it into `src/data` on every build. Keep
 layout, navigation, and styling in `src/`; preview through the dev server.
@@ -56,51 +56,13 @@ The screensaver and the Discord redirect are still served
 directly. Their styles, fonts, and scripts remain under `assets/`, alongside
 shared images and public downloads.
 
-## Adding your theme
+## Themes
 
-Community themes are listed on [omarchy.org/themes](https://omarchy.org/themes/).
-To get yours on the page, open a pull request with two things.
-
-**1. A screenshot.** Take a 16:9 shot of the theme on a real desktop, then
-convert it:
-
-    magick preview.png -strip -resize '1200>' -quality 80 your-theme.webp
-
-Put the result in `assets/themes/`. Name the file after the theme, lowercase
-and hyphenated — `your-theme.webp`. Aim for 1200x675; keep it under about
-100KB so the page stays quick to load.
-
-**2. An entry.** Add a figure block to `themes/index.html`, in alphabetical
-order among the others:
-
-```html
-<figure class="themes__theme">
-  <a href="https://github.com/you/your-theme"
-    ><img
-      src="/assets/themes/your-theme.webp"
-      alt="Your Theme theme"
-      loading="lazy"
-      decoding="async"
-  /></a>
-  <figcaption>
-    <a href="https://github.com/you/your-theme">Your Theme</a>
-  </figcaption>
-</figure>
-```
-
-Both links point at the theme's own repository, which is where people
-install it from and where it needs to keep living.
-
-### The screenshot matters
-
-The page is a grid of screenshots — that image is the whole pitch for your
-theme, so give it the same care you gave the palette. Show a real session
-with a terminal and an editor in it, not an empty desktop. Use the theme's own
-wallpaper. Don't scale a small capture up, and don't include a cursor, a
-notification, or anything personal you'd rather not publish.
-
-Pull requests without a screenshot can't be merged, because there's nothing
-to put on the page.
+Themes aren't in this repository. They're listed on
+[themes.omarchy.org](https://themes.omarchy.org/) from the
+[theme registry](https://github.com/omacom/omarchy-theme-registry). See the
+[submission guide](https://themes.omarchy.org/guide) or
+[submit a theme](https://github.com/omacom/omarchy-theme-registry/issues/new?template=submit-theme.yml) directly.
 
 ## Plugins
 

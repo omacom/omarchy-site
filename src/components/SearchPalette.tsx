@@ -216,14 +216,10 @@ export function SearchPalette() {
       )
       return
     }
-    if (hit.kind === 'news') {
-      void navigate({
-        to: '/news/$year/$month/$slug/',
-        params: { year: hit.year, month: hit.month, slug: hit.slug },
-      })
-      return
-    }
-    void navigate({ to: '/themes/' })
+    void navigate({
+      to: '/news/$year/$month/$slug/',
+      params: { year: hit.year, month: hit.month, slug: hit.slug },
+    })
   }
 
   const goItem = (item: MenuItem) => {

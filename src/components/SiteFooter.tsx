@@ -18,7 +18,7 @@ const columns = [
       { label: t('News'), to: '/news/' },
       { label: t('Manual'), to: '/manual/' },
       { label: t('Plugins'), href: 'https://plugins.omarchy.org' },
-      { label: t('Themes'), to: '/themes/' },
+      { label: t('Themes'), href: 'https://themes.omarchy.org' },
     ],
   },
   {
