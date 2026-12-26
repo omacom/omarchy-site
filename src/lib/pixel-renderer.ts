@@ -3,40 +3,23 @@ type Context = Pick<
   'fillStyle' | 'fillRect' | 'beginPath' | 'rect' | 'fill'
 >
 
-export type PixelGrid = {
-  width: number
-  height: number
-  cols: number
-  rows: number
-  x: number
-  y: number
-  cellWidth: number
-  cellHeight: number
-  firstCol: number
-  firstRow: number
-}
-
-/** Retain unchanged lattice cells and paint changes in one batch per ink. */
+/** One source pixel per lattice cell. CSS scales the field; fine-detail
+ * effects have their own device-resolution surface. */
 export function createPixelRenderer(ctx: Context) {
-  let grid: PixelGrid
+  let cols = 0
+  let rows = 0
   let colors: readonly string[] = []
   let previous = new Uint8Array(0)
-  let xs = new Int32Array(0)
-  let ys = new Int32Array(0)
   let batches: number[][] = []
   let invalid = true
   let fullDamage = true
 
   return {
-    setGrid(next: PixelGrid) {
-      grid = next
-      previous = new Uint8Array(grid.cols * grid.rows)
-      xs = new Int32Array(grid.cols + 1)
-      ys = new Int32Array(grid.rows + 1)
-      for (let c = 0; c <= grid.cols; c++)
-        xs[c] = Math.round(grid.x + (grid.firstCol + c) * grid.cellWidth)
-      for (let r = 0; r <= grid.rows; r++)
-        ys[r] = Math.round(grid.y + (grid.firstRow + r) * grid.cellHeight)
+    setGrid(width: number, height: number) {
+      cols = width
+      rows = height
+      if (previous.length !== cols * rows)
+        previous = new Uint8Array(cols * rows)
       invalid = true
     },
     setPalette(next: readonly string[]) {
@@ -49,7 +32,7 @@ export function createPixelRenderer(ctx: Context) {
       fullDamage = invalid || full
       if (!invalid && !full) return
       ctx.fillStyle = colors[0]
-      ctx.fillRect(0, 0, grid.width, grid.height)
+      ctx.fillRect(0, 0, cols, rows)
       previous.fill(0)
       invalid = false
     },
@@ -67,9 +50,7 @@ export function createPixelRenderer(ctx: Context) {
         ctx.beginPath()
         for (const index of cells) {
           if (previous[index] !== color) continue
-          const c = index % grid.cols
-          const r = Math.floor(index / grid.cols)
-          ctx.rect(xs[c], ys[r], xs[c + 1] - xs[c], ys[r + 1] - ys[r])
+          ctx.rect(index % cols, Math.floor(index / cols), 1, 1)
         }
         ctx.fill()
       }
@@ -79,25 +60,24 @@ export function createPixelRenderer(ctx: Context) {
       if (
         width <= 0 ||
         height <= 0 ||
-        x >= grid.width ||
-        y >= grid.height ||
+        x >= cols ||
+        y >= rows ||
         x + width <= 0 ||
         y + height <= 0
       )
         return false
       if (fullDamage) return true
+      // Include partially sampled edge cells, but not a touching neighbour.
+      const left = Math.floor(x)
+      const top = Math.floor(y)
+      const right = x + width
+      const bottom = y + height
       for (let color = 0; color < batches.length; color++) {
         for (const index of batches[color]) {
           if (previous[index] !== color) continue
-          const c = index % grid.cols
-          const r = Math.floor(index / grid.cols)
-          if (
-            xs[c] < x + width &&
-            xs[c + 1] > x &&
-            ys[r] < y + height &&
-            ys[r + 1] > y
-          )
-            return true
+          const c = index % cols
+          const r = Math.floor(index / cols)
+          if (c >= left && c < right && r >= top && r < bottom) return true
         }
       }
       return false

@@ -1,7 +1,13 @@
+export type FieldLayout = {
+  clip: DOMRect
+  bounds: DOMRect
+  quiet: readonly DOMRect[]
+  obstacles: readonly DOMRect[]
+}
+
 export type FieldPaint = {
   canvas: HTMLCanvasElement
-  host: HTMLElement
-  quiet: readonly HTMLElement[]
+  layout: () => FieldLayout
   background: string
   ready: boolean
   hasDamage: (x: number, y: number, width: number, height: number) => boolean

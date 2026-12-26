@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { onFieldPaint } from '@/lib/field-backdrop'
+import type { FieldLayout } from '@/lib/field-backdrop'
 
 const BLUR = 8
 const PAD = BLUR * 3
@@ -25,12 +26,12 @@ export function MusicBackdrop() {
       return
 
     let rect = box.getBoundingClientRect()
-    let dirty = true
+    let layout: FieldLayout | null = null
     let sampled = false
     let source: HTMLCanvasElement | null = null
     let scrolling = false
     let scrollEnd = 0
-    let crop = { x: 0, y: 0, width: 0, height: 0 }
+    let crop: DOMRect | null = null
     let scale = 0
     const show = (next: boolean) => {
       if (next === sampled) return
@@ -40,16 +41,17 @@ export function MusicBackdrop() {
     }
     const measure = () => {
       rect = box.getBoundingClientRect()
-      dirty = true
-      // Restore the real page backdrop immediately while scrolling.
+      layout = null
       show(false)
     }
     const onScroll = () => {
       scrolling = true
-      measure()
+      // Use the real page backdrop until the viewport comes to rest.
+      show(false)
       window.clearTimeout(scrollEnd)
       scrollEnd = window.setTimeout(() => {
         scrolling = false
+        measure()
       }, 150)
     }
     const resize = new ResizeObserver(measure)
@@ -64,63 +66,66 @@ export function MusicBackdrop() {
       ) {
         show(false)
         source = null
+        layout = null
         image.width = image.height = 1
       }
       if (scrolling || !frame.ready || rect.width < 1 || rect.height < 1) return
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const clip = frame.host.getBoundingClientRect()
-      if (
-        rect.left - PAD < clip.left ||
-        rect.top - PAD < clip.top ||
-        rect.right + PAD > clip.right ||
-        rect.bottom + PAD > clip.bottom
-      ) {
-        if (source === frame.canvas) show(false)
-        return
-      }
-      // A field texture contains its pixels, not the text layered above it.
-      // Keep native blur whenever that text reaches the card's blur kernel.
-      for (const element of [
-        ...frame.quiet,
-        ...(frame.host.parentElement?.querySelectorAll<HTMLElement>(
-          '[data-backdrop-obstacle]',
-        ) ?? []),
-      ]) {
-        if (box.parentElement?.contains(element)) continue
-        const obstacle = element.getBoundingClientRect()
+      const next = frame.layout()
+      if (layout !== next || scale !== dpr) {
+        const { clip, bounds, obstacles } = next
+        // Compare raster edges: at fractional zoom two flush CSS edges can
+        // differ by a few ten-thousandths of a pixel.
+        const pixel = (edge: number) => Math.round(edge * dpr)
         if (
-          obstacle.width > 0 &&
-          obstacle.height > 0 &&
-          obstacle.left < rect.right + PAD &&
-          obstacle.right > rect.left - PAD &&
-          obstacle.top < rect.bottom + PAD &&
-          obstacle.bottom > rect.top - PAD
+          pixel(rect.left - PAD) < pixel(clip.left) ||
+          pixel(rect.top - PAD) < pixel(clip.top) ||
+          pixel(rect.right + PAD) > pixel(clip.right) ||
+          pixel(rect.bottom + PAD) > pixel(clip.bottom)
         ) {
-          show(false)
+          if (source === frame.canvas) {
+            layout = null
+            show(false)
+          }
           return
         }
+        source = frame.canvas
+        layout = next
+        scale = dpr
+        // Cache a blocked layout too: the field texture omits overlaid text.
+        crop = null
+        for (const obstacle of obstacles) {
+          if (
+            obstacle.width > 0 &&
+            obstacle.height > 0 &&
+            obstacle.left < rect.right + PAD &&
+            obstacle.right > rect.left - PAD &&
+            obstacle.top < rect.bottom + PAD &&
+            obstacle.bottom > rect.top - PAD
+          ) {
+            show(false)
+            return
+          }
+        }
+        const sx = frame.canvas.width / bounds.width
+        const sy = frame.canvas.height / bounds.height
+        crop = new DOMRect(
+          (rect.left - PAD - bounds.left) * sx,
+          (rect.top - PAD - bounds.top) * sy,
+          (rect.width + PAD * 2) * sx,
+          (rect.height + PAD * 2) * sy,
+        )
+      } else if (
+        !crop ||
+        !frame.hasDamage(crop.x, crop.y, crop.width, crop.height)
+      ) {
+        return
       }
 
-      if (
-        source === frame.canvas &&
-        sampled &&
-        !dirty &&
-        scale === dpr &&
-        !frame.hasDamage(crop.x, crop.y, crop.width, crop.height)
-      )
-        return
-
-      const field = frame.canvas.getBoundingClientRect()
       const width = Math.round(rect.width * dpr)
       const height = Math.round(rect.height * dpr)
       if (image.width !== width) image.width = width
       if (image.height !== height) image.height = height
-      crop = {
-        x: ((rect.left - PAD - field.left) / field.width) * frame.canvas.width,
-        y: ((rect.top - PAD - field.top) / field.height) * frame.canvas.height,
-        width: ((rect.width + PAD * 2) / field.width) * frame.canvas.width,
-        height: ((rect.height + PAD * 2) / field.height) * frame.canvas.height,
-      }
       ctx.filter = 'none'
       ctx.fillStyle = frame.background
       ctx.fillRect(0, 0, width, height)
@@ -137,9 +142,6 @@ export function MusicBackdrop() {
         (rect.width + PAD * 2) * dpr,
         (rect.height + PAD * 2) * dpr,
       )
-      source = frame.canvas
-      scale = dpr
-      dirty = false
       show(true)
     })
     return () => {

@@ -16,6 +16,7 @@ import { BANDS, loadMusic, music } from '@/lib/music'
 import { createPixelRenderer } from '@/lib/pixel-renderer'
 import { paintFieldBackdrops } from '@/lib/field-backdrop'
 import type { Etch } from '@/lib/etch'
+import type { FieldLayout } from '@/lib/field-backdrop'
 
 export type FieldGlyph = {
   rows: readonly string[]
@@ -522,6 +523,38 @@ export function HeroPixelField({
         ]
       : [...host.parentElement!.querySelectorAll<HTMLElement>('[data-quiet]')]
 
+    // The sprite, pointer and music card all need the same text boxes.
+    // Share them until something moves, including a scroll past the sticky bar.
+    const backdropOnly = host.parentElement!.querySelectorAll<HTMLElement>(
+      '[data-backdrop-obstacle]',
+    )
+    const blocksBackdrop = quietElements.map(
+      (el) => !el.closest('[data-music-control]'),
+    )
+    const readLayout = (clip: DOMRect): FieldLayout => {
+      const quiet = quietElements.map((el) => el.getBoundingClientRect())
+      const obstacles = quiet.filter((_, i) => blocksBackdrop[i])
+      for (const el of backdropOnly) obstacles.push(el.getBoundingClientRect())
+      return { clip, bounds: canvas.getBoundingClientRect(), quiet, obstacles }
+    }
+    let layout: FieldLayout | null = null
+    const invalidateLayout = () => {
+      layout = null
+    }
+    const getLayout = () => {
+      const clip = host.getBoundingClientRect()
+      if (
+        !layout ||
+        layout.clip.left !== clip.left ||
+        layout.clip.top !== clip.top
+      )
+        layout = readLayout(clip)
+      return layout
+    }
+    const layoutObserver = new ResizeObserver(invalidateLayout)
+    for (const el of quietElements) layoutObserver.observe(el)
+    for (const el of backdropOnly) layoutObserver.observe(el)
+
     const clearReachCss = CLEAR_REACH
     const sectionEl = host.closest<HTMLElement>('section, main')
     const pointer = { x: -1e4, y: -1e4 }
@@ -582,6 +615,7 @@ export function HeroPixelField({
       lo + Math.random() * (hi - lo)
 
     const measure = () => {
+      invalidateLayout()
       const box = host.getBoundingClientRect()
       if (box.width < 1 || box.height < 1) return false
 
@@ -645,18 +679,7 @@ export function HeroPixelField({
       // nearest-neighbor cell edges then match the original device-pixel
       // rounding, including the wordmark's server-rendered SVG.
       canvas.style.transform = `matrix(${wmCW / dpr},0,0,${wmCH / dpr},${(wmX + cMin * wmCW) / dpr},${(wmY + rMin * wmCH) / dpr})`
-      renderer.setGrid({
-        width: cols,
-        height: rows,
-        cols,
-        rows,
-        x: 0,
-        y: 0,
-        cellWidth: 1,
-        cellHeight: 1,
-        firstCol: 0,
-        firstRow: 0,
-      })
+      renderer.setGrid(cols, rows)
       spectrumLevels = new Float64Array(cols)
       thresholds = new Float64Array(cols * rows)
 
@@ -711,6 +734,7 @@ export function HeroPixelField({
 
     const draw = (time: number) => {
       const t = reducedMotion ? 0 : time / 1000
+      const settled = reducedMotion || time - started >= 900
 
       let spriteGoal = 0
       if (isHero && !reducedMotion) {
@@ -719,10 +743,15 @@ export function HeroPixelField({
         const ry = 0.38 * (1 + 0.1 * Math.sin(ts * 0.09 + 2))
         sprite.x = width * (0.5 + rx * Math.sin(ts * 0.65))
         sprite.y = height * (0.48 + ry * Math.sin(ts * 0.39 + 1.1))
-        const box = host.getBoundingClientRect()
+        const { clip, quiet } = getLayout()
         spriteGoal =
-          strengthAt(box.left + sprite.x / dpr, box.top + sprite.y / dpr) *
-          SPRITE_STRENGTH
+          strengthAt(
+            quiet,
+            clip.left + sprite.x / dpr,
+            clip.top + sprite.y / dpr,
+          ) * SPRITE_STRENGTH
+        // The entrance translates text without changing its box size.
+        if (!settled) invalidateLayout()
 
         // Delay sprite stamps until the wordmark entrance has finished.
         const wordBusy = etch !== null || awaitingFirstEtch
@@ -1109,10 +1138,9 @@ export function HeroPixelField({
 
       paintFieldBackdrops({
         canvas,
-        host,
-        quiet: quietElements,
+        layout: getLayout,
         background: palette.bg,
-        ready: !etching && (reducedMotion || time - started >= 900),
+        ready: !etching && settled,
         hasDamage: renderer.hasDamage,
       })
 
@@ -1143,33 +1171,25 @@ export function HeroPixelField({
       if (!reducedMotion) requestDraw()
     }
 
-    /** Distance to the nearest text or control, used to attenuate the pointer glow. */
-    const nearestTo = (
-      list: HTMLElement[],
+    /** Attenuate the glow near text and controls. */
+    const reach = isHero ? HUSH_REACH : clearReachCss
+    const strengthAt = (
+      quiet: readonly DOMRect[],
       clientX: number,
       clientY: number,
     ) => {
-      let nearest = Infinity
-      for (const el of list) {
-        const rect = el.getBoundingClientRect()
+      let nearest = reach * reach
+      for (const rect of quiet) {
         if (rect.width < 1 || rect.height < 1) continue
         const dx = Math.max(rect.left - clientX, 0, clientX - rect.right)
         const dy = Math.max(rect.top - clientY, 0, clientY - rect.bottom)
-        const dist = Math.sqrt(dx * dx + dy * dy)
-        if (dist < nearest) nearest = dist
+        nearest = Math.min(nearest, dx * dx + dy * dy)
       }
-      return nearest
-    }
-
-    const reach = isHero ? HUSH_REACH : clearReachCss
-
-    const strengthAt = (clientX: number, clientY: number) => {
-      const dist = nearestTo(quietElements, clientX, clientY)
-      return dist >= reach ? 1 : (dist / reach) ** CLEAR_CURVE
+      return (Math.sqrt(nearest) / reach) ** CLEAR_CURVE
     }
 
     const locate = (event: PointerEvent) => {
-      const box = host.getBoundingClientRect()
+      const { clip: box, quiet } = getLayout()
       const inside =
         event.clientX >= box.left &&
         event.clientX <= box.right &&
@@ -1177,7 +1197,7 @@ export function HeroPixelField({
         event.clientY <= box.bottom
       return {
         inside,
-        strength: strengthAt(event.clientX, event.clientY),
+        strength: strengthAt(quiet, event.clientX, event.clientY),
         x: (event.clientX - box.left) * dpr,
         y: (event.clientY - box.top) * dpr,
       }
@@ -1321,8 +1341,7 @@ export function HeroPixelField({
       disposed = true
       paintFieldBackdrops({
         canvas,
-        host,
-        quiet: quietElements,
+        layout: getLayout,
         background: palette.bg,
         ready: false,
         hasDamage: renderer.hasDamage,
@@ -1332,6 +1351,7 @@ export function HeroPixelField({
       releaseEtchSurface()
       cancelAnimationFrame(frame)
       observer.disconnect()
+      layoutObserver.disconnect()
       visibility.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener(THEME_EVENT, onTheme)

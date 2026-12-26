@@ -14,6 +14,9 @@ const METER_TRANSFORMS = Array.from(
   (_, step) => `scaleY(${step / METER_STEPS})`,
 )
 
+const SEEK_MAX = 1000
+const SEEK_STEP = 5
+
 const clock = (seconds: number) => {
   const s = Math.max(0, Math.floor(seconds))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -209,9 +212,9 @@ export function MusicControl({ path = '/' }: { path?: string }) {
         // Subpixel progress changes cannot advance a visible pixel. Retain
         // those frames rather than invalidating the card every display tick.
         paintProgress.current(at)
-        const position = String(Math.round(at * 1000))
-        if (range.current && range.current.value !== position)
-          range.current.value = position
+        const position = Math.round(at * (SEEK_MAX / SEEK_STEP)) * SEEK_STEP
+        if (range.current && range.current.valueAsNumber !== position)
+          range.current.valueAsNumber = position
         const text = `${clock(music.time)} / ${clock(music.duration)}`
         if (readout.current && readout.current.textContent !== text)
           readout.current.textContent = text
@@ -243,7 +246,7 @@ export function MusicControl({ path = '/' }: { path?: string }) {
 
   /** The range moved, by hand or key: show it at once, and go there. */
   const onScrub = (value: number) => {
-    const at = value / 1000
+    const at = value / SEEK_MAX
     paintProgress.current(at)
     if (readout.current)
       readout.current.textContent = `${clock(at * music.duration)} / ${clock(music.duration)}`
@@ -337,8 +340,8 @@ export function MusicControl({ path = '/' }: { path?: string }) {
         ref={range}
         type="range"
         min={0}
-        max={1000}
-        step={5}
+        max={SEEK_MAX}
+        step={SEEK_STEP}
         defaultValue={0}
         aria-label={t('Position in the track')}
         onPointerDown={() => {
@@ -350,7 +353,7 @@ export function MusicControl({ path = '/' }: { path?: string }) {
         onPointerCancel={() => {
           scrubbing.current = false
         }}
-        onInput={(event) => onScrub(Number(event.currentTarget.value))}
+        onInput={(event) => onScrub(event.currentTarget.valueAsNumber)}
         className="music-seek absolute inset-x-0 -bottom-[6px] h-[14px] w-full cursor-pointer touch-none appearance-none bg-transparent focus-visible:outline-none"
       />
     </div>

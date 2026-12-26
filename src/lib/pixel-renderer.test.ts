@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createPixelRenderer } from './pixel-renderer.ts'
-import type { PixelGrid } from './pixel-renderer.ts'
+
+const cols = 7
+const rows = 6
 
 class Raster {
   fillStyle: CanvasRenderingContext2D['fillStyle'] = '0'
-  pixels: Uint8Array
+  pixels = new Uint8Array(cols * rows)
   fills = 0
   path: number[][] = []
-
-  constructor() {
-    this.pixels = new Uint8Array(17 * 13)
-  }
 
   fillRect(x: number, y: number, width: number, height: number) {
     this.fills++
@@ -33,30 +31,17 @@ class Raster {
   }
 
   paint(x: number, y: number, width: number, height: number) {
-    for (let row = Math.max(0, y); row < Math.min(13, y + height); row++)
-      for (let col = Math.max(0, x); col < Math.min(17, x + width); col++)
-        this.pixels[row * 17 + col] = Number(this.fillStyle)
+    for (let row = y; row < y + height; row++)
+      for (let col = x; col < x + width; col++)
+        this.pixels[row * cols + col] = Number(this.fillStyle)
   }
-}
-
-const grid: PixelGrid = {
-  width: 17,
-  height: 13,
-  cols: 7,
-  rows: 6,
-  x: 3.1,
-  y: 2.2,
-  cellWidth: 2.4,
-  cellHeight: 2.3,
-  firstCol: -2,
-  firstRow: -2,
 }
 
 function setup() {
   const ctx = new Raster()
   const renderer = createPixelRenderer(ctx)
   renderer.setPalette(['0', '1', '2'])
-  renderer.setGrid(grid)
+  renderer.setGrid(cols, rows)
   return { ctx, renderer }
 }
 
@@ -92,11 +77,11 @@ test('palette and geometry changes invalidate retained cells', () => {
   assert.ok(ctx.pixels.includes(4))
   assert.ok(!ctx.pixels.includes(1))
   assert.notDeepEqual(ctx.pixels, before)
-  renderer.setGrid({ ...grid, x: 5.1 })
+  renderer.setGrid(rows, cols)
   renderer.begin()
   renderer.cell(8, 1)
   renderer.flush()
-  assert.equal(ctx.fills, 6)
+  assert.deepEqual(ctx.path, [[2, 1, 1, 1]])
 })
 
 test('sampled patches refresh only when their pixels change, including clears', () => {
@@ -110,8 +95,10 @@ test('sampled patches refresh only when their pixels change, including clears', 
   renderer.cell(8, 1)
   renderer.flush()
   assert.equal(renderer.hasDamage(1, 0, 2, 2), true)
-  assert.equal(renderer.hasDamage(3, 0, 1, 2), false)
-  assert.equal(renderer.hasDamage(8, 8, 2, 2), false)
+  assert.equal(renderer.hasDamage(1.9, 1.9, 0.2, 0.2), true)
+  assert.equal(renderer.hasDamage(-1, -1, 2.1, 2.1), true)
+  assert.equal(renderer.hasDamage(2, 0, 1, 2), false)
+  assert.equal(renderer.hasDamage(0, 0, 2, 1), false)
 
   renderer.begin()
   renderer.cell(8, 1)
@@ -126,8 +113,8 @@ test('sampled patches refresh only when their pixels change, including clears', 
   renderer.setPalette(['3', '4', '5'])
   renderer.begin()
   renderer.flush()
-  assert.equal(renderer.hasDamage(8, 8, 2, 2), true)
-  assert.equal(renderer.hasDamage(8, 8, 0, 2), false)
+  assert.equal(renderer.hasDamage(5, 4, 2, 2), true)
+  assert.equal(renderer.hasDamage(5, 4, 0, 2), false)
 })
 
 test('full repaint removes partial-cell effect trails and repaints retained ink', () => {
@@ -144,31 +131,18 @@ test('full repaint removes partial-cell effect trails and repaints retained ink'
   assert.deepEqual(ctx.pixels, resting)
 })
 
-test('incremental frames match full repainting across fractional and clipped cells', () => {
+test('incremental frames match a full one-pixel-per-cell repaint', () => {
   const { ctx, renderer } = setup()
-  const expected = new Raster()
+  const expected = new Uint8Array(cols * rows)
   let seed = 123
   for (let frame = 0; frame < 100; frame++) {
-    expected.fillStyle = '0'
-    expected.fillRect(0, 0, grid.width, grid.height)
     renderer.begin()
-    for (let index = 0; index < grid.cols * grid.rows; index++) {
+    for (let index = 0; index < expected.length; index++) {
       seed = (seed * 1664525 + 1013904223) >>> 0
-      const color = seed % 3
-      renderer.cell(index, color)
-      expected.fillStyle = String(color)
-      const col = grid.firstCol + (index % grid.cols)
-      const row = grid.firstRow + Math.floor(index / grid.cols)
-      const x = Math.round(grid.x + col * grid.cellWidth)
-      const y = Math.round(grid.y + row * grid.cellHeight)
-      expected.fillRect(
-        x,
-        y,
-        Math.round(grid.x + (col + 1) * grid.cellWidth) - x,
-        Math.round(grid.y + (row + 1) * grid.cellHeight) - y,
-      )
+      expected[index] = seed % 3
+      renderer.cell(index, expected[index])
     }
     renderer.flush()
-    assert.deepEqual(ctx.pixels, expected.pixels, `frame ${frame}`)
+    assert.deepEqual(ctx.pixels, expected, `frame ${frame}`)
   }
 })
