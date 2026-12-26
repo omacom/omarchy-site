@@ -28,6 +28,7 @@ import { GamingShowcase } from '@/components/GamingShowcase'
 import { DeveloperShowcase } from '@/components/DeveloperShowcase'
 import { TypewriterTail } from '@/components/TypewriterTail'
 import { PluginCard } from '@/components/PluginCard'
+import { PluginBuildCard } from '@/components/PluginBuildCard'
 import {
   SectionActions,
   SectionAnchor,
@@ -940,6 +941,7 @@ export function HomePage({ data }: { data: HomeData }) {
             {top.map((plugin) => (
               <PluginCard key={plugin.id} plugin={plugin} />
             ))}
+            <PluginBuildCard />
           </CardRail>
           <SectionActions>{allPlugins}</SectionActions>
         </div>
