@@ -256,6 +256,9 @@ export function SearchPalette() {
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    // Enter, Escape and the arrows belong to the input method while it is
+    // composing; Safari sends that last Enter after composition, as 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
     if (event.key === 'Escape') {
       event.preventDefault()
       // Esc drops the query first and the menu second, so a mistyped filter
