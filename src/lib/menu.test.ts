@@ -98,6 +98,13 @@ test('filtering keeps the rows whose label contains every term', () => {
     filterRows(childrenOf('language'), 'Español').map((row) => row.id),
     ['language.es-MX'],
   )
+  // The only Spanish edition also answers to the region it serves.
+  for (const query of ['latinoamerica', 'latam']) {
+    assert.deepEqual(
+      filterRows(childrenOf('language'), query).map((row) => row.id),
+      ['language.es-MX'],
+    )
+  }
   assert.deepEqual(
     filterRows(childrenOf('language'), 'zh-cn').map((row) => row.id),
     ['language.zh-CN'],
