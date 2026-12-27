@@ -676,6 +676,17 @@ export function HeroPixelField({
       return true
     }
 
+    /** How strong the ground still is as the hero scrolls away: 40% halfway,
+     *  gone with the bar's height and 2rem of hero left. */
+    const recede = () => {
+      if (!isHero) return 1
+      const bar = document.querySelector('header')!.getBoundingClientRect()
+      const end = bar.bottom + 32
+      const { bottom } = host.getBoundingClientRect()
+      const left = Math.min(1, (bottom - end) / (innerHeight - end))
+      return Math.max(0, left > 0.5 ? 1.2 * left - 0.2 : 0.8 * left)
+    }
+
     const draw = (time: number) => {
       const t = reducedMotion ? 0 : time / 1000
 
@@ -815,7 +826,9 @@ export function HeroPixelField({
         return amp
       }
 
-      for (let r = 0; r < rows; r++) {
+      const ground = recede()
+      ctx.globalAlpha = ground
+      for (let r = 0; ground > 0 && r < rows; r++) {
         const row = rMin + r
         const y = rowTop(row)
         const cellH = rowTop(row + 1) - y
@@ -914,6 +927,8 @@ export function HeroPixelField({
           ctx.fillRect(x, y, Math.round(xLeft + wmCW) - x, cellH)
         }
       }
+
+      ctx.globalAlpha = 1
 
       const glowsOnWordmark = isHero
         ? glows.filter(
@@ -1223,6 +1238,12 @@ export function HeroPixelField({
     if (finePointer) {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
     }
+    // Without the animation loop, the ground dims on scroll.
+    const onScroll = () => {
+      if (visible && drawing) draw(0)
+    }
+    if (isHero && reducedMotion)
+      window.addEventListener('scroll', onScroll, { passive: true })
     // Always attached: the wordmark click must work on touch and under
     // reduced motion too. Stamps gate themselves inside the handlers.
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
@@ -1259,6 +1280,7 @@ export function HeroPixelField({
       window.removeEventListener(ETCH_EVENT, onEtch)
       window.removeEventListener(PICKER_STATE_EVENT, onPickerState)
       window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerCancel)
