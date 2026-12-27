@@ -1209,6 +1209,13 @@ h6 {
   background: var(--t-field-crest);
 }
 
+/* Restoring the list offset should not flash its scrollbar. */
+[data-manual-toc][data-settling]
+  [data-slot='scroll-area-scrollbar']:not([data-hovering]) {
+  opacity: 0;
+  transition: none;
+}
+
 .typed-caret {
   display: inline-block;
   width: 0.1em;
