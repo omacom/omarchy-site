@@ -13,7 +13,7 @@ import {
   startEtch,
 } from '@/lib/etch'
 import { BANDS, loadMusic, music } from '@/lib/music'
-import { mixOklab } from '@/lib/oklab'
+import { mixOklab, oklabToRgb, rgbToOklab } from '@/lib/oklab'
 import type { Etch } from '@/lib/etch'
 
 export type FieldGlyph = {
@@ -355,6 +355,18 @@ export function HeroPixelField({
     }
     const luma = ([r, g, b]: [number, number, number]) =>
       (r * 299 + g * 587 + b * 114) / 255000
+    /** Each ink of the theme in OKLab, filled as the theme's inks are
+     *  built, so a blend reads them rather than parsing them every frame. */
+    const labs = new Map<string, ReturnType<typeof rgbToOklab> | null>()
+    const labOf = (css: string) => {
+      let lab = labs.get(css)
+      if (lab === undefined) {
+        const rgb = parse(css)
+        lab = rgb ? rgbToOklab(rgb) : null
+        labs.set(css, lab)
+      }
+      return lab
+    }
     // The theme's inks for the word, sorted by brightness, so any colour
     // an effect paints - its own blues, oranges, whites - lands on the
     // nearest ink of the theme instead. Rebuilt when the theme changes.
@@ -370,7 +382,9 @@ export function HeroPixelField({
       ]) {
         const rgb = parse(css)
         if (rgb) inks.push({ css, rgb, l: luma(rgb) })
+        labOf(css)
       }
+      labOf(palette.bg)
       inks.sort((a, b) => a.l - b.l)
     }
     buildRamp()
@@ -401,6 +415,7 @@ export function HeroPixelField({
           ),
         )
       }
+      for (const line of restInks) for (const ink of line) labOf(ink)
     }
     buildRestInks()
     /** The logo's inks row by row, at each step of its fade: the bands in
@@ -432,6 +447,20 @@ export function HeroPixelField({
         Math.max(0, Math.min(length - 1, n))
       const line = restInks[clamp(Math.floor((cy - wmY) / wmCH), glyph.height)]
       return line[clamp(Math.floor((cx - wmX) / wmCW), glyph.width)]
+    }
+    /** A colour part way from one ink of the theme to another, in OKLab. */
+    const blend = (from: string, to: string, t: number) => {
+      if (t <= 0) return from
+      if (t >= 1) return to
+      const a = labOf(from)
+      const b = labOf(to)
+      if (!a || !b) return t < 0.5 ? from : to
+      const rgb = oklabToRgb([
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+      ])
+      return `rgb(${rgb.join(',')})`
     }
     /** A colour part way from one CSS colour to another. */
     const mix = (from: string, to: string, t: number) => {
@@ -499,6 +528,7 @@ export function HeroPixelField({
 
     const onTheme = () => {
       palette = readPalette()
+      labs.clear()
       buildRamp()
       buildRestInks()
       buildStampInks()
@@ -1060,13 +1090,8 @@ export function HeroPixelField({
         }
       }
 
-      // The effect's frame on the lattice. A block is a whole cell in the
-      // word's own ink, answering the pointer like the resting word. A line
-      // is drawn thin, corner to corner so rows join. Any other character is
-      // a smaller square, sized by the ink the character carries. Colours
-      // for everything but blocks are the effect's, built from the theme's
-      // inks. Marks land on the field around the word too; those cells are
-      // simply painted over.
+      // Only full blocks take the word's bands. Lines and sparks keep the
+      // theme ink nearest their own color.
       if (etch) {
         const stroke = Math.max(1, Math.round(wmCW / 5))
         const settle = etch.settle()
@@ -1078,15 +1103,18 @@ export function HeroPixelField({
           const y = Math.round(yTop)
           const cw = Math.round(xLeft + wmCW) - x
           const ch = Math.round(yTop + wmCH) - y
-          const rest = restInkAt(xLeft + wmCW / 2, yTop + wmCH / 2)
-          const resting = wordmarkInk(xLeft + wmCW / 2, yTop + wmCH / 2)
-          const effectInk = themeInk(cell.rgb)
-          const ink =
-            cell.kind === 'block' && resting !== rest
-              ? resting
-              : mix(effectInk, cell.kind === 'block' ? rest : effectInk, settle)
+          const ink = themeInk(cell.rgb)
           if (cell.kind === 'block') {
-            ctx.fillStyle = ink
+            const rest = restInkAt(xLeft + wmCW / 2, yTop + wmCH / 2)
+            const resting = wordmarkInk(xLeft + wmCW / 2, yTop + wmCH / 2)
+            ctx.fillStyle =
+              resting !== rest
+                ? resting
+                : mix(
+                    blend(palette.bg, blend(ink, rest, cell.word), cell.bright),
+                    rest,
+                    settle,
+                  )
             ctx.fillRect(x, y, cw, ch)
             continue
           }

@@ -160,6 +160,25 @@ export function pickEffect(): string {
 export function resolveEffect(name: string): string {
   return name === 'random' ? pickEffect() : name
 }
+// Moving blocks take the word's bands. Fades preserve brightness, sweep
+// keeps its wash outside the letters and colorshift keeps its own gradient.
+const BLOCK_COLOURS: Record<string, 'word' | 'shade' | 'cells' | 'own'> = {
+  beams: 'shade',
+  binarypath: 'shade',
+  crumble: 'shade',
+  randomsequence: 'shade',
+  expand: 'word',
+  orbittingvolley: 'word',
+  pour: 'word',
+  scattered: 'word',
+  slice: 'word',
+  slide: 'word',
+  spray: 'word',
+  wipe: 'word',
+  sweep: 'cells',
+  colorshift: 'own',
+}
+
 /** U+2588 FULL BLOCK, the character every lit cell goes in as. */
 const BLOCK = 0x2588
 
@@ -194,6 +213,19 @@ export type EtchCell = {
   /** Packed 0xRRGGBB, the effect's own colour for the cell. */
   rgb: number
   kind: EtchKind
+  /**
+   * For a block: how far it wears the word's own colour rather than the
+   * effect's. 1 for a pixel of the word, wherever it is on its way home;
+   * 0 for a colour of the effect's own; between while one turns into the
+   * other, as a hot edge cools into the word.
+   */
+  word: number
+  /**
+   * For a block wearing the word's colour: how bright, 0 (the background)
+   * to 1, when the effect has the word fading up from or down into the
+   * dark.
+   */
+  bright: number
   /** The character itself. */
   symbol: number
   /** For a mark: the share of the cell it fills, 0..1. */
@@ -324,24 +356,84 @@ function toText(rows: readonly string[], width: number, height: number) {
   return { text: text.join('\n'), columns, lines: height + ETCH_PAD_ROWS * 2 }
 }
 
-/**
- * Where ttfx puts the word. It trims the margin and re-centres what is left
- * in its frame, by a rule of its own, so rather than guess at it the effect
- * is run through once off-screen and its finished frame is compared with
- * the input. Measured once per bitmap.
- */
-const offsets = new Map<string, { dx: number; dy: number }>()
+// ttfx trims the margins and ends on its own gradient. The last frame
+// tells us where the word landed and which colors belong to the letters.
+type Measure = {
+  dx: number
+  dy: number
+  /** Each lit cell's finished colour, packed 0xRRGGBB, row by row. */
+  finals: Uint32Array
+  /** Every colour the finished word wears. */
+  finalSet: Set<number>
+  /** How far each lit cell's colour ever strays from its finished one. */
+  reach: Float32Array
+}
 
-function measureOffset(
+const measures = new Map<string, Measure>()
+
+/**
+ * How bright `rgb` is as a darker shade of `of`, 0..1, or -1 when it is not
+ * one: a colour of its own rather than the same one dimmed. Near-black is
+ * a shade of anything.
+ */
+function shadeOf(rgb: number, of: number) {
+  const r = (rgb >> 16) & 255
+  const g = (rgb >> 8) & 255
+  const b = rgb & 255
+  const fr = (of >> 16) & 255
+  const fg = (of >> 8) & 255
+  const fb = of & 255
+  const dot = r * fr + g * fg + b * fb
+  const ff = fr * fr + fg * fg + fb * fb
+  const cc = r * r + g * g + b * b
+  if (ff === 0) return -1
+  const k = dot / ff
+  if (cc < 900) return Math.min(1, k)
+  return k <= 1.02 && dot / Math.sqrt(ff * cc) > 0.95 ? Math.min(1, k) : -1
+}
+
+/** Distance between two packed 0xRRGGBB colours, in RGB. */
+function distance(a: number, b: number) {
+  const dr = ((a >> 16) & 255) - ((b >> 16) & 255)
+  const dg = ((a >> 8) & 255) - ((b >> 8) & 255)
+  const db = (a & 255) - (b & 255)
+  return Math.sqrt(dr * dr + dg * dg + db * db)
+}
+
+function frameReader(session: Session) {
+  // The frame exists only once the effect has stepped, and it may grow as
+  // sparks fly, so the buffers are sized on every read.
+  let w = 0
+  let h = 0
+  let symbols = new Uint32Array(0)
+  let fg = new Uint32Array(0)
+  let bg = new Uint32Array(0)
+  let flags = new Uint8Array(0)
+  return () => {
+    w = session.width()
+    h = session.height()
+    const n = w * h
+    if (symbols.length < n) {
+      symbols = new Uint32Array(n)
+      fg = new Uint32Array(n)
+      bg = new Uint32Array(n)
+      flags = new Uint8Array(n)
+    }
+    session.fill(symbols, fg, bg, flags)
+    return { w, h, symbols, fg, flags }
+  }
+}
+
+function measure(
   ttfx: Ttfx,
   text: string,
   columns: number,
   lines: number,
   rows: readonly string[],
   effect: string,
-) {
+): Measure {
   const key = `${effect}:${columns}x${lines}:${rows.join('')}`
-  const known = offsets.get(key)
+  const known = measures.get(key)
   if (known) return known
 
   const probe = new ttfx.Session(
@@ -354,39 +446,62 @@ function measureOffset(
     null,
     null,
   )
+  // The colours every block takes on, by where in the frame it stands;
+  // matched to the word's cells once the finished frame says where it is.
+  const seen = new Map<number, Set<number>>()
+  const probeFrame = frameReader(probe)
   for (let guard = 0; guard < 100_000 && probe.step(); guard++) {
-    /* run to the end */
+    const { w, h, symbols, fg, flags } = probeFrame()
+    for (let i = 0; i < w * h; i++) {
+      if (symbols[i] !== BLOCK || flags[i] & 32) continue
+      const at = (Math.floor(i / w) << 12) | (i % w)
+      let colours = seen.get(at)
+      if (!colours) seen.set(at, (colours = new Set()))
+      colours.add(fg[i] & 0xffffff)
+    }
   }
-  const w = probe.width()
-  const h = probe.height()
-  const symbols = new Uint32Array(w * h)
-  probe.fill(
-    symbols,
-    new Uint32Array(w * h),
-    new Uint32Array(w * h),
-    new Uint8Array(w * h),
-  )
+  const { w, h, symbols, fg } = probeFrame()
   probe.free()
 
   // The first block in reading order, on both sides.
-  let found = { dx: 0, dy: 0 }
-  const at = symbols.findIndex((s) => s === BLOCK)
-  if (at >= 0) {
-    const outRow = Math.floor(at / w)
-    const outCol = at % w
+  let dx = 0
+  let dy = 0
+  const first = symbols.findIndex((s, i) => i < w * h && s === BLOCK)
+  if (first >= 0) {
     outer: for (let r = 0; r < rows.length; r++) {
       for (let c = 0; c < rows[r].length; c++) {
         if (rows[r][c] === '1') {
-          found = {
-            dx: outCol - (c + ETCH_PAD_COLS),
-            dy: outRow - (r + ETCH_PAD_ROWS),
-          }
+          dx = (first % w) - (c + ETCH_PAD_COLS)
+          dy = Math.floor(first / w) - (r + ETCH_PAD_ROWS)
           break outer
         }
       }
     }
   }
-  offsets.set(key, found)
+
+  const width = rows[0]?.length ?? 0
+  const finals = new Uint32Array(rows.length * width)
+  const reach = new Float32Array(rows.length * width)
+  const finalSet = new Set<number>()
+  for (let r = 0; r < rows.length; r++) {
+    for (let c = 0; c < width; c++) {
+      if (rows[r][c] !== '1') continue
+      const x = c + ETCH_PAD_COLS + dx
+      const y = r + ETCH_PAD_ROWS + dy
+      const final = fg[y * w + x] & 0xffffff
+      finals[r * width + c] = final
+      finalSet.add(final)
+      for (const colour of seen.get((y << 12) | x) ?? []) {
+        reach[r * width + c] = Math.max(
+          reach[r * width + c],
+          distance(colour, final),
+        )
+      }
+    }
+  }
+
+  const found = { dx, dy, finals, finalSet, reach }
+  measures.set(key, found)
   return found
 }
 
@@ -403,9 +518,24 @@ export async function startEtch(
 ): Promise<Etch> {
   const ttfx = await load()
   const { text, columns, lines } = toText(rows, width, height)
-  const { dx, dy } = measureOffset(ttfx, text, columns, lines, rows, effect)
-  const stepsPerSecond = STEPS[effect] ?? DEFAULT_STEPS
+  const { dx, dy, finals, finalSet, reach } = measure(
+    ttfx,
+    text,
+    columns,
+    lines,
+    rows,
+    effect,
+  )
+  const blockColours = BLOCK_COLOURS[effect]
 
+  // A hot edge cools from the first color we saw. A passing shadow starts
+  // on the word itself, so use the full range seen in the probe instead.
+  const share = new Float32Array(width * height)
+  const bright = new Float32Array(width * height).fill(1)
+  /** The furthest the cell's colour has been on its way in; -1 while its
+   *  block left from the word's own colour; 0 with no block. */
+  const furthest = new Float32Array(width * height)
+  const stepsPerSecond = STEPS[effect] ?? DEFAULT_STEPS
   const session = new ttfx.Session(
     text,
     effect,
@@ -417,25 +547,69 @@ export async function startEtch(
     null,
   )
 
-  // The frame exists only once the effect has stepped, and it may grow as
-  // sparks fly, so the buffers are sized on every read.
-  let w = 0
-  let h = 0
-  let symbols = new Uint32Array(0)
-  let fg = new Uint32Array(0)
-  let bg = new Uint32Array(0)
-  let flags = new Uint8Array(0)
+  const readFrame = frameReader(session)
+  let frame: ReturnType<typeof readFrame>
   const read = () => {
-    w = session.width()
-    h = session.height()
-    const n = w * h
-    if (symbols.length < n) {
-      symbols = new Uint32Array(n)
-      fg = new Uint32Array(n)
-      bg = new Uint32Array(n)
-      flags = new Uint8Array(n)
+    frame = readFrame()
+    const { w, h, symbols, fg, flags } = frame
+    for (let row = 0; row < height; row++) {
+      for (let col = 0; col < width; col++) {
+        if (rows[row][col] !== '1') continue
+        const at = row * width + col
+        const x = col + ETCH_PAD_COLS + dx
+        const y = row + ETCH_PAD_ROWS + dy
+        const i = y * w + x
+        if (x >= w || y >= h || symbols[i] !== BLOCK || flags[i] & 32) {
+          furthest[at] = 0
+          share[at] = 0
+          continue
+        }
+        const rgb = fg[i] & 0xffffff
+        bright[at] = 1
+        if (finalSet.has(rgb)) {
+          furthest[at] = -1
+          share[at] = 1
+          continue
+        }
+        const shade = blockColours === 'shade' ? shadeOf(rgb, finals[at]) : -1
+        if (shade >= 0) {
+          furthest[at] = -1
+          share[at] = 1
+          bright[at] = shade
+          continue
+        }
+        const d = distance(rgb, finals[at])
+        if (furthest[at] < 0) {
+          share[at] = reach[at] > 0 ? Math.max(0, 1 - d / reach[at]) : 0
+          continue
+        }
+        furthest[at] = Math.max(furthest[at], d)
+        share[at] = 1 - d / furthest[at]
+      }
     }
-    session.fill(symbols, fg, bg, flags)
+  }
+  /** How bright a block at a cell of the bitmap wears it. */
+  const brightAt = (col: number, row: number, rgb: number) =>
+    blockColours !== 'shade' ||
+    finalSet.has(rgb) ||
+    row < 0 ||
+    row >= height ||
+    col < 0 ||
+    col >= width
+      ? 1
+      : bright[row * width + col]
+  /** How far a block at a cell of the bitmap wears the word's colour. */
+  const wordShare = (col: number, row: number, rgb: number) => {
+    if (blockColours === 'own') return 0
+    if (blockColours === 'word') return 1
+    const onWord =
+      row >= 0 &&
+      row < height &&
+      col >= 0 &&
+      col < width &&
+      rows[row][col] === '1'
+    if (!onWord) return blockColours !== 'cells' && finalSet.has(rgb) ? 1 : 0
+    return finalSet.has(rgb) ? 1 : share[row * width + col]
   }
 
   let alive = session.step()
@@ -469,17 +643,23 @@ export async function startEtch(
     },
     settle: () => settled,
     cells() {
+      const { w, h, symbols, fg, flags } = frame
       const out: EtchCell[] = []
       for (let r = 0; r < h; r++) {
         for (let c = 0; c < w; c++) {
           const i = r * w + c
           const symbol = symbols[i]
           if (symbol === 32 || symbol === 0 || flags[i] & 32) continue
+          const col = c - ETCH_PAD_COLS - dx
+          const row = r - ETCH_PAD_ROWS - dy
+          const rgb = fg[i] & 0xffffff
           out.push({
-            col: c - ETCH_PAD_COLS - dx,
-            row: r - ETCH_PAD_ROWS - dy,
-            rgb: fg[i] & 0xffffff,
+            col,
+            row,
+            rgb,
             symbol,
+            word: symbol === BLOCK ? wordShare(col, row, rgb) : 0,
+            bright: symbol === BLOCK ? brightAt(col, row, rgb) : 1,
             ...describe(symbol),
           })
         }
