@@ -23,6 +23,14 @@ const PARALLELOGRAM = 'polygon(2.5% 0%, 100% 0%, 97.5% 100%, 0% 100%)'
 const parallelogramInset = (b: string) =>
   `polygon(calc(2.5% + ${b}) ${b}, calc(100% - ${b}) ${b}, calc(97.5% - ${b}) calc(100% - ${b}), ${b} calc(100% - ${b}))`
 
+const BLANK = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E'
+
+function themeIndex() {
+  const current = readTheme()
+  const index = SITE_THEMES.findIndex((theme) => theme.id === current)
+  return Math.max(0, index)
+}
+
 /** True while the keystroke belongs to a field the reader is typing into. */
 const isTyping = (target: EventTarget | null) => {
   const el = target as HTMLElement | null
@@ -45,10 +53,35 @@ export function ThemePicker() {
   const restoreRing = useRef(false)
   const indexRef = useRef(0)
 
+  // The previews wait until someone reaches for the picker. The one in front
+  // loads alone: together with its neighbours, on a slow line, it was last.
+  const [frontIn, setFrontIn] = useState(false)
+  const asked = useRef<number | null>(null)
+  const loadAround = useCallback((at: number) => {
+    if (asked.current === at) return
+    asked.current = at
+    const load = (i: number) => {
+      const img = new Image()
+      img.src = previewSrc(
+        SITE_THEMES[(i + SITE_THEMES.length) % SITE_THEMES.length].id,
+      )
+      return img
+    }
+    const front = load(at)
+    front.onload = front.onerror = () => {
+      if (asked.current !== at) return
+      setFrontIn(true)
+      for (const d of [1, -1, 2, -2]) load(at + d)
+    }
+  }, [])
+
+  // The reader may step past a slow card before it loads.
+  useEffect(() => {
+    if (open && !frontIn) loadAround(index)
+  }, [open, index, frontIn, loadAround])
+
   const openPicker = useCallback(() => {
-    const current = readTheme()
-    const at = SITE_THEMES.findIndex((t) => t.id === current)
-    const i = at >= 0 ? at : 0
+    const i = themeIndex()
     indexRef.current = i
     setIndex(i)
     const trigger = document.activeElement as HTMLElement | null
@@ -139,41 +172,20 @@ export function ThemePicker() {
     )
   }, [open])
 
-  // Decode only the visible previews and their neighbors before opening the picker.
-  const warmed = useRef(new Set<string>())
-  const warmAround = useCallback((at: number) => {
-    for (let d = -2; d <= 2; d++) {
-      const theme =
-        SITE_THEMES[(at + d + SITE_THEMES.length) % SITE_THEMES.length]
-      if (warmed.current.has(theme.id)) continue
-      warmed.current.add(theme.id)
-      const img = new Image()
-      img.fetchPriority = 'low'
-      img.decoding = 'async'
-      img.src = previewSrc(theme.id)
-      // Not every browser has decode(), whatever lib.dom promises.
-      img.decode?.().catch(() => {})
-    }
-  }, [])
+  // On a touch screen pointerover comes with the first contact, before the
+  // click.
   useEffect(() => {
-    let cancelled = false
-    // Some WebViews lack requestIdleCallback; retain a timeout fallback.
-    const idle =
-      (window as { requestIdleCallback?: (cb: () => void) => void })
-        .requestIdleCallback ??
-      ((cb: () => void) => window.setTimeout(cb, 1500))
-    idle(() => {
-      if (cancelled) return
-      const at = SITE_THEMES.findIndex((t) => t.id === readTheme())
-      warmAround(at >= 0 ? at : 0)
-    })
+    const reach = (event: Event) => {
+      if ((event.target as Element).closest('[data-theme-trigger]'))
+        loadAround(themeIndex())
+    }
+    document.addEventListener('pointerover', reach)
+    document.addEventListener('focusin', reach)
     return () => {
-      cancelled = true
+      document.removeEventListener('pointerover', reach)
+      document.removeEventListener('focusin', reach)
     }
-  }, [warmAround])
-  useEffect(() => {
-    if (open) warmAround(index)
-  }, [open, index, warmAround])
+  }, [loadAround])
 
   useEffect(() => {
     if (!open) return
@@ -308,7 +320,9 @@ export function ThemePicker() {
                       }}
                     >
                       <img
-                        src={previewSrc(theme.id)}
+                        src={
+                          depth === 0 || frontIn ? previewSrc(theme.id) : BLANK
+                        }
                         alt={`${theme.name} theme preview`}
                         width={1800}
                         height={1012}
