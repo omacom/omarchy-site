@@ -14,9 +14,11 @@ import { themeInitScript } from '@/lib/theme'
 import { etchInitScript } from '@/lib/etch'
 import { socialImage, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import geistLatinExt from '@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2?url'
 import geistCyrillic from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url'
 import geistVietnamese from '@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2?url'
 import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
+import monoLatinExt from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2?url'
 import monoCyrillic from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url'
 import monoGreek from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-greek-wght-normal.woff2?url'
 import monoVietnamese from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2?url'
@@ -53,8 +55,14 @@ const subsets: Record<string, [string, string]> = {
   Latn: [geistLatin, monoLatin],
   vietnamese: [geistVietnamese, monoVietnamese],
 }
-const own = subsets[language === 'vi' ? 'vietnamese' : locale.script] ?? subsets.Latn
-const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
+// The stylesheet takes ă and đ from the Vietnamese files too.
+const own =
+  subsets[['vi', 'ro', 'hr', 'bs'].includes(language) ? 'vietnamese' : locale.script] ??
+  subsets.Latn
+const extended = 'hu tr pl lt cs sk sl et lv ro hr bs'.split(' ').includes(language)
+  ? [geistLatinExt, monoLatinExt]
+  : []
+const fontPreloads = [...new Set([...own, ...extended, geistLatin, monoLatin])]
 ---
 
 <!doctype html>
