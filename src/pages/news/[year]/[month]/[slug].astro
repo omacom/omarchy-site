@@ -4,6 +4,7 @@ import { NewsPostPage } from '@/astro/pages/NewsPages'
 import { loadNews } from '../../../../lib/news'
 import { headProps } from '../../../../astro/head'
 import { newsPostSeo } from '../../../../astro/page-seo'
+import { withMediaAttributes } from '../../../../lib/news-media'
 
 export async function getStaticPaths() {
   const posts = await loadNews()
@@ -18,7 +19,12 @@ if (!post || post.year !== Astro.params.year || post.month !== Astro.params.mont
   throw new Error(`News post not found: ${Astro.params.slug}`)
 }
 const head = headProps(newsPostSeo(post), post.path)
+const html = await withMediaAttributes(post.html)
 ---
 <Base {...head}>
-  <NewsPostPage post={post} />
+  <NewsPostPage post={{ ...post, html }} />
+  <script>
+    import { playNewsVideos } from '../../../../lib/news-videos'
+    document.addEventListener('astro:page-load', playNewsVideos)
+  </script>
 </Base>
