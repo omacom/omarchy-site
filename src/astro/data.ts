@@ -1,3 +1,5 @@
+import path from 'node:path'
+import sharp from 'sharp'
 import { translateHtml } from '../i18n/content'
 import { t } from '../i18n/site'
 import { manualChapters } from './manual-chapters'
@@ -29,35 +31,51 @@ function retargetContentsLink(html: string) {
 function foldHeadingLinks(html: string) {
   return html.replace(
     HEADING_LINK,
-    (_whole, level: string, attrs: string, text: string, linkAttrs: string) =>
-      `<h${level}${attrs}><a class="manual__heading-link"${linkAttrs}>${text}` +
-      `<span class="manual__hash" aria-hidden="true">#</span></a></h${level}>`,
+    (_whole, level: string, attrs: string, text: string, linkAttrs: string) => {
+      // The text now names the link. Its old label would also mask the heading.
+      const link = linkAttrs.replace(/\s*aria-label="[^"]*"/, '')
+      return (
+        `<h${level}${attrs}><a class="manual__heading-link"${link}>${text}` +
+        `<span class="manual__hash" aria-hidden="true">#</span></a></h${level}>`
+      )
+    },
   )
 }
 
-const chapters = manualChapters
+const MANUAL_IMAGE = /<img src="\/manual\/images\/([^"]+)"/g
 
-export function getManualToc() {
-  return chapters.map(({ slug, title }) => ({ slug, title }))
+async function sizeImages(html: string) {
+  const tags = await Promise.all(
+    [...html.matchAll(MANUAL_IMAGE)].map(async ([tag, file], index) => {
+      const image = sharp(path.resolve('manual/images', file))
+      const { width, height } = await image.metadata()
+      return `${tag} width="${width}" height="${height}"${index ? ' loading="lazy"' : ''} decoding="async"`
+    }),
+  )
+  return html.replace(MANUAL_IMAGE, () => tags.shift()!)
 }
 
-export function getManualChapter(slug: string) {
-  const found = chapters.find((c) => c.slug === slug) ?? null
+export function getManualToc() {
+  return manualChapters.map(({ slug, title }) => ({ slug, title }))
+}
+
+export async function getManualChapter(slug: string) {
+  const index = manualChapters.findIndex((c) => c.slug === slug)
+  const found = manualChapters[index]
   const chapter = found
-    ? { ...found, html: retargetContentsLink(foldHeadingLinks(found.html)) }
+    ? {
+        ...found,
+        html: await sizeImages(
+          retargetContentsLink(foldHeadingLinks(found.html)),
+        ),
+      }
     : null
-  const index = chapters.findIndex((c) => c.slug === slug)
+  const toc = getManualToc()
   return {
     chapter,
-    toc: getManualToc(),
-    prev:
-      index > 0
-        ? { slug: chapters[index - 1].slug, title: chapters[index - 1].title }
-        : null,
-    next:
-      index >= 0 && index < chapters.length - 1
-        ? { slug: chapters[index + 1].slug, title: chapters[index + 1].title }
-        : null,
+    toc,
+    prev: toc[index - 1] ?? null,
+    next: index >= 0 ? (toc[index + 1] ?? null) : null,
   }
 }
 

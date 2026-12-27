@@ -9,7 +9,7 @@ import { chapterSeo, manualIndexSeo } from '../astro/page-seo'
 
 interface Props { slug: string }
 const { slug } = Astro.props
-const data = getManualChapter(slug)
+const data = await getManualChapter(slug)
 if (!data.chapter) throw new Error(`Manual chapter not found: ${slug}`)
 const seo = slug === 'index' ? manualIndexSeo() : chapterSeo(data, slug)
 ---
