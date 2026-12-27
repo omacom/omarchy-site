@@ -1100,6 +1100,16 @@ body,
   --ground: var(--color-bg-deep);
 }
 
+/* Show the matching ISO and its ARM alternative before hydration. */
+:root[data-iso-arch='aarch64'] [data-iso='aarch64'],
+:root[data-iso-arch='snapdragon'] [data-iso='snapdragon'] {
+  order: -2;
+}
+:root[data-iso-arch='aarch64'] [data-iso='snapdragon'],
+:root[data-iso-arch='snapdragon'] [data-iso='aarch64'] {
+  order: -1;
+}
+
 body {
   margin: 0;
   /* Include the safe area in the sticky bar; viewport-fit=cover fills the notch. */

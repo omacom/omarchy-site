@@ -26,6 +26,22 @@ export function isoArch(userAgent: string, hints?: ArchHints): IsoArch {
   return /Windows/.test(userAgent) ? 'snapdragon' : 'aarch64'
 }
 
+// Astro replaces the root attributes on a page swap.
+export const isoArchInitScript = `((detect) => {
+  if (window.__isoArch) return
+  const apply = () => {
+    document.documentElement.dataset.isoArch = window.__isoArch
+  }
+  const update = (hints) => {
+    window.__isoArch = detect(navigator.userAgent, hints)
+    apply()
+  }
+  update()
+  document.addEventListener('astro:after-swap', apply)
+  navigator.userAgentData?.getHighEntropyValues?.(['architecture', 'bitness'])
+    .then(update, () => {})
+})(${isoArch})`
+
 export type IsoLinks = Array<[string, { url: string }]>
 
 /**
