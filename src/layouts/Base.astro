@@ -101,6 +101,19 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     {fontPreloads.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
     ))}
+    {/* On a reload the browser would paint the top of the page before it has
+        read far enough to scroll back to where the reader was. So the page
+        waits, 1.5 s at most, for the script at the end of the body. */}
+    <script is:inline>
+      // While the page is still short, the router can overwrite the saved
+      // position with the furthest it could scroll.
+      const savedScroll = history.state
+      if (savedScroll?.scrollY > 0) {
+        const root = document.documentElement
+        root.style.visibility = "hidden"
+        setTimeout(() => root.style.removeProperty("visibility"), 1500)
+      }
+    </script>
     <script is:inline data-astro-rerun set:html={themeInitScript} />
     <script is:inline data-astro-rerun set:html={etchInitScript} />
   </head>
@@ -120,6 +133,31 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     <SearchPalette client:load />
     <MusicControl client:load path={Astro.url.pathname} transition:persist="music-control" />
     <PixelSnap client:load />
+    <script is:inline>
+      if (savedScroll) {
+        const { scrollX: left, scrollY: top } = savedScroll
+        scrollTo({ left, top, behavior: "instant" })
+      }
+      // Until the header's scripts take over (they write --nav-fill), the bar
+      // follows the scroll by their rules: past the hero with its top edge,
+      // on a phone with its bottom edge.
+      const placeBar = () => {
+        const bar = document.querySelector("header > div")
+        if (bar.style.getPropertyValue("--nav-fill"))
+          return removeEventListener("scroll", placeBar)
+        const hero = document.querySelector("[data-hero-sentinel]")
+        const end = hero?.getBoundingClientRect().bottom ?? 0
+        const blend = end > bar.offsetHeight
+        const past = matchMedia("(max-width: 767.98px)").matches ? !blend : end <= 0
+        bar.toggleAttribute("data-nav-blend", blend)
+        document.querySelector("[data-nav-ghost]")?.style.setProperty("opacity", +blend)
+        bar.toggleAttribute("data-nav-past-hero", past)
+        bar.style.setProperty("--nav-surface", +past)
+      }
+      placeBar()
+      addEventListener("scroll", placeBar, { passive: true })
+      document.documentElement.style.removeProperty("visibility")
+    </script>
     <script>
       import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
       import { readTheme } from '@/lib/theme'
@@ -133,7 +171,16 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
       // Navigation should paint live text, not briefly rasterize it through
       // the snapshot animation used for palette changes.
       document.addEventListener('astro:before-swap', (event) => {
-        (event as TransitionBeforeSwapEvent).viewTransition.skipTransition()
+        const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent
+        viewTransition.skipTransition()
+        // Going back or forward, the router scrolls to where the reader was.
+        // Smoothly, that would be a glide down from the top.
+        newDocument.documentElement.style.scrollBehavior = 'auto'
+        document.addEventListener(
+          'astro:after-swap',
+          () => document.documentElement.style.removeProperty('scroll-behavior'),
+          { once: true },
+        )
       })
       // Restore the selected palette before the incoming page is painted.
       document.addEventListener('astro:after-swap', () => {
