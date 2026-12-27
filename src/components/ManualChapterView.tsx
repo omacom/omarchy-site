@@ -34,7 +34,7 @@ export function ManualChapterView({ data }: { data: ChapterData }) {
             {...chapterLink(prev.slug)}
             className="group flex items-center gap-2 text-sm text-text-secondary transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            <ArrowLeftIcon className="size-5" />
+            <ArrowLeftIcon className="size-5 rtl:-scale-x-100" />
             {prev.title}
           </Link>
         ) : (
@@ -43,10 +43,10 @@ export function ManualChapterView({ data }: { data: ChapterData }) {
         {next ? (
           <Link
             {...chapterLink(next.slug)}
-            className="group ml-auto flex items-center gap-2 text-sm text-text-secondary transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="group ms-auto flex items-center gap-2 text-sm text-text-secondary transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {next.title}
-            <ArrowRightIcon className="size-5" />
+            <ArrowRightIcon className="size-5 rtl:-scale-x-100" />
           </Link>
         ) : null}
       </nav>
