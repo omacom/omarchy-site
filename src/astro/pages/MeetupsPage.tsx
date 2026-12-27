@@ -297,6 +297,15 @@ export function MeetupsPage({
         onActive={setActive}
         className="mt-6 hidden sm:block"
       />
+      <p className="mt-2 hidden text-end text-xs text-text-muted sm:block">
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          dir="ltr"
+          className="underline underline-offset-2 hover:text-text"
+        >
+          © OpenStreetMap contributors
+        </a>
+      </p>
 
       {months.length === 0 ? (
         <p role="status" className="mt-10 text-[15px] text-text-secondary">
