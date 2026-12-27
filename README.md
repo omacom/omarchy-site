@@ -43,7 +43,7 @@ After editing content inputs, run `npm run port` to refresh the dev data.
   from the commit `bin/manual-ref` pins for it.
 
 Social cards use the site's theme palettes and existing translations: 51 languages
-in all 22 themes. `npm run build:social` regenerates every 1200×630 PNG under
+in all 23 themes. `npm run build:social` regenerates every 1200×630 PNG under
 `public/brand/social/`; normal builds regenerate only the active language.
 Each page selects a stable theme from its canonical path, and its locale selects
 the translated card. English cards stay at the directory root; other languages
