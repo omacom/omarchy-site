@@ -84,6 +84,29 @@ export function Voices() {
           )
             settled()
         }}
+        // Tabbing to a card under the fade opens the fold.
+        onFocus={(event) => {
+          const el = wall.current
+          // On a phone the wall is a rail and nothing is folded.
+          if (open || !el || el.scrollHeight <= el.clientHeight) return
+          if (!event.target.matches(':focus-visible')) return
+          const band = parseFloat(
+            getComputedStyle(el).getPropertyValue('--voices-band'),
+          )
+          const bottom = event.target.getBoundingClientRect().bottom
+          if (
+            el.scrollTop ||
+            bottom > el.getBoundingClientRect().bottom - band
+          ) {
+            // Shift+Tab from View more can land on the very last card.
+            el.style.maxHeight = 'none'
+            setOpen(true)
+            event.target.scrollIntoView({
+              block: 'center',
+              behavior: 'instant',
+            })
+          }
+        }}
         className={cn('voices', open && 'voices-open')}
         style={{ '--voices-fold': `${FOLD_REM}rem` } as React.CSSProperties}
       >
