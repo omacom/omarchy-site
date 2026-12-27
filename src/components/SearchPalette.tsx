@@ -25,7 +25,13 @@ import { GlobeIcon } from '@/components/icons/GlobeIcon'
 import type { SearchEntry } from '@/lib/content'
 import { getSearchIndex } from '@/lib/content'
 import type { SearchHit } from '@/lib/search'
-import { KIND_LABEL, OPEN_SEARCH_EVENT, searchAll } from '@/lib/search'
+import {
+  KIND_LABEL,
+  OPEN_SEARCH_EVENT,
+  matchRange,
+  searchAll,
+  searchTerms,
+} from '@/lib/search'
 import type { MenuIcon, MenuItem } from '@/lib/menu'
 import {
   childrenOf,
@@ -421,7 +427,7 @@ export function SearchPalette() {
                         }
                       />
                     ) : (
-                      <HitRow hit={row.hit} />
+                      <HitRow hit={row.hit} query={query} />
                     )}
                   </button>
                 </li>
@@ -470,12 +476,34 @@ function MenuRow({ item, crumb }: { item: MenuItem; crumb?: string }) {
   )
 }
 
-function HitRow({ hit }: { hit: SearchHit }) {
+function marked(text: string, query: string) {
+  const [first] = searchTerms(query)
+  if (!first) return text
+  const { fold, term } = first
+  const folded = fold(text)
+  const at = folded.indexOf(term)
+  if (at < 0) return text
+  const [start, end] = matchRange(text, folded, at, term.length, fold)
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark className="bg-transparent text-brand">
+        {text.slice(start, end)}
+      </mark>
+      {text.slice(end)}
+    </>
+  )
+}
+
+function HitRow({ hit, query }: { hit: SearchHit; query: string }) {
   return (
     <span className="min-w-0 flex-1">
       <span className="flex items-baseline gap-2">
         <span className="truncate font-mono text-[13px]">
-          {hit.kind === 'manual' ? (hit.heading ?? hit.title) : hit.title}
+          {marked(
+            hit.kind === 'manual' ? (hit.heading ?? hit.title) : hit.title,
+            query,
+          )}
         </span>
         <span className="ms-auto shrink-0 font-mono text-[10px] tracking-wide text-text-muted uppercase">
           {t(KIND_LABEL[hit.kind])}
