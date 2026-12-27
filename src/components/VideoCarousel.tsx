@@ -17,6 +17,10 @@ export type CarouselVideo = {
   start?: number
 }
 
+/** Pressing play replaces the button with the player: focus goes along. */
+const focusPlayer = (player: HTMLIFrameElement | null) =>
+  player?.focus({ preventScroll: true })
+
 export function VideoCarousel({
   title,
   description,
@@ -100,6 +104,7 @@ export function VideoCarousel({
           >
             {playing === video.id || (narrow && near && i === index) ? (
               <iframe
+                ref={playing === video.id ? focusPlayer : undefined}
                 src={`https://www.youtube-nocookie.com/embed/${video.id}?${new URLSearchParams(
                   {
                     ...(video.start ? { start: String(video.start) } : {}),
