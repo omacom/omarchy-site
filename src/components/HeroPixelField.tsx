@@ -13,6 +13,7 @@ import {
   startEtch,
 } from '@/lib/etch'
 import { BANDS, loadMusic, music } from '@/lib/music'
+import { mixOklab } from '@/lib/oklab'
 import type { Etch } from '@/lib/etch'
 
 export type FieldGlyph = {
@@ -164,6 +165,31 @@ const LOGO_ROWS = [
   '100000010000001',
   '111111110111111',
 ]
+
+/** The band each logo row wears, 4·2·3·2·4, as the navbar mark's gradient
+ *  falls on it. */
+const LOGO_ROW_BANDS = [
+  'crest',
+  'crest',
+  'crest',
+  'crest',
+  'hover',
+  'hover',
+  'lit',
+  'lit',
+  'lit',
+  'mid',
+  'mid',
+  'dim',
+  'dim',
+  'dim',
+  'dim',
+] as const
+/** A stamp wears its bands in full down to this strength, then steps to
+ * the field's dim by this one, where the dither has all but taken it. */
+const STAMP_FULL = 0.34
+const STAMP_GONE = 0.1
+const STAMP_FADE_STEPS = 8
 
 const CHARGE_TIME = 1.1
 const CHARGE_FROM = 0.45
@@ -377,6 +403,29 @@ export function HeroPixelField({
       }
     }
     buildRestInks()
+    /** The logo's inks row by row, at each step of its fade: the bands in
+     *  full, then mixed toward the field's dim in OKLab, so each step
+     *  looks as far from the last. Built per theme, never per cell. */
+    let stampInks: string[][] = []
+    const buildStampInks = () => {
+      const dim = parse(palette.dim)
+      stampInks = Array.from({ length: STAMP_FADE_STEPS + 1 }, (_, step) =>
+        LOGO_ROW_BANDS.map((band) => {
+          const ink = palette[band]
+          const rgb = parse(ink)
+          if (step === 0 || !rgb || !dim) return ink
+          const [r, g, b] = mixOklab(rgb, dim, step / STAMP_FADE_STEPS)
+          return `rgb(${r},${g},${b})`
+        }),
+      )
+    }
+    buildStampInks()
+    /** The ink of a logo row at a stamp's strength. */
+    const stampInk = (amp: number, row: number) => {
+      const gone = (STAMP_FULL - amp) / (STAMP_FULL - STAMP_GONE)
+      const step = Math.round(Math.max(0, Math.min(1, gone)) * STAMP_FADE_STEPS)
+      return stampInks[step][row]
+    }
     /** The resting ink at a device-px point within the word. */
     const restInkAt = (cx: number, cy: number) => {
       const clamp = (n: number, length: number) =>
@@ -452,6 +501,7 @@ export function HeroPixelField({
       palette = readPalette()
       buildRamp()
       buildRestInks()
+      buildStampInks()
       if (reducedMotion) draw(lastDraw)
       else if (isHero) {
         if (pickerOpen) etchPending = true
@@ -799,6 +849,8 @@ export function HeroPixelField({
       }
       const etching = etch !== null || awaitingFirstEtch
 
+      /** The logo row under the strongest stamp, as of the last stampAt. */
+      let stampRow = 0
       /** The strongest live stamp covering a device-px point, if any. */
       const stampAt = (cx: number, cy: number) => {
         let amp = 0
@@ -806,7 +858,10 @@ export function HeroPixelField({
           const lx = Math.floor((cx - stamp.x) / stamp.cellPx + LOGO_SIZE / 2)
           const ly = Math.floor((cy - stamp.y) / stamp.cellPx + LOGO_SIZE / 2)
           if (lx < 0 || ly < 0 || lx >= LOGO_SIZE || ly >= LOGO_SIZE) continue
-          if (LOGO_ROWS[ly][lx] === '1' && stamp.amp > amp) amp = stamp.amp
+          if (LOGO_ROWS[ly][lx] === '1' && stamp.amp > amp) {
+            amp = stamp.amp
+            stampRow = ly
+          }
         }
         return amp
       }
@@ -905,8 +960,16 @@ export function HeroPixelField({
             waveAmount,
             specAmount * SPECTRUM_HEAT,
           )
+          // A cell the stamp holds wears the logo's band for its row, as
+          // the navbar mark does; anything else takes the field's inks.
           ctx.fillStyle =
-            heat > 0.34 ? palette.lit : heat > 0.1 ? palette.mid : palette.dim
+            waveAmount > 0 && waveAmount === heat
+              ? stampInk(waveAmount, stampRow)
+              : heat > 0.34
+                ? palette.lit
+                : heat > 0.1
+                  ? palette.mid
+                  : palette.dim
           const x = Math.round(xLeft)
           ctx.fillRect(x, y, Math.round(xLeft + wmCW) - x, cellH)
         }
