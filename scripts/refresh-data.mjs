@@ -26,6 +26,8 @@ import { geocodeTitle } from './lib/geocode.mjs'
 import { macInstallerEntry } from './lib/mac-stable.mjs'
 import { releaseIsos } from './lib/release-isos.mjs'
 import {
+  END_MARK,
+  START_MARK,
   fetchDonations,
   replaceSections,
   tierSections,
@@ -39,6 +41,19 @@ const MP_RAW =
   'https://raw.githubusercontent.com/omacom/omarchy-plugin-marketplace/main/site'
 
 const noEmDash = (s) => String(s ?? '').replace(/\s*—\s*/g, ' - ')
+
+const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'))
+
+// A partial list can arrive with a 200. Fail the job even for snapshots
+// whose fetch errors are normally caught and logged.
+function checkSize(name, before, after) {
+  if (after > 0 && after >= before / 2) return
+  process.exitCode = 1
+  throw new Error(
+    `${name}: received ${after}, previously ${before}. Check the source. ` +
+      "If the drop is real, remove what's gone from the checked-in list and rerun.",
+  )
+}
 
 async function fetchText(url) {
   const res = await fetch(url)
@@ -97,6 +112,33 @@ const plugins = catalog.plugins
     initials: p.initials ?? null,
   }))
 
+const pluginFile = path.join(OUT, 'plugins.json')
+const previous = (await readJson(pluginFile)).plugins
+checkSize('plugins', previous.length, plugins.length)
+
+// A plugin can leave the catalog. Compare thumbnails for the same IDs.
+const featured = FEATURED_PLUGIN_IDS.filter(
+  (id) =>
+    plugins.some((p) => p.id === id) &&
+    previous.some((p) => p.id === id && p.thumb),
+)
+if (featured.length)
+  checkSize(
+    'featured thumbnails',
+    featured.length,
+    featured.filter((id) => plugins.some((p) => p.id === id && p.thumb)).length,
+  )
+
+const explorerFile = path.join(PUBLIC_DATA, 'explorer.json')
+const oldExplorer = await readJson(explorerFile)
+const explorer = JSON.parse(await fetchText(`${MP_RAW}/explorer-data.json`))
+for (const key of ['nodes', 'edges', 'clusters'])
+  checkSize(
+    `explorer ${key}`,
+    oldExplorer[key].length,
+    Array.isArray(explorer[key]) ? explorer[key].length : 0,
+  )
+
 // The homepage's plugin cards load their thumbnails from the site itself, so
 // a domain like omarchy.cn serves its homepage without plugins.omarchy.org.
 // A thumbnail that will not download keeps the copy from the last refresh,
@@ -127,7 +169,7 @@ for (const name of await readdir(THUMBS))
 console.log(`public/images/plugins: ${thumbs.size} featured thumbnails`)
 
 await writeFile(
-  path.join(OUT, 'plugins.json'),
+  pluginFile,
   JSON.stringify({ generatedAt: catalog.generatedAt, plugins }),
 )
 console.log(
@@ -135,20 +177,15 @@ console.log(
 )
 
 // ---------------------------------------------------------------- explorer
-await mkdir(PUBLIC_DATA, { recursive: true })
-const explorer = JSON.parse(await fetchText(`${MP_RAW}/explorer-data.json`))
-for (const node of explorer.nodes ?? []) {
+for (const node of explorer.nodes) {
   node.description = noEmDash(node.description ?? '')
   node.previewThumbnail = node.previewThumbnail
     ? `https://plugins.omarchy.org/${node.previewThumbnail}`
     : null
 }
-await writeFile(
-  path.join(PUBLIC_DATA, 'explorer.json'),
-  JSON.stringify(explorer),
-)
+await writeFile(explorerFile, JSON.stringify(explorer))
 console.log(
-  `explorer.json: ${explorer.nodes?.length ?? 0} nodes, ${explorer.edges?.length ?? 0} edges, ${explorer.clusters?.length ?? 0} clusters`,
+  `explorer.json: ${explorer.nodes.length} nodes, ${explorer.edges.length} edges, ${explorer.clusters.length} clusters`,
 )
 
 // Release version from the latest GitHub release, and its ISOs from
@@ -385,6 +422,7 @@ if (CF_TOKEN && CF_ZONE) {
           (perCountryDay.get(key) ?? 0) + row.sum.edgeResponseBytes,
         )
       }
+      checkSize('ISO traffic days', periodDays, perDay.size)
       for (const [key, sent] of perCountryDay) {
         if (sent >= isoBytes) countries.add(key.split(' ')[1])
       }
@@ -446,6 +484,9 @@ try {
   const donations = await fetchDonations()
   const replaced = replaceSections(page, tierSections(donations))
   if (replaced == null) throw new Error('markers missing')
+  const patrons = (html) =>
+    html.split(START_MARK)[1].split(END_MARK)[0].split('<li>').length - 1
+  checkSize('open patrons', patrons(page), patrons(replaced))
   if (replaced !== page) await writeFile(PATRONS_PAGE, replaced)
   console.log(
     `patrons/index.html: ${donations.length} donations across the open patron tiers`,
@@ -646,13 +687,12 @@ try {
   const key = process.env.LUMA_API_KEY
   const source = key ? 'luma-api' : 'luma-feed'
   const found = key ? await meetupsFromApi(key) : await meetupsFromFeed()
-  const placed = await placeByTitle(found)
-  const events = []
-  for (const event of found.filter((e) => e.id && e.title && e.start)) {
-    if (new Date(event.start) < MEETUPS_SINCE) continue
-    const cover = await saveCover(event)
-    events.push({ ...event, cover })
-  }
+  const recent = (e) => new Date(e.start) >= MEETUPS_SINCE
+  const events = found.filter((e) => e.id && e.title && recent(e))
+  const old = (await readJson(MEETUPS)).events.filter(recent)
+  checkSize('meetups', old.length, events.length)
+  const placed = await placeByTitle(events)
+  for (const event of events) event.cover = await saveCover(event)
   events.sort((a, b) => a.start.localeCompare(b.start))
   await writeFile(
     MEETUPS,
