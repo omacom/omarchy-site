@@ -1,17 +1,14 @@
+import type { ComponentProps } from 'react'
 import { t } from '@/i18n/site'
 import { OmarchyWordmark } from '@/components/Brand'
-import { cn } from '@/lib/utils'
 
 /** Theme-aware event artwork for meetups without a cover of their own. */
-export function MeetupCover({ className }: { className?: string }) {
+export function MeetupCover() {
   return (
     <div
       role="img"
       aria-label={t('Omarchy Meetup')}
-      className={cn(
-        '@container relative flex h-full w-full flex-col items-center justify-center gap-[8%] overflow-hidden bg-bg-deep px-[10%] text-brand',
-        className,
-      )}
+      className="@container relative flex h-full w-full flex-col items-center justify-center gap-[8%] overflow-hidden bg-bg-deep px-[10%] text-brand"
     >
       <svg
         viewBox="0 0 600 600"
@@ -41,5 +38,23 @@ export function MeetupCover({ className }: { className?: string }) {
         MEETUP
       </span>
     </div>
+  )
+}
+
+// The small image may have failed before React heard its error event.
+export function MeetupPoster({
+  small,
+  ...img
+}: ComponentProps<'img'> & { small?: string }) {
+  return (
+    <img
+      {...img}
+      srcSet={small && `${small} 400w, ${img.src} 800w`}
+      ref={(el) => {
+        if (el?.currentSrc && el.complete && !el.naturalWidth)
+          el.removeAttribute('srcset')
+      }}
+      onError={(event) => event.currentTarget.removeAttribute('srcset')}
+    />
   )
 }

@@ -1,6 +1,7 @@
 import { t } from '@/i18n/site'
 import { useEffect, useRef, useState } from 'react'
 import mapData from '@/data/meetup-map.json'
+import { MeetupPoster } from '@/components/MeetupCover'
 import { cn } from '@/lib/utils'
 
 export type MapPin = {
@@ -10,6 +11,7 @@ export type MapPin = {
   when: string
   where: string
   cover: string | null
+  coverSmall?: string
   /** Whether the pin belongs to what the page is showing right now. */
   shown: boolean
   /** Whether the meetup has already happened. */
@@ -256,8 +258,10 @@ export function MeetupMap({
               )}
             >
               {hovered.cover ? (
-                <img
+                <MeetupPoster
                   src={hovered.cover}
+                  small={hovered.coverSmall}
+                  sizes="80px"
                   alt=""
                   className="size-full object-cover"
                 />
