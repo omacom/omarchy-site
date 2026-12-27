@@ -63,6 +63,20 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(worker.TranslationError):
             worker.validate_value('29 languages', 'sprog')
 
+    def test_numbers_keep_decimals_and_scale(self):
+        worker.validate_value('1.5 seconds', '1,5 sekunder')
+        worker.validate_value('1.5 seconds', '١٫٥ ثانية')
+        worker.validate_value('1.5 million', '1,5 millioner')
+        worker.validate_value('1,200.50', '1.200,50')
+        worker.validate_value('$1,000,000', '১০,০০,০০০ USD')
+        worker.validate_value('a 2011 laptop', '2011 m. kompiuteris')
+        worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 k dispozici')
+        for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('2 million', '2 billion'),
+                              ('2 million', '2万'), ('2 million', '2'), ('1.5 million', '15 millioner'),
+                              ('1 million and 1', '1')]:
+            with self.subTest(value=value), self.assertRaises(worker.TranslationError):
+                worker.validate_value(source, value)
+
     def test_spelled_out_numbers_may_become_numerals(self):
         worker.validate_value('ten principles', '10の原則')
         worker.validate_value('more than twenty years', '20年以上')

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from decimal import Decimal
 import importlib.util
 import json
 import os
@@ -13,7 +14,6 @@ import sys
 import tempfile
 import threading
 import time
-import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location('translate_news', Path(__file__).with_name('translate-news.py'))
@@ -30,32 +30,48 @@ LITERALS = re.compile(r'`[^`]+`|https?://[^\s<>"\']+|(?<!\w)--[a-zA-Z][\w-]*|~/[
 NUMBERS = re.compile(r'\d{1,3}(?:[ \u202f\u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,\u066b\u066c]\d+)*')
 
 
-SOURCE_SCALED = re.compile(r'(\d+(?:\.\d+)?)\s*(thousand|million|billion|bn|[km])\b', re.I)
-SOURCE_SCALES = {'thousand': 10**3, 'k': 10**3, 'million': 10**6, 'm': 10**6, 'billion': 10**9, 'bn': 10**9}
-CJK_SCALED = re.compile(r'(\d[\d,]*(?:\.\d+)?)\s*(百万|백만|千万|千|천|万|萬|만|億|亿|억)')
-CJK_SCALES = {'千': 10**3, '천': 10**3, '万': 10**4, '萬': 10**4, '만': 10**4, '百万': 10**6, '백만': 10**6,
-              '千万': 10**7, '億': 10**8, '亿': 10**8, '억': 10**8}
-GROUPED = re.compile(r'(?<![\d.,\u066c])\d{1,3}(?:[.,\u066c \u00a0\u202f]\d{3})+(?![\d.,\u066c]*\d)')
+SCALE = re.compile(r'\s*(?:(thousand|million|billion|bn|[km])\b|(百万|백만|千万|千|천|万|萬|만|億|亿|억))', re.I)
+SCALES = {'thousand': 10**3, 'k': 10**3, 'million': 10**6, 'm': 10**6, 'billion': 10**9, 'bn': 10**9,
+          '千': 10**3, '천': 10**3, '万': 10**4, '萬': 10**4, '만': 10**4, '百万': 10**6, '백만': 10**6,
+          '千万': 10**7, '億': 10**8, '亿': 10**8, '억': 10**8}
 
 
-def numbers(text):
-    return Counter(''.join(str(unicodedata.digit(c)) for c in token if c.isdigit())
-                   for token in NUMBERS.findall(text))
+def numbers(text, *, english=False):
+    for match in NUMBERS.finditer(text):
+        token = re.sub(r'[\s\u066c]', '', match.group())
+        # English uses commas for grouping. Translations can swap the separators
+        # or, like Hindi, write a million as 10,00,000.
+        if not english and int(token[0]) and re.fullmatch(r'\d{1,3}(?:(?:\.\d{3})+|(?:,\d{2,3})*,\d{3})', token):
+            token = re.sub(r'\D', '', token)
+        elif not english and token.rfind(',') > token.rfind('.'):
+            token = token.replace('.', '').replace(',', '.')
+        else:
+            token = token.replace(',', '').replace('\u066b', '.')
+        if token.count('.') > 1:  # A version like 4.6.1.
+            yield token, None
+            continue
+        amount = Decimal(token)
+        unit = SCALE.match(text, match.end())
+        # "2011 m." is a year in Lithuanian, "4.5 k dispozici" is Czech for available.
+        if unit and (english or unit.group().strip() not in ('k', 'm')):
+            yield amount * SCALES[unit.group().strip().lower()], amount
+        else:
+            yield amount, None if english or not re.match(r'\s*[^\W\d_]', text[match.end():]) else amount
 
 
 def unmatched_numbers(source_text, target_text):
-    missing = numbers(source_text) - numbers(target_text)
-    # $1.5 million may come back as 150万 or 1.500.000: hold a scaled amount to its value, not its digits.
-    values = Counter(round(float(n.replace(',', '')) * CJK_SCALES[unit])
-                     for n, unit in CJK_SCALED.findall(target_text))
-    values.update(int(re.sub(r'\D', '', n)) for n in GROUPED.findall(target_text))
-    amounts = [(n.replace('.', ''), round(float(n) * SOURCE_SCALES[unit.lower()]))
-               for n, unit in SOURCE_SCALED.findall(source_text)]
-    amounts += [(re.sub(r'\D', '', n), int(re.sub(r'\D', '', n))) for n in GROUPED.findall(source_text)]
-    for digits, value in amounts:
-        if missing[digits] and values[value]:
-            missing[digits] -= 1
-            values[value] -= 1
+    source = list(numbers(source_text, english=True))
+    target = list(numbers(target_text))
+    required = Counter(value for value, _ in source)
+    available = Counter(value for value, _ in target)
+    missing = required - available
+    # A translated scale word we don't recognize can keep the original
+    # coefficient. Never reuse a numeral already matched to another amount.
+    spare = (available - required) & Counter(value for value, n in target if value == n)
+    for value, coefficient in source:
+        if missing[value] and spare[coefficient]:
+            missing[value] -= 1
+            spare[coefficient] -= 1
     return +missing
 
 
