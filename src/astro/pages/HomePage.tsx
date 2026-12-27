@@ -17,6 +17,8 @@ import {
 } from '@/components/icons'
 import { GlobeIcon } from '@/components/icons/GlobeIcon'
 import { OmarchyWordmark, WORDMARK_BANDS } from '@/components/Brand'
+import { WORDMARK_ROWS, WORDMARK_WIDTH } from '@/data/wordmark-bitmap'
+import { bitmapMask, fitHeroScript } from '@/lib/pixel-grid'
 import { HeroNavGhost } from '@/components/SiteHeader'
 import { HeroShader } from '@/components/HeroShader'
 import { EtchPicker } from '@/components/EtchPicker'
@@ -471,11 +473,13 @@ const communityCards = [
  *  type only ever sees one of the two. */
 const banner = bannerData as typeof bannerData | null
 
+const WORDMARK_MASK = bitmapMask(WORDMARK_ROWS)
+
 const NEWS_PATH = /^\/news\/(\d{4})\/(\d{2})\/([^/]+)\/?$/
 
 function HeroCallout({ href, html }: { href: string; html: string }) {
   const className =
-    'group inline-flex max-w-full items-center gap-2 border border-brand/40 bg-bg/60 px-3.5 py-1.5 text-left font-mono text-[13px] leading-snug text-brand transition-colors duration-150 ease-out hover:border-brand hover:bg-brand hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+    'group relative inline-flex max-w-full items-center justify-center gap-2 border border-brand/40 bg-bg/60 py-1.5 ps-3.5 pe-3 text-left font-mono text-[13px] leading-snug text-brand transition-colors duration-150 ease-out hover:border-brand hover:bg-brand hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-[calc(var(--pxr)*3)]'
   const inner = (
     <>
       <span
@@ -601,10 +605,12 @@ export function HomePage({ data }: { data: HomeData }) {
         id="home"
         data-hero-sentinel
         className={
-          'pixel-container relative -mt-(--nav-h) flex min-h-svh flex-col overflow-hidden border-b border-border-subtle pt-(--nav-h) select-none [-webkit-touch-callout:none]' +
+          'pixel-container relative -mt-(--nav-h) flex min-h-svh flex-col overflow-hidden pt-(--nav-h) select-none [-webkit-touch-callout:none] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border-subtle' +
           (intro ? ' hero-intro' : '')
         }
         style={{ background: 'var(--t-field-bg)' }}
+        // fitHeroScript styles this and the column before hydration.
+        suppressHydrationWarning
       >
         <HeroShader onPainted={() => setPainted(true)} />
         {etchAsked ? <EtchPicker /> : null}
@@ -614,26 +620,33 @@ export function HomePage({ data }: { data: HomeData }) {
             isolates everything inside it from the page behind. */}
         <HeroNavGhost />
 
-        <div className="pointer-events-none relative flex flex-1 flex-col items-center px-6">
+        <div
+          data-hero-column
+          suppressHydrationWarning
+          className="pointer-events-none relative flex flex-1 flex-col items-center px-6"
+        >
           <div className="flex-1" />
           {banner ? (
             <div
               data-hero-quiet
+              data-hero-line
               className="pointer-events-auto mb-12 flex w-full justify-center lg:mb-[calc(var(--pxr)*5)]"
             >
               <HeroCallout href={banner.href} html={banner.html} />
             </div>
           ) : null}
-          {/* The slot the field measures its cell size from. Server-rendered
-              as the SVG so the wordmark is there before any script runs, then
-              handed over to the canvas once it has painted the same pixels. */}
+          {/* Server-rendered so the wordmark is there before any script runs,
+              then handed over to the canvas once it has painted the same
+              pixels. */}
           <OmarchyWordmark
             data-hero-wordmark
+            data-hero-cells={WORDMARK_WIDTH}
             className={
-              'w-[88%] max-w-4xl text-[color:var(--t-field-lit)]' +
+              'h-[calc(var(--pxr)*19)] w-[calc(var(--pxc)*81)] shrink-0 text-[color:var(--t-field-lit)]' +
               (painted ? ' invisible' : '')
             }
             background={WORDMARK_BANDS}
+            mask={WORDMARK_MASK}
           />
           <div
             data-hero-quiet
@@ -698,45 +711,47 @@ export function HomePage({ data }: { data: HomeData }) {
             <div
               data-hero-stagger
               data-hero-cta
+              data-hero-line
+              suppressHydrationWarning
               style={{ '--stagger': 2 } as React.CSSProperties}
-              className="mt-9 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row lg:gap-[calc(var(--pxc)*2)]"
+              className="relative mt-9 flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row lg:gap-[calc(var(--pxc)*2)]"
             >
               {/* Both stay fully opaque, hover included: the default hover
                   drops the fill to 80% and the outline variant is a tinted
                   translucent panel, which lets the field show through the
                   one place on the site with a moving background. Both are
-                  40px tall, the pill above the word 32px: two heights on
-                  one 8px grid, and the pill stays a line, not a third
-                  button. Width follows the label. The padding is set by
-                  eye: 16px on the text side, 12px on the icon side, since
-                  the glyphs leave white space inside their own box and the
-                  eye adds it to the padding. The play triangle also moves a
-                  pixel toward its point. */}
+                  40px tall and the pill above the word 32px, or 4 and 3
+                  rows of the grid on wide windows. Width follows the label,
+                  in whole columns there (data-hero-line). The padding is set
+                  by eye: 16px on the text side, 14px on the icon side, since
+                  an icon's edge reads further out than a letter's. The play
+                  triangle moves 2px toward its point, where its weight isn't. */}
               <Button
                 size="lg"
-                className="h-10 pr-4 has-data-[icon=inline-start]:pl-3"
+                className="relative h-10 bg-clip-border ps-3.5 pe-4 lg:h-[calc(var(--pxr)*4)]"
                 nativeButton={false}
                 onClick={installLink}
                 render={<Link to="/" hash="install" />}
               >
-                <DownloadIcon data-icon="inline-start" />
+                <DownloadIcon />
                 {t('Get Omarchy')}
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="h-10 pr-4 has-data-[icon=inline-start]:pl-3"
+                className="relative h-10 ps-3.5 pe-4 lg:h-[calc(var(--pxr)*4)]"
                 nativeButton={false}
                 onClick={watchLink}
                 render={<Link to="/" hash="watch" />}
               >
-                <PlayIcon data-icon="inline-start" className="mr-0.5" />
+                <PlayIcon className="translate-x-0.5" />
                 {t('See it in action')}
               </Button>
             </div>
           </div>
           <div className="flex-1" />
         </div>
+        <script dangerouslySetInnerHTML={{ __html: fitHeroScript }} />
       </section>
 
       <section id="about">

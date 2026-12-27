@@ -1114,19 +1114,16 @@ body {
 }
 
 /* Sticky stacking contexts prevent blending with the hero; labels blend inside the hero instead. */
-/* The hero field's cell size, derived in pure CSS: the wordmark slot is
-   88% of the padded container capped at 896px, split into 81 columns,
-   which is exactly the lattice the canvas draws. Elements sized with
-   --pxc multiples fit the grid with no runtime measurement at all. The
-   header and the hero section are both containers of the same width, so
-   the value agrees across them. */
+/* The hero field's cell size, in whole device pixels (lib/pixel-grid.ts).
+   Until its script has run it's a share of the container: the wordmark is
+   88% of it, up to 896px, split into 81 columns. */
 .pixel-container {
   container-type: inline-size;
 }
 .pixel-container > * {
-  --pxc: calc(min((100cqw - 48px) * 0.88, 896px) / 81);
+  --pxc: var(--pxc-fit, calc(min((100cqw - 48px) * 0.88, 896px) / 81));
   /* Rows are 50/51 of a column: the wordmark's units are 51x50. */
-  --pxr: calc(var(--pxc) * 50 / 51);
+  --pxr: var(--pxr-fit, calc(var(--pxc) * 50 / 51));
 }
 
 /* No 300ms double-tap-zoom wait on anything you can press */
