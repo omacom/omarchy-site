@@ -6,6 +6,9 @@ import { runThemeViewTransition } from '@/lib/theme-transition'
 import { HOME_THEME, REPLACED_THEMES, SITE_THEMES } from './site-themes.ts'
 export { SITE_THEMES, type SiteTheme } from './site-themes.ts'
 
+export const previewSrc = (id: string) =>
+  `/assets/images/theme-previews/${id}.webp`
+
 /** A national site opens in its own country's theme, any other in Tokyo Night. */
 export const DEFAULT_THEME = HOME_THEME?.id ?? 'tokyo-night'
 export const THEME_KEY = 'omarchy-site-theme'

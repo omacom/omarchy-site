@@ -1,10 +1,13 @@
 import { t } from '@/i18n/site'
 import { useEffect, useState } from 'react'
-import { SITE_THEMES, THEME_EVENT, switchTheme, readTheme } from '@/lib/theme'
+import {
+  SITE_THEMES,
+  previewSrc,
+  THEME_EVENT,
+  switchTheme,
+  readTheme,
+} from '@/lib/theme'
 import { cn } from '@/lib/utils'
-
-/** A theme's desktop screenshot, the same one the picker shows. */
-const previewSrc = (id: string) => `/assets/images/theme-previews/${id}.webp`
 
 /** The theme the site wears right now, kept current as it changes. Null
  *  until the page is live, since the server cannot know which one the
@@ -43,6 +46,21 @@ function Preview({ id, name }: { id: string; name: string }) {
   )
 }
 
+function Swatch({ id }: { id: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-theme={id}
+      className="inline-flex shrink-0 gap-px bg-(--t-field-bg) p-px"
+    >
+      <span className="size-[7px] bg-(--t-field-dim)" />
+      <span className="size-[7px] bg-(--t-field-mid)" />
+      <span className="size-[7px] bg-(--t-field-lit)" />
+      <span className="size-[7px] bg-(--t-field-crest)" />
+    </span>
+  )
+}
+
 /** The selected desktop above a compact list of theme alternatives. */
 export function ThemeShowcase() {
   const worn = useWornTheme()
@@ -68,34 +86,27 @@ export function ThemeShowcase() {
         </div>
       </figure>
       <ul
-        className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-sm leading-relaxed lg:mt-6"
+        className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 font-mono text-sm leading-[23px] lg:mt-6"
         aria-label={t('Choose a theme')}
       >
-        {SITE_THEMES.map((theme, index) => {
-          const selected = theme.id === worn
-          return (
-            <li key={theme.id} className="inline-flex items-baseline gap-2">
-              <button
-                type="button"
-                aria-pressed={selected}
-                onClick={() => switchTheme(theme.id)}
-                className={cn(
-                  'whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
-                  selected
-                    ? 'text-brand underline'
-                    : 'text-text-secondary hover:text-text',
-                )}
-              >
-                {theme.name}
-              </button>
-              {index < SITE_THEMES.length - 1 && (
-                <span aria-hidden="true" className="text-text-muted">
-                  /
-                </span>
+        {SITE_THEMES.map((theme) => (
+          <li key={theme.id}>
+            <button
+              type="button"
+              aria-pressed={theme.id === worn}
+              onClick={() => switchTheme(theme.id)}
+              className={cn(
+                'flex items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
+                theme.id === worn
+                  ? 'text-brand underline'
+                  : 'text-text-secondary hover:text-text',
               )}
-            </li>
-          )
-        })}
+            >
+              <Swatch id={theme.id} />
+              {theme.name}
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   )
