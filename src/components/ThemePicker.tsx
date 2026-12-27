@@ -331,7 +331,7 @@ export function ThemePicker() {
                         onError={(event) => {
                           const img = event.currentTarget
                           if (img.dataset.retried) return
-                          img.dataset.retried = ''
+                          img.dataset.retried = 'true'
                           window.setTimeout(() => {
                             img.src = `${previewSrc(theme.id)}?retry`
                           }, 1000)
