@@ -169,8 +169,7 @@ jobs:
       actions: write
     outputs:
       revision: ${{ steps.commit.outputs.revision }}
-      locales: ${{ steps.commit.outputs.locales }}
-      deploy: ${{ steps.commit.outputs.deploy }}
+      batches: ${{ steps.commit.outputs.batches }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -224,12 +223,16 @@ jobs:
             gh workflow run deploy-zh-cn.yml --ref master
           fi
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          # Published editions only: a draft translates above but is not deployed until its flag is dropped.
-          locales=$(node --input-type=module -e 'import l from "./src/i18n/locales.json" with {type:"json"}; console.log(JSON.stringify(Object.keys(l).filter(k=>k!=="en" && !l[k].draft)))')
-          echo "locales=$locales" >> "$GITHUB_OUTPUT"
           previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/translate-news.yml/runs?status=completed&per_page=1" --jq '(.workflow_runs[0].conclusion // "none")')
           if [ "$changed" = true ] || [ "$EVENT_NAME" != schedule ] || [ "$previous" != success ]; then
-            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+            # Published editions only: a draft translates above but is not deployed until its flag is dropped.
+            node -e '
+              const sites = require("./src/i18n/locales.json")
+              const published = Object.keys(sites).filter(code => code !== "en" && !sites[code].draft)
+              const batches = []
+              while (published.length) batches.push(published.splice(0, 5).join(" "))
+              if (batches.length) console.log("batches=" + JSON.stringify(batches))
+            ' >> "$GITHUB_OUTPUT"
           fi
       - name: Report translations still pending
         if: always()
@@ -250,7 +253,7 @@ jobs:
 
   deploy:
     needs: commit
-    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.commit.outputs.deploy == 'true' }}
+    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.commit.outputs.batches != '' }}
     strategy:
       fail-fast: false
       # GitHub-hosted runners on the Free plan allow 20 concurrent jobs across the
@@ -258,7 +261,7 @@ jobs:
       # checking the plan and what else runs at the same time.
       max-parallel: ${{ fromJSON(vars.LANGUAGE_DEPLOY_PARALLEL || '6') }}
       matrix:
-        locale: ${{ fromJSON(needs.commit.outputs.locales) }}
+        locales: ${{ fromJSON(needs.commit.outputs.batches) }}
     runs-on: namespace-profile-omarchy-site-4x8
     timeout-minutes: 20
     steps:
@@ -279,10 +282,45 @@ jobs:
           ruby-version: '3.4'
       - run: gem install kramdown kramdown-parser-gfm --no-document
       - run: bin/build-news
-      - run: npm run build:locale -- "${{ matrix.locale }}"
-      - run: python3 scripts/verify-locales.py "${{ matrix.locale }}"
-      - name: Publish language site
+      - name: Build and verify language sites
+        id: build
         env:
+          LOCALES: ${{ matrix.locales }}
+        run: |
+          failed=0
+          verified=
+          mkdir "$RUNNER_TEMP/verified"
+          for locale in $LOCALES; do
+            echo "::group::$locale"
+            # Astro copies all of public, including cards drawn for earlier languages.
+            if git clean -qfdx -- dist .astro node_modules/.{astro,cache,vite,vite-temp} public src/data &&
+              git restore public src/data &&
+              timeout 3m npm run build:locale -- "$locale" &&
+              python3 scripts/verify-locales.py "$locale" &&
+              mv "dist/$locale" "$RUNNER_TEMP/verified/"; then
+              verified+=" $locale"
+            else
+              echo "::error::$locale failed to build or verify"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          echo "verified=$verified" >> "$GITHUB_OUTPUT"
+          exit "$failed"
+      - name: Publish verified language sites
+        if: ${{ !cancelled() && steps.build.outputs.verified != '' }}
+        env:
+          VERIFIED: ${{ steps.build.outputs.verified }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: npm run deploy:locale -- "${{ matrix.locale }}" --domain
+        run: |
+          rm -rf dist
+          mv "$RUNNER_TEMP/verified" dist
+          failed=0
+          for locale in $VERIFIED; do
+            if ! npm run deploy:locale -- "$locale" --domain; then
+              echo "::error::Failed to publish $locale"
+              failed=1
+            fi
+          done
+          exit "$failed"
