@@ -2343,20 +2343,22 @@ h6 {
 .team-cluster {
   --team-time: 320ms;
   --team-ease: cubic-bezier(0.33, 1, 0.68, 1);
-  /* Face and gap: seven faces at their open spacing have to fit the content
-     column, since that is the row's layout width even while it is pulled
-     together. 44px faces need 356px; a 360px phone has 328px, a 320px one
-     288px. */
+  /* The longest row has to fit its column, pulled together and with 14px to
+     part in: that's twelve faces, each but the first taking its width and gap
+     less 20px. */
   --team-face: 44px;
   --team-gap: 8px;
 }
-@media (max-width: 399px) {
+/* Phones, and where two and four columns only just fit. */
+@media (max-width: 429px),
+  (min-width: 640px) and (max-width: 679px),
+  (min-width: 1024px) and (max-width: 1099px) {
   .team-cluster {
     --team-face: 40px;
     --team-gap: 6px;
   }
 }
-@media (max-width: 349px) {
+@media (max-width: 359px) {
   .team-cluster {
     --team-face: 36px;
     --team-gap: 6px;
@@ -2364,7 +2366,6 @@ h6 {
 }
 .team-faces {
   margin-right: calc((var(--n) - 1) * -20px);
-  transition: margin-right var(--team-time) var(--team-ease);
 }
 .team-face {
   --shift: 0px;
@@ -2411,18 +2412,8 @@ h6 {
 }
 .team-cluster[data-open] .team-faces {
   margin-right: 0;
-}
-.team-clusters-wrap .team-cluster[data-open] .team-faces {
   flex-wrap: wrap;
   row-gap: var(--team-gap);
-  transition: none;
-}
-@media (max-width: 1023px) {
-  .team-cluster[data-open] .team-faces {
-    flex-wrap: wrap;
-    row-gap: var(--team-gap);
-    transition: none;
-  }
 }
 .team-cluster[data-open] .team-face {
   transform: none;

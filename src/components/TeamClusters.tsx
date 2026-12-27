@@ -44,7 +44,8 @@ export function TeamClusters({
     <ul
       ref={root}
       className={cn(
-        'mt-6 lg:mt-10 -mx-1.5 grid items-start gap-x-6 gap-y-2 px-1.5 lg:gap-y-8 overflow-x-clip sm:grid-cols-2 lg:grid-cols-[repeat(4,auto)]',
+        // 16px beside the column, as pointing at a face moves the last one 14px.
+        'mt-6 lg:mt-10 -mx-4 grid items-start gap-x-6 gap-y-2 px-4 lg:gap-y-8 overflow-x-clip sm:grid-cols-2 lg:grid-cols-[repeat(4,auto)]',
         className,
       )}
     >
