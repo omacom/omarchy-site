@@ -46,6 +46,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { OPEN_PICKER_EVENT } from '@/lib/theme'
 import { useHashLink } from '@/lib/hash-scroll'
 import { cn } from '@/lib/utils'
 import { isoArch, isoLinks, type ArchHints, type IsoArch } from '@/lib/iso-arch'
@@ -970,9 +971,16 @@ export function HomePage({ data }: { data: HomeData }) {
                 <span className="hidden sm:inline">
                   {' '}
                   {t('Or press')}{' '}
-                  <kbd className="border border-border-strong px-1.5 py-0.5 font-mono text-[11px] text-text-secondary">
+                  <button
+                    type="button"
+                    data-theme-trigger
+                    onClick={() =>
+                      window.dispatchEvent(new CustomEvent(OPEN_PICKER_EVENT))
+                    }
+                    className="cursor-pointer border border-border-strong px-1.5 py-0.5 font-mono text-[11px] leading-[14px] text-text-secondary transition-colors duration-150 ease-out hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
                     T
-                  </kbd>{' '}
+                  </button>{' '}
                   {t('to flip through them.')}
                 </span>
               </>
