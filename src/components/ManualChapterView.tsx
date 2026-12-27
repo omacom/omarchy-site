@@ -26,7 +26,7 @@ export function ManualChapterView({ data }: { data: ChapterData }) {
       </article>
 
       <nav
-        aria-label="Chapter pagination"
+        aria-label={t('Chapter pagination')}
         className="mt-14 flex flex-wrap justify-between gap-3 border-t border-border-subtle pt-6"
       >
         {prev ? (

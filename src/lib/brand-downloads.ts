@@ -1,3 +1,4 @@
+import { t } from '@/i18n/site'
 import { DEFAULT_THEME, THEME_EVENT } from '@/lib/theme'
 
 function downloadName(link: HTMLAnchorElement) {
@@ -117,7 +118,7 @@ export function watchBrandDownloads() {
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
     } catch (error) {
       console.error('Theme logo download failed', error)
-      alert('Could not prepare your themed logo. Please try again.')
+      alert(t('Could not prepare your themed logo. Please try again.'))
     }
   })
 }
