@@ -479,7 +479,7 @@ const NEWS_PATH = /^\/news\/(\d{4})\/(\d{2})\/([^/]+)\/?$/
 
 function HeroCallout({ href, html }: { href: string; html: string }) {
   const className =
-    'group relative inline-flex max-w-full items-center justify-center gap-2 border border-brand/40 bg-bg/60 py-1.5 ps-3.5 pe-3 text-left font-mono text-[13px] leading-snug text-brand transition-colors duration-150 ease-out hover:border-brand hover:bg-brand hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-[calc(var(--pxr)*3)]'
+    'group relative inline-flex max-w-full items-center justify-center gap-2 border border-brand/40 bg-bg/60 supports-backdrop-filter:backdrop-blur-md py-1.5 ps-3.5 pe-3 text-left font-mono text-[13px] leading-snug text-brand transition-colors duration-150 ease-out hover:border-brand hover:bg-brand hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-[calc(var(--pxr)*3)]'
   const inner = (
     <>
       <span
@@ -725,7 +725,9 @@ export function HomePage({ data }: { data: HomeData }) {
                   in whole columns there (data-hero-line). The padding is set
                   by eye: 16px on the text side, 14px on the icon side, since
                   an icon's edge reads further out than a letter's. The play
-                  triangle moves 2px toward its point, where its weight isn't. */}
+                  triangle moves 2px toward its point, where its weight isn't,
+                  and the labels sit a pixel low: mostly lowercase, they
+                  read high beside the icons. */}
               <Button
                 size="lg"
                 className="relative h-10 bg-clip-border ps-3.5 pe-4 lg:h-[calc(var(--pxr)*4)]"
@@ -734,7 +736,7 @@ export function HomePage({ data }: { data: HomeData }) {
                 render={<Link to="/" hash="install" />}
               >
                 <DownloadIcon />
-                {t('Get Omarchy')}
+                <span className="relative top-px">{t('Get Omarchy')}</span>
               </Button>
               <Button
                 size="lg"
@@ -745,7 +747,7 @@ export function HomePage({ data }: { data: HomeData }) {
                 render={<Link to="/" hash="watch" />}
               >
                 <PlayIcon className="translate-x-0.5" />
-                {t('See it in action')}
+                <span className="relative top-px">{t('See it in action')}</span>
               </Button>
             </div>
           </div>
