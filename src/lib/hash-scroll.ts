@@ -48,24 +48,20 @@ export function useTopLink() {
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
-      event.altKey
+      event.altKey ||
+      window.location.pathname !== '/'
     ) {
       return
     }
     event.preventDefault()
 
-    if (window.location.pathname === '/') {
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-      })
-      // Drops any #section from the address without a second scroll.
-      void navigate({ to: '/', replace: true, resetScroll: false })
-      return
-    }
-    void navigate({ to: '/' })
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
+    // Drops any #section from the address without a second scroll.
+    void navigate({ to: '/', replace: true, resetScroll: false })
   }
 }
