@@ -27,18 +27,20 @@ const PLACE_TYPES = new Set([
 ])
 
 /** The parts of a title that could be a place, one per segment of it,
- *  the segments being what colons, dashes and slashes set apart. */
+ *  the segments being what colons, dashes, dots and slashes set apart. A
+ *  hyphen inside a name (Winston-Salem) doesn't, and two characters are
+ *  enough for a name like 北京 or 서울. */
 export function placeWords(title) {
   return title
     .replace(NOISE, ' ')
-    .split(/[:\-\/|–]/)
+    .split(/[:\/|–·]|\s-|-\s/)
     .map((part) =>
       part
         .replace(/[^\p{L}\p{N} ]/gu, ' ')
         .replace(/\s+/g, ' ')
         .trim(),
     )
-    .filter((part) => part.length >= 3)
+    .filter((part) => /\P{ASCII}{2}|.{3}/u.test(part))
 }
 
 let lastAsk = 0
