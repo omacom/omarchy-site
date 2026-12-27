@@ -13,5 +13,5 @@ const rules = (page ? page.html : '').replace(
 const head = headProps(meetupsSeo(), '/meetups/')
 ---
 <Base {...head}>
-  <MeetupsPage client:load rules={rules} />
+  <MeetupsPage client:load rules={rules} builtAt={Date.now()} />
 </Base>

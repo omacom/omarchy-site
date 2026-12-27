@@ -56,13 +56,19 @@ const inZone = (meetup: Meetup, format: DateFormatName) =>
 function MeetupCard({
   meetup,
   active,
+  ended,
   onActive,
 }: {
   meetup: Meetup
   active: boolean
+  ended: boolean
   onActive: (id: string | null) => void
 }) {
   const where = whereOf(meetup)
+  const grey =
+    ended &&
+    !active &&
+    'opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0'
   return (
     <li
       id={`meetup-${meetup.id}`}
@@ -85,12 +91,18 @@ function MeetupCard({
             loading="lazy"
             decoding="async"
             className={cn(
-              'aspect-square w-full object-cover transition-[outline-color] duration-150 ease-out',
+              'aspect-square w-full object-cover transition-[outline-color,filter,opacity] duration-150 ease-out',
               active && 'outline-2 outline-offset-2 outline-brand',
+              grey,
             )}
           />
         ) : (
-          <div className="aspect-square w-full">
+          <div
+            className={cn(
+              'aspect-square w-full transition-[filter,opacity] duration-150 ease-out',
+              grey,
+            )}
+          >
             <MeetupCover />
           </div>
         )}
@@ -114,18 +126,21 @@ function MeetupCard({
   )
 }
 
-export function MeetupsPage({ rules }: { rules: string }) {
-  // The first render matches the built page, then the visitor's own clock
-  // decides what has passed, the same way the home page's strip does.
-  const [now, setNow] = useState(() =>
-    Date.parse(`${meetups.refreshed}T00:00:00Z`),
-  )
+export function MeetupsPage({
+  rules,
+  builtAt,
+}: {
+  rules: string
+  builtAt: number
+}) {
+  // Keep cards in place when an event starts between the build and hydration.
+  const [now, setNow] = useState(builtAt)
   useEffect(() => setNow(Date.now()), [])
   const allUpcoming = events
-    .filter((event) => Date.parse(event.start) >= now)
+    .filter((event) => Date.parse(event.start) >= builtAt)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
   const allPast = events
-    .filter((event) => Date.parse(event.start) < now)
+    .filter((event) => Date.parse(event.start) < builtAt)
     .sort((a, b) => Date.parse(b.start) - Date.parse(a.start))
 
   const [query, setQuery] = useState('')
@@ -309,6 +324,7 @@ export function MeetupsPage({ rules }: { rules: string }) {
                   key={meetup.id}
                   meetup={meetup}
                   active={active === meetup.id}
+                  ended={Date.parse(meetup.start) < now}
                   onActive={setActive}
                 />
               ))}

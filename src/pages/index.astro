@@ -4,9 +4,15 @@ import { HomePage } from '@/astro/pages/HomePage'
 import { getNewsIndex, getPluginHighlights } from '../astro/data'
 import { headProps } from '../astro/head'
 import { homeSeo } from '../astro/page-seo'
+import meetups from '../data/meetups.json'
 
 const [highlights, news] = await Promise.all([getPluginHighlights(), getNewsIndex()])
-const data = { ...highlights, news }
+const builtAt = Date.now()
+const upcoming = meetups.events
+  .filter((event) => Date.parse(event.start) >= builtAt)
+  .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
+  .slice(0, 15)
+const data = { ...highlights, news, upcoming, builtAt }
 const head = headProps(homeSeo(), '/')
 ---
 <Base {...head}>
