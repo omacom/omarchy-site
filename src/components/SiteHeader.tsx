@@ -627,7 +627,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
       <div
         id="site-menu"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-(--nav-h) border-b border-border-subtle bg-bg/95 backdrop-blur-lg md:hidden"
+        className="absolute inset-x-0 top-(--nav-h) max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain border-b border-border-subtle bg-bg/95 backdrop-blur-lg md:hidden"
       >
         <nav
           aria-label={t('Main pages')}
