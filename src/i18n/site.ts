@@ -86,11 +86,15 @@ export function hasTranslation(code: string, path: string): boolean {
   )
 }
 
+declare const __MANUAL_LINKS__: Record<string, string>
+
 /** Keep untranslated chapters on the English site, including their fragments. */
 export function localizedHref(href: string): string {
-  return !locale.manual && /^\/manual(?:[/?#]|$)/.test(href)
-    ? `${locales.en.domain}${href}`
-    : href
+  if (!/^\/manual(?:[/?#]|$)/.test(href)) return href
+  if (!locale.manual) return `${locales.en.domain}${href}`
+  return typeof __MANUAL_LINKS__ === 'undefined'
+    ? href
+    : (__MANUAL_LINKS__[href] ?? href)
 }
 
 /**

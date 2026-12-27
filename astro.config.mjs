@@ -4,6 +4,7 @@ import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 import { devPassthrough } from './scripts/dev-passthrough.mjs'
+import { manualLinks } from './scripts/manual-links.mjs'
 import { nationalThemeCss } from './scripts/national-theme-css.mjs'
 import { nationalThemeOf } from './src/lib/national-sites.ts'
 import { intlData } from './src/i18n/intl-data.ts'
@@ -26,6 +27,9 @@ export default defineConfig({
     define: {
       __EDITION_INTL__: JSON.stringify(
         intlData(locales[language].formatLocale),
+      ),
+      __MANUAL_LINKS__: JSON.stringify(
+        manualLinks(locales[language].contentLocale ?? language),
       ),
       __HOME_THEME__: JSON.stringify(homeTheme),
     },
