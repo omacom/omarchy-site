@@ -39,33 +39,12 @@ jobs:
       - run: bin/build-news
       - run: npm run build
       - run: npm run parity
-      - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
-        with:
-          path: dist/client
-          include-hidden-files: true
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: check
-    runs-on: namespace-profile-omarchy-site-4x8
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v6
-      - id: deployment
-        uses: actions/deploy-pages@v5
 
   # A push to master deploys omarchy.cn through deploy-zh-cn.yml's own push
   # trigger. A dispatched run comes from a refresh workflow instead, whose push,
   # made with the workflow's token, started no other workflow; a dispatch is the
   # one event that token can start, so this run starts the omarchy.cn deploy
-  # too. It waits on the checks rather than the Pages deployment, so a Pages
-  # outage does not hold omarchy.cn back.
+  # too.
   # ref: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
   deploy-cn:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'

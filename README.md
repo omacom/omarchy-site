@@ -11,7 +11,7 @@ Use Node 24 or newer and Python 3.13. Run `npm ci`, then `npm run dev` (or `bin/
 checks its page URLs and verifies that passthrough files are unchanged.
 Run `npm run lint`, `npm run typecheck`, and `npm test` before pushing.
 Pull requests run those checks, a build, and parity in GitHub Actions;
-merging to `master` deploys the checked output to GitHub Pages.
+Cloudflare deploys every push to `master`.
 
 Cloudflare Workers previews use the same static output. `wrangler.jsonc`
 runs `npm run build` before uploading `dist/client`, including the installers
