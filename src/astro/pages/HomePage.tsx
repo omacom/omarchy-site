@@ -186,7 +186,9 @@ function OptionCard({
       <div className="flex items-center gap-2.5">
         <Icon className="size-5 shrink-0 text-brand" />
         <Heading className="text-base font-semibold text-text">{title}</Heading>
-        <p className="ml-auto truncate text-xs text-text-muted">{platform}</p>
+        <p className="ms-auto text-end text-xs text-balance text-text-muted">
+          {platform}
+        </p>
       </div>
       <p className="mt-3 text-[13px] leading-relaxed text-text-secondary [text-wrap:pretty]">
         {lead}
@@ -203,7 +205,7 @@ function OptionCard({
  *  is set a little tighter than a default button to keep the longest label,
  *  Omarchy Snapdragon ISO, inside its card. */
 const installButton =
-  'w-full px-2 text-[13px] has-data-[icon=inline-start]:pl-2'
+  'h-auto min-h-10 w-full px-2 py-2 text-center text-[13px] whitespace-normal has-data-[icon=inline-start]:pl-2'
 
 function OptionGrid({
   columns = 3,
@@ -252,7 +254,7 @@ function TryOmarchy() {
                 variant="outline"
                 nativeButton={false}
                 render={<a href={app.action.href} />}
-                className="w-full"
+                className="h-auto min-h-10 w-full py-2 text-center whitespace-normal"
               >
                 <app.action.icon
                   data-icon="inline-start"
