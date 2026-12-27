@@ -1,19 +1,20 @@
 import { PROSE } from '../lib/prose'
-import { localizedHref, contentLocale } from './site'
+import { localizedHref, contentLocale, t } from './site'
 import { date } from './format'
 import {
   currentNewsTranslation,
   type NewsTranslation,
 } from '../lib/news-translation'
-const metadata = import.meta.glob<Record<string, NewsTranslation>>(
-  './*/news.json',
-  { import: 'default', eager: true },
-)
-const newsMeta = metadata[`./${contentLocale}/news.json`] ?? {}
 import { excerptFromHtml } from '../lib/seo'
 import type { NewsPost } from '../lib/news'
 
-const newsHtml = import.meta.glob<string>('./*/news/*.html', {
+// Globs allow a translation to be missing and pick it up when it's added.
+const metadata = import.meta.glob<Record<string, NewsTranslation>>(
+  '@locale/news.json',
+  { import: 'default', eager: true },
+)
+const newsMeta = Object.values(metadata)[0] ?? {}
+const newsHtml = import.meta.glob<string>('@locale/news/*.html', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -26,8 +27,8 @@ export function translateNews(post: NewsPost): NewsPost {
       html: localizeLinks(post.html),
       dateStr: date('longDate', new Date(post.date)),
     }
-  const meta = (newsMeta as Record<string, NewsTranslation>)[post.slug]
-  const html = newsHtml[`./${contentLocale}/news/${post.slug}.html`]
+  const meta = newsMeta[post.slug]
+  const html = newsHtml[`/src/i18n/${contentLocale}/news/${post.slug}.html`]
   if (!currentNewsTranslation(post, meta, html))
     return {
       ...post,
@@ -44,11 +45,10 @@ export function translateNews(post: NewsPost): NewsPost {
 }
 
 const blockCatalogues = import.meta.glob<Record<string, string>>(
-  './*/blocks.json',
+  '@locale/blocks.json',
   { import: 'default', eager: true },
 )
-const blocks = blockCatalogues[`./${contentLocale}/blocks.json`] ?? {}
-import { t } from './site'
+const blocks = Object.values(blockCatalogues)[0] ?? {}
 
 /** Translate authored prose blocks without copying live donor lists or asset markup. */
 export function translateHtml(html: string): string {
@@ -56,7 +56,7 @@ export function translateHtml(html: string): string {
   const translated = html.replace(
     PROSE,
     (whole, tag: string, attrs: string, inner: string) => {
-      const replacement = (blocks as Record<string, string>)[inner]
+      const replacement = blocks[inner]
       return replacement ? `<${tag}${attrs}>${replacement}</${tag}>` : whole
     },
   )
