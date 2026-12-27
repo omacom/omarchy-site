@@ -1,7 +1,7 @@
 ---
-import { t } from '@/i18n/site'
 import Base from '../layouts/Base.astro'
 import { ManualToc, chapterPath } from './ManualLayout'
+import { ManualChapterBar } from './ManualChapterBar'
 import { ManualChapterView } from './ManualChapterView'
 import { getManualChapter } from '../astro/data'
 import { headProps } from '../astro/head'
@@ -14,7 +14,7 @@ if (!data.chapter) throw new Error(`Manual chapter not found: ${slug}`)
 const seo = slug === 'index' ? manualIndexSeo() : chapterSeo(data, slug)
 ---
 <Base {...headProps(seo, chapterPath(slug))}>
-  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+  <main class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:pt-12">
     <div class="grid gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-8">
       <ManualToc client:load transition:persist="manual-toc" toc={data.toc} activeSlug={slug} />
       {/* Reveal the current chapter before the first paint. Later visits use astro:after-swap. */}
@@ -31,22 +31,8 @@ const seo = slug === 'index' ? manualIndexSeo() : chapterSeo(data, slug)
           if (overflow > 0) viewport.scrollTop += overflow
         })()
       </script>
-      <div class="min-w-0 lg:ml-auto lg:w-full lg:max-w-(--measure)">
-        <details class="mb-8 border border-border-subtle lg:hidden">
-          <summary class="cursor-pointer px-4 py-2.5 font-mono text-[13px] text-text-secondary select-none">
-            {t('Chapters')}
-          </summary>
-          <ol class="scroll-accent max-h-80 overflow-y-auto border-t border-border-subtle p-2">
-            {data.toc.map((entry) => (
-              <li>
-                <a href={chapterPath(entry.slug)} aria-current={entry.slug === slug ? 'page' : undefined}
-                  class="block px-2 py-1.5 text-[13px] text-text-secondary aria-[current=page]:font-medium aria-[current=page]:text-text">
-                  {entry.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </details>
+      <div data-manual-content class="min-w-0 lg:ms-auto lg:w-full lg:max-w-(--measure)">
+        <ManualChapterBar client:media="(width < 64rem)" toc={data.toc} activeSlug={slug} />
         <ManualChapterView data={data} />
       </div>
     </div>

@@ -1163,6 +1163,12 @@ h6 {
 .manual-chapter [id] {
   scroll-margin-top: calc(var(--nav-h) + 3rem);
 }
+/* Smaller screens also have the 3.5rem chapter bar there. */
+@media (width < 64rem) {
+  .manual-chapter [id] {
+    scroll-margin-top: calc(var(--nav-h) + 4.5rem);
+  }
+}
 
 /* Theme switches must not animate: every color would tween independently */
 .no-transitions,
