@@ -191,11 +191,9 @@ console.log(
 // Release version from the latest GitHub release, and its ISOs from
 // iso.omarchy.org, one per architecture that is served, for the global
 // edition and the China edition that omarchy.cn offers.
-const release = JSON.parse(
-  await fetchText(
-    'https://api.github.com/repos/omacom/omarchy/releases/latest',
-  ),
-)
+const releaseRes = await gh('/releases/latest')
+if (!releaseRes.ok) throw new Error(`releases/latest → ${releaseRes.status}`)
+const release = await releaseRes.json()
 const version = String(release.tag_name ?? '').replace(/^v/, '')
 if (!/^\d+\.\d+\.\d+$/.test(version)) {
   throw new Error(`unexpected release tag: ${release.tag_name}`)
@@ -257,9 +255,8 @@ console.log(
 // Refresh GitHub figures; foundation and download announcements are maintained separately.
 const MOMENTUM = path.join(OUT, 'momentum.json')
 const momentum = JSON.parse(await readFile(MOMENTUM, 'utf8'))
-const gh = (p, init) =>
-  fetch(`https://api.github.com/repos/omacom/omarchy${p}`, {
-    ...init,
+function gh(p) {
+  return fetch(`https://api.github.com/repos/omacom/omarchy${p}`, {
     headers: {
       accept: 'application/vnd.github+json',
       ...(process.env.GITHUB_TOKEN
@@ -267,6 +264,7 @@ const gh = (p, init) =>
         : {}),
     },
   })
+}
 const repoRes = await gh('')
 if (!repoRes.ok) throw new Error(`repo → ${repoRes.status}`)
 const repo = await repoRes.json()
@@ -309,9 +307,7 @@ if (weeks.length === 52 && lastPage) {
 
   momentum.checked = new Date().toISOString().slice(0, 10)
   momentum.github = {
-    stars: repo.stargazers_count,
-    pullRequests,
-    contributors: Number(lastPage[1]),
+    ...now,
     commitsYear: weeks.reduce((a, b) => a + b, 0),
     weeks,
   }
