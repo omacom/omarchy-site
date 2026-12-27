@@ -8,11 +8,13 @@ import {
   ArrowUpRightIcon,
   BankIcon,
   CalendarFilledIcon,
+  ChipIcon,
   DiscordIcon,
+  DisplayIcon,
   DownloadIcon,
   GithubIcon,
-  UsbIcon,
   PlayIcon,
+  SnapdragonIcon,
   WindowsIcon,
 } from '@/components/icons'
 import { GlobeIcon } from '@/components/icons/GlobeIcon'
@@ -832,7 +834,13 @@ export function HomePage({ data }: { data: HomeData }) {
                 <OptionCard
                   key={arch}
                   iso={arch}
-                  icon={UsbIcon}
+                  icon={
+                    arch === 'snapdragon'
+                      ? SnapdragonIcon
+                      : arch === 'aarch64'
+                        ? ChipIcon
+                        : DisplayIcon
+                  }
                   title={
                     arch === 'snapdragon'
                       ? t('Snapdragon PCs')

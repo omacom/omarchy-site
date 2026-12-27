@@ -251,20 +251,6 @@ export function PauseIcon(props: IconProps) {
   )
 }
 
-/** IconUsb from the square outlined set. */
-export function UsbIcon(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path
-        d="M10 5.75V7.25M14 5.75V7.25M3.75 10.25H20.25V21.25H3.75V10.25ZM5.75 2.75H18.25V10.25H5.75V2.75Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-      />
-    </svg>
-  )
-}
-
 export function PlayIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
@@ -599,6 +585,34 @@ export function DisplayIcon(props: IconProps) {
     <svg {...base(props)}>
       <rect x="9" y="17" width="6" height="4" fill="currentColor" />
       <rect x="2" y="3" width="20" height="13" fill="currentColor" />
+    </svg>
+  )
+}
+
+export function ChipIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M14 14H10V10H14V14Z" fill="currentColor" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M11 3H13V1H15V3H21V9H23V11H21V13H23V15H21V21H15V23H13V21H11V23H9V21H3V15H1V13H3V11H1V9H3V3H9V1H11V3ZM8 16H16V8H8V16Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+/** Adapted from Simple Icons for the 20px card mark. */
+export function SnapdragonIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <g transform="translate(2 2) scale(0.8333)">
+        <path
+          d="M12 .016h-.351c-3.223.128-6.862 2.202-7.596 5.49-.032.127-.191.127-.223 0-.16-.799-.128-1.66.096-2.394a12.645 12.645 0 0 0-1.82 2.074 6.473 6.473 0 0 0-.638 1.34c-.447 1.405-.287 3.096.702 4.245.926 1.085 2.394 1.468 3.575 2.202 1.18.703 2.202 1.66 2.68 3 .511 1.405.416 3-.127 4.373-.032.127-.223.095-.223-.064.127-2.01-.894-3.894-2.777-4.787-.99-.447-2.106-.639-3.096-1.117C1.31 13.963.16 13.133 0 12.048c0 6.574 5.362 11.936 12 11.936 6.607 0 12-5.362 12-12S18.607.016 12 .016M16.349 21.227C17.155 20.223 17.936 18.658 17.936 16.196c0-3.191-2.01-5.33-4.276-6.382C11.107 8.569 8.33 7.93 8.33 4.675C8.33 3.302 9.713 1.832 11.851 1.801A10.2 10.2 0 0 1 16.349 21.227Z"
+          fill="currentColor"
+        />
+      </g>
     </svg>
   )
 }
