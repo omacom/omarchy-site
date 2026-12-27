@@ -15,7 +15,7 @@ export function ManualChapterView({ data }: { data: ChapterData }) {
   return (
     <div className="manual-chapter">
       <article>
-        <PageHeading title={t('Manual')} as="p" />
+        <PageHeading title={t('Manual')} as="p" to="/manual/" />
         <h1 className="mx-auto w-full max-w-(--measure) text-3xl font-semibold tracking-tight text-text">
           {chapter.title}
         </h1>

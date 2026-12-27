@@ -1,13 +1,13 @@
 import { t } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
-import { NewsHeader } from '@/components/NewsHeader'
+import { PageHeading } from '@/components/PageHeading'
 import type { NewsPost, NewsSummary } from '@/lib/news'
 
 export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
   return (
     <main className="mx-auto max-w-[calc(var(--measure)+3rem)] px-4 py-8 sm:px-6">
-      <NewsHeader />
+      <PageHeading title={t('News')} to="/news/" />
 
       <ul className="divide-y divide-border-subtle [&>li:first-child>a]:pt-0">
         {news.map((post) => {
@@ -45,7 +45,7 @@ export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
 export function NewsPostPage({ post }: { post: NewsPost }) {
   return (
     <main className="mx-auto max-w-[calc(var(--measure)+3rem)] px-4 py-8 sm:px-6">
-      <NewsHeader article />
+      <PageHeading title={t('News')} as="p" to="/news/" />
       <article>
         <header>
           <p className="font-mono text-xs text-text-muted">
