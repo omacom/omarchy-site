@@ -1,5 +1,5 @@
 import { searchable, t } from '@/i18n/site'
-import { date, region, type DateFormatName } from '@/i18n/format'
+import { date, monthIndex, region, type DateFormatName } from '@/i18n/format'
 import { PageHeading } from '@/components/PageHeading'
 import { useEffect, useState } from 'react'
 import { MeetupCover } from '@/components/MeetupCover'
@@ -190,18 +190,28 @@ export function MeetupsPage({
 
   const [active, setActive] = useState<string | null>(null)
 
-  const months: { name: string; id: string; meetups: Meetup[] }[] = []
+  // Around the first, Auckland can be a month ahead of Los Angeles.
+  const months: {
+    name: string
+    id: string
+    order: number
+    meetups: Meetup[]
+  }[] = []
   for (const meetup of upcoming) {
-    const name = inZone(meetup, 'monthYear')
-    const last = months.at(-1)
-    if (last && last.name === name) last.meetups.push(meetup)
-    else
+    const order = monthIndex(new Date(meetup.start), meetup.timezone || 'UTC')
+    const month = months.find((m) => m.order === order)
+    if (month) month.meetups.push(meetup)
+    else {
+      const name = inZone(meetup, 'monthYear')
       months.push({
         name,
         id: name.toLowerCase().replace(/\s+/g, '-'),
+        order,
         meetups: [meetup],
       })
+    }
   }
+  months.sort((a, b) => a.order - b.order)
 
   const calendar = (
     <a

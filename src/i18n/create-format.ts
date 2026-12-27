@@ -100,5 +100,10 @@ export function createFormat(data: IntlData) {
 
   const region = (code: string) => data.regions[code.toUpperCase()] ?? code
 
-  return { number, date, region }
+  function monthIndex(value: Date, timeZone: string) {
+    const { year, month } = fieldsIn(value, timeZone, data.calendar)
+    return year * 12 + month
+  }
+
+  return { number, date, region, monthIndex }
 }
