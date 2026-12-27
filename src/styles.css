@@ -2292,6 +2292,7 @@ h6 {
 
 .team-cluster {
   --team-time: 320ms;
+  --team-time-out: 240ms;
   --team-ease: cubic-bezier(0.33, 1, 0.68, 1);
   /* Face and gap: seven faces at their open spacing have to fit the content
      column, since that is the row's layout width even while it is pulled
@@ -2313,46 +2314,47 @@ h6 {
   }
 }
 .team-faces {
+  --team-pace: var(--team-time-out);
   margin-right: calc((var(--n) - 1) * -20px);
   transition: margin-right var(--team-time) var(--team-ease);
+}
+.team-faces:has([data-lit]) {
+  --team-pace: var(--team-time);
 }
 .team-face {
   --shift: 0px;
   z-index: var(--z);
   transform: translateX(calc(var(--i) * -20px + var(--shift)));
-  transition: transform var(--team-time) var(--team-ease);
+  transition: transform var(--team-pace) var(--team-ease);
 }
 .team-face a {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
   transition:
-    scale var(--team-time) var(--team-ease),
-    box-shadow 150ms ease-out,
+    scale var(--team-pace) var(--team-ease),
+    outline-color var(--team-pace) var(--team-ease),
     color 150ms ease-out;
 }
-.team-face[data-picked] {
+.team-face[data-lit] {
   z-index: 60;
 }
-.team-face[data-picked] a {
+.team-face[data-lit] a {
   scale: 1.15;
+  color: var(--color-text);
+  outline-color: var(--color-brand);
 }
-.team-face[data-picked] ~ .team-face {
+.team-face a:focus-visible {
+  outline-color: var(--color-ring);
+  outline-offset: 2px;
+  transition:
+    scale var(--team-pace) var(--team-ease),
+    color 150ms ease-out;
+}
+.team-face[data-lit] ~ .team-face {
   --shift: 14px;
 }
-.team-face:has(~ .team-face[data-picked]) {
+.team-face:has(~ [data-lit]) {
   --shift: -14px;
-}
-@media (hover: hover) {
-  .team-face:hover {
-    z-index: 60;
-  }
-  .team-face:hover a {
-    scale: 1.15;
-  }
-  .team-face:hover ~ .team-face {
-    --shift: 14px;
-  }
-  .team-face:has(~ .team-face:hover) {
-    --shift: -14px;
-  }
 }
 /* The first face stays put, so the row keeps its left edge. Listed after
    the parting rules, which it has to outrank. */
@@ -2378,7 +2380,43 @@ h6 {
   transform: none;
 }
 .team-named {
-  animation: team-named 200ms ease-out both;
+  animation: team-named 200ms ease-out;
+  transition:
+    opacity 200ms ease-out,
+    translate 200ms ease-out;
+}
+.team-named[data-gone] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 2px;
+  transition:
+    opacity 150ms ease-out,
+    translate 150ms ease-out,
+    visibility 0s 150ms;
+}
+/* Only the faces and the name shown take the pointer, not the room kept for
+   them. The faces reach across the gaps and the name up to the faces. */
+.team-reach {
+  pointer-events: none;
+}
+.team-face,
+.team-named {
+  pointer-events: auto;
+}
+/* On small faces the extra reach would cover the next face's center. */
+@media (hover: hover) and (min-width: 430px) {
+  .team-face::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--team-gap) / -2) -8px;
+  }
+}
+.team-named::before {
+  content: '';
+  position: absolute;
+  inset: -0.75rem 0 100%;
 }
 @keyframes team-named {
   from {
@@ -2389,8 +2427,9 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .team-faces,
   .team-face,
-  .team-face a {
-    transition: none;
+  .team-face a,
+  .team-named {
+    transition: none !important;
   }
   .team-named {
     animation: none;
