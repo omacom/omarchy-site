@@ -155,9 +155,12 @@ test('text, links and the word can all be read on their grounds', () => {
         )
     }
     // Every cell the word draws, after shading, not only the flag colours
-    // it starts from.
+    // it starts from, and the home page's drawn word where it has one.
     const field = tokens['--t-field-bg']
-    for (const cell of new Set(gridFromToken(tokens['--t-word-grid']).flat()))
+    const words = { ...tokens, ...drawnWord(theme) }['--t-word-grid']
+    for (const cell of new Set(
+      [tokens['--t-word-grid'], words].flatMap(gridFromToken).flat(),
+    ))
       if (cell.toLowerCase() !== field)
         assert.ok(
           contrast(cell, field) >=

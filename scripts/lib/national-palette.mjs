@@ -213,7 +213,8 @@ const GREYS = {
     surface2: 0.955,
     borderSubtle: 0.915,
     borderStrong: 0.78,
-    field: 0.93,
+    // A white flag's field stays white behind its word.
+    field: 1,
     text: 0.22,
     secondary: 0.32,
     muted: 0.43,
@@ -589,7 +590,9 @@ const fillSvg = (boxes) =>
 export function drawnWord(theme) {
   const file = new URL(`${theme.id}.json`, DRAWN)
   if (!existsSync(file)) return {}
-  const { grid, at, fill } = JSON.parse(readFileSync(file, 'utf8'))
+  const { ground, grid, at, fill } = JSON.parse(readFileSync(file, 'utf8'))
+  if (ground !== theme.ground)
+    throw new Error(`${theme.id}: its word is drawn for a ${ground} ground`)
   const tokens = {
     '--t-word': gridCss(gridFromToken(grid)),
     '--t-word-grid': grid,
