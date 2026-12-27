@@ -1,21 +1,11 @@
 #!/usr/bin/env node
-/**
- * The world's countries as SVG paths, and a place on them for every meetup,
- * for the meetups page. Built here, at build time, from Natural Earth's
- * country shapes (the world-atlas package) and src/data/meetups.json, into
- * src/data/meetup-map.json: one path per country, by its two-letter code,
- * and each pin's position, so the page draws it as an inline SVG in the
- * theme's own inks and the browser never loads a map library. Equal Earth,
- * so no country is drawn at a size it does not have.
- *
- * Run: node scripts/meetup-map.mjs   (part of npm run port)
- */
+// Project the land and meetup pins for npm run port and npm run refresh-data.
 import { readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { geoEqualEarth, geoPath } from 'd3-geo'
-import { feature } from 'topojson-client'
+import { merge } from 'topojson-client'
 
 const require = createRequire(import.meta.url)
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -25,16 +15,15 @@ const DATA = path.join(ROOT, 'src/data')
 const WIDTH = 1000
 
 const atlas = require('world-atlas/countries-110m.json')
-const countries = require('world-countries')
 const meetups = JSON.parse(
   await readFile(path.join(DATA, 'meetups.json'), 'utf8'),
 )
 
-// Natural Earth names countries by their numeric code; the site by their
-// two-letter one.
-const alpha2 = new Map(countries.map((c) => [c.ccn3, c.cca2]))
-const land = feature(atlas, atlas.objects.countries)
-land.features = land.features.filter((f) => f.id !== '010')
+// Leave out Antarctica, keeping even the countries without a numeric code.
+const land = merge(
+  atlas,
+  atlas.objects.countries.geometries.filter((g) => g.id !== '010'),
+)
 
 const projection = geoEqualEarth().fitWidth(WIDTH, land)
 const [[, top], [, bottom]] = geoPath(projection).bounds(land)
@@ -43,17 +32,28 @@ projection.translate([
   projection.translate()[0],
   projection.translate()[1] - top,
 ])
-const draw = geoPath(projection, null)
-const round = (d) =>
-  d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n) * 10) / 10))
 
-const shapes = []
-for (const f of land.features) {
-  const code = alpha2.get(f.id)
-  const d = draw(f)
-  if (!code || !d) continue
-  shapes.push({ id: code, d: round(d) })
-}
+// Start each ring at an absolute point, then store short relative steps.
+// Subtract in integer tenths so rounding errors never accumulate.
+let outline = ''
+let x, y
+geoPath(projection, {
+  moveTo(a, b) {
+    x = Math.round(a * 10)
+    y = Math.round(b * 10)
+    outline += `M${x / 10},${y / 10}`
+  },
+  lineTo(a, b) {
+    const nextX = Math.round(a * 10)
+    const nextY = Math.round(b * 10)
+    outline += `l${(nextX - x) / 10},${(nextY - y) / 10}`
+    x = nextX
+    y = nextY
+  },
+  closePath() {
+    outline += 'z'
+  },
+})(land)
 
 const pins = []
 for (const event of meetups.events) {
@@ -69,8 +69,6 @@ for (const event of meetups.events) {
 
 await writeFile(
   path.join(DATA, 'meetup-map.json'),
-  JSON.stringify({ width: WIDTH, height: HEIGHT, countries: shapes, pins }),
+  JSON.stringify({ width: WIDTH, height: HEIGHT, outline, pins }),
 )
-console.log(
-  `meetup-map.json: ${shapes.length} countries, ${pins.length} pins, ${WIDTH}x${HEIGHT}`,
-)
+console.log(`meetup-map.json: ${pins.length} pins, ${WIDTH}x${HEIGHT}`)

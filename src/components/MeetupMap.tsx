@@ -70,14 +70,6 @@ export function boxAround(points: { x: number; y: number }[]): MapBox {
 /** Where the pins are on the map, by meetup. */
 export const PIN_AT = new Map(mapData.pins.map((p) => [p.id, p]))
 
-/** The countries the map draws, by code. */
-export const COUNTRIES_DRAWN = new Set(mapData.countries.map((c) => c.id))
-
-/** Every country as one shape in one colour, so the land reads as continents
- *  without borders, shading, or the hairline seams separate shapes leave
- *  where their edges meet. */
-const LAND = mapData.countries.map((c) => c.d).join('')
-
 export function MeetupMap({
   pins,
   box,
@@ -174,7 +166,7 @@ export function MeetupMap({
             transformOrigin: '0 0',
           }}
         >
-          <path d={LAND} className="fill-surface-2" />
+          <path d={mapData.outline} className="fill-surface-2" />
           {placed.map((pin) => {
             const delay = (orderOf.get(pin.id) ?? 0) * 35
             const r = (pin.past ? 2.2 : pin.shown ? 4 : 2.8) * k
