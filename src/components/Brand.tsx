@@ -1,4 +1,6 @@
 import { NOT_FOUND_HEIGHT, NOT_FOUND_WIDTH } from '@/data/not-found-bitmap'
+import { WORDMARK_HEIGHT, WORDMARK_WIDTH } from '@/data/wordmark-bitmap'
+import { WORD_MARGIN } from '@/lib/word-margin'
 import { cn } from '@/lib/utils'
 
 /** The square-spiral glyph from public/brand/omarchy-logo.svg, inlined. The
@@ -115,6 +117,15 @@ export function OmarchyWordmark({
   background,
   ...rest
 }: WordmarkProps) {
+  const hero = rest['data-hero-wordmark']
+  const emblem = hero ? 'var(--t-word-emblem, none), ' : ''
+  const fill = hero ? 'var(--t-word-fill, none), ' : ''
+  const mask = `${emblem}${fill}url(/brand/omarchy-wordmark.svg) 0 0 / 100% 100% no-repeat`
+  const word = {
+    background: `${emblem}${background ?? ''} currentColor`,
+    mask,
+    WebkitMask: mask,
+  }
   return (
     <div
       role={label ? 'img' : undefined}
@@ -123,17 +134,26 @@ export function OmarchyWordmark({
       className={className}
       style={{
         aspectRatio: '4131 / 950',
-        backgroundColor: 'currentColor',
-        backgroundImage: background,
-        maskImage: 'url(/brand/omarchy-wordmark.svg)',
-        maskRepeat: 'no-repeat',
-        maskSize: '100% 100%',
-        WebkitMaskImage: 'url(/brand/omarchy-wordmark.svg)',
-        WebkitMaskRepeat: 'no-repeat',
-        WebkitMaskSize: '100% 100%',
+        ...(hero ? { position: 'relative' } : word),
       }}
       {...rest}
-    />
+    >
+      {hero && (
+        <>
+          <div style={{ position: 'absolute', inset: 0, ...word }} />
+          {/* Keep the four trigrams outside the word's mask. */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: `${(-100 * WORD_MARGIN) / WORDMARK_HEIGHT}% ${(-100 * WORD_MARGIN) / WORDMARK_WIDTH}%`,
+              background:
+                'var(--t-word-around, none) 0 0 / 100% 100% no-repeat',
+              pointerEvents: 'none',
+            }}
+          />
+        </>
+      )}
+    </div>
   )
 }
 

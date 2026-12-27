@@ -684,6 +684,7 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     colors: { green: '#01411C', white: '#FFFFFF' },
     base: 'green',
     button: { fill: 'white', label: ['green'] },
+    hot: 'green',
     word: { bands: [['white', 19]] },
   },
   {
@@ -842,7 +843,7 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     colors: { red: '#E30A17', white: '#FFFFFF' },
     base: 'red',
     button: { fill: 'red', label: ['white'] },
-    hot: 'white',
+    hot: 'red',
     word: { bands: [['white', 19]] },
   },
   {
