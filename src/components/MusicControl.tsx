@@ -276,6 +276,7 @@ export function MusicControl({ path = '/' }: { path?: string }) {
       <input
         ref={range}
         type="range"
+        dir="ltr"
         min={0}
         max={1000}
         step={5}
