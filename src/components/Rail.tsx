@@ -241,6 +241,8 @@ export function useRail<T extends HTMLElement = HTMLDivElement>({
   const onPointerMove = (e: ReactPointerEvent) => {
     const d = drag.current
     if (!d.active || e.pointerId !== d.id) return
+    // Let go outside the rail, before the pointer was captured.
+    if (!e.buttons) return endDrag()
     const el = scroller.current
     if (!el) return
     const now = performance.now()
