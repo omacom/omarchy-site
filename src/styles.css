@@ -1069,6 +1069,10 @@ html {
     outline: 2px solid var(--t-brand);
     outline-offset: 2px;
   }
+  /* In-page links move focus to their section: no ring around all of it. */
+  .home [tabindex='-1']:focus-visible {
+    outline: none;
+  }
 }
 
 /* Inset focus outlines to avoid clipping inside scroll containers. */

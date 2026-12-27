@@ -31,6 +31,9 @@ export function useHashLink(hash: string) {
     // Honours the scroll-margin-top that holds the section clear of the bar.
     claimNextHashScroll()
     scrollToAnchor(target, true)
+    // So the next Tab continues from the section, not from the link.
+    target.tabIndex = -1
+    target.focus({ preventScroll: true })
     // Replaced, not pushed: pressing the same button three times should not
     // put three entries in the reader's history.
     void navigate({ to: '/', hash, replace: true, resetScroll: false })
