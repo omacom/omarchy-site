@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { t, language, locale } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useState } from 'react'
@@ -35,6 +36,7 @@ import {
 } from '@/components/SectionHeading'
 import { TeamClusters } from '@/components/TeamClusters'
 import { PatronHighlights } from '@/components/PatronHighlights'
+import { FoundationWork } from '@/components/FoundationWork'
 import { MeetupShowcase } from '@/components/MeetupShowcase'
 import { ThemeShowcase } from '@/components/ThemeShowcase'
 import { VideoCarousel } from '@/components/VideoCarousel'
@@ -588,6 +590,12 @@ export function HomePage({ data }: { data: HomeData }) {
       <ArrowRightIcon className="rtl:-scale-x-100" />
     </Link>
   )
+  const aboutFoundation = (
+    <Link to="/$/" params={{ _splat: 'foundation' }} className={sectionLink}>
+      {t('About the foundation')}
+      <ArrowRightIcon className="rtl:-scale-x-100" />
+    </Link>
+  )
   const allMeetups = (
     <Link to="/meetups/" className={sectionLink}>
       {t('All meetups')}
@@ -741,7 +749,7 @@ export function HomePage({ data }: { data: HomeData }) {
 
       <section id="about">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-28">
-          <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div className="grid gap-8 md:grid-cols-[1.35fr_1fr] md:gap-10 lg:gap-20">
             <div>
               <h2
                 data-typed-block
@@ -791,7 +799,7 @@ export function HomePage({ data }: { data: HomeData }) {
               </p>
             </div>
 
-            <div className="lg:justify-self-end lg:self-center lg:[&>figure]:-mt-[3px]">
+            <div className="md:justify-self-end md:self-center md:[&>figure]:-mt-[3px]">
               <DhhQuote />
             </div>
           </div>
@@ -1078,33 +1086,45 @@ export function HomePage({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <section id="teams" className="border-t border-border-subtle">
+      <section id="behind-omarchy" className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
           <SectionHeading
-            anchor="teams"
+            anchor="behind-omarchy"
             title={t('It takes a village to raise a distro')}
+            description={t(
+              'The people who build Omarchy, the patrons who pay for it, and the people and projects the foundation funds.',
+            )}
+          />
+          <VillagePart
+            id="teams"
+            title={t('Who builds it')}
             description={t(
               'Omarchy Core sets the direction, the Security team keeps your system safe, Design shapes how it looks and feels, Omarchy M brings it to the Mac, and the Rangers help others find their way.',
             )}
             action={allTeams}
-          />
-          <TeamClusters />
-          <SectionActions>{allTeams}</SectionActions>
-        </div>
-      </section>
-
-      <section id="patrons" className="border-t border-border-subtle">
-        <div className="mx-auto max-w-6xl px-4 py-12 lg:py-24 sm:px-6">
-          <SectionHeading
-            anchor="patrons"
+          >
+            <TeamClusters className="mt-6 lg:mt-8" />
+          </VillagePart>
+          <VillagePart
+            id="patrons"
             title={t('Backed by the oligarchy')}
             description={t(
               "The billionaires, mere millionaires, and corporations funding the lion's share of the development, maintenance, and spread of Omarchy.",
             )}
             action={allPatrons}
-          />
-          <PatronHighlights />
-          <SectionActions>{allPatrons}</SectionActions>
+          >
+            <PatronHighlights />
+          </VillagePart>
+          <VillagePart
+            id="foundation"
+            title={t('Funded by the foundation')}
+            description={t(
+              'Among what the Omacom Foundation pays for: full-time staff, sponsorships of the projects Omarchy stands on, and artists in residence.',
+            )}
+            action={aboutFoundation}
+          >
+            <FoundationWork />
+          </VillagePart>
         </div>
       </section>
 
@@ -1209,5 +1229,41 @@ function DhhQuote() {
         </a>
       </figcaption>
     </figure>
+  )
+}
+
+/** A part of the village section, with its own anchor and link. */
+function VillagePart({
+  id,
+  title,
+  description,
+  action,
+  children,
+}: {
+  id: string
+  title: string
+  description: string
+  action: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <div
+      id={id}
+      className="mt-12 scroll-mt-24 border-t border-border-subtle pt-8 lg:mt-16 lg:pt-10"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h3 className="text-lg font-semibold tracking-tight text-text">
+            <SectionAnchor anchor={id}>{title}</SectionAnchor>
+          </h3>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-text-secondary [text-wrap:pretty]">
+            {description}
+          </p>
+        </div>
+        <div className="hidden shrink-0 sm:block">{action}</div>
+      </div>
+      {children}
+      <SectionActions>{action}</SectionActions>
+    </div>
   )
 }
