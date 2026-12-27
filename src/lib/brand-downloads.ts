@@ -38,7 +38,10 @@ async function themedAsset(link: HTMLAnchorElement, preview: HTMLElement) {
   gradient.setAttribute('x2', String(x))
   gradient.setAttribute('y1', String(y))
   gradient.setAttribute('y2', String(y + height))
-  const boundaries = [0, 26.316, 36.842, 57.895, 73.684, 100]
+  // The wordmark and OMA split 4·3·4·3·5, the square logo's 15 cells 4·2·3·2·4.
+  const boundaries = link.pathname.startsWith('/brand/omarchy-logo.')
+    ? [0, 26.667, 40, 60, 73.333, 100]
+    : [0, 21.053, 36.842, 57.895, 73.684, 100]
   colors.forEach((color, index) => {
     for (const offset of [boundaries[index], boundaries[index + 1]]) {
       const stop = document.createElementNS(SVG_NS, 'stop')
