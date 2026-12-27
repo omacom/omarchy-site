@@ -258,6 +258,8 @@ const FIELD_DENSITY = 0.3
 const CLEAR_REACH = 150
 const HUSH_REACH = 96
 const CLEAR_CURVE = 3
+/** The cells the hero's resting field leaves dark around its word and copy. */
+const HUSH_CELLS = 2
 
 type Props = {
   /** Fired once the field has painted, so the SSR wordmark can step aside. */
@@ -620,17 +622,23 @@ export function HeroPixelField({
       }
       if (!share(grid.below)) share(grid.top + glyph.height)
 
-      const quietBoxes = isHero
-        ? []
-        : quietElements
-            .map((el) => el.getBoundingClientRect())
-            .filter((rect) => rect.width >= 1 && rect.height >= 1)
-            .map((rect) => ({
-              l: (rect.left - box.left) * dpr,
-              t: (rect.top - box.top) * dpr,
-              r: (rect.right - box.left) * dpr,
-              b: (rect.bottom - box.top) * dpr,
-            }))
+      const quietBoxes = (
+        isHero
+          ? [
+              ...sectionEl!.querySelectorAll(
+                '[data-hero-wordmark], [data-hero-quiet] > *',
+              ),
+            ]
+          : quietElements
+      )
+        .map((el) => el.getBoundingClientRect())
+        .filter((rect) => rect.width >= 1 && rect.height >= 1)
+        .map((rect) => ({
+          l: (rect.left - box.left) * dpr,
+          t: (rect.top - box.top) * dpr,
+          r: (rect.right - box.left) * dpr,
+          b: (rect.bottom - box.top) * dpr,
+        }))
       const clearReach = CLEAR_REACH * dpr
       const clearOf = (x: number, y: number) => {
         if (quietBoxes.length === 0) return 1
@@ -638,9 +646,13 @@ export function HeroPixelField({
         for (const q of quietBoxes) {
           const dx = Math.max(q.l - x, 0, x - q.r)
           const dy = Math.max(q.t - y, 0, y - q.b)
-          const dist = Math.sqrt(dx * dx + dy * dy)
+          const dist = isHero
+            ? Math.max(dx / wmCW, dy / wmCH)
+            : Math.sqrt(dx * dx + dy * dy)
           if (dist < nearest) nearest = dist
         }
+        // From a cell's middle, so half a cell more.
+        if (isHero) return nearest > HUSH_CELLS + 0.49 ? 1 : 0
         if (nearest >= clearReach) return 1
         return (nearest / clearReach) ** CLEAR_CURVE
       }
