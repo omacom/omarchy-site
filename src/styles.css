@@ -1126,6 +1126,12 @@ body {
   --pxr: var(--pxr-fit, calc(var(--pxc) * 50 / 51));
 }
 
+/* On a dark theme the headline adds its light to the field, so a stamp that
+   bursts under it lights it up. Light can't draw a light theme's dark text. */
+[data-scheme='dark'] [data-hero-blend] {
+  mix-blend-mode: plus-lighter;
+}
+
 /* No 300ms double-tap-zoom wait on anything you can press */
 a,
 button,

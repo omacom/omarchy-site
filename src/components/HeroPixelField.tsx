@@ -313,6 +313,13 @@ export function HeroPixelField({
     const noise = buildNoise(0x9ece6a)
     const jitter = buildJitter(0x0a1f14)
 
+    /** For styles.css, which can't read the color-scheme from a selector. */
+    const markScheme = () => {
+      const hero = host.closest<HTMLElement>('[data-hero-sentinel]')
+      const { colorScheme } = getComputedStyle(document.documentElement)
+      if (hero) hero.dataset.scheme = colorScheme
+    }
+    markScheme()
     let palette = readPalette()
 
     /** A CSS colour as [r, g, b], or null if it is not a plain hex/rgb. */
@@ -448,6 +455,7 @@ export function HeroPixelField({
 
     const onTheme = () => {
       palette = readPalette()
+      markScheme()
       buildRamp()
       buildRestInks()
       if (reducedMotion) draw(lastDraw)
