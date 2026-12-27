@@ -74,7 +74,7 @@ function Card({
   return (
     <div
       ref={innerRef}
-      className="ring-elevation flex flex-col bg-surface p-6"
+      className="ring-elevation ring-elevation-hover relative flex flex-col bg-surface p-6"
     >
       <div className="hidden md:block">{icon}</div>
       {children}
@@ -85,8 +85,9 @@ function Card({
 const number =
   'flex items-center gap-3 font-sans text-3xl font-semibold tracking-tight text-text tabular-nums md:mt-4'
 const label = 'mt-1 block text-sm text-text-secondary'
+// Stretched over its card, so the whole card is the link.
 const more =
-  'mt-auto self-start pt-4 text-[13px] font-medium text-brand underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+  'mt-auto self-start pt-4 before:absolute before:inset-0 text-[13px] font-medium text-brand underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
 export function Figures() {
   const { foundation, downloads, github } = momentum
