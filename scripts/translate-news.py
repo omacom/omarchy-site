@@ -80,6 +80,9 @@ class Structure(HTMLParser):
 
     def start(self, kind, tag, attrs):
         # Attribute names and all non-translatable values must remain identical.
+        # A video's label may be translated, but not blanked.
+        if tag == 'video':
+            attrs = [(k, bool((v or '').strip()) if k == 'aria-label' else v) for k, v in attrs]
         normalized = sorted(((k, None if k in ('alt', 'title') else v) for k, v in attrs), key=lambda item: item[0])
         self.events.append((kind, tag, normalized))
         self.references.extend((k, v) for k, v in attrs if k in ('href', 'src'))
@@ -229,7 +232,7 @@ Translate the entire article, not a summary. Preserve the author's casual voice,
 all facts, amounts, names, product names, and every paragraph. Translate ordinary
 prose, language names, conjunctions, and accessible alt/title descriptions naturally.
 Preserve the complete ordered HTML tag structure and every attribute, except that
-existing alt and title attribute text may be translated. Preserve every href/src
+existing alt, title and video aria-label text may be translated. Preserve every href/src
 exactly. Do not add attributes, tags, or executable content. Preserve code, commands,
 filenames, keyboard shortcuts, actual Omarchy menu labels,
 video titles, and event names verbatim. Translate quoted prose while retaining attribution.

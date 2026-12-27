@@ -22,6 +22,17 @@ class ValidationTests(unittest.TestCase):
     def test_accepts_translated_text_and_accessible_attributes(self):
         self.assertEqual(worker.validate_translation(self.post, self.value), self.value)
 
+    def test_a_video_label_may_be_translated_but_not_lost(self):
+        video = '<p>Hi</p><video src="a.mp4" aria-label="{}"></video>'
+        post = {'title': 'Hi', 'html': video.format('The new lock screen')}
+        value = {'title': 'Salut', 'html': video.format('Le nouvel écran').replace('Hi', 'Salut')}
+        self.assertEqual(worker.validate_translation(post, value), value)
+        for html in (value['html'].replace('Le nouvel écran', ' '),
+                     value['html'].replace(' aria-label="Le nouvel écran"', ''),
+                     value['html'].replace('a.mp4', 'b.mp4')):
+            with self.subTest(html=html), self.assertRaises(worker.TranslationError):
+                worker.validate_translation(post, {'title': 'Salut', 'html': html})
+
     def test_rejects_changed_structure_links_and_executable_attributes(self):
         for html in [self.value['html'].replace('/one', '/two'),
                      self.value['html'].replace('/a.png', '/b.png'),
