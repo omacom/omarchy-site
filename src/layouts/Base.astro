@@ -10,7 +10,8 @@ import { ThemePicker } from '@/components/ThemePicker'
 import { SearchPalette } from '@/components/SearchPalette'
 import { PixelSnap } from '@/components/PixelSnap'
 import { MusicControl } from '@/components/MusicControl'
-import { themeInitScript } from '@/lib/theme'
+import { DEFAULT_THEME, themeInitScript } from '@/lib/theme'
+import { themeHead } from '@/astro/theme-head'
 import { etchInitScript } from '@/lib/etch'
 import { socialImage, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
@@ -28,6 +29,8 @@ export interface Props {
   type?: 'website' | 'article'
   robots?: string
   published?: string
+  /** The page opens on a full-height hero the header sits over (home, 404). */
+  hero?: boolean
 }
 
 const {
@@ -37,8 +40,11 @@ const {
   type = 'website',
   robots,
   published,
+  hero = false,
 } = Astro.props
 const url = `${SITE_URL}${path}`
+const chrome = themeHead(DEFAULT_THEME)
+const chromeGround = hero ? 'field-bg' : 'bg'
 const ogImage = socialImage(path)
 
 // The font subsets this edition's own text is set in, preloaded ahead of the
@@ -82,9 +88,9 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.url} />
     <meta name="twitter:image:alt" content={ogImage.alt} />
-    <meta name="theme-color" content="#1a1b26" />
+    <meta name="theme-color" content={chrome[chromeGround]} data-ground={chromeGround} />
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="300x300" />
-    <link rel="icon" href="/brand/omarchy-logo.svg" type="image/svg+xml" data-theme-icon transition:persist="theme-icon" />
+    <link rel="icon" href={chrome.favicon} type="image/svg+xml" data-theme-icon transition:persist="theme-icon" />
     <link rel="canonical" href={url} />
     <link
       rel="alternate"

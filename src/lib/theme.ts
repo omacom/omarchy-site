@@ -1,6 +1,7 @@
 import { inlineJson } from './inline-json'
 
 import { OMARCHY_MARK_PATH } from '@/components/Brand'
+import { FIELD_SHADES, faviconHref, faviconSvg } from '@/lib/favicon'
 import { runThemeViewTransition } from '@/lib/theme-transition'
 
 import { HOME_THEME, SITE_THEMES } from './site-themes.ts'
@@ -15,12 +16,19 @@ export const THEME_EVENT = 'omarchy-theme'
 export const OPEN_PICKER_EVENT = 'omarchy-open-picker'
 /** Fired with detail { open } whenever the picker opens or closes. */
 export const PICKER_STATE_EVENT = 'omarchy-picker-state'
+// Keep both backgrounds and the icon together for reloads before CSS arrives.
+const CHROME_KEY = 'omarchy-site-chrome'
 
-/** Apply the saved palette before paint, or the default for anyone who hasn't picked one.
- * The favicon is owned outside React so replacing it cannot break reconciliation. */
 export const themeInitScript = `(function(){var t=${inlineJson(DEFAULT_THEME)};try{var s=localStorage.getItem(${inlineJson(THEME_KEY)});if(${inlineJson(
   SITE_THEMES.map((t) => t.id),
-)}.indexOf(s)>=0)t=s}catch(e){}document.documentElement.dataset.theme=t;if(!document.querySelector('link[rel="icon"][data-theme-icon]')){var l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='/brand/omarchy-logo.svg';l.setAttribute('data-theme-icon','');document.head.appendChild(l)}})()`
+)}.indexOf(s)>=0)t=s}catch(e){}document.documentElement.dataset.theme=t;
+try{
+  var c=JSON.parse(localStorage.getItem(${inlineJson(CHROME_KEY)}));
+  if(!c||c.theme!==t)return;
+  var m=document.querySelector('meta[name="theme-color"]'),l=document.querySelector('link[data-theme-icon]');
+  if(m&&c[m.dataset.ground])m.content=c[m.dataset.ground];
+  if(l&&c.icon.startsWith('data:image/svg+xml,')&&l.href!==c.icon)l.href=c.icon;
+}catch(e){}})()`
 
 export function readTheme(): string {
   try {
@@ -32,22 +40,38 @@ export function readTheme(): string {
   return DEFAULT_THEME
 }
 
-/** Replace the favicon link to invalidate browsers that cache it by element. */
 export function paintFavicon() {
-  const brand = getComputedStyle(document.documentElement)
-    .getPropertyValue('--color-brand')
-    .trim()
-  if (!brand) return
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200"><path fill="${brand}" fill-rule="evenodd" clip-rule="evenodd" d="${OMARCHY_MARK_PATH}"/></svg>`
-  const link = document.createElement('link')
-  link.rel = 'icon'
-  link.type = 'image/svg+xml'
-  link.setAttribute('data-theme-icon', '')
-  link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`
-  document
-    .querySelectorAll('link[rel="icon"][data-theme-icon]')
-    .forEach((old) => old.remove())
-  document.head.appendChild(link)
+  const root = document.documentElement
+  const style = getComputedStyle(root)
+  // Production CSS can shorten hex codes or use named colors.
+  const token = (name: string) => {
+    const rgb = toBytes(style.getPropertyValue(`--t-${name}`).trim())
+    return rgb && paint6(rgb)
+  }
+  const bands = FIELD_SHADES.map((shade) => token(`field-${shade}`))
+  if (!bands.every((color) => color !== null)) return
+  const icon = faviconHref(faviconSvg(bands, OMARCHY_MARK_PATH))
+  try {
+    localStorage.setItem(
+      CHROME_KEY,
+      JSON.stringify({
+        theme: root.dataset.theme,
+        icon,
+        bg: token('bg'),
+        'field-bg': token('field-bg'),
+      }),
+    )
+  } catch {
+    /* storage unavailable */
+  }
+  // Replace the element for browsers that cache it, preserving Astro's persist id.
+  const current = document.querySelector<HTMLLinkElement>(
+    'link[data-theme-icon]',
+  )
+  if (!current || current.href === icon) return
+  const link = current.cloneNode() as HTMLLinkElement
+  link.href = icon
+  current.replaceWith(link)
 }
 
 /**
