@@ -3,8 +3,6 @@
 # this renders them, at omarchy's latest public release, into
 # manual/ once a day and commits what changed, with each translation's
 # src/i18n/<code>/manual.json that the build makes from manual-translations/.
-# A new release changes manual/ with its translations, so that is what this
-# watches, and a new release reaches the site by the next morning.
 #
 # The render runs in Arch, like a hand run of bin/build-manual on Omarchy.
 # The script calls ImageMagick 7's `magick`, which Ubuntu does not ship.
@@ -59,6 +57,10 @@ jobs:
           git checkout --quiet FETCH_HEAD
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
       - name: Render the manual
         id: render
         run: |
@@ -78,7 +80,9 @@ jobs:
             echo "$removed"
             exit 1
           fi
-          if [ -z "$(git status --porcelain -- manual)" ]; then
+          # A translation can change on its own. Its rendered HTML is ignored.
+          python3 scripts/port_content.py
+          if [ -z "$(git status --porcelain -- manual src/data/manual.json src/i18n/*/manual.json)" ]; then
             echo "The manual is current."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -89,11 +93,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-
-      - uses: actions/setup-python@v7
-        if: steps.render.outputs.changed == 'true'
-        with:
-          python-version: '3.13'
 
       - name: Check the site builds with it
         if: steps.render.outputs.changed == 'true'
