@@ -92,7 +92,6 @@ export function LanguageSwitcher({ path }: { path: string }) {
             variant="ghost"
             size="icon"
             aria-label={`${t('Language')}: ${locale.name}`}
-            data-nav-glyph
             className="relative h-8 w-8 text-text-secondary transition-[background-color,transform] hover:text-text before:absolute before:-inset-1 lg:h-[calc(var(--pxr)*3)] lg:w-[calc(var(--pxr)*3)]"
           />
         }
