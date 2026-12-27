@@ -16,9 +16,13 @@ function usePixelField() {
   const [Field, setField] = useState<Field | null>(null)
   useEffect(() => {
     let cancelled = false
-    void import('./HeroPixelField').then((mod) => {
-      if (!cancelled) setField(() => mod.HeroPixelField)
-    })
+    void import('./HeroPixelField').then(
+      (mod) => {
+        if (!cancelled) setField(() => mod.HeroPixelField)
+      },
+      // No field, no entrance to hold the word for (etchInitScript).
+      () => document.documentElement.classList.remove('etch-pending'),
+    )
     return () => {
       cancelled = true
     }

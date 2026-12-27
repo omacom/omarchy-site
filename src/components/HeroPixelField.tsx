@@ -97,20 +97,10 @@ const SPRITE_CHARGE_GLOW = 0.4
 /** How far the sprite charges a stamp, as a share of a full hold: a
  * quick click's worth, never the bloom a long hold makes. */
 const SPRITE_STAMP_CHARGE = [0, 0.2] as const
-/**
- * Whether the head script kept the server-rendered word out of sight for
- * an effect to make it. Read from the mark the script leaves, not from the
- * hiding class, since the page lets that class go as soon as the word's own
- * hidden class is in place, and this field may well arrive later than that
- * when its chunk comes over the network. Read once, so the answer holds
- * for the page however many times the field is set up.
- */
-let heldAnswer: boolean | null = null
-function wordWasHeld() {
-  if (heldAnswer === null)
-    heldAnswer = document.documentElement.hasAttribute('data-etch-held')
-  return heldAnswer
-}
+/** Whether the head script (etchInitScript) still keeps the server's word
+ *  out of sight for an effect to make it. */
+const wordHeld = () =>
+  document.documentElement.classList.contains('etch-pending')
 
 const LASER_BANDS = [
   'crest',
@@ -398,13 +388,11 @@ export function HeroPixelField({
     let etch: Etch | null = null
     let etchPending = false
     // The entrance plays only if the word has been kept out of sight since
-    // the first paint (see etchInitScript). If the scripts arrived so late
-    // that the word had to be shown already, there is nothing to reveal,
-    // and the effects wait for a theme change instead. Answered once for
-    // the page: this setup runs again whenever the home page re-renders.
-    const held = wordWasHeld()
+    // the first paint (see etchInitScript). If the scripts or the engine
+    // arrive so late that the word had to be shown already, there is nothing
+    // to reveal, and the effects wait for a theme change instead.
     /** Until the first cut has begun, the word's cells stay dark. */
-    let awaitingFirstEtch = isHero && !reducedMotion && held
+    let awaitingFirstEtch = isHero && !reducedMotion && wordHeld()
     let etchToken = 0
     let disposed = false
     const spectrumOn = isHero && !reducedMotion
@@ -413,31 +401,47 @@ export function HeroPixelField({
     let beatPulse = 0
 
     let effect = effectFromLocation()
-    const beginEtch = () => {
+    /** Plays an effect: one asked for, or the entrance, which only plays
+     *  while the word is still held back. */
+    const beginEtch = (entrance = false) => {
       const token = ++etchToken
       etch?.free()
       etch = null
+      const current = () =>
+        token === etchToken && !disposed && (!entrance || wordHeld())
+      const wanted = async () => {
+        // Once shown, the server's word covers the canvas until that has
+        // faded in, so an effect waits for it to go.
+        while (
+          current() &&
+          slot &&
+          getComputedStyle(slot).visibility !== 'hidden'
+        )
+          await new Promise(requestAnimationFrame)
+        return current()
+      }
       void startEtch(
         glyph.rows,
         glyph.width,
         glyph.height,
         [palette.lit, palette.hover, palette.crest],
         resolveEffect(effect),
+        wanted,
       )
         .then((next) => {
           if (token !== etchToken || disposed) {
-            next.free()
+            next?.free()
             return
           }
           etch = next
-          awaitingFirstEtch = false
+          if (!entrance) awaitingFirstEtch = false
         })
         .catch((error: unknown) => {
           console.warn('etch: not played', error)
           awaitingFirstEtch = false
         })
     }
-    if (awaitingFirstEtch) beginEtch()
+    if (awaitingFirstEtch) beginEtch(true)
 
     const onEtch = (event: Event) => {
       const wanted = (event as CustomEvent<string>).detail
@@ -793,6 +797,12 @@ export function HeroPixelField({
         })
       }
 
+      // Shown by now, the word isn't taken away again for a late entrance.
+      if (awaitingFirstEtch && !wordHeld()) {
+        awaitingFirstEtch = false
+        etch?.free()
+        etch = null
+      } else if (etch) awaitingFirstEtch = false
       if (etch && !etch.advance(time)) {
         etch.free()
         etch = null
@@ -1258,7 +1268,8 @@ export function HeroPixelField({
       window.removeEventListener('contextmenu', onPointerCancel)
       if (isHero) window.dispatchEvent(new CustomEvent(GRID_CLEAR_EVENT))
     }
-  }, [onPainted, isHero])
+    // onPainted stays out, as the press handler does: it's called once.
+  }, [isHero])
 
   return (
     <canvas

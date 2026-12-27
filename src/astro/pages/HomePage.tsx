@@ -1,6 +1,6 @@
 import { t, language, locale } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AppleIcon,
   ArrowRightIcon,
@@ -514,19 +514,6 @@ export function HomePage({ data }: { data: HomeData }) {
   useEffect(() => {
     setEtchAsked(new URLSearchParams(window.location.search).has('etch'))
   }, [])
-  // The canvas cuts the word in as an entrance, so when it is going to, the
-  // server-rendered word steps aside at once rather than showing whole and
-  // then vanishing to be redrawn. Reduced motion keeps the plain handover.
-  useEffect(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      setPainted(true)
-  }, [])
-  // The class from the head kept the word hidden until now. It can only go
-  // once the word's own hidden class is in the DOM, before the next paint,
-  // or the word shows for a frame in between.
-  useLayoutEffect(() => {
-    if (painted) document.documentElement.classList.remove('etch-pending')
-  }, [painted])
 
   // The intro is decided in the head (heroIntroInitScript) and plays once
   // per session.
