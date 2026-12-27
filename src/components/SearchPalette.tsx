@@ -1,3 +1,4 @@
+import { resultCount } from '@/lib/result-count'
 import { t } from '@/i18n/site'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
@@ -352,8 +353,8 @@ export function SearchPalette() {
         <div className="sr-only" aria-live="polite">
           {query.trim() && index
             ? rows.length === 0
-              ? 'No matches'
-              : `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`
+              ? t('No matches')
+              : resultCount(rows.length)
             : ''}
         </div>
 
@@ -369,7 +370,7 @@ export function SearchPalette() {
                   <span className="text-text-secondary">{query.trim()}</span>.
                 </>
               ) : (
-                'Reading…'
+                t('Reading…')
               )}
             </p>
           ) : (

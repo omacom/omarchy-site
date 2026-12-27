@@ -27,7 +27,7 @@ function Preview({ id, name }: { id: string; name: string }) {
   return (
     <img
       src={previewSrc(id)}
-      alt={`${name} on the desktop`}
+      alt={t('{name} on the desktop', { name })}
       width={1200}
       height={675}
       decoding="async"

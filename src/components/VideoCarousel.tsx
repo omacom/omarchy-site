@@ -92,7 +92,11 @@ export function VideoCarousel({
             )}
             data-slide={i}
             aria-roledescription="slide"
-            aria-label={`${i + 1} of ${videos.length}: ${video.title}`}
+            aria-label={t('{position} of {count}: {title}', {
+              position: i + 1,
+              count: videos.length,
+              title: video.title,
+            })}
           >
             {narrow || playing === video.id ? (
               <iframe
@@ -102,7 +106,7 @@ export function VideoCarousel({
                     ...(playing === video.id ? { autoplay: '1' } : {}),
                   },
                 )}`}
-                title={`${video.title} by ${video.channel}`}
+                title={t('{title} by {channel}', video)}
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
@@ -115,8 +119,8 @@ export function VideoCarousel({
                 className="group relative block w-full cursor-grab text-left active:cursor-grabbing"
                 aria-label={
                   i === index
-                    ? `Play: ${video.title} by ${video.channel}`
-                    : `Show: ${video.title} by ${video.channel}`
+                    ? t('Play: {title} by {channel}', video)
+                    : t('Show: {title} by {channel}', video)
                 }
               >
                 <img

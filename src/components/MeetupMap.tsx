@@ -164,7 +164,7 @@ export function MeetupMap({
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="group"
-        aria-label="Where the meetups are, on a map of the world"
+        aria-label={t('Where the meetups are, on a map of the world')}
         className="block h-auto w-full overflow-hidden"
       >
         <g
@@ -193,7 +193,10 @@ export function MeetupMap({
                     ? { animationDelay: `${delay}ms` }
                     : undefined
                 }
-                aria-label={`${pin.title}, ${pin.when}, on Luma`}
+                aria-label={t('{title}, {when}, on Luma', {
+                  title: pin.title,
+                  when: pin.when,
+                })}
                 onMouseEnter={() => onActive(pin.id)}
                 onMouseLeave={() => onActive(null)}
                 onFocus={() => onActive(pin.id)}
@@ -281,13 +284,14 @@ export function MeetupMap({
               {hovered.where ? (
                 <p className="truncate font-mono text-xs text-text-muted">
                   {hovered.where}
-                  {hovered.approximate ? ' · about' : ''}
+                  {hovered.approximate ? ` · ${t('about')}` : ''}
                 </p>
               ) : null}
             </div>
           </div>
           <p className="border-t border-border-subtle px-3 py-1.5 font-mono text-[11px] text-text-muted">
-            {hovered.past ? t('Already happened') : 'Coming up'} · opens on Luma
+            {hovered.past ? t('Already happened') : t('Coming up')} ·{' '}
+            {t('opens on Luma')}
           </p>
         </div>
       ) : null}

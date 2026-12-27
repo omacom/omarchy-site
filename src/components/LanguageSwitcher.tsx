@@ -1,3 +1,4 @@
+import { resultCount } from '@/lib/result-count'
 import { Popover } from '@base-ui/react/popover'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { GlobeIcon } from '@/components/icons/GlobeIcon'
@@ -151,7 +152,7 @@ export function LanguageSwitcher({ path }: { path: string }) {
               {query.trim()
                 ? rows.length === 0
                   ? languageMenuCopy.none
-                  : `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`
+                  : resultCount(rows.length)
                 : ''}
             </div>
 
