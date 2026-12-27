@@ -173,6 +173,9 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
       document.addEventListener('astro:before-swap', (event) => {
         const { newDocument, viewTransition } = event as TransitionBeforeSwapEvent
         viewTransition.skipTransition()
+        // The swap copies the incoming page's attributes onto <html>. Without
+        // the palette among them, colors fade over from the default theme.
+        newDocument.documentElement.dataset.theme = readTheme()
         // Going back or forward, the router scrolls to where the reader was.
         // Smoothly, that would be a glide down from the top.
         newDocument.documentElement.style.scrollBehavior = 'auto'
@@ -188,10 +191,6 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
           },
           { once: true },
         )
-      })
-      // Restore the selected palette before the incoming page is painted.
-      document.addEventListener('astro:after-swap', () => {
-        document.documentElement.dataset.theme = readTheme()
       })
     </script>
   </body>
