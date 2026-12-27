@@ -22,7 +22,8 @@ const suffixNow = () => window.location.search + window.location.hash
  * hundred by that name, its English name or its code. The field is a combobox
  * over the list, so the arrows move a cursor down the rows while typing
  * continues, and Enter goes where the cursor is; the rows are still real links
- * for Tab and the pointer.
+ * for Tab and the pointer. It's drawn in cells of 11px, the hero's: rows are
+ * four tall, and the names, headings and search text share a column.
  */
 function LanguageList({
   path,
@@ -54,6 +55,7 @@ function LanguageList({
     if (!activeCode) return
     document
       .getElementById(`${id}-${activeCode}`)
+      ?.querySelector('a')
       ?.scrollIntoView({ block: 'nearest' })
   }, [activeCode, id])
 
@@ -85,8 +87,10 @@ function LanguageList({
 
   return (
     <>
-      <div className="flex h-11 shrink-0 items-center gap-2.5 border-b border-border-subtle px-4 noscript:hidden">
-        <SearchIcon className="size-4 shrink-0 text-text-muted" />
+      <div className="flex h-11 shrink-0 items-center gap-2.75 border-b border-border-subtle px-2.75 noscript:hidden">
+        <span className="flex size-5.5 shrink-0 items-center justify-center">
+          <SearchIcon className="size-4.5 text-text-muted" />
+        </span>
         <input
           ref={input}
           type="search"
@@ -105,7 +109,7 @@ function LanguageList({
           autoCorrect="off"
           spellCheck={false}
           enterKeyHint="go"
-          className="min-w-0 flex-1 bg-transparent text-sm text-text outline-none placeholder:text-text-muted [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent text-sm text-text outline-none placeholder:text-text-muted pointer-coarse:text-base [&::-webkit-search-cancel-button]:hidden"
         />
       </div>
 
@@ -117,12 +121,11 @@ function LanguageList({
           : ''}
       </div>
 
-      {/* A gutter for the bar, so the rows end before it rather than
-          running underneath it. */}
-      <ScrollArea scrollbarGutter>
+      {/* The bar shows for as long as the menu does, beside the rows. */}
+      <ScrollArea className="[&>[data-slot=scroll-area-scrollbar]]:opacity-100">
         <nav aria-label={t('Language')}>
           {rows.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-text-muted">
+            <p className="py-5.5 ps-11 pe-2.75 text-sm text-text-muted">
               {languageMenuCopy.none}
             </p>
           ) : (
@@ -130,7 +133,7 @@ function LanguageList({
               id={listId}
               role="listbox"
               aria-label={t('Language')}
-              className="py-1"
+              className="[[data-has-overflow-y]_&]:me-1.5"
             >
               {sections.map((section) => {
                 const heading =
@@ -146,7 +149,7 @@ function LanguageList({
                         role="presentation"
                         // Safari names some scripts its own way.
                         suppressHydrationWarning
-                        className="px-4 pt-3 pb-1 text-[11px] text-text-muted"
+                        className="flex h-8.25 items-end ps-11 pe-2.75 pb-1 text-[11px] text-text-muted"
                       >
                         {heading}
                       </li>
@@ -173,16 +176,16 @@ function LanguageList({
                             aria-current={
                               code === language ? 'true' : undefined
                             }
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring aria-current:bg-surface-2"
+                            className="flex h-11 items-center gap-2.75 px-2.75 text-sm focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring aria-current:bg-surface-2"
                           >
                             <span
                               aria-hidden="true"
-                              className="w-6 shrink-0 text-center text-xl leading-none"
+                              className="flex size-5.5 shrink-0 items-center justify-center text-[19px] leading-none"
                             >
                               {flag(entry.domain, entry.flag)}
                             </span>
-                            <span dir="auto" className="min-w-0 flex-1">
-                              {entry.name}
+                            <span className="min-w-0 flex-1 truncate">
+                              <bdi>{entry.name}</bdi>
                             </span>
                           </a>
                         </li>
@@ -199,10 +202,15 @@ function LanguageList({
   )
 }
 
+/** On a touch screen the field waits for a tap, as focus would raise the
+ *  keyboard over the list. */
+const typesHere = () => window.matchMedia('(pointer: fine)').matches
+
 /** The globe in the header. */
 export function LanguageSwitcher({ path }: { path: string }) {
   const [suffix, setSuffix] = useState('')
   const input = useRef<HTMLInputElement>(null)
+  const popup = useRef<HTMLDivElement>(null)
 
   return (
     <Popover.Root onOpenChange={(open) => open && setSuffix(suffixNow())}>
@@ -223,7 +231,13 @@ export function LanguageSwitcher({ path }: { path: string }) {
         <Popover.Positioner
           side="bottom"
           align="end"
-          sideOffset={10}
+          // Down to the bar's bottom edge (h-14).
+          sideOffset={({ anchor }) => (56 - anchor.height) / 2}
+          collisionPadding={16}
+          // Pinned to the window, as the bar is.
+          positionMethod="fixed"
+          // As the header, so it ends at the globe right to left too.
+          dir="ltr"
           className="z-[100]"
         >
           {/* The list scrolls inside the same ScrollArea the manual's chapter
@@ -236,10 +250,14 @@ export function LanguageSwitcher({ path }: { path: string }) {
               falls to a proportional system face rather than the generic
               monospace one. */}
           <Popover.Popup
-            initialFocus={input}
+            ref={popup}
+            initialFocus={() => (typesHere() ? input.current : popup.current)}
+            dir={locale.direction}
             style={{ fontFamily: 'var(--font-sans), system-ui' }}
-            className="flex h-[min(70svh,var(--available-height,70svh))] w-80 max-w-[calc(100vw-2rem)] flex-col border border-border-subtle bg-bg text-text shadow-xl"
+            className="flex h-[round(down,min(70svh,var(--available-height,70svh)),44px)] w-66 flex-col border border-border-subtle bg-bg text-text shadow-xl outline-none"
           >
+            {/* Points at the globe, as the tooltips do. */}
+            <Popover.Arrow className="-top-1.5 size-2.5 rotate-45 border-t border-l border-border-subtle bg-bg" />
             <Popover.Title className="sr-only">{t('Language')}</Popover.Title>
             <LanguageList path={path} suffix={suffix} input={input} />
           </Popover.Popup>
@@ -267,7 +285,7 @@ export function FooterLanguages({ path }: { path: string }) {
         type="button"
         popoverTarget={id}
         aria-label={`${t('Language')}: ${locale.name}`}
-        className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-text-secondary transition-colors duration-150 ease-out [anchor-name:--footer-language] hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap text-text-secondary transition-colors duration-150 ease-out [anchor-name:--footer-language] hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <GlobeIcon className="size-4" />
         <bdi>{locale.name}</bdi>
@@ -280,11 +298,11 @@ export function FooterLanguages({ path }: { path: string }) {
         onToggle={(event) => {
           if (event.newState === 'closed') return setClosed((n) => n + 1)
           setSuffix(suffixNow())
-          input.current?.focus()
+          if (typesHere()) input.current?.focus()
         }}
         style={{ fontFamily: 'var(--font-sans), system-ui' }}
         // Centered where a browser can't place it by the button.
-        className="start-[clamp(1rem,anchor(start),100%-21rem)] bottom-[calc(anchor(top)+0.5rem)] m-auto h-[min(70svh,100svh-10rem)] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-hidden border border-border-subtle bg-bg text-text shadow-xl [position-anchor:--footer-language] open:flex supports-[top:anchor(top)]:end-auto supports-[top:anchor(top)]:top-auto supports-[top:anchor(top)]:m-0"
+        className="start-[clamp(1rem,anchor(start),100%-17.5rem)] bottom-[max(1rem,anchor(top)+0.5rem)] m-auto h-[round(down,min(70svh,100svh-10rem),44px)] w-66 flex-col overflow-hidden border border-border-subtle bg-bg text-text shadow-xl [position-anchor:--footer-language] open:flex supports-[top:anchor(top)]:end-auto supports-[top:anchor(top)]:top-auto supports-[top:anchor(top)]:m-0"
       >
         <LanguageList key={closed} path={path} suffix={suffix} input={input} />
       </div>
