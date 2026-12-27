@@ -1129,14 +1129,31 @@ body {
   --pxr: calc(var(--pxc) * 50 / 51);
 }
 
-/* No 300ms double-tap-zoom wait on anything you can press */
-a,
-button,
-input,
-select,
-textarea,
-[role='button'] {
-  touch-action: manipulation;
+/* In the base layer, so a utility class on the element wins. */
+@layer base {
+  /* No 300ms double-tap-zoom wait on anything you can press */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  /* Keep anchor offsets synchronized with the sticky bar height. */
+  [id] {
+    scroll-margin-top: var(--nav-h);
+  }
 }
 
 ::selection {
@@ -1151,12 +1168,6 @@ h4,
 h5,
 h6 {
   font-family: var(--font-sans);
-  text-wrap: balance;
-}
-
-/* Keep anchor offsets synchronized with the sticky bar height. */
-[id] {
-  scroll-margin-top: var(--nav-h);
 }
 
 /* Manual headings retain the same 3rem gap below the bar as chapter titles. */
