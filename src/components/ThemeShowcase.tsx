@@ -24,6 +24,14 @@ function useWornTheme() {
   return worn
 }
 
+/** The worn theme's screenshot and its name in the list, by the theme the
+ *  head script stamps on <html>, so they don't wait for React. */
+const wornStyles = SITE_THEMES.map(
+  ({ id }) =>
+    `:root[data-theme=${id}] [data-showcase-stage]{background-image:url(${previewSrc(id)})}` +
+    `:root[data-theme=${id}] [data-showcase-theme=${id}]{color:var(--t-brand);text-decoration-line:underline}`,
+).join('')
+
 /** Fade in each screenshot once it loads, keeping the previous one below. */
 function Preview({ id, name }: { id: string; name: string }) {
   const [ready, setReady] = useState(false)
@@ -75,7 +83,11 @@ export function ThemeShowcase() {
   return (
     <div className="mt-6 lg:mt-10">
       <figure className="ring-elevation overflow-hidden rounded-xl bg-bg-deep">
-        <div className="relative aspect-video bg-bg-deep">
+        <style dangerouslySetInnerHTML={{ __html: wornStyles }} />
+        <div
+          data-showcase-stage
+          className="relative aspect-video bg-bg-deep bg-cover bg-center"
+        >
           {shown.map((id) => (
             <Preview
               key={id}
@@ -93,14 +105,10 @@ export function ThemeShowcase() {
           <li key={theme.id}>
             <button
               type="button"
+              data-showcase-theme={theme.id}
               aria-pressed={theme.id === worn}
               onClick={() => switchTheme(theme.id)}
-              className={cn(
-                'flex items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
-                theme.id === worn
-                  ? 'text-brand underline'
-                  : 'text-text-secondary hover:text-text',
-              )}
+              className="flex items-center gap-2 whitespace-nowrap text-text-secondary underline-offset-4 hover:text-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <Swatch id={theme.id} />
               {theme.name}
