@@ -176,9 +176,16 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
         // Going back or forward, the router scrolls to where the reader was.
         // Smoothly, that would be a glide down from the top.
         newDocument.documentElement.style.scrollBehavior = 'auto'
+        // The router puts the old title back while it writes the history, so
+        // the tab would read new, old, new.
+        const { title } = newDocument
+        newDocument.title = document.title
         document.addEventListener(
           'astro:after-swap',
-          () => document.documentElement.style.removeProperty('scroll-behavior'),
+          () => {
+            document.documentElement.style.removeProperty('scroll-behavior')
+            document.title = title
+          },
           { once: true },
         )
       })
