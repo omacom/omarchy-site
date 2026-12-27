@@ -659,7 +659,6 @@ try {
       JSON.stringify({
         source,
         calendar: 'https://luma.com/omarchy',
-        refreshed: new Date().toISOString().slice(0, 10),
         events,
       }),
       { parser: 'json' },
