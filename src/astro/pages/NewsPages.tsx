@@ -6,7 +6,7 @@ import type { NewsPost, NewsSummary } from '@/lib/news'
 
 export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[calc(var(--measure)+3rem)] px-4 py-8 sm:px-6">
       <NewsHeader />
 
       <ul className="divide-y divide-border-subtle [&>li:first-child>a]:pt-0">
@@ -44,7 +44,7 @@ export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
 
 export function NewsPostPage({ post }: { post: NewsPost }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[calc(var(--measure)+3rem)] px-4 py-8 sm:px-6">
       <NewsHeader article />
       <article>
         <header>
