@@ -2380,12 +2380,16 @@ h6 {
   }
 }
 .team-faces {
-  margin-right: calc((var(--n) - 1) * -20px);
+  --dir: 1;
+  margin-inline-end: calc((var(--n) - 1) * -20px);
+}
+[dir='rtl'] .team-faces {
+  --dir: -1;
 }
 .team-face {
   --shift: 0px;
   z-index: var(--z);
-  transform: translateX(calc(var(--i) * -20px + var(--shift)));
+  transform: translateX(calc((var(--i) * -20px + var(--shift)) * var(--dir)));
   transition: transform var(--team-time) var(--team-ease);
 }
 .team-face a {
@@ -2426,7 +2430,7 @@ h6 {
   --shift: 0px;
 }
 .team-cluster[data-open] .team-faces {
-  margin-right: 0;
+  margin-inline-end: 0;
   flex-wrap: wrap;
   row-gap: var(--team-gap);
 }
