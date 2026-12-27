@@ -1,10 +1,11 @@
-import { t } from '@/i18n/site'
+import { searchable, t } from '@/i18n/site'
 import { date, region, type DateFormatName } from '@/i18n/format'
 import { PageHeading } from '@/components/PageHeading'
 import { useEffect, useState } from 'react'
 import { MeetupCover } from '@/components/MeetupCover'
 import { MeetupMap, PIN_AT, WHOLE_MAP, boxAround } from '@/components/MeetupMap'
 import { SectionActions } from '@/components/SectionHeading'
+import { SearchField } from '@/components/SearchField'
 import { ArrowRightIcon } from '@/components/icons'
 import meetups from '@/data/meetups.json'
 import { REGIONS, regionOf } from '@/lib/regions'
@@ -123,37 +124,54 @@ export function MeetupsPage({ rules }: { rules: string }) {
   const allUpcoming = events
     .filter((event) => Date.parse(event.start) >= now)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
-  const past = events
+  const allPast = events
     .filter((event) => Date.parse(event.start) < now)
     .sort((a, b) => Date.parse(b.start) - Date.parse(a.start))
 
-  // A region narrows what is shown: the cards, and
-  // which dots on the map are lit. Meetups whose place the calendar keeps
-  // for its guests have no country, so they show under every region.
+  const [query, setQuery] = useState('')
+  const words = searchable(query).split(/\s+/).filter(Boolean)
   const [region, setRegion] = useState<Region | null>(null)
   const regions = REGIONS.filter((r) =>
     allUpcoming.some((e) => regionOf(e.country) === r),
   )
-  const matches = (event: Meetup) =>
-    !region || !event.country || regionOf(event.country) === region
+  function matches(event: Meetup) {
+    // Events without a public location appear under every region.
+    if (region && event.country && regionOf(event.country) !== region)
+      return false
+    if (!words.length) return true
+    // The label can leave the country out.
+    const country = event.country && countryOf(event.country)
+    const text = searchable(
+      [event.title, whereOf(event), event.address, event.country, country].join(
+        ' ',
+      ),
+    )
+    return words.every((word) => text.includes(word))
+  }
   const upcoming = allUpcoming.filter(matches)
-  const pins = [...allUpcoming, ...past].map((event) => ({
+  const past = allPast.filter(matches)
+  const shown = new Set([...upcoming, ...past])
+  const pins = [...allUpcoming, ...allPast].map((event) => ({
     id: event.id,
     title: event.title,
     url: event.url,
     when: `${inZone(event, 'weekdayMonthDay')} · ${inZone(event, 'time')}`,
     where: whereOf(event),
     cover: event.cover,
-    shown: matches(event),
+    shown: shown.has(event),
     past: Date.parse(event.start) < now,
     approximate: Boolean(event.geo?.approximate),
   }))
-  const focused = allUpcoming.filter(matches)
-  const box = region
-    ? boxAround(
-        focused.flatMap((e) => (PIN_AT.get(e.id) ? [PIN_AT.get(e.id)!] : [])),
-      )
-    : WHOLE_MAP
+  // The map closes in on the upcoming meetups shown. A search that only
+  // finds past ones leaves it on the whole world, where those sit grey.
+  const box =
+    region || words.length > 0
+      ? boxAround(
+          upcoming.flatMap((e) =>
+            PIN_AT.get(e.id) ? [PIN_AT.get(e.id)!] : [],
+          ),
+        )
+      : WHOLE_MAP
 
   const [active, setActive] = useState<string | null>(null)
 
@@ -193,41 +211,59 @@ export function MeetupsPage({ rules }: { rules: string }) {
         </div>
       </PageHeading>
 
-      <nav aria-label={t('Filter the meetups by region')}>
-        <ul className="flex flex-wrap gap-2">
-          {[null, ...regions].map((r) => {
-            const on = region === r
-            const count = r
-              ? allUpcoming.filter((e) => regionOf(e.country) === r).length
-              : allUpcoming.length
-            return (
-              <li key={r ?? 'all'}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setRegion(r)}
-                  className={cn(
-                    'inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-9 duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                    on
-                      ? 'border-brand bg-brand-fill text-brand-ink'
-                      : 'border-border-strong bg-surface text-text hover:bg-surface-2',
-                  )}
-                >
-                  {t(r ?? 'Everywhere')}
-                  <span
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <nav
+          aria-label={t('Filter the meetups by region')}
+          className="min-w-0 flex-1"
+        >
+          <ul className="flex flex-wrap gap-2">
+            {[null, ...regions].map((r) => {
+              const on = region === r
+              const count = r
+                ? allUpcoming.filter((e) => regionOf(e.country) === r).length
+                : allUpcoming.length
+              return (
+                <li key={r ?? 'all'}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setRegion(r)}
                     className={cn(
-                      'font-mono text-xs',
-                      on ? 'text-brand-ink/70' : 'text-text-muted',
+                      'inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-10 duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                      on
+                        ? 'border-brand bg-brand-fill text-brand-ink'
+                        : 'border-border-strong bg-surface text-text hover:bg-surface-2',
                     )}
                   >
-                    {count}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+                    {t(r ?? 'Everywhere')}
+                    <span
+                      className={cn(
+                        'font-mono text-xs',
+                        on ? 'text-brand-ink/70' : 'text-text-muted',
+                      )}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+        <form
+          role="search"
+          onSubmit={(event) => event.preventDefault()}
+          className="shrink-0 sm:w-60"
+        >
+          <SearchField
+            value={query}
+            onChange={setQuery}
+            placeholder={t('Search meetups')}
+            label={t('Search the meetups')}
+            inputClassName="h-11 sm:h-10"
+          />
+        </form>
+      </div>
 
       <MeetupMap
         pins={pins}
@@ -238,12 +274,16 @@ export function MeetupsPage({ rules }: { rules: string }) {
       />
 
       {months.length === 0 ? (
-        <p className="mt-10 text-[15px] text-text-secondary">
-          {region
-            ? t('Nothing coming up there yet. The next one may be yours.')
-            : t(
-                'Nothing on the calendar right now. The next one may be yours.',
-              )}
+        <p role="status" className="mt-10 text-[15px] text-text-secondary">
+          {words.length > 0
+            ? past.length > 0
+              ? t('Nothing coming up that matches. Past ones are below.')
+              : t('No meetups match that. The next one may be yours.')
+            : region
+              ? t('Nothing coming up there yet. The next one may be yours.')
+              : t(
+                  'Nothing on the calendar right now. The next one may be yours.',
+                )}
         </p>
       ) : (
         months.map((month) => (
