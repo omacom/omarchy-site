@@ -106,6 +106,7 @@ export function TypewriterTail({ phrases }: { phrases: readonly string[] }) {
     const begin = () => {
       if (cancelled) return
       reserve()
+      window.addEventListener('resize', reserve)
       watching.observe(block ?? el)
     }
     // Measured against the real webfont, or the reservation is a fallback's.
@@ -114,15 +115,11 @@ export function TypewriterTail({ phrases }: { phrases: readonly string[] }) {
     if (document.fonts?.ready) void document.fonts.ready.then(begin)
     else begin()
 
-    const relayout = () => {
-      if (running) reserve()
-    }
-    window.addEventListener('resize', relayout)
     return () => {
       cancelled = true
       stop()
       watching.disconnect()
-      window.removeEventListener('resize', relayout)
+      window.removeEventListener('resize', reserve)
       if (block) block.style.minHeight = ''
     }
   }, [phrases])
