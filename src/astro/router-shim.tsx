@@ -1,4 +1,5 @@
 import { localizedHref } from '@/i18n/site'
+import { cn } from '@/lib/utils'
 import React, { createContext, useContext, useSyncExternalStore } from 'react'
 import { navigate } from 'astro:transitions/client'
 
@@ -119,9 +120,9 @@ export function Link({
   return (
     <a
       href={href}
-      className={
-        active ? `${className ?? ''} ${activeProps.className}` : className
-      }
+      // Merged, so an active class replaces the one it conflicts with. With
+      // both, stylesheet order decides, and a navigation changes that order.
+      className={active ? cn(className, activeProps.className) : className}
       onClick={onClick}
       {...rest}
     />
