@@ -1,5 +1,5 @@
+import { useEffect, useRef } from 'react'
 import { NOT_FOUND_HEIGHT, NOT_FOUND_WIDTH } from '@/data/not-found-bitmap'
-import { cn } from '@/lib/utils'
 
 /** The square-spiral glyph from public/brand/omarchy-logo.svg, inlined. The
  *  favicon is drawn from this same path, so the two cannot drift apart. */
@@ -49,15 +49,78 @@ const BAND_STOPS = BRAND_BANDS.reduce<{
   { stops: [], rows: 0 },
 ).stops
 
+/** For each stroke of the mark, when it goes out and comes back (ms), and the
+ *  end it's drawn from. Coming back is the logo's own drawing order. */
+const STROKES = [
+  { out: [110, 500], back: [500, 1020], from: 1 },
+  { out: [285, 350], back: [700, 790], from: 1 },
+  { out: [0, 280], back: [790, 1165], from: 1 },
+  { out: [135, 175], back: [930, 985], from: -1 },
+  { out: [100, 140], back: [980, 1035], from: -1 },
+]
+const ALL_OUT = 500
+const REDRAWN = 1165
+
+/** Draws the mark out and back in, in one motion, once a mouse has rested on
+ *  its link. Leaving on the way out turns it back from where it is. */
+function useRedraw() {
+  const ref = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    const mark = ref.current!
+    const link = mark.closest<HTMLElement>('.mark-draw-trigger')
+    if (!link) return
+    let timer = 0
+    let strokes: Animation[] = []
+    const play = () => {
+      const easing = 'cubic-bezier(0.45, 0, 0.25, 1)'
+      strokes = STROKES.map(({ out, back, from }, i) =>
+        mark.querySelectorAll('path')[i].animate(
+          [
+            { strokeDashoffset: 0, offset: 0 },
+            { strokeDashoffset: 0, offset: out[0] / REDRAWN, easing },
+            { strokeDashoffset: from, offset: out[1] / REDRAWN },
+            { strokeDashoffset: from, offset: back[0] / REDRAWN, easing },
+            { strokeDashoffset: 0, offset: back[1] / REDRAWN },
+            { strokeDashoffset: 0, offset: 1 },
+          ],
+          REDRAWN,
+        ),
+      )
+    }
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      if (strokes.some((stroke) => stroke.playState === 'running')) return
+      timer = window.setTimeout(play, 300)
+    }
+    const leave = () => {
+      clearTimeout(timer)
+      for (const stroke of strokes)
+        if (stroke.playbackRate > 0 && Number(stroke.currentTime) < ALL_OUT)
+          stroke.reverse()
+    }
+    link.addEventListener('pointerenter', enter)
+    link.addEventListener('pointerleave', leave)
+    return () => {
+      clearTimeout(timer)
+      link.removeEventListener('pointerenter', enter)
+      link.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+  return ref
+}
+
 export function OmarchyMarkDrawn({ className }: { className?: string }) {
   return (
     <svg
+      ref={useRedraw()}
       viewBox="0 0 1200 1200"
       fill="none"
       stroke="url(#mark-bands)"
       strokeWidth="80"
       aria-hidden="true"
-      className={cn('mark-draw', className)}
+      strokeDasharray="1"
+      className={className}
     >
       <defs>
         <linearGradient
