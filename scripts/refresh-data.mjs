@@ -597,8 +597,7 @@ async function meetupsFromApi(key) {
 
 /** The meetups whose place the calendar keeps for its guests get a rough
  *  one from their title, so the map can show them: the city, marked as
- *  such, and the country for the filters. Only the ones still missing a
- *  place are asked about, one a second. */
+ *  such, and the country for the filters. */
 async function placeByTitle(events) {
   let placed = 0
   for (const event of events) {
