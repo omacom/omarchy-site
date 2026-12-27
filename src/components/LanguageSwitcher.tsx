@@ -14,6 +14,8 @@ import {
   switcherSections,
 } from '@/lib/language-switcher'
 
+const menuFont = { fontFamily: "'Geist Names', var(--font-sans), system-ui" }
+
 /** The page's own query and hash, for the links to carry along. */
 const suffixNow = () => window.location.search + window.location.hash
 
@@ -253,7 +255,7 @@ export function LanguageSwitcher({ path }: { path: string }) {
             ref={popup}
             initialFocus={() => (typesHere() ? input.current : popup.current)}
             dir={locale.direction}
-            style={{ fontFamily: 'var(--font-sans), system-ui' }}
+            style={menuFont}
             className="flex h-[round(down,min(70svh,var(--available-height,70svh)),44px)] w-66 flex-col border border-border-subtle bg-bg text-text shadow-xl outline-none"
           >
             {/* Points at the globe, as the tooltips do. */}
@@ -300,7 +302,7 @@ export function FooterLanguages({ path }: { path: string }) {
           setSuffix(suffixNow())
           if (typesHere()) input.current?.focus()
         }}
-        style={{ fontFamily: 'var(--font-sans), system-ui' }}
+        style={menuFont}
         // Centered where a browser can't place it by the button.
         className="start-[clamp(1rem,anchor(start),100%-17.5rem)] bottom-[max(1rem,anchor(top)+0.5rem)] m-auto h-[round(down,min(70svh,100svh-10rem),44px)] w-66 flex-col overflow-hidden border border-border-subtle bg-bg text-text shadow-xl [position-anchor:--footer-language] open:flex supports-[top:anchor(top)]:end-auto supports-[top:anchor(top)]:top-auto supports-[top:anchor(top)]:m-0"
       >
