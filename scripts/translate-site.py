@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import importlib.util
 import json
 import os
@@ -48,15 +48,25 @@ def numbers(text, *, english=False):
         else:
             token = token.replace(',', '').replace('\u066b', '.')
         if token.count('.') > 1:  # A version like 4.6.1.
-            yield token, None
+            yield ''.join(str(int(c)) if c.isdecimal() else c for c in token), None
             continue
-        amount = Decimal(token)
-        unit = SCALE.match(text, match.end())
+        try:
+            amount = Decimal(token)
+        except InvalidOperation:
+            raise TranslationError('invalid numeric format') from None
+        tail = text[match.end():]
+        unit = SCALE.match(tail)
         # "2011 m." is a year in Lithuanian, "4.5 k dispozici" is Czech for available.
-        if unit and (english or unit.group().strip() not in ('k', 'm')):
+        if not english and re.match(r'\s+(?:m\.|k\s+(?!USD\b)[^\W\d_])', tail, re.I):
+            yield amount, None
+        elif unit:
             yield amount * SCALES[unit.group().strip().lower()], amount
+        elif not english and re.search(r'\bmilioni\s+$', text[:match.start()], re.I):
+            # Swahili puts the scale first, as in "milioni 3 USD".
+            yield amount * 10**6, amount
         else:
-            yield amount, None if english or not re.match(r'\s*[^\W\d_]', text[match.end():]) else amount
+            word = not english and re.match(r'\s*(?!USD\b)[^\W\d_]', tail, re.I)
+            yield amount, amount if word else None
 
 
 def unmatched_numbers(source_text, target_text):
@@ -67,9 +77,12 @@ def unmatched_numbers(source_text, target_text):
     missing = required - available
     # A translated scale word we don't recognize can keep the original
     # coefficient. Never reuse a numeral already matched to another amount.
-    spare = (available - required) & Counter(value for value, n in target if value == n)
+    extra = available - required
+    spare = extra & Counter(value for value, n in target if value == n)
+    # An extra numeral must not hide an explicit change from e.g. million to billion.
+    wrong_scale = {n for value, n in target if value != n and extra[value]}
     for value, coefficient in source:
-        if missing[value] and spare[coefficient]:
+        if missing[value] and spare[coefficient] and coefficient not in wrong_scale:
             missing[value] -= 1
             spare[coefficient] -= 1
     return +missing

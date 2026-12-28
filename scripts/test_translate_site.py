@@ -71,7 +71,15 @@ class ValidationTests(unittest.TestCase):
         worker.validate_value('$1,000,000', '১০,০০,০০০ USD')
         worker.validate_value('a 2011 laptop', '2011 m. kompiuteris')
         worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 k dispozici')
+        worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 K dispozici')
+        worker.validate_value('Omarchy 4.6.3', 'Omarchy ٤.٦.٣')
+        worker.validate_value('25K', '25 K USD')
+        worker.validate_value('$3 million', 'milioni 3 USD')
+        worker.validate_value('3,000', '3k')
         for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('2 million', '2 billion'),
+                              ('$3 million', '3 USD'), ('3 million', '3k'), ('3 billion', '3m'),
+                              ('2 million people', '2 billion people and 2 dogs'),
+                              ('$1,000,000', '১০,০০,০০১ USD'),
                               ('2 million', '2万'), ('2 million', '2'), ('1.5 million', '15 millioner'),
                               ('1 million and 1', '1')]:
             with self.subTest(value=value), self.assertRaises(worker.TranslationError):
@@ -110,6 +118,9 @@ class ValidationTests(unittest.TestCase):
             worker.validate_value('<p>Hello</p><p>World</p>', '<p>Hej</p><p> </p>')
 
     def test_batch_decoding_retains_valid_items(self):
+        valid, errors = worker.decode_batch('{"0":"Hej","1":"١٫٢,٥"}', {'0': 'Hello', '1': '1.25'})
+        self.assertEqual(valid, {'0': 'Hej'})
+        self.assertEqual(set(errors), {'1'})
         items = {'0': 'Hello', '1': 'World'}
         valid, errors = worker.decode_batch('{"0":"Hej","1":""}', items)
         self.assertEqual(valid, {'0': 'Hej'})
