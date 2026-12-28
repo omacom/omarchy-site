@@ -179,6 +179,10 @@ const BLOCK_COLOURS: Record<string, 'word' | 'shade' | 'cells' | 'own'> = {
   colorshift: 'own',
 }
 
+/** Whether an effect's blocks need their own colours looked at at all. */
+const readsColours = (effect: string) =>
+  BLOCK_COLOURS[effect] !== 'word' && BLOCK_COLOURS[effect] !== 'own'
+
 /** U+2588 FULL BLOCK, the character every lit cell goes in as. */
 const BLOCK = 0x2588
 
@@ -450,7 +454,9 @@ function measure(
   // matched to the word's cells once the finished frame says where it is.
   const seen = new Map<number, Set<number>>()
   const probeFrame = frameReader(probe)
+  const reads = readsColours(effect)
   for (let guard = 0; guard < 100_000 && probe.step(); guard++) {
+    if (!reads) continue
     const { w, h, symbols, fg, flags } = probeFrame()
     for (let i = 0; i < w * h; i++) {
       if (symbols[i] !== BLOCK || flags[i] & 32) continue
@@ -527,6 +533,7 @@ export async function startEtch(
     effect,
   )
   const blockColours = BLOCK_COLOURS[effect]
+  const reads = readsColours(effect)
 
   // A hot edge cools from the first color we saw. A passing shadow starts
   // on the word itself, so use the full range seen in the probe instead.
@@ -551,6 +558,7 @@ export async function startEtch(
   let frame: ReturnType<typeof readFrame>
   const read = () => {
     frame = readFrame()
+    if (!reads) return
     const { w, h, symbols, fg, flags } = frame
     for (let row = 0; row < height; row++) {
       for (let col = 0; col < width; col++) {
