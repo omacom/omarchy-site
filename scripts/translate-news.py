@@ -80,10 +80,14 @@ class Structure(HTMLParser):
 
     def start(self, kind, tag, attrs):
         # Attribute names and all non-translatable values must remain identical.
-        # A video's label may be translated, but not blanked.
-        if tag == 'video':
-            attrs = [(k, bool((v or '').strip()) if k == 'aria-label' else v) for k, v in attrs]
-        normalized = sorted(((k, None if k in ('alt', 'title') else v) for k, v in attrs), key=lambda item: item[0])
+        normalized = []
+        for k, v in attrs:
+            if k in ('alt', 'title'):
+                v = None
+            elif tag == 'video' and k == 'aria-label':
+                v = bool((v or '').strip())
+            normalized.append((k, v))
+        normalized.sort(key=lambda item: item[0])
         self.events.append((kind, tag, normalized))
         self.references.extend((k, v) for k, v in attrs if k in ('href', 'src'))
         node = [tag, normalized, []]
