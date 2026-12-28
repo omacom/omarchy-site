@@ -74,6 +74,8 @@ class ValidationTests(unittest.TestCase):
         worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 K dispozici')
         worker.validate_value('Omarchy 4.6.3', 'Omarchy ٤.٦.٣')
         worker.validate_value('25K', '25 K USD')
+        worker.validate_value('25K followers', '25 K sledujících')
+        worker.validate_value('$3 million', '3 m. USD')
         worker.validate_value('$3 million', 'milioni 3 USD')
         worker.validate_value('3,000', '3k')
         for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('2 million', '2 billion'),

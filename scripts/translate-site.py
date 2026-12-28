@@ -30,7 +30,7 @@ LITERALS = re.compile(r'`[^`]+`|https?://[^\s<>"\']+|(?<!\w)--[a-zA-Z][\w-]*|~/[
 NUMBERS = re.compile(r'\d{1,3}(?:[ \u202f\u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,\u066b\u066c]\d+)*')
 
 
-SCALE = re.compile(r'\s*(?:(thousand|million|billion|bn|[km])\b|(百万|백만|千万|千|천|万|萬|만|億|亿|억))', re.I)
+SCALE = re.compile(r'\s*((?:thousand|million|billion|bn|[km])\b|百万|백만|千万|千|천|万|萬|만|億|亿|억)', re.I)
 SCALES = {'thousand': 10**3, 'k': 10**3, 'million': 10**6, 'm': 10**6, 'billion': 10**9, 'bn': 10**9,
           '千': 10**3, '천': 10**3, '万': 10**4, '萬': 10**4, '만': 10**4, '百万': 10**6, '백만': 10**6,
           '千万': 10**7, '億': 10**8, '亿': 10**8, '억': 10**8}
@@ -57,10 +57,11 @@ def numbers(text, *, english=False):
         tail = text[match.end():]
         unit = SCALE.match(tail)
         # "2011 m." is a year in Lithuanian, "4.5 k dispozici" is Czech for available.
-        if not english and re.match(r'\s+(?:m\.|k\s+(?!USD\b)[^\W\d_])', tail, re.I):
+        if not english and (re.match(r'\s+k\s+dispozici\b', tail, re.I)
+                            or (re.fullmatch(r'\d{4}', token) and re.match(r'\s+m\.', tail, re.I))):
             yield amount, None
         elif unit:
-            yield amount * SCALES[unit.group().strip().lower()], amount
+            yield amount * SCALES[unit[1].lower()], amount
         elif not english and re.search(r'\bmilioni\s+$', text[:match.start()], re.I):
             # Swahili puts the scale first, as in "milioni 3 USD".
             yield amount * 10**6, amount
