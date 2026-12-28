@@ -178,6 +178,7 @@ function wire() {
     running = false
   })
   audio.addEventListener('error', () => {
+    if (state === 'muted') return
     state = 'failed'
     announce()
   })
@@ -306,7 +307,7 @@ export const music = {
       state = 'loading'
       announce()
       // The sound plays without its timeline too, from the start.
-      if (!timeline) await loadMusic()
+      if (!timeline) void loadMusic()
       wire()
       if (context!.state !== 'running') await context!.resume()
       // Turned off again meanwhile.
