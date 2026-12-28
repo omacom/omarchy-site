@@ -36,6 +36,7 @@ jobs:
         with:
           ruby-version: '3.4'
       - run: gem install kramdown kramdown-parser-gfm --no-document
+      - run: ruby scripts/test_build_news.rb
       - run: bin/build-news
       - run: npm run build
       - run: npm run parity

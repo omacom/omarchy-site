@@ -1,8 +1,10 @@
-import { t } from '@/i18n/site'
+import { Fragment } from 'react'
+import { locale, t } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons'
 import { NewsHeader } from '@/components/NewsHeader'
 import type { NewsPost, NewsSummary } from '@/lib/news'
+import { formatAuthorList, newsAuthors } from '@/lib/news-authors'
 
 export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
   return (
@@ -43,6 +45,8 @@ export function NewsIndexPage({ news }: { news: Array<NewsSummary> }) {
 }
 
 export function NewsPostPage({ post }: { post: NewsPost }) {
+  const authorParts = formatAuthorList(newsAuthors(post), locale.formatLocale)
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <NewsHeader article />
@@ -50,17 +54,25 @@ export function NewsPostPage({ post }: { post: NewsPost }) {
         <header>
           <p className="font-mono text-xs text-text-muted">
             {t('By')}{' '}
-            {post.authorUrl ? (
-              <a
-                href={post.authorUrl}
-                rel="author"
-                className="text-text-secondary"
-              >
-                {post.author}
-              </a>
-            ) : (
-              <span className="text-text-secondary">{post.author}</span>
-            )}{' '}
+            {authorParts.map((part, index) => {
+              if (part.type === 'literal') {
+                return <Fragment key={index}>{part.value}</Fragment>
+              }
+              return part.author.url ? (
+                <a
+                  key={index}
+                  href={part.author.url}
+                  rel="author"
+                  className="text-text-secondary"
+                >
+                  {part.author.name}
+                </a>
+              ) : (
+                <span key={index} className="text-text-secondary">
+                  {part.author.name}
+                </span>
+              )
+            })}{' '}
             {t('on')} <time dateTime={post.date}>{post.dateStr}</time>
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-text">

@@ -5,7 +5,7 @@ repository this script lives in) and writes:
   src/data/manual.json      ordered manual chapters {slug, title, html}, from
                             the pages bin/build-manual renders
   src/data/news-posts.json  news posts {slug, year, month, path, title, date,
-                            dateStr, author, authorUrl, excerpt, html}, from
+                            dateStr, author, authorUrl, authors?, excerpt, html}, from
                             the pages
                             bin/build-news renders
   src/data/pages.json       standalone pages keyed by path {title, html}
@@ -29,6 +29,7 @@ import tarfile
 import tempfile
 import urllib.request
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / 'src' / 'data'
@@ -119,11 +120,81 @@ def extract_title(src: str) -> str:
 
 
 
-def news_byline(src: str) -> tuple[str, str | None]:
-    m = re.search(r'<span class="news-byline">By (?:<a href="([^"]*)" rel="author">)?(.*?)(?:</a>)?</span>', src, re.S)
-    if not m:
-        return 'Omarchy', None
-    return unescape(m.group(2)).strip(), unescape(m.group(1)) if m.group(1) else None
+class _BylineParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.done = False
+        self.authors: list[dict[str, str | None]] = []
+        self._current_tag: str | None = None
+        self._current_url: str | None = None
+        self._current_text: list[str] | None = None
+        self._raw_text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.done:
+            return
+        attr_map = dict(attrs)
+        classes = (attr_map.get('class') or '').split()
+        if self.depth == 0:
+            if tag == 'span' and 'news-byline' in classes:
+                self.depth = 1
+            return
+        if tag == 'span':
+            self.depth += 1
+        if tag == 'a' and 'author' in (attr_map.get('rel') or '').split():
+            self._current_tag = 'a'
+            self._current_url = attr_map.get('href') or None
+            self._current_text = []
+        elif tag == 'span' and 'news-author' in classes:
+            self._current_tag = 'span'
+            self._current_url = None
+            self._current_text = []
+
+    def handle_endtag(self, tag):
+        if self.done or self.depth == 0:
+            return
+        if self._current_text is not None and tag == self._current_tag:
+            name = ''.join(self._current_text).strip()
+            if name:
+                self.authors.append({'name': name, 'url': self._current_url})
+            self._current_tag = None
+            self._current_url = None
+            self._current_text = None
+        if tag == 'span':
+            self.depth -= 1
+            if self.depth == 0:
+                self.done = True
+
+    def handle_data(self, data):
+        if self.done or self.depth == 0:
+            return
+        if self._current_text is not None:
+            self._current_text.append(data)
+        self._raw_text.append(data)
+
+
+def news_authors(src: str) -> list[dict[str, str | None]]:
+    parser = _BylineParser()
+    parser.feed(src)
+    parser.close()
+    if parser.authors:
+        return parser.authors
+    text = ''.join(parser._raw_text).strip()
+    if text.startswith('By '):
+        name = text[3:].strip()
+        if name:
+            return [{'name': name, 'url': None}]
+    return [{'name': 'Omarchy', 'url': None}]
+
+
+def format_author_names(authors: list[dict[str, str | None]]) -> str:
+    names = [author['name'] for author in authors]
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f'{names[0]} and {names[1]}'
+    return f'{", ".join(names[:-1])}, and {names[-1]}'
 
 
 def parse_teams(html: str) -> list[dict]:
@@ -257,13 +328,13 @@ def main() -> None:
         title_m = re.search(r'<h1 class="news-post__title">(.*?)</h1>', src, re.S)
         time_m = re.search(r'datetime="([^"]+)">([^<]+)</time>', src)
         prose_m = re.search(r'<div class="news-prose">(.*?)</div>\s*(?:<footer|</article)', src, re.S)
-        author, author_url = news_byline(src)
+        authors = news_authors(src)
         html = clean(prose_m.group(1) if prose_m else extract_main(src))
         first_p = re.search(r'<p>(.*?)</p>', html, re.S)
         excerpt = unescape(re.sub(r'<[^>]+>', '', first_p.group(1))).strip() if first_p else ''
         if len(excerpt) > 220:
             excerpt = excerpt[:220].rsplit(' ', 1)[0] + '\u2026'
-        posts.append({
+        post = {
             'slug': slug,
             'year': year,
             'month': month,
@@ -271,11 +342,14 @@ def main() -> None:
             'title': unescape(re.sub(r'<[^>]+>', '', title_m.group(1))).strip() if title_m else slug,
             'date': time_m.group(1) if time_m else '',
             'dateStr': time_m.group(2).strip() if time_m else '',
-            'author': author,
-            'authorUrl': author_url,
+            'author': format_author_names(authors),
+            'authorUrl': authors[0]['url'] if len(authors) == 1 else None,
             'excerpt': excerpt,
             'html': html,
-        })
+        }
+        if len(authors) > 1:
+            post['authors'] = authors
+        posts.append(post)
     posts.sort(key=lambda p: p['date'], reverse=True)
     (OUT / 'news-posts.json').write_text(json.dumps(posts))
     print(f'news-posts.json: {len(posts)} posts')

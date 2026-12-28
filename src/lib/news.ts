@@ -1,4 +1,7 @@
 import { translateNews } from '../i18n/content'
+import type { NewsAuthor } from './news-authors'
+
+export type { NewsAuthor }
 
 export type NewsPost = {
   slug: string
@@ -14,6 +17,7 @@ export type NewsPost = {
   dateStr: string
   author: string
   authorUrl: string | null
+  authors?: Array<NewsAuthor>
   excerpt: string
   html: string
 }
