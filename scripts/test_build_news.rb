@@ -217,3 +217,43 @@ class BuildNewsAuthorsTest < Minitest::Test
     YAML
   end
 end
+
+class BuildNewsCleanupTest < Minitest::Test
+  def test_a_renamed_post_is_removed_only_after_a_successful_build
+    Dir.mktmpdir do |dir|
+      posts = File.join(dir, "content/news/2026/10")
+      news = File.join(dir, "news")
+      FileUtils.mkdir_p(posts)
+      File.write("#{posts}/old.md", "# A post\n\nText.\n")
+      capture_io { build(site_root: dir) }
+      assert File.file?("#{news}/2026/10/old/index.html")
+      FileUtils.touch("#{news}/index.html")
+
+      File.rename("#{posts}/old.md", "#{posts}/new.md")
+      FileUtils.mkdir_p("#{news}/2026/10/new/index.html")
+      assert_raises(Errno::EISDIR) { build(site_root: dir) }
+      assert File.file?("#{news}/2026/10/old/index.html")
+
+      Dir.rmdir("#{news}/2026/10/new/index.html")
+      capture_io { build(site_root: dir) }
+      assert_equal ["2026/10/new/index.html", "index.html"], Dir.glob("**/*.html", base: news)
+    end
+  end
+
+  def test_brackets_in_the_site_root_are_literal
+    Dir.mktmpdir do |dir|
+      site = File.join(dir, "site[1]")
+      sibling = File.join(dir, "site1/news/2026/10/other")
+      FileUtils.mkdir_p(sibling)
+      FileUtils.touch("#{sibling}/index.html")
+      FileUtils.mkdir_p("#{dir}/site1/content/news/2026/10")
+      File.write("#{dir}/site1/content/news/2026/10/other.md", "---\ntitle: Other\ndate: 2026-10-01\n---\n")
+      FileUtils.mkdir_p("#{site}/content/news/2026/10")
+      File.write("#{site}/content/news/2026/10/post.md", "# A post\n")
+
+      capture_io { build(site_root: site) }
+      assert File.file?("#{sibling}/index.html")
+      assert File.file?("#{site}/news/2026/10/post/index.html")
+    end
+  end
+end
