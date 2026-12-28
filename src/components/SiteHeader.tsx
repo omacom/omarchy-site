@@ -156,6 +156,10 @@ function useNavSurface(
       const bottom = groundAt(y + height)
       const whole = top && top === bottom ? top : null
       const here = phone.matches ? (top ?? bottom) : whole
+      // Bare at the top of a hero, so its pixels show. The word scrolls behind
+      // the links though, in their own shades: the bar has filled in by then,
+      // over its own height of scrolling.
+      const overHero = heroUp && !phone.matches && y + height <= heroBottom
       let image = ''
       let fill = '1'
       if (phone.matches && !sheetOpen && top !== bottom) {
@@ -174,8 +178,13 @@ function useNavSurface(
       el.style.backgroundImage = image
       el.style.setProperty('--nav-fill', fill)
       if (here) el.style.setProperty('--nav-ground', here.colour)
+      else if (overHero)
+        el.style.setProperty('--nav-ground', 'var(--t-field-bg)')
       else if (!heroUp) el.style.setProperty('--nav-ground', 'var(--color-bg)')
-      el.style.setProperty('--nav-surface', here || !heroUp ? '1' : '0')
+      el.style.setProperty(
+        '--nav-surface',
+        here || !heroUp ? '1' : overHero ? `${Math.min(1, y / height)}` : '0',
+      )
       el.toggleAttribute(
         'data-nav-past-hero',
         !heroUp || (phone.matches ? y + height : y) >= heroBottom,
