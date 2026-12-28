@@ -39,6 +39,7 @@ SCALES = {'thousand': 10**3, 'k': 10**3, 'million': 10**6, 'm': 10**6, 'billion'
 def numbers(text, *, english=False, decimals=()):
     for match in NUMBERS.finditer(text):
         token = re.sub(r'[\s\u066c]', '', match.group())
+        token = ''.join(str(int(c)) if c.isdecimal() else c for c in token)
         # English uses commas for grouping. Translations can swap the separators
         # or, like Hindi, write a million as 10,00,000.
         # A 3.125 that's in the English too stays a decimal.
@@ -50,33 +51,33 @@ def numbers(text, *, english=False, decimals=()):
         else:
             token = token.replace(',', '').replace('\u066b', '.')
         if token.count('.') > 1:  # A version like 4.6.1.
-            yield ''.join(str(int(c)) if c.isdecimal() else c for c in token), None
+            yield token, None
             continue
         try:
             amount = Decimal(token)
         except InvalidOperation:
             raise TranslationError('invalid numeric format') from None
+        # Keep 4.10 distinct from 4.1, even when followed by a translated word.
+        value = token if '.' in token and token.endswith('0') else amount
         tail = text[match.end():]
         unit = SCALE.match(tail)
         # "2011 m." is a year in Lithuanian, "4.5 k dispozici" is Czech for available.
         if not english and (re.match(r'\s+k\s+dispozici\b', tail, re.I)
                             or (re.fullmatch(r'\d{4}', token) and re.match(r'\s+m\.', tail, re.I))):
-            yield amount, None
+            yield value, None
         elif unit:
             yield amount * SCALES[unit[1].lower()], amount
         elif not english and re.search(r'\bmilioni\s+$', text[:match.start()], re.I):
             # Swahili puts the scale first, as in "milioni 3 USD".
             yield amount * 10**6, amount
-        elif re.search(r'\.\d*0$', token):  # 4.10 is a later version than 4.1.
-            yield ''.join(str(int(c)) if c.isdecimal() else c for c in token), None
         else:
             word = not english and re.match(r'\s*(?!USD\b)[^\W\d_]', tail, re.I)
-            yield amount, amount if word else None
+            yield value, value if word else None
 
 
 def unmatched_numbers(source_text, target_text):
     source = list(numbers(source_text, english=True))
-    decimals = set(re.findall(r'(?<![\d.,])\d+\.\d+(?![\d.,])', source_text))
+    decimals = {token for token in NUMBERS.findall(source_text) if '.' in token}
     target = list(numbers(target_text, decimals=decimals))
     required = Counter(value for value, _ in source)
     available = Counter(value for value, _ in target)
@@ -84,7 +85,9 @@ def unmatched_numbers(source_text, target_text):
     # A translated scale word we don't recognize can keep the original
     # coefficient. Never reuse a numeral already matched to another amount.
     extra = available - required
-    spare = extra & Counter(value for value, n in target if value == n)
+    candidates = extra & Counter(value for value, n in target if value == n)
+    # Once matching a scale, 1.50 million and 1.5 million are the same amount.
+    spare = Counter(Decimal(n) for n in candidates.elements())
     # An extra numeral must not hide an explicit change from e.g. million to billion.
     wrong_scale = {n for value, n in target if value != n and extra[value]}
     for value, coefficient in source:

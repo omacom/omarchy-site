@@ -80,12 +80,20 @@ class ValidationTests(unittest.TestCase):
         worker.validate_value('3,000', '3k')
         worker.validate_value('3.125 seconds', '3.125 sekunder')
         worker.validate_value('3.125 seconds', '3,125 sekunder')
+        worker.validate_value('It took 3.125.', 'Det tog 3,125.')
+        worker.validate_value('3.125 seconds', '৩.১২৫ সেকেন্ড')
         worker.validate_value('3,125 people', '3.125 personer')
         worker.validate_value('Omarchy 4.10', 'Omarchy 4.10')
+        worker.validate_value('Omarchy 4.10', 'Omarchy ٤.١٠')
+        worker.validate_value('Omarchy 4.10 is here', 'Omarchy 4.10 k dispozici')
+        worker.validate_value('1.50 million', '1,50 millioner')
+        worker.validate_value('1.50 million', '1,5 millioner')
         for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('3.125 seconds', '3125 sekunder'),
                               ('Omarchy 4.10', 'Omarchy 4.1'), ('Omarchy 4.1', 'Omarchy 4.10'), ('2 million', '2 billion'),
+                              ('Omarchy 4.1', 'Omarchy ٤.١٠'),
                               ('$3 million', '3 USD'), ('3 million', '3k'), ('3 billion', '3m'),
                               ('2 million people', '2 billion people and 2 dogs'),
+                              ('3 million', '3.0 billion and 3 dogs'),
                               ('$1,000,000', '১০,০০,০০১ USD'),
                               ('2 million', '2万'), ('2 million', '2'), ('1.5 million', '15 millioner'),
                               ('1 million and 1', '1')]:
