@@ -96,7 +96,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
   // A sheet opened on a phone must not remain logically open after resizing
   // to desktop, where its controls and the sheet itself are no longer shown.
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 640px)')
+    const desktop = window.matchMedia('(min-width: 64rem)')
     const sync = () => {
       if (desktop.matches) setMenuOpen(false)
     }
@@ -107,7 +107,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
   // Floating controls elsewhere on the page stand aside for the mobile menu.
   useEffect(() => {
     const root = document.documentElement
-    if (menuOpen) root.dataset.navMenu = t('open')
+    if (menuOpen) root.dataset.navMenu = 'open'
     else delete root.dataset.navMenu
     return () => {
       delete root.dataset.navMenu
@@ -129,7 +129,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
           <OmarchyMarkDrawn className="site-bar__mark" />
         </Link>
 
-        <nav aria-label={t('Main')} className="site-bar__pages hidden sm:flex">
+        <nav aria-label={t('Main')} className="site-bar__pages hidden lg:flex">
           {navLinks.map((link) =>
             'href' in link ? (
               <a key={link.label} href={link.href} className="site-bar__page">
@@ -148,7 +148,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
           )}
         </nav>
 
-        <div className="site-bar__tray ml-auto hidden sm:flex">
+        <div className="site-bar__tray ml-auto hidden lg:flex">
           <TooltipProvider delay={300}>
             <NavTooltip label={t('Search Omarchy')} shortcut="⌘K / Ctrl+K">
               <Button
@@ -218,7 +218,7 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
           </Button>
         </div>
 
-        <div className="site-bar__mobile-tray ml-auto flex items-center gap-2 sm:hidden">
+        <div className="site-bar__mobile-tray ml-auto flex items-center gap-2 lg:hidden">
           <Button
             variant="ghost"
             size="icon"
@@ -235,10 +235,10 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
             ref={toggle}
             variant="ghost"
             size="icon"
-            className="site-bar__toggle ml-auto sm:hidden"
+            className="site-bar__toggle ml-auto"
             aria-expanded={menuOpen}
             aria-controls="site-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Menu'}
+            aria-label={menuOpen ? t('Close menu') : t('Menu')}
             onClick={() => setMenuOpen((open) => !open)}
           >
             <MenuBarsIcon open={menuOpen} className="size-5" />
@@ -251,16 +251,16 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
           type="button"
           tabIndex={-1}
           data-menu-scrim
-          aria-label="Close navigation menu"
+          aria-label={t('Close menu')}
           onClick={closeMenu}
-          className="fixed inset-x-0 top-(--nav-h) bottom-0 bg-bg/40 sm:hidden"
+          className="fixed inset-x-0 top-(--nav-h) bottom-0 bg-bg/40 lg:hidden"
         />
       ) : null}
 
       <div
         id="site-menu"
         hidden={!menuOpen}
-        className="site-bar__menu absolute inset-x-0 top-full border-b border-border-subtle bg-bg sm:hidden"
+        className="site-bar__menu absolute inset-x-0 top-full border-b border-border-subtle bg-bg lg:hidden"
       >
         <nav
           aria-label={t('Main pages')}
