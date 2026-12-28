@@ -44,11 +44,12 @@ test('every edition but English shows a country flag', () => {
   }
 })
 
-test('drafts are absent from the published and sorted lists', () => {
-  for (const [code, entry] of Object.entries(publishedLocales))
-    assert.notEqual(entry.draft, true, code)
-  for (const [code, entry] of sortedLocales)
-    assert.notEqual(entry.draft, true, code)
+test('the published and sorted lists contain every non-draft locale', () => {
+  const expected = Object.keys(allLocales)
+    .filter((code) => !allLocales[code].draft)
+    .sort()
+  assert.deepEqual(Object.keys(publishedLocales).sort(), expected)
+  assert.deepEqual(sortedLocales.map(([code]) => code).sort(), expected)
 })
 
 test('script groups cover every published locale exactly once, in script order', () => {

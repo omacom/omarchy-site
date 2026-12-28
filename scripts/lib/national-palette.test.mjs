@@ -84,12 +84,14 @@ test('src/national-themes/ is generated from the flags', () => {
   const dir = new URL('../../src/national-themes/', import.meta.url)
   const files = NATIONAL_THEMES.map(({ id }) => `${id}.css`)
   assert.deepEqual(readdirSync(dir).sort(), files.sort())
-  for (const theme of NATIONAL_THEMES)
+  for (const theme of NATIONAL_THEMES) {
+    assert.deepEqual(problemsWith(theme), [], theme.id)
     assert.equal(
       readFileSync(new URL(`${theme.id}.css`, dir), 'utf8'),
       themeCss(theme),
       'run node scripts/build-national-themes.mjs',
     )
+  }
 })
 
 test('every colour is exact on its middle step, lighter above, deeper below', () => {
