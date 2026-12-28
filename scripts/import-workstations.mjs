@@ -198,12 +198,16 @@ const ordered = [
   ...entries.filter((entry) => entry.source),
   ...entries.filter((entry) => !entry.source),
 ]
+// The first photos load with the page, not after its layout. Only four, so a
+// phone doesn't fetch what it isn't showing.
+const loading = (index) =>
+  index < 4 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'
 const cards = ordered
-  .map((entry) => {
+  .map((entry, index) => {
     const title = escape(entry.title || 'Omarchy workstation')
     const media = entry.video
       ? `<video controls preload="none" playsinline poster="/${escape(entry.preview)}" aria-label="${title}" width="${entry.width}" height="${entry.height}"><source src="/${escape(entry.file)}" type="video/webm"></video>`
-      : `<a href="/${escape(entry.file)}" aria-label="View workstation photo: ${title}"><img src="/${escape(entry.preview)}" alt="${title}" width="${entry.width}" height="${entry.height}" loading="lazy" decoding="async"></a>`
+      : `<a href="/${escape(entry.file)}" aria-label="View workstation photo: ${title}"><img src="/${escape(entry.preview)}" alt="${title}" width="${entry.width}" height="${entry.height}"${loading(index)}></a>`
     return `          <figure>\n            ${media}\n          </figure>`
   })
   .join('\n\n')
