@@ -3,7 +3,7 @@
 // plugin shows its marketplace thumbnail until the next data refresh.
 export const FEATURED_PLUGIN_IDS = [
   'akshar.radio-atlas',
-  'slcode777.omagotchi',
+  'yakumy.station',
   'io.github.thisisgm.omapods',
   'jankeesvw.omasweeper',
   'jankeesvw.time-machine',
