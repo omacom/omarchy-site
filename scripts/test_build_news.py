@@ -36,6 +36,13 @@ class BuildNewsTest(unittest.TestCase):
             self.assertEqual(build(), ['news/2026/10/old/index.html', 'news/index.html'])
 
             (posts / 'old.md').rename(posts / 'new.md')
+            template = site / 'templates/news/post.html.erb'
+            saved = template.rename(site / 'post.html.erb')
+            with self.assertRaises(subprocess.CalledProcessError):
+                build()
+            self.assertTrue((site / 'news/2026/10/old/index.html').is_file())
+
+            saved.rename(template)
             self.assertEqual(build(), ['news/2026/10/new/index.html', 'news/index.html'])
 
 

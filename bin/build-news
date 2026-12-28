@@ -147,10 +147,7 @@ def build
 
   posts = files.map { |file| load_post(file) }.sort_by(&:date).reverse
 
-  # They're all written again below, so a renamed or deleted post leaves none.
-  FileUtils.rm Dir[File.join(NEWS_DIR, "[0-9][0-9][0-9][0-9]", "[0-9][0-9]", "*", "index.html")]
-
-  posts.each do |post|
+  outputs = posts.map do |post|
     output = File.join(SITE_ROOT, post.path.delete_prefix("/"), "index.html")
 
     FileUtils.mkdir_p File.dirname(output)
@@ -158,9 +155,13 @@ def build
       FileUtils.cp File.join(File.dirname(post.source), asset), File.join(File.dirname(output), asset)
     end
     write_page output, post
+    output
   end
 
   write_feed posts
+
+  pages = Dir[File.join(NEWS_DIR, "[0-9][0-9][0-9][0-9]", "[0-9][0-9]", "*", "index.html")]
+  FileUtils.rm(pages - outputs)
 
   puts "Built #{posts.size} news #{posts.size == 1 ? "post" : "posts"} into news/"
 end
