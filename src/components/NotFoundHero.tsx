@@ -27,7 +27,6 @@ export function NotFoundHero() {
   return (
     <main>
       <section
-        data-hero-sentinel
         className="pixel-container relative -mt-(--nav-h) flex min-h-svh flex-col overflow-hidden border-b border-border-subtle pt-(--nav-h) select-none [-webkit-touch-callout:none]"
         style={{ background: 'var(--t-field-bg)' }}
       >

@@ -495,7 +495,6 @@ export function HomePage({ data }: { data: HomeData }) {
 
         <div
           id="watch"
-          data-ground
           className="border-y border-border-subtle bg-bg-deep py-12 lg:py-24"
         >
           <VideoCarousel

@@ -106,20 +106,6 @@ function groundAtPoint(x: number, y: number) {
 const paint6 = (rgb: { r: number; g: number; b: number }) =>
   `#${hex(rgb.r)}${hex(rgb.g)}${hex(rgb.b)}`
 
-/**
- * The colour a given ground is painted, walking up while it is see-through:
- * a section with no background of its own is showing the page's.
- */
-export function groundOf(node: Element) {
-  let el: Element | null = node
-  while (el) {
-    const rgb = toBytes(getComputedStyle(el).backgroundColor)
-    if (rgb && rgb.a >= 250) return paint6(rgb)
-    el = el.parentElement
-  }
-  return null
-}
-
 /** The colour of the ground at a single point. */
 export function groundAt(x: number, y: number) {
   const found = groundAtPoint(x, y)
