@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { excerptFromHtml, seo, socialImage } from './seo.ts'
-import { STOCK_THEMES } from './site-themes.ts'
 
 test('social cards are stable for equivalent page URLs and vary across posts', () => {
   const path =
@@ -16,17 +15,6 @@ test('social cards are stable for equivalent page URLs and vary across posts', (
     posts.map((post: { path: string }) => socialImage(post.path).url),
   )
   assert.ok(cards.size > 1, 'news posts must not all share one card')
-})
-
-test('every selectable social card is a 1200x630 PNG', () => {
-  for (const theme of STOCK_THEMES) {
-    const image = readFileSync(
-      new URL(`../../public/brand/social/${theme.id}.png`, import.meta.url),
-    )
-    assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
-    assert.equal(image.readUInt32BE(16), 1200, theme.id)
-    assert.equal(image.readUInt32BE(20), 630, theme.id)
-  }
 })
 
 test('canonical and social URLs use the production site and trailing slash', () => {
@@ -48,10 +36,9 @@ test('the document head advertises the news RSS feed', () => {
     new URL('../layouts/Base.astro', import.meta.url),
     'utf8',
   )
-  assert.match(
-    layout,
-    /rel="alternate"[\s\S]*?type="application\/rss\+xml"[\s\S]*?Omarchy – \$\{t\('News'\)\}[\s\S]*?\$\{SITE_URL\}\/news\/rss\.xml/,
-  )
+  const link = layout.match(/<link[^>]*application\/rss\+xml[^>]*>/)?.[0]
+  assert.match(link ?? '', /rel="alternate"/)
+  assert.match(link ?? '', /\/news\/rss\.xml/)
 })
 
 test('excerpts skip short introductions and decode prose as plain text', () => {

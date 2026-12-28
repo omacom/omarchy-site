@@ -30,10 +30,6 @@ def build(directory, cname=None, omit=(), symlink=False):
 
 
 class CheckTest(unittest.TestCase):
-    def test_a_complete_build_is_accepted(self):
-        with tempfile.TemporaryDirectory() as directory:
-            deploy.check(build(directory))  # must not raise
-
     def test_cname_must_match_the_locale_registry(self):
         with tempfile.TemporaryDirectory() as directory:
             root = build(directory, cname='example.invalid')

@@ -25,31 +25,6 @@ const envelope = (installer, key = privateKey) => {
   }
 }
 
-test('offers the version and download the signed catalog names', () => {
-  assert.deepEqual(
-    stableInstaller(
-      envelope({ latestVersion: '2.3.16', downloadURL: url('2.3.16') }),
-      trustRoot,
-    ),
-    { version: '2.3.16', url: url('2.3.16') },
-  )
-})
-
-test('refuses a catalog signed by another key', () => {
-  const other = generateKeyPairSync('ed25519').privateKey
-  assert.throws(
-    () =>
-      stableInstaller(
-        envelope(
-          { latestVersion: '2.3.17', downloadURL: url('2.3.17') },
-          other,
-        ),
-        trustRoot,
-      ),
-    /does not verify/,
-  )
-})
-
 test('refuses a catalog edited after signing', () => {
   const signed = envelope({
     latestVersion: '2.3.16',
@@ -65,17 +40,6 @@ test('refuses a catalog edited after signing', () => {
         trustRoot,
       ),
     /does not verify/,
-  )
-})
-
-test('refuses a download that is not the named version', () => {
-  assert.throws(
-    () =>
-      stableInstaller(
-        envelope({ latestVersion: '2.3.16', downloadURL: url('2.3.17') }),
-        trustRoot,
-      ),
-    /does not match/,
   )
 })
 

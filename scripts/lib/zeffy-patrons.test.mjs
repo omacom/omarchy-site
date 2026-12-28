@@ -84,10 +84,13 @@ test('an empty half of the name, spelled null by Zeffy, is dropped', () => {
 })
 
 test('off-platform patrons join their tier', () => {
-  const members = tierMembers([])
-  assert.ok(members.get('patrons-8k').some((m) => m.name === 'Zeno'))
-  assert.ok(
-    members.get('patrons-25k').some((m) => m.name === 'American Cloud'),
+  const members = tierMembers(
+    [donation('Both Ways', 8000)],
+    [{ name: 'Both Ways', cents: 19_200 }],
+  )
+  assert.deepEqual(
+    members.get('patrons-8k').map((m) => m.name),
+    ['Both Ways'],
   )
 })
 

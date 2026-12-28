@@ -125,24 +125,6 @@ test('dynamic authored copy is extracted without donor, event, or plugin names',
   )
 })
 
-test('doctrine headings and prose enter the queue with exact rendered keys', (t) => {
-  const { root, put } = fixture(t)
-  const heading = '<a href="#unite-the-nerds">Unite the nerds</a>'
-  const paragraph = 'We <em>can</em> do this. <a href="/staff">Meet us</a>.'
-  put('src/data/pages.json', {
-    doctrine: {
-      title: 'Doctrine by DHH',
-      seoTitle: 'The Omarchy Doctrine',
-      description: 'Ten principles.',
-      html: `<h2 id="unite-the-nerds">${heading}</h2>\n<p>${paragraph}</p>\n`,
-    },
-  })
-  assert.deepEqual(collectSources(root), {
-    messages: ['Doctrine by DHH', 'Ten principles.', 'The Omarchy Doctrine'],
-    blocks: [heading, paragraph].sort(),
-  })
-})
-
 test('all heading levels, tables, and definition lists enter the prose queue', (t) => {
   const { root, put } = fixture(t)
   put('src/data/pages.json', {

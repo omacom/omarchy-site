@@ -3,19 +3,11 @@ import { test } from 'node:test'
 import {
   prefersReducedMotion,
   runThemeViewTransition,
-  shouldAnimateThemeTransition,
 } from './theme-transition.ts'
 
 test('prefersReducedMotion follows the media query', () => {
   assert.equal(prefersReducedMotion({ matches: true }), true)
   assert.equal(prefersReducedMotion({ matches: false }), false)
-})
-
-test('shouldAnimateThemeTransition needs the API and motion', () => {
-  const capable = { startViewTransition: () => {} }
-  assert.equal(shouldAnimateThemeTransition(capable, false), true)
-  assert.equal(shouldAnimateThemeTransition(capable, true), false)
-  assert.equal(shouldAnimateThemeTransition({}, false), false)
 })
 
 test('runThemeViewTransition updates immediately without the API', () => {

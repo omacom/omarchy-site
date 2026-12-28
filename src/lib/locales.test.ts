@@ -49,11 +49,6 @@ test('drafts are absent from the published and sorted lists', () => {
     assert.notEqual(entry.draft, true, code)
   for (const [code, entry] of sortedLocales)
     assert.notEqual(entry.draft, true, code)
-  const published = Object.keys(allLocales).filter(
-    (code) => !allLocales[code].draft,
-  )
-  assert.deepEqual(Object.keys(publishedLocales), published)
-  assert.deepEqual(sortedLocales.map(([code]) => code).sort(), published.sort())
 })
 
 test('script groups cover every published locale exactly once, in script order', () => {

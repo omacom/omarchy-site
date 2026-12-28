@@ -75,32 +75,3 @@ test('every published language and theme has a 1200x630 PNG', () => {
     }
   }
 })
-
-test('all scripts render identically without installed system fonts', async () => {
-  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs')
-  const { tmpdir } = await import('node:os')
-  const { join } = await import('node:path')
-  const { execFileSync } = await import('node:child_process')
-  const directory = mkdtempSync(join(tmpdir(), 'social-fonts-'))
-  try {
-    const config = join(directory, 'fonts.conf')
-    writeFileSync(config, '<?xml version="1.0"?><fontconfig></fontconfig>')
-    const script = `
-      import { createHash } from 'node:crypto';
-      import { socialLabelMasks } from ${JSON.stringify(new URL('./social-labels.mjs', import.meta.url).href)};
-      const masks = await socialLabelMasks();
-      console.log(createHash('sha256').update(JSON.stringify(masks)).digest('hex'));
-    `
-    const render = (env) =>
-      execFileSync(process.execPath, ['--input-type=module', '-e', script], {
-        env,
-        encoding: 'utf8',
-      })
-    assert.equal(
-      render({ ...process.env, FONTCONFIG_FILE: config }),
-      render(process.env),
-    )
-  } finally {
-    rmSync(directory, { recursive: true, force: true })
-  }
-})

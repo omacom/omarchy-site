@@ -336,7 +336,13 @@ export function gridFromToken(token) {
  * any colour one of whose drawn tones still sinks into the field is lifted
  * a little further, until every cell drawn stands off it.
  */
+const worked = new WeakMap()
 export function themeTokens(theme) {
+  if (!worked.has(theme)) worked.set(theme, workOut(theme))
+  return worked.get(theme)
+}
+
+function workOut(theme) {
   const lifts = new Map()
   for (let round = 0; round < 400; round++) {
     const { tokens, grid, fieldBg, dark, colors } = tokensWith(theme, lifts)
