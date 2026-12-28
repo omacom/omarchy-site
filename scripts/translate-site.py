@@ -36,12 +36,14 @@ SCALES = {'thousand': 10**3, 'k': 10**3, 'million': 10**6, 'm': 10**6, 'billion'
           '千万': 10**7, '億': 10**8, '亿': 10**8, '억': 10**8}
 
 
-def numbers(text, *, english=False):
+def numbers(text, *, english=False, decimals=()):
     for match in NUMBERS.finditer(text):
         token = re.sub(r'[\s\u066c]', '', match.group())
         # English uses commas for grouping. Translations can swap the separators
         # or, like Hindi, write a million as 10,00,000.
-        if not english and int(token[0]) and re.fullmatch(r'\d{1,3}(?:(?:\.\d{3})+|(?:,\d{2,3})*,\d{3})', token):
+        # A 3.125 that's in the English too stays a decimal.
+        if (not english and int(token[0]) and token.replace(',', '.') not in decimals
+                and re.fullmatch(r'\d{1,3}(?:(?:\.\d{3})+|(?:,\d{2,3})*,\d{3})', token)):
             token = re.sub(r'\D', '', token)
         elif not english and token.rfind(',') > token.rfind('.'):
             token = token.replace('.', '').replace(',', '.')
@@ -65,6 +67,8 @@ def numbers(text, *, english=False):
         elif not english and re.search(r'\bmilioni\s+$', text[:match.start()], re.I):
             # Swahili puts the scale first, as in "milioni 3 USD".
             yield amount * 10**6, amount
+        elif re.search(r'\.\d*0$', token):  # 4.10 is a later version than 4.1.
+            yield ''.join(str(int(c)) if c.isdecimal() else c for c in token), None
         else:
             word = not english and re.match(r'\s*(?!USD\b)[^\W\d_]', tail, re.I)
             yield amount, amount if word else None
@@ -72,7 +76,8 @@ def numbers(text, *, english=False):
 
 def unmatched_numbers(source_text, target_text):
     source = list(numbers(source_text, english=True))
-    target = list(numbers(target_text))
+    decimals = set(re.findall(r'(?<![\d.,])\d+\.\d+(?![\d.,])', source_text))
+    target = list(numbers(target_text, decimals=decimals))
     required = Counter(value for value, _ in source)
     available = Counter(value for value, _ in target)
     missing = required - available

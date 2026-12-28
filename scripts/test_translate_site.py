@@ -78,7 +78,12 @@ class ValidationTests(unittest.TestCase):
         worker.validate_value('$3 million', '3 m. USD')
         worker.validate_value('$3 million', 'milioni 3 USD')
         worker.validate_value('3,000', '3k')
-        for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('2 million', '2 billion'),
+        worker.validate_value('3.125 seconds', '3.125 sekunder')
+        worker.validate_value('3.125 seconds', '3,125 sekunder')
+        worker.validate_value('3,125 people', '3.125 personer')
+        worker.validate_value('Omarchy 4.10', 'Omarchy 4.10')
+        for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('3.125 seconds', '3125 sekunder'),
+                              ('Omarchy 4.10', 'Omarchy 4.1'), ('Omarchy 4.1', 'Omarchy 4.10'), ('2 million', '2 billion'),
                               ('$3 million', '3 USD'), ('3 million', '3k'), ('3 billion', '3m'),
                               ('2 million people', '2 billion people and 2 dogs'),
                               ('$1,000,000', '১০,০০,০০১ USD'),
