@@ -17,18 +17,80 @@ require "fileutils"
 require "yaml"
 
 SITE_ROOT = File.expand_path("..", __dir__)
-CONTENT_DIR = File.join(SITE_ROOT, "content", "news")
-NEWS_DIR = File.join(SITE_ROOT, "news")
 TEMPLATE_DIR = File.join(SITE_ROOT, "templates", "news")
 # A file next to the post, linked from Markdown, ](file), or from HTML, src="file".
 RELATIVE_ASSET = %r{(\]\(|\bsrc=")(?!\w+:|[/#])([^)"]+)}
 
-Post = Struct.new(:source, :title, :date, :author, :author_url, :description, :html, :path, :assets, keyword_init: true)
+Author = Struct.new(:name, :url, keyword_init: true)
+Post = Struct.new(:source, :title, :date, :authors, :description, :html, :path, :assets, keyword_init: true)
 
 def h(text) = CGI.escapeHTML(text.to_s)
 
+def trim_space(text) = text.gsub(/\A[[:space:]]+|[[:space:]]+\z/, "")
+
 def format_date(date)
   date.strftime("%B %-d, %Y")
+end
+
+def format_author(author)
+  if author.url
+    %(<a href="#{h author.url}" rel="author">#{h author.name}</a>)
+  else
+    %(<span class="news-author">#{h author.name}</span>)
+  end
+end
+
+def format_byline(authors)
+  parts = authors.map { |author| format_author(author) }
+  case parts.length
+  when 1 then parts[0]
+  when 2 then "#{parts[0]} and #{parts[1]}"
+  else "#{parts[0...-1].join(", ")}, and #{parts[-1]}"
+  end
+end
+
+def parse_authors(metadata, file)
+  if metadata.key?("authors")
+    if metadata.key?("author") || metadata.key?("author_url")
+      abort "Use either 'author' or 'authors' in #{file}, not both"
+    end
+
+    raw = metadata["authors"]
+    abort "Expected 'authors' to be a non-empty list in #{file}" unless raw.is_a?(Array) && !raw.empty?
+
+    return raw.map do |entry|
+      abort "Each entry in 'authors' must be a mapping in #{file}" unless entry.is_a?(Hash)
+
+      fields = entry.transform_keys(&:to_s)
+      unknown = fields.keys - %w[name url]
+      abort "Unknown key(s) #{unknown.join(", ")} in 'authors' entry in #{file}" unless unknown.empty?
+
+      name = fields["name"].is_a?(String) ? trim_space(fields["name"]) : nil
+      abort "Each entry in 'authors' must have a non-empty string 'name' in #{file}" if name.nil? || name.empty?
+
+      url = fields["url"]
+      if !url.nil?
+        abort "Author 'url' must be a non-empty string in #{file}" unless url.is_a?(String)
+        url = trim_space(url)
+        abort "Author 'url' must be a non-empty string in #{file}" if url.empty?
+      end
+
+      Author.new(name: name, url: url)
+    end
+  end
+
+  raw_name = metadata["author"].nil? ? "Omarchy" : metadata["author"]
+  name = raw_name.is_a?(String) ? trim_space(raw_name) : nil
+  abort "Expected 'author' to be a non-empty string in #{file}" if name.nil? || name.empty?
+
+  url = metadata["author_url"]
+  if !url.nil?
+    abort "Expected 'author_url' to be a non-empty string in #{file}" unless url.is_a?(String)
+    url = trim_space(url)
+    abort "Expected 'author_url' to be a non-empty string in #{file}" if url.empty?
+  end
+
+  [Author.new(name: name, url: url)]
 end
 
 def render(template, locals = {})
@@ -60,25 +122,27 @@ def cdata(text)
   "<![CDATA[#{text.gsub("]]>", "]]]]><![CDATA[>")}]]>"
 end
 
-def write_feed(posts)
+def write_feed(posts, site_root: SITE_ROOT)
+  news_dir = File.join(site_root, "news")
   items = posts.map do |post|
     # Feed readers have no site origin, so make asset and link URLs absolute.
     html = post.html.gsub(%r{(href|src)="/(?!/)}, %(\\1="#{SITE_URL}/))
+    creators = post.authors.map { |author| "<dc:creator>#{h author.name}</dc:creator>" }.join("\n  ")
     <<~ITEM
       <item>
         <title>#{h post.title}</title>
         <link>#{SITE_URL}#{post.path}</link>
         <guid isPermaLink="true">#{SITE_URL}#{post.path}</guid>
         <pubDate>#{rfc822(post.date)}</pubDate>
-        <dc:creator>#{h post.author}</dc:creator>
+        #{creators}
         <description>#{cdata(post.description)}</description>
         <content:encoded>#{cdata(html)}</content:encoded>
       </item>
     ITEM
   end
 
-  FileUtils.mkdir_p NEWS_DIR
-  File.write(File.join(NEWS_DIR, "rss.xml"), <<~XML)
+  FileUtils.mkdir_p news_dir
+  File.write(File.join(news_dir, "rss.xml"), <<~XML)
     <?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
       <channel>
@@ -100,13 +164,14 @@ def excerpt(text, length = 240)
   "#{text[0, length - 1].sub(/\s+\S*\z/, "")}…"
 end
 
-def load_post(file)
+def load_post(file, site_root: SITE_ROOT)
+  content_dir = File.join(site_root, "content", "news")
   metadata, markdown = split_front_matter(File.read(file), file)
   heading = markdown[/^#\s+(.+?)\s*$/, 1]
   title = metadata["title"] || heading or abort "Add a title to #{file} front matter or as its first heading"
   markdown = markdown.sub(/^#\s+.+?\s*\n+/, "") if heading
 
-  relative = file.delete_prefix("#{CONTENT_DIR}/").sub(/\.md\z/, "")
+  relative = file.delete_prefix("#{content_dir}/").sub(/\.md\z/, "")
   year, month = relative.split("/")
   date = metadata["date"]
   date = DateTime.parse(date.to_s) if date
@@ -115,7 +180,7 @@ def load_post(file)
   assets = markdown.scan(RELATIVE_ASSET).map(&:last).uniq
   assets.each do |asset|
     next if File.file?(File.join(File.dirname(file), asset))
-    abort "#{file.delete_prefix("#{SITE_ROOT}/")} links to #{asset}, but no such file sits next to it"
+    abort "#{file.delete_prefix("#{site_root}/")} links to #{asset}, but no such file sits next to it"
   end
   markdown = markdown.gsub(RELATIVE_ASSET) { "#{$1}/news/#{relative}/#{$2}" }
 
@@ -126,8 +191,7 @@ def load_post(file)
     source: file,
     title: title,
     date: date,
-    author: metadata["author"] || "Omarchy",
-    author_url: metadata["author_url"],
+    authors: parse_authors(metadata, file),
     description: description,
     html: html,
     path: "/news/#{relative}",
@@ -141,14 +205,15 @@ def write_page(file, post)
   File.write file, render("layout", page_title: "#{post.title} — Omarchy News", main: main)
 end
 
-def build
-  files = Dir[File.join(CONTENT_DIR, "[0-9][0-9][0-9][0-9]", "[0-9][0-9]", "*.md")]
+def build(site_root: SITE_ROOT)
+  content_dir = File.join(site_root, "content", "news")
+  files = Dir[File.join(content_dir, "[0-9][0-9][0-9][0-9]", "[0-9][0-9]", "*.md")]
   abort "No news posts found under content/news/YYYY/MM/" if files.empty?
 
-  posts = files.map { |file| load_post(file) }.sort_by(&:date).reverse
+  posts = files.map { |file| load_post(file, site_root: site_root) }.sort_by(&:date).reverse
 
   posts.each do |post|
-    output = File.join(SITE_ROOT, post.path.delete_prefix("/"), "index.html")
+    output = File.join(site_root, post.path.delete_prefix("/"), "index.html")
 
     FileUtils.mkdir_p File.dirname(output)
     post.assets.each do |asset|
@@ -157,9 +222,9 @@ def build
     write_page output, post
   end
 
-  write_feed posts
+  write_feed posts, site_root: site_root
 
   puts "Built #{posts.size} news #{posts.size == 1 ? "post" : "posts"} into news/"
 end
 
-build
+build if $PROGRAM_NAME == __FILE__
