@@ -24,30 +24,40 @@ export function OmarchyMark({ className }: { className?: string }) {
   )
 }
 
-/** Brand gradient bands as wordmark pixel rows, shared by wordmark and mark. */
-const BRAND_BANDS: [color: string, rows: number][] = [
-  ['var(--t-field-crest)', 5],
-  ['var(--t-field-hover)', 2],
+type Bands = [color: string, rows: number][]
+
+/** The wordmark's gradient bands, in its 19 pixel rows. */
+const BRAND_BANDS: Bands = [
+  ['var(--t-field-crest)', 4],
+  ['var(--t-field-hover)', 3],
   ['var(--t-field-lit)', 4],
   ['var(--t-field-mid)', 3],
   ['var(--t-field-dim)', 5],
 ]
-const BAND_ROWS = BRAND_BANDS.reduce((sum, [, rows]) => sum + rows, 0)
+
+/** The square logo's bands, in its 15 cells: the same five shades, split
+ *  to its own grid. */
+const MARK_BANDS: Bands = [
+  ['var(--t-field-crest)', 4],
+  ['var(--t-field-hover)', 2],
+  ['var(--t-field-lit)', 3],
+  ['var(--t-field-mid)', 2],
+  ['var(--t-field-dim)', 4],
+]
 
 /** Band edges in percent of the height. */
-const BAND_STOPS = BRAND_BANDS.reduce<{
-  stops: [string, number, number][]
-  rows: number
-}>(
-  ({ stops, rows }, [color, band]) => {
-    const pct = (n: number) => Math.round((n / BAND_ROWS) * 100000) / 1000
-    return {
-      stops: [...stops, [color, pct(rows), pct(rows + band)]],
-      rows: rows + band,
-    }
-  },
-  { stops: [], rows: 0 },
-).stops
+function bandStops(bands: Bands) {
+  const total = bands.reduce((sum, [, rows]) => sum + rows, 0)
+  const pct = (n: number) => Math.round((n / total) * 100000) / 1000
+  let rows = 0
+  return bands.map(([color, band]): [string, number, number] => {
+    const from = rows
+    rows += band
+    return [color, pct(from), pct(rows)]
+  })
+}
+const BAND_STOPS = bandStops(BRAND_BANDS)
+const MARK_STOPS = bandStops(MARK_BANDS)
 
 export function OmarchyMarkDrawn({ className }: { className?: string }) {
   return (
@@ -68,7 +78,7 @@ export function OmarchyMarkDrawn({ className }: { className?: string }) {
           x2="0"
           y2="1200"
         >
-          {BAND_STOPS.flatMap(([color, from, to]) => [
+          {MARK_STOPS.flatMap(([color, from, to]) => [
             <stop
               key={`${color}-from`}
               offset={`${from}%`}

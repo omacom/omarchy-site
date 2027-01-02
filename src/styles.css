@@ -2509,8 +2509,8 @@ h6 {
   width: 100%;
   background: linear-gradient(
     to bottom,
-    var(--t-field-crest) 0 26.316%,
-    var(--t-field-hover) 26.316% 36.842%,
+    var(--t-field-crest) 0 21.053%,
+    var(--t-field-hover) 21.053% 36.842%,
     var(--t-field-lit) 36.842% 57.895%,
     var(--t-field-mid) 57.895% 73.684%,
     var(--t-field-dim) 73.684% 100%
@@ -2531,6 +2531,19 @@ h6 {
   aspect-ratio: 722 / 300;
   max-width: 30rem;
   --brand-mask: url('/brand/oma-logo-mask.svg');
+}
+
+/* The square logo is 15 cells tall, so its bands split 4·2·3·2·4 along
+   them; the wordmark and OMA above keep 4·3·4·3·5. */
+.brand__preview--logo {
+  background: linear-gradient(
+    to bottom,
+    var(--t-field-crest) 0 26.667%,
+    var(--t-field-hover) 26.667% 40%,
+    var(--t-field-lit) 40% 60%,
+    var(--t-field-mid) 60% 73.333%,
+    var(--t-field-dim) 73.333% 100%
+  );
 }
 
 /* Compact, permanently linked headings for pages presented as principles. */
