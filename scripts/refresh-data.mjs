@@ -597,8 +597,7 @@ async function meetupsFromApi(key) {
 
 /** The meetups whose place the calendar keeps for its guests get a rough
  *  one from their title, so the map can show them: the city, marked as
- *  such, and the country for the filters. Only the ones still missing a
- *  place are asked about, one a second. */
+ *  such, and the country for the filters. */
 async function placeByTitle(events) {
   let placed = 0
   for (const event of events) {
@@ -622,24 +621,28 @@ async function saveCover(event) {
   if (!event.cover) return null
   const id = assetId(event.id)
   const file = path.join(COVERS, `${id}-full.webp`)
-  const rel = `/images/meetups/${id}-full.webp`
+  const small = path.join(COVERS, `${id}-small.webp`)
   const sharp = (await import('sharp')).default
-  if (existsSync(file)) {
-    const metadata = await sharp(file).metadata()
-    event.coverWidth = metadata.width
-    event.coverHeight = metadata.height
-    return rel
+  if (!existsSync(file)) {
+    const res = await fetch(event.cover)
+    if (!res.ok) return null
+    await mkdir(COVERS, { recursive: true })
+    // A copy of an earlier poster.
+    await rm(small, { force: true })
+    await sharp(Buffer.from(await res.arrayBuffer()))
+      .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(file)
   }
-  const res = await fetch(event.cover)
-  if (!res.ok) return null
-  await mkdir(COVERS, { recursive: true })
-  const info = await sharp(Buffer.from(await res.arrayBuffer()))
-    .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 80 })
-    .toFile(file)
-  event.coverWidth = info.width
-  event.coverHeight = info.height
-  return rel
+  const { width, height } = await sharp(file).metadata()
+  if (width === 800 && height === 800) {
+    if (!existsSync(small))
+      await sharp(file).resize(400).webp({ quality: 80 }).toFile(small)
+    event.coverSmall = `/images/meetups/${id}-small.webp`
+  }
+  event.coverWidth = width
+  event.coverHeight = height
+  return `/images/meetups/${id}-full.webp`
 }
 
 try {
@@ -660,7 +663,6 @@ try {
       JSON.stringify({
         source,
         calendar: 'https://luma.com/omarchy',
-        refreshed: new Date().toISOString().slice(0, 10),
         events,
       }),
       { parser: 'json' },

@@ -7,20 +7,23 @@ import { MeetupCover } from '@/components/MeetupCover'
 import { RailBar, useRail } from '@/components/Rail'
 import { Button } from '@/components/ui/button'
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
-import meetups from '@/data/meetups.json'
+import type meetups from '@/data/meetups.json'
 import { cn } from '@/lib/utils'
 
-export function MeetupShowcase({ action }: { action?: ReactNode }) {
-  // Keep the first render identical to the built page, then drop past events
-  // using the visitor's current time when the page opens.
-  const [now, setNow] = useState(() =>
-    Date.parse(`${meetups.refreshed}T00:00:00Z`),
-  )
+const ended =
+  'opacity-70 grayscale transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:grayscale-0'
+
+export function MeetupShowcase({
+  action,
+  upcoming,
+  builtAt,
+}: {
+  action?: ReactNode
+  upcoming: typeof meetups.events
+  builtAt: number
+}) {
+  const [now, setNow] = useState(builtAt)
   useEffect(() => setNow(Date.now()), [])
-  const upcoming = meetups.events
-    .filter((event) => Date.parse(event.start) >= now)
-    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
-    .slice(0, 15)
 
   const rail = useRail<HTMLUListElement>({
     count: upcoming.length,
@@ -112,10 +115,18 @@ export function MeetupShowcase({ action }: { action?: ReactNode }) {
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="aspect-square w-full object-cover"
+                  className={cn(
+                    'aspect-square w-full object-cover',
+                    Date.parse(event.start) < now && ended,
+                  )}
                 />
               ) : (
-                <div className="aspect-square w-full">
+                <div
+                  className={cn(
+                    'aspect-square w-full',
+                    Date.parse(event.start) < now && ended,
+                  )}
+                >
                   <MeetupCover />
                 </div>
               )}

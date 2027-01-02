@@ -11,6 +11,7 @@ export function SearchField({
   inputRef,
   onFocus,
   className,
+  inputClassName,
 }: {
   value: string
   onChange: (value: string) => void
@@ -23,6 +24,7 @@ export function SearchField({
   onFocus?: () => void
   inputRef?: RefObject<HTMLInputElement | null>
   className?: string
+  inputClassName?: string
 }) {
   return (
     <div className={cn('relative min-w-0', className)}>
@@ -44,6 +46,7 @@ export function SearchField({
           'transition-[border-color] duration-150 ease-out hover:border-border-strong',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
           trailing ? 'pe-10' : 'pe-3',
+          inputClassName,
         )}
       />
       {trailing ? (

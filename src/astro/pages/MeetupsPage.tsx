@@ -1,10 +1,11 @@
-import { t } from '@/i18n/site'
-import { date, region, type DateFormatName } from '@/i18n/format'
+import { searchable, t } from '@/i18n/site'
+import { date, monthIndex, region, type DateFormatName } from '@/i18n/format'
 import { PageHeading } from '@/components/PageHeading'
 import { useEffect, useState } from 'react'
-import { MeetupCover } from '@/components/MeetupCover'
+import { MeetupCover, MeetupPoster } from '@/components/MeetupCover'
 import { MeetupMap, PIN_AT, WHOLE_MAP, boxAround } from '@/components/MeetupMap'
 import { SectionActions } from '@/components/SectionHeading'
+import { SearchField } from '@/components/SearchField'
 import { ArrowRightIcon } from '@/components/icons'
 import meetups from '@/data/meetups.json'
 import { REGIONS, regionOf } from '@/lib/regions'
@@ -23,6 +24,7 @@ type Meetup = {
   city: string | null
   country: string | null
   cover: string | null
+  coverSmall?: string
   coverWidth?: number
   coverHeight?: number
   geo: { lat: number; lon: number; approximate?: boolean } | null
@@ -55,13 +57,19 @@ const inZone = (meetup: Meetup, format: DateFormatName) =>
 function MeetupCard({
   meetup,
   active,
+  ended,
   onActive,
 }: {
   meetup: Meetup
   active: boolean
+  ended: boolean
   onActive: (id: string | null) => void
 }) {
   const where = whereOf(meetup)
+  const grey =
+    ended &&
+    !active &&
+    'opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0'
   return (
     <li
       id={`meetup-${meetup.id}`}
@@ -71,40 +79,48 @@ function MeetupCard({
       <a
         href={meetup.url}
         className={cn(
-          'group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
+          'group grid grid-cols-[84px_minmax(0,1fr)] items-center gap-x-3.5 border-t border-border-subtle py-3.5 sm:block sm:border-0 sm:py-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring',
           active && '[&_h3]:text-brand',
         )}
       >
         {meetup.cover ? (
-          <img
+          <MeetupPoster
             src={meetup.cover}
+            small={meetup.coverSmall}
+            sizes="(min-width: 40rem) 310px, 84px"
             alt={meetup.title}
             width={meetup.coverWidth}
             height={meetup.coverHeight}
             loading="lazy"
             decoding="async"
             className={cn(
-              'aspect-square w-full object-cover transition-[outline-color] duration-150 ease-out',
+              'row-span-3 aspect-square w-full object-cover transition-[outline-color,filter,opacity] duration-150 ease-out',
               active && 'outline-2 outline-offset-2 outline-brand',
+              grey,
             )}
           />
         ) : (
-          <div className="aspect-square w-full">
+          <div
+            className={cn(
+              'row-span-3 aspect-square w-full transition-[filter,opacity] duration-150 ease-out',
+              grey,
+            )}
+          >
             <MeetupCover />
           </div>
         )}
-        <p className="mt-3 font-mono text-xs text-text-muted">
+        <p className="font-mono text-xs text-brand sm:mt-3 sm:text-text-muted">
           <time dateTime={meetup.start}>
             {inZone(meetup, 'weekdayMonthDay')}
             {' · '}
             {inZone(meetup, 'time')}
           </time>
         </p>
-        <h3 className="mt-1 line-clamp-2 text-lg font-medium text-text group-hover:text-brand">
+        <h3 className="my-1 text-[15px] leading-5 font-medium wrap-break-word text-text group-hover:text-brand sm:mb-0 sm:line-clamp-2 sm:text-lg">
           {meetup.title}
         </h3>
         {where ? (
-          <p className="mt-1 truncate font-mono text-xs text-text-muted">
+          <p className="font-mono text-xs text-text-muted sm:mt-1 sm:truncate">
             {where}
           </p>
         ) : null}
@@ -113,62 +129,93 @@ function MeetupCard({
   )
 }
 
-export function MeetupsPage({ rules }: { rules: string }) {
-  // The first render matches the built page, then the visitor's own clock
-  // decides what has passed, the same way the home page's strip does.
-  const [now, setNow] = useState(() =>
-    Date.parse(`${meetups.refreshed}T00:00:00Z`),
-  )
+export function MeetupsPage({
+  rules,
+  builtAt,
+}: {
+  rules: string
+  builtAt: number
+}) {
+  // Keep cards in place when an event starts between the build and hydration.
+  const [now, setNow] = useState(builtAt)
   useEffect(() => setNow(Date.now()), [])
   const allUpcoming = events
-    .filter((event) => Date.parse(event.start) >= now)
+    .filter((event) => Date.parse(event.start) >= builtAt)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))
-  const past = events
-    .filter((event) => Date.parse(event.start) < now)
+  const allPast = events
+    .filter((event) => Date.parse(event.start) < builtAt)
     .sort((a, b) => Date.parse(b.start) - Date.parse(a.start))
 
-  // A region narrows what is shown: the cards, and
-  // which dots on the map are lit. Meetups whose place the calendar keeps
-  // for its guests have no country, so they show under every region.
+  const [query, setQuery] = useState('')
+  const words = searchable(query).split(/\s+/).filter(Boolean)
   const [region, setRegion] = useState<Region | null>(null)
   const regions = REGIONS.filter((r) =>
     allUpcoming.some((e) => regionOf(e.country) === r),
   )
-  const matches = (event: Meetup) =>
-    !region || !event.country || regionOf(event.country) === region
+  function matches(event: Meetup) {
+    // Events without a public location appear under every region.
+    if (region && event.country && regionOf(event.country) !== region)
+      return false
+    if (!words.length) return true
+    // The label can leave the country out.
+    const country = event.country && countryOf(event.country)
+    const text = searchable(
+      [event.title, whereOf(event), event.address, event.country, country].join(
+        ' ',
+      ),
+    )
+    return words.every((word) => text.includes(word))
+  }
   const upcoming = allUpcoming.filter(matches)
-  const pins = [...allUpcoming, ...past].map((event) => ({
+  const past = allPast.filter(matches)
+  const shown = new Set([...upcoming, ...past])
+  const pins = [...allUpcoming, ...allPast].map((event) => ({
     id: event.id,
     title: event.title,
     url: event.url,
     when: `${inZone(event, 'weekdayMonthDay')} · ${inZone(event, 'time')}`,
     where: whereOf(event),
     cover: event.cover,
-    shown: matches(event),
+    coverSmall: event.coverSmall,
+    shown: shown.has(event),
     past: Date.parse(event.start) < now,
     approximate: Boolean(event.geo?.approximate),
   }))
-  const focused = allUpcoming.filter(matches)
-  const box = region
-    ? boxAround(
-        focused.flatMap((e) => (PIN_AT.get(e.id) ? [PIN_AT.get(e.id)!] : [])),
-      )
-    : WHOLE_MAP
+  // The map closes in on the upcoming meetups shown. A search that only
+  // finds past ones leaves it on the whole world, where those sit grey.
+  const box =
+    region || words.length > 0
+      ? boxAround(
+          upcoming.flatMap((e) =>
+            PIN_AT.get(e.id) ? [PIN_AT.get(e.id)!] : [],
+          ),
+        )
+      : WHOLE_MAP
 
   const [active, setActive] = useState<string | null>(null)
 
-  const months: { name: string; id: string; meetups: Meetup[] }[] = []
+  // Around the first, Auckland can be a month ahead of Los Angeles.
+  const months: {
+    name: string
+    id: string
+    order: number
+    meetups: Meetup[]
+  }[] = []
   for (const meetup of upcoming) {
-    const name = inZone(meetup, 'monthYear')
-    const last = months.at(-1)
-    if (last && last.name === name) last.meetups.push(meetup)
-    else
+    const order = monthIndex(new Date(meetup.start), meetup.timezone || 'UTC')
+    const month = months.find((m) => m.order === order)
+    if (month) month.meetups.push(meetup)
+    else {
+      const name = inZone(meetup, 'monthYear')
       months.push({
         name,
         id: name.toLowerCase().replace(/\s+/g, '-'),
+        order,
         meetups: [meetup],
       })
+    }
   }
+  months.sort((a, b) => a.order - b.order)
 
   const calendar = (
     <a
@@ -193,41 +240,59 @@ export function MeetupsPage({ rules }: { rules: string }) {
         </div>
       </PageHeading>
 
-      <nav aria-label={t('Filter the meetups by region')}>
-        <ul className="flex flex-wrap gap-2">
-          {[null, ...regions].map((r) => {
-            const on = region === r
-            const count = r
-              ? allUpcoming.filter((e) => regionOf(e.country) === r).length
-              : allUpcoming.length
-            return (
-              <li key={r ?? 'all'}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setRegion(r)}
-                  className={cn(
-                    'inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-9 duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                    on
-                      ? 'border-brand bg-brand-fill text-brand-ink'
-                      : 'border-border-strong bg-surface text-text hover:bg-surface-2',
-                  )}
-                >
-                  {t(r ?? 'Everywhere')}
-                  <span
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <nav
+          aria-label={t('Filter the meetups by region')}
+          className="min-w-0 flex-1"
+        >
+          <ul className="flex flex-wrap gap-1.5 max-sm:[&>li]:grow sm:gap-2">
+            {[null, ...regions].map((r) => {
+              const on = region === r
+              const count = r
+                ? allUpcoming.filter((e) => regionOf(e.country) === r).length
+                : allUpcoming.length
+              return (
+                <li key={r ?? 'all'}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setRegion(r)}
                     className={cn(
-                      'font-mono text-xs',
-                      on ? 'text-brand-ink/70' : 'text-text-muted',
+                      'inline-flex min-h-11 w-full items-center justify-center gap-1.5 border px-1.5 text-[13px] transition-colors sm:min-h-10 sm:gap-2 sm:px-3 sm:text-sm duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                      on
+                        ? 'border-brand bg-brand-fill text-brand-ink'
+                        : 'border-border-strong bg-surface text-text hover:bg-surface-2',
                     )}
                   >
-                    {count}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+                    {t(r ?? 'Everywhere')}
+                    <span
+                      className={cn(
+                        'font-mono text-xs',
+                        on ? 'text-brand-ink/70' : 'text-text-muted',
+                      )}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+        <form
+          role="search"
+          onSubmit={(event) => event.preventDefault()}
+          className="shrink-0 sm:w-60"
+        >
+          <SearchField
+            value={query}
+            onChange={setQuery}
+            placeholder={t('Search meetups')}
+            label={t('Search the meetups')}
+            inputClassName="h-11 sm:h-10"
+          />
+        </form>
+      </div>
 
       <MeetupMap
         pins={pins}
@@ -236,21 +301,34 @@ export function MeetupsPage({ rules }: { rules: string }) {
         onActive={setActive}
         className="mt-6 hidden sm:block"
       />
+      <p className="mt-2 hidden text-end text-xs text-text-muted sm:block">
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          dir="ltr"
+          className="underline underline-offset-2 hover:text-text"
+        >
+          © OpenStreetMap contributors
+        </a>
+      </p>
 
       {months.length === 0 ? (
-        <p className="mt-10 text-[15px] text-text-secondary">
-          {region
-            ? t('Nothing coming up there yet. The next one may be yours.')
-            : t(
-                'Nothing on the calendar right now. The next one may be yours.',
-              )}
+        <p role="status" className="mt-10 text-[15px] text-text-secondary">
+          {words.length > 0
+            ? past.length > 0
+              ? t('Nothing coming up that matches. Past ones are below.')
+              : t('No meetups match that. The next one may be yours.')
+            : region
+              ? t('Nothing coming up there yet. The next one may be yours.')
+              : t(
+                  'Nothing on the calendar right now. The next one may be yours.',
+                )}
         </p>
       ) : (
         months.map((month) => (
           <section
             key={month.id}
             aria-labelledby={`month-${month.id}`}
-            className="mt-12 first-of-type:mt-10"
+            className="mt-6 sm:mt-12 sm:first-of-type:mt-10"
           >
             <div className="flex items-baseline gap-3">
               <h2
@@ -263,12 +341,13 @@ export function MeetupsPage({ rules }: { rules: string }) {
                 {month.meetups.length}
               </span>
             </div>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-2 sm:mt-5 sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
               {month.meetups.map((meetup) => (
                 <MeetupCard
                   key={meetup.id}
                   meetup={meetup}
                   active={active === meetup.id}
+                  ended={Date.parse(meetup.start) < now}
                   onActive={setActive}
                 />
               ))}
@@ -318,8 +397,10 @@ export function MeetupsPage({ rules }: { rules: string }) {
                       )}
                     >
                       {meetup.cover ? (
-                        <img
+                        <MeetupPoster
                           src={meetup.cover}
+                          small={meetup.coverSmall}
+                          sizes="(min-width: 64rem) 171px, (min-width: 40rem) 23vw, calc((100vw - 4rem) / 3)"
                           alt={meetup.title}
                           width={meetup.coverWidth}
                           height={meetup.coverHeight}

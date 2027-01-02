@@ -58,3 +58,15 @@ test('bundled data formats like full ICU for every edition', () => {
       assert.equal(name, regions.of(region), `${code} ${region}`)
   }
 })
+
+test('month order follows local dates across the international date line', () => {
+  const { monthIndex } = createFormat(intlData('en'))
+  const first = monthIndex(new Date('2027-01-31T13:00Z'), 'Pacific/Auckland')
+  const second = monthIndex(
+    new Date('2027-01-31T14:00Z'),
+    'America/Los_Angeles',
+  )
+  const third = monthIndex(new Date('2027-01-31T15:00Z'), 'Asia/Tokyo')
+  assert.equal(first, third)
+  assert.equal(second, first - 1)
+})

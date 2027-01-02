@@ -52,11 +52,14 @@ import { isoArch, isoLinks, type ArchHints, type IsoArch } from '@/lib/iso-arch'
 import bannerData from '@/data/banner.json'
 import type { CatalogueEntry } from '@/lib/plugin-filter'
 import type { NewsSummary } from '@/lib/news'
+import type meetups from '@/data/meetups.json'
 
 export interface HomeData {
   top: Array<CatalogueEntry>
   total: number
   news: Array<NewsSummary>
+  upcoming: typeof meetups.events
+  builtAt: number
 }
 import releaseData from '@/data/version.json'
 
@@ -1112,7 +1115,11 @@ export function HomePage({ data }: { data: HomeData }) {
         id="meetups"
         className="border-t border-border-subtle py-12 lg:py-24"
       >
-        <MeetupShowcase action={allMeetups} />
+        <MeetupShowcase
+          action={allMeetups}
+          upcoming={data.upcoming}
+          builtAt={data.builtAt}
+        />
       </section>
 
       {/* community */}
