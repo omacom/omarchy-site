@@ -1,6 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { isoArch, isoLinks } from './iso-arch.ts'
+import { runInNewContext } from 'node:vm'
+import {
+  isoArch,
+  isoArchInitScript,
+  isoLinks,
+  type ArchHints,
+} from './iso-arch.ts'
 
 const UA = {
   firefoxLinuxArm:
@@ -48,6 +54,55 @@ test('Macs and phones stay on x86_64 even on ARM', () => {
   assert.equal(isoArch(UA.chromeMac, arm64), 'x86_64')
   assert.equal(isoArch(UA.chromeAndroid, arm64), 'x86_64')
   assert.equal(isoArch(UA.safariIpad), 'x86_64')
+})
+
+async function runInitScript(userAgent: string, hints?: ArchHints) {
+  const dataset: { isoArch?: string } = {}
+  const listeners: Array<() => void> = []
+  const document = {
+    documentElement: { dataset },
+    addEventListener: (type: string, fn: () => void) => {
+      if (type === 'astro:after-swap') listeners.push(fn)
+    },
+  }
+  const navigator = {
+    userAgent,
+    userAgentData: hints && {
+      getHighEntropyValues: () => Promise.resolve(hints),
+    },
+  }
+  const context = { window: {}, document, navigator }
+  runInNewContext(isoArchInitScript, context)
+  const first = dataset.isoArch
+  await Promise.resolve()
+  const settled = dataset.isoArch
+  delete dataset.isoArch
+  listeners.forEach((fn) => fn())
+  const swapped = dataset.isoArch
+  runInNewContext(isoArchInitScript, context)
+  return { first, settled, swapped, listeners: listeners.length }
+}
+
+test('the head script names the same ISO as isoArch', async () => {
+  const hintCases: Array<ArchHints | undefined> = [
+    undefined,
+    arm64,
+    { architecture: 'x86', bitness: '64' },
+    { architecture: 'arm', bitness: '32' },
+  ]
+  for (const ua of Object.values(UA)) {
+    for (const hints of hintCases) {
+      const { first, settled, swapped, listeners } = await runInitScript(
+        ua,
+        hints,
+      )
+      const label = `${ua} ${JSON.stringify(hints)}`
+      assert.equal(first, isoArch(ua), label)
+      assert.equal(settled, isoArch(ua, hints), label)
+      assert.equal(swapped, settled, label)
+      assert.equal(listeners, 1, label)
+    }
+  }
 })
 
 const isos = {

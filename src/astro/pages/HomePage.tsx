@@ -8,11 +8,13 @@ import {
   ArrowUpRightIcon,
   BankIcon,
   CalendarFilledIcon,
+  ChipIcon,
   DiscordIcon,
+  DisplayIcon,
   DownloadIcon,
   GithubIcon,
-  UsbIcon,
   PlayIcon,
+  SnapdragonIcon,
   WindowsIcon,
 } from '@/components/icons'
 import { GlobeIcon } from '@/components/icons/GlobeIcon'
@@ -48,7 +50,7 @@ import {
 } from '@/components/ui/tooltip'
 import { useHashLink } from '@/lib/hash-scroll'
 import { cn } from '@/lib/utils'
-import { isoArch, isoLinks, type ArchHints, type IsoArch } from '@/lib/iso-arch'
+import { isoLinks, type IsoArch } from '@/lib/iso-arch'
 import bannerData from '@/data/banner.json'
 import type { CatalogueEntry } from '@/lib/plugin-filter'
 import type { NewsSummary } from '@/lib/news'
@@ -172,8 +174,10 @@ function OptionCard({
   action,
   footer,
   heading: Heading = 'h4',
+  iso,
 }: {
   heading?: 'h4' | 'h5'
+  iso?: string
   icon: React.ComponentType<{ className?: string }>
   title: string
   platform: string
@@ -182,7 +186,10 @@ function OptionCard({
   footer: React.ReactNode
 }) {
   return (
-    <article className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0 border border-border-subtle bg-bg p-5">
+    <article
+      data-iso={iso}
+      className="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0 border border-border-subtle bg-bg p-5"
+    >
       <div className="flex items-center gap-2.5">
         <Icon className="size-5 shrink-0 text-brand" />
         <Heading className="text-base font-semibold text-text">{title}</Heading>
@@ -275,25 +282,16 @@ function TryOmarchy() {
   )
 }
 
-/** The release's ISOs with the visitor's own first, then the other ISO for
- *  the same kind of CPU, read after mount; x86_64 first until then. */
+// Match the tab order to the cards CSS has already put first.
 function useIsos() {
   const [arch, setArch] = useState<IsoArch>('x86_64')
   useEffect(() => {
-    if (ISOS.length < 2) return
-    const ua = navigator.userAgent
-    const hints = (
-      navigator as Navigator & {
-        userAgentData?: {
-          getHighEntropyValues(keys: Array<string>): Promise<ArchHints>
-        }
-      }
-    ).userAgentData
-    setArch(isoArch(ua))
-    hints?.getHighEntropyValues(['architecture', 'bitness']).then(
-      (values) => setArch(isoArch(ua, values)),
-      () => {},
-    )
+    const root = document.documentElement
+    const sync = () => setArch((root.dataset.isoArch as IsoArch) || 'x86_64')
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(root, { attributeFilter: ['data-iso-arch'] })
+    return () => observer.disconnect()
   }, [])
   const isArm = (key: string) => key !== 'x86_64'
   const rank = (key: string) =>
@@ -835,7 +833,14 @@ export function HomePage({ data }: { data: HomeData }) {
               {isos.map(([arch, iso]) => (
                 <OptionCard
                   key={arch}
-                  icon={UsbIcon}
+                  iso={arch}
+                  icon={
+                    arch === 'snapdragon'
+                      ? SnapdragonIcon
+                      : arch === 'aarch64'
+                        ? ChipIcon
+                        : DisplayIcon
+                  }
                   title={
                     arch === 'snapdragon'
                       ? t('Snapdragon PCs')
