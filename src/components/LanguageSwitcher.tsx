@@ -51,6 +51,9 @@ export function LanguageSwitcher({ path }: { path: string }) {
   const hrefFor = (code: string) => localeHref(code, path, suffix)
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    // Enter, Escape and the arrows belong to the input method while it is
+    // composing; Safari sends that last Enter after composition, as 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
     // Home and End belong to the caret once there is text to move it through.
     if ((event.key === 'Home' || event.key === 'End') && query) return
     const moved = moveActive(active, rows.length, event.key)
