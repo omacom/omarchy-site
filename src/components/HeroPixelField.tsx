@@ -13,7 +13,10 @@ import {
   startEtch,
 } from '@/lib/etch'
 import { BANDS, loadMusic, music } from '@/lib/music'
+import { createPixelRenderer } from '@/lib/pixel-renderer'
+import { paintFieldBackdrops } from '@/lib/field-backdrop'
 import type { Etch } from '@/lib/etch'
+import type { FieldLayout } from '@/lib/field-backdrop'
 
 export type FieldGlyph = {
   rows: readonly string[]
@@ -52,19 +55,8 @@ function readPalette() {
     hover: token('--t-field-hover', '#bbdd97'),
     crest: token('--t-field-crest', '#daecc6'),
     /** A national theme's flag on the word, cell by cell. */
-    word: wordGrid(style.getPropertyValue('--t-word-grid').trim()),
+    word: style.getPropertyValue('--t-word-grid').trim(),
   }
-}
-
-/** Reads `--t-word-grid` (scripts/lib/national-palette.mjs): its colours,
- *  a slash, then each row as one letter per cell, the letter a colour's
- *  place in the list. */
-function wordGrid(value: string) {
-  const [colours, rows] = value.split(' / ').map((part) => part.split(' '))
-  if (!rows) return null
-  const inks = colours.map(sixDigit)
-  const LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
-  return rows.map((row) => [...row].map((l) => inks[LETTERS.indexOf(l)]))
 }
 
 /** Classic 8x8 ordered dither matrix, 0..63. */
@@ -262,6 +254,8 @@ const SLOT_MAX = 896
 const CLEAR_REACH = 150
 const HUSH_REACH = 96
 const CLEAR_CURVE = 3
+const INKS = ['bg', 'dim', 'mid', 'lit', 'hover', 'crest'] as const
+const INK_INDEX = { bg: 0, dim: 1, mid: 2, lit: 3, hover: 4, crest: 5 }
 
 type Props = {
   /** Fired once the field has painted, so the SSR wordmark can step aside. */
@@ -293,18 +287,25 @@ export function HeroPixelField({
   // tear down and rebuild the canvas whenever the parent re-rendered.
   const press = useRef(onGlyphPress)
   press.current = onGlyphPress
+  const firstPaint = useRef(onPainted)
+  firstPaint.current = onPainted
 
   const isHero = variant === 'hero'
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const etchCanvasRef = useRef<HTMLCanvasElement>(null)
   const paintedRef = useRef(false)
 
   useEffect(() => {
     const canvas = canvasRef.current
+    const etchCanvas = etchCanvasRef.current
     const host = canvas?.parentElement
-    if (!canvas || !host) return
-    const ctx = canvas.getContext('2d', { alpha: false })
-    if (!ctx) return
+    if (!canvas || !etchCanvas || !host) return
+    const fieldCtx = canvas.getContext('2d', { alpha: false })
+    const ctx = etchCanvas.getContext('2d')
+    if (!fieldCtx || !ctx) return
+    const renderer = createPixelRenderer(fieldCtx)
+    const started = performance.now()
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -357,33 +358,39 @@ export function HeroPixelField({
         if (Math.abs(ink.l - l) < Math.abs(best.l - l)) best = ink
       return best.css
     }
-    /** The resting ink of each cell of the word, in this theme: its bands,
-     *  or a national theme's flag. A word of another size (the 404's)
-     *  takes them in proportion. */
-    let restInks: string[][] = []
-    const buildRestInks = () => {
-      const word = palette.word
-      restInks = []
-      for (let row = 0; row < glyph.height; row++) {
-        const band = Math.floor((row / glyph.height) * LASER_BANDS.length)
-        const line = word?.[Math.floor((row / glyph.height) * word.length)]
-        restInks.push(
-          Array.from({ length: glyph.width }, (_, col) =>
-            line
-              ? line[Math.floor((col / glyph.width) * line.length)]
-              : palette[LASER_BANDS[band]],
-          ),
-        )
+    /** Share one palette between the retained field and the etch surface.
+     *  A national theme appends up to 52 flag inks after the field inks. */
+    let colors: string[]
+    const restColors = new Uint8Array(isHero ? glyph.width * glyph.height : 0)
+    const updatePalette = () => {
+      colors = INKS.map((ink) => palette[ink])
+      if (isHero) {
+        // --t-word-grid encodes the colours, a slash, then a letter per
+        // cell indexing those colours (scripts/lib/national-palette.mjs).
+        const [inks, rows] = palette.word.split(' / ')
+        const lines = rows?.split(' ')
+        const letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        if (lines) colors.push(...inks.split(' ').map(sixDigit))
+
+        // Scale the flag or the usual bands to the glyph, including the 404.
+        for (let row = 0; row < glyph.height; row++) {
+          const start = row * glyph.width
+          const y = row / glyph.height
+          if (lines) {
+            const line = lines[Math.floor(y * lines.length)]
+            for (let col = 0; col < glyph.width; col++) {
+              const letter = line[Math.floor((col / glyph.width) * line.length)]
+              restColors[start + col] = INKS.length + letters.indexOf(letter)
+            }
+          } else {
+            const band = LASER_BANDS[Math.floor(y * LASER_BANDS.length)]
+            restColors.fill(INK_INDEX[band], start, start + glyph.width)
+          }
+        }
       }
+      renderer.setPalette(colors)
     }
-    buildRestInks()
-    /** The resting ink at a device-px point within the word. */
-    const restInkAt = (cx: number, cy: number) => {
-      const clamp = (n: number, length: number) =>
-        Math.max(0, Math.min(length - 1, n))
-      const line = restInks[clamp(Math.floor((cy - wmY) / wmCH), glyph.height)]
-      return line[clamp(Math.floor((cx - wmX) / wmCW), glyph.width)]
-    }
+    updatePalette()
     /** A colour part way from one CSS colour to another. */
     const mix = (from: string, to: string, t: number) => {
       if (t <= 0) return from
@@ -431,10 +438,12 @@ export function HeroPixelField({
           }
           etch = next
           awaitingFirstEtch = false
+          wake()
         })
         .catch((error: unknown) => {
           console.warn('etch: not played', error)
           awaitingFirstEtch = false
+          wake()
         })
     }
     if (awaitingFirstEtch) beginEtch()
@@ -450,10 +459,10 @@ export function HeroPixelField({
 
     const onTheme = () => {
       palette = readPalette()
+      updatePalette()
       buildRamp()
-      buildRestInks()
-      if (reducedMotion) draw(lastDraw)
-      else if (isHero) {
+      wake()
+      if (!reducedMotion && isHero) {
         if (pickerOpen) etchPending = true
         else beginEtch()
       }
@@ -470,6 +479,7 @@ export function HeroPixelField({
         targetStrength = 0
         if (sectionEl) sectionEl.style.cursor = ''
       }
+      wake()
     }
     window.addEventListener(PICKER_STATE_EVENT, onPickerState)
 
@@ -493,6 +503,9 @@ export function HeroPixelField({
     let cMin = 0
     let rMin = 0
     let ramp = new Float32Array(0)
+    let spectrumLevels = new Float64Array(0)
+    let thresholds = new Float64Array(0)
+    let wasEtching = false
     let publishedGrid = ''
 
     // The quiet block's own box is much taller and wider than the words in
@@ -509,6 +522,38 @@ export function HeroPixelField({
           ].flatMap((el) => [...el.children] as HTMLElement[]),
         ]
       : [...host.parentElement!.querySelectorAll<HTMLElement>('[data-quiet]')]
+
+    // The sprite, pointer and music card all need the same text boxes.
+    // Share them until something moves, including a scroll past the sticky bar.
+    const backdropOnly = host.parentElement!.querySelectorAll<HTMLElement>(
+      '[data-backdrop-obstacle]',
+    )
+    const blocksBackdrop = quietElements.map(
+      (el) => !el.closest('[data-music-control]'),
+    )
+    const readLayout = (clip: DOMRect): FieldLayout => {
+      const quiet = quietElements.map((el) => el.getBoundingClientRect())
+      const obstacles = quiet.filter((_, i) => blocksBackdrop[i])
+      for (const el of backdropOnly) obstacles.push(el.getBoundingClientRect())
+      return { clip, bounds: canvas.getBoundingClientRect(), quiet, obstacles }
+    }
+    let layout: FieldLayout | null = null
+    const invalidateLayout = () => {
+      layout = null
+    }
+    const getLayout = () => {
+      const clip = host.getBoundingClientRect()
+      if (
+        !layout ||
+        layout.clip.left !== clip.left ||
+        layout.clip.top !== clip.top
+      )
+        layout = readLayout(clip)
+      return layout
+    }
+    const layoutObserver = new ResizeObserver(invalidateLayout)
+    for (const el of quietElements) layoutObserver.observe(el)
+    for (const el of backdropOnly) layoutObserver.observe(el)
 
     const clearReachCss = CLEAR_REACH
     const sectionEl = host.closest<HTMLElement>('section, main')
@@ -570,23 +615,17 @@ export function HeroPixelField({
       lo + Math.random() * (hi - lo)
 
     const measure = () => {
+      invalidateLayout()
       const box = host.getBoundingClientRect()
       if (box.width < 1 || box.height < 1) return false
 
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       const nextWidth = Math.round(box.width * dpr)
       const nextHeight = Math.round(box.height * dpr)
-      // Assigning canvas.width wipes the buffer, so only do it when the size
-      // has actually changed. A drag-resize fires this observer continuously
-      // and every needless reset shows up as a flash of empty background.
-      if (nextWidth !== width || nextHeight !== height) {
-        width = nextWidth
-        height = nextHeight
-        canvas.width = width
-        canvas.height = height
-      }
-      canvas.style.width = `${box.width}px`
-      canvas.style.height = `${box.height}px`
+      width = nextWidth
+      height = nextHeight
+      etchCanvas.style.width = `${box.width}px`
+      etchCanvas.style.height = `${box.height}px`
 
       // Scope slot measurements to this hero so the footer cannot use its geometry.
       const slot = isHero
@@ -627,6 +666,22 @@ export function HeroPixelField({
       rMin = -Math.ceil(wmY / wmCH) - 1
       cols = Math.ceil((width - wmX) / wmCW) - cMin + 1
       rows = Math.ceil((height - wmY) / wmCH) - rMin + 1
+      // Every field/wordmark cell is a flat square. One source pixel per
+      // cell is enough; CSS nearest-neighbor scaling lands it on the same
+      // fractional lattice without a viewport-sized Retina texture.
+      if (canvas.width !== cols) canvas.width = cols
+      if (canvas.height !== rows) canvas.height = rows
+      canvas.style.left = '0px'
+      canvas.style.top = '0px'
+      canvas.style.width = `${cols}px`
+      canvas.style.height = `${rows}px`
+      // A transform avoids layout's 1/64px rounding of a scaled box. The
+      // nearest-neighbor cell edges then match the original device-pixel
+      // rounding, including the wordmark's server-rendered SVG.
+      canvas.style.transform = `matrix(${wmCW / dpr},0,0,${wmCH / dpr},${(wmX + cMin * wmCW) / dpr},${(wmY + rMin * wmCH) / dpr})`
+      renderer.setGrid(cols, rows)
+      spectrumLevels = new Float64Array(cols)
+      thresholds = new Float64Array(cols * rows)
 
       const quietBoxes = isHero
         ? []
@@ -667,6 +722,11 @@ export function HeroPixelField({
           const eased = Math.min(1, Math.max(0, (rr - 0.42) / 0.85))
           const shape = isHero ? eased * eased : 1
           ramp[r * cols + c] = shape * clear * clearOf(x, y)
+          const row = rMin + r
+          const col = cMin + c
+          thresholds[r * cols + c] =
+            0.78 * ((BAYER[(row & 7) * 8 + (col & 7)] + 0.5) / 64) +
+            0.22 * jitter[(row & 63) * 64 + (col & 63)]
         }
       }
       return true
@@ -674,6 +734,7 @@ export function HeroPixelField({
 
     const draw = (time: number) => {
       const t = reducedMotion ? 0 : time / 1000
+      const settled = reducedMotion || time - started >= 900
 
       let spriteGoal = 0
       if (isHero && !reducedMotion) {
@@ -682,10 +743,15 @@ export function HeroPixelField({
         const ry = 0.38 * (1 + 0.1 * Math.sin(ts * 0.09 + 2))
         sprite.x = width * (0.5 + rx * Math.sin(ts * 0.65))
         sprite.y = height * (0.48 + ry * Math.sin(ts * 0.39 + 1.1))
-        const box = host.getBoundingClientRect()
+        const { clip, quiet } = getLayout()
         spriteGoal =
-          strengthAt(box.left + sprite.x / dpr, box.top + sprite.y / dpr) *
-          SPRITE_STRENGTH
+          strengthAt(
+            quiet,
+            clip.left + sprite.x / dpr,
+            clip.top + sprite.y / dpr,
+          ) * SPRITE_STRENGTH
+        // The entrance translates text without changing its box size.
+        if (!settled) invalidateLayout()
 
         // Delay sprite stamps until the wordmark entrance has finished.
         const wordBusy = etch !== null || awaitingFirstEtch
@@ -721,9 +787,6 @@ export function HeroPixelField({
       // response is eased.
       strength += (targetStrength - strength) * 0.3
 
-      ctx.fillStyle = palette.bg
-      ctx.fillRect(0, 0, width, height)
-
       let beatNow = 0
       let listening = false
       if (spectrumOn) {
@@ -736,6 +799,26 @@ export function HeroPixelField({
         beatNow = heard.beat
         beatPulse = Math.max(beatPulse * BEAT_DECAY, beatNow)
         if (beatPulse < 0.005) beatPulse = 0
+      }
+
+      // A spectrum column has the same level in every row. Resolve it once
+      // per frame instead of repeating its interpolation for every cell.
+      for (let c = 0; c < cols; c++) {
+        if (!listening) {
+          spectrumLevels[c] = 0
+          continue
+        }
+        const across = (c + 0.5) / cols
+        const side = Math.abs(across - 0.5) * 2
+        const bandPos = (1 - side) * BANDS - 0.5
+        const b0 = Math.max(0, Math.min(BANDS - 1, Math.floor(bandPos)))
+        const b1 = Math.min(BANDS - 1, b0 + 1)
+        const mixB = Math.max(0, Math.min(1, bandPos - b0))
+        const raw = bandsNow[b0] * (1 - mixB) + bandsNow[b1] * mixB
+        spectrumLevels[c] = Math.max(
+          0,
+          (raw - SPECTRUM_FLOOR) / (1 - SPECTRUM_FLOOR),
+        )
       }
 
       const reachOf = (level: number) =>
@@ -798,6 +881,21 @@ export function HeroPixelField({
         etch = null
       }
       const etching = etch !== null || awaitingFirstEtch
+      // Etch particles can cover fractions of cells and extend beyond the
+      // word. Clear those transient frames, including the final transition
+      // back to the retained field; ordinary animation only paints changes.
+      renderer.begin(etching || wasEtching)
+      // Keep the Retina buffer only while fine-detail effects use it. The
+      // always-moving field needs just its small one-pixel-per-cell buffer.
+      const etchWidth = etch ? width : 1
+      const etchHeight = etch ? height : 1
+      if (etchCanvas.width !== etchWidth) etchCanvas.width = etchWidth
+      if (etchCanvas.height !== etchHeight) etchCanvas.height = etchHeight
+      if (etch) ctx.clearRect(0, 0, width, height)
+      const etchVisibility = etch ? 'visible' : 'hidden'
+      if (etchCanvas.style.visibility !== etchVisibility)
+        etchCanvas.style.visibility = etchVisibility
+      wasEtching = etching
 
       /** The strongest live stamp covering a device-px point, if any. */
       const stampAt = (cx: number, cy: number) => {
@@ -814,8 +912,6 @@ export function HeroPixelField({
       for (let r = 0; r < rows; r++) {
         const row = rMin + r
         const yTop = wmY + row * wmCH
-        const y = Math.round(yTop)
-        const cellH = Math.round(yTop + wmCH) - y
         const cy = yTop + wmCH / 2
         for (let c = 0; c < cols; c++) {
           const col = cMin + c
@@ -872,17 +968,7 @@ export function HeroPixelField({
 
           let specAmount = 0
           if (listening && shade > 0.002) {
-            const across = (c + 0.5) / cols
-            const side = Math.abs(across - 0.5) * 2
-            const bandPos = (1 - side) * BANDS - 0.5
-            const b0 = Math.max(0, Math.min(BANDS - 1, Math.floor(bandPos)))
-            const b1 = Math.min(BANDS - 1, b0 + 1)
-            const mixB = Math.max(0, Math.min(1, bandPos - b0))
-            const raw = bandsNow[b0] * (1 - mixB) + bandsNow[b1] * mixB
-            const level = Math.max(
-              0,
-              (raw - SPECTRUM_FLOOR) / (1 - SPECTRUM_FLOOR),
-            )
+            const level = spectrumLevels[c]
             const fromBottom = rows - 1 - r
             const tall = level * rows * SPECTRUM_REACH
             if (level > 0 && fromBottom < tall) {
@@ -895,20 +981,18 @@ export function HeroPixelField({
           // read as a regular lattice at this density, so a fixed per-cell
           // offset scatters the resting field while the ordered structure
           // still shows up where the cursor pushes luminance high.
-          const threshold =
-            0.78 * ((BAYER[(row & 7) * 8 + (col & 7)] + 0.5) / 64) +
-            0.22 * jitter[(row & 63) * 64 + (col & 63)]
-          if (lum <= threshold) continue
+          const index = r * cols + c
+          if (lum <= thresholds[index]) {
+            renderer.cell(index, 0)
+            continue
+          }
 
           const heat = Math.max(
             glowAmount,
             waveAmount,
             specAmount * SPECTRUM_HEAT,
           )
-          ctx.fillStyle =
-            heat > 0.34 ? palette.lit : heat > 0.1 ? palette.mid : palette.dim
-          const x = Math.round(xLeft)
-          ctx.fillRect(x, y, Math.round(xLeft + wmCW) - x, cellH)
+          renderer.cell(index, heat > 0.34 ? 3 : heat > 0.1 ? 2 : 1)
         }
       }
 
@@ -930,7 +1014,7 @@ export function HeroPixelField({
        * metal the laser has cut, so the word answers the pointer while it
        * is still being made.
        */
-      const wordmarkInk = (cx: number, cy: number) => {
+      const wordmarkColor = (cx: number, cy: number, rest: number) => {
         let crest = stamps.length > 0 ? stampAt(cx, cy) : 0
 
         for (const glow of glowsOnWordmark) {
@@ -945,57 +1029,28 @@ export function HeroPixelField({
         }
 
         return crest > 0.45
-          ? palette.crest
+          ? INK_INDEX.crest
           : crest > 0.12
-            ? palette.hover
-            : restInkAt(cx, cy)
+            ? INK_INDEX.hover
+            : rest
       }
 
-      // Cell edges snap to whole device px with rounding against the shared
-      // fractional grid, so adjacent cells always meet exactly: no seams
-      // inside letters, and the outer edge lands on the same pixels as the
-      // SSR fallback the canvas replaces.
+      const responding = stamps.length > 0 || cursorOnWordmark
       for (let row = 0; isHero && !etching && row < glyph.height; row++) {
         const bits = glyph.rows[row]
-        const yTop = wmY + row * wmCH
-        const y = Math.round(yTop)
-        const rowHeight = Math.round(yTop + wmCH) - y
-
-        if (stamps.length === 0 && !cursorOnWordmark) {
-          // Runs of lit cells in one ink, each drawn as one rect.
-          const inks = restInks[row]
-          let run = 0
-          for (let col = 0; col <= glyph.width; col++) {
-            if (
-              bits[col] === '1' &&
-              (run === 0 || inks[col] === inks[col - 1])
-            ) {
-              run++
-              continue
-            }
-            if (run > 0) {
-              ctx.fillStyle = inks[col - 1]
-              const x = Math.round(wmX + (col - run) * wmCW)
-              ctx.fillRect(x, y, Math.round(wmX + col * wmCW) - x, rowHeight)
-              run = 0
-            }
-            if (bits[col] === '1') run = 1
-          }
-          continue
-        }
-
+        const cy = wmY + (row + 0.5) * wmCH
         for (let col = 0; col < glyph.width; col++) {
           if (bits[col] !== '1') continue
-          const xLeft = wmX + col * wmCW
-          const x = Math.round(xLeft)
-
-          const cx = xLeft + wmCW / 2
-          const cy = yTop + wmCH / 2
-
-          ctx.fillStyle = wordmarkInk(cx, cy)
-          ctx.fillRect(x, y, Math.round(xLeft + wmCW) - x, rowHeight)
+          const rest = restColors[row * glyph.width + col]
+          renderer.cell(
+            (row - rMin) * cols + col - cMin,
+            responding
+              ? wordmarkColor(wmX + (col + 0.5) * wmCW, cy, rest)
+              : rest,
+          )
         }
       }
+      renderer.flush()
 
       // The effect's frame on the lattice. A block is a whole cell in the
       // word's own ink, answering the pointer like the resting word. A line
@@ -1015,8 +1070,13 @@ export function HeroPixelField({
           const y = Math.round(yTop)
           const cw = Math.round(xLeft + wmCW) - x
           const ch = Math.round(yTop + wmCH) - y
-          const rest = restInkAt(xLeft + wmCW / 2, yTop + wmCH / 2)
-          const resting = wordmarkInk(xLeft + wmCW / 2, yTop + wmCH / 2)
+          // Sparks beyond the glyph take the nearest edge cell's colour.
+          const row = Math.max(0, Math.min(glyph.height - 1, cell.row))
+          const col = Math.max(0, Math.min(glyph.width - 1, cell.col))
+          const index = restColors[row * glyph.width + col]
+          const rest = colors[index]
+          const resting =
+            colors[wordmarkColor(xLeft + wmCW / 2, yTop + wmCH / 2, index)]
           const effectInk = themeInk(cell.rgb)
           const ink =
             cell.kind === 'block' && resting !== rest
@@ -1076,48 +1136,60 @@ export function HeroPixelField({
         }
       }
 
+      paintFieldBackdrops({
+        canvas,
+        layout: getLayout,
+        background: palette.bg,
+        ready: !etching && settled,
+        hasDamage: renderer.hasDamage,
+      })
+
       if (!paintedRef.current) {
         paintedRef.current = true
-        onPainted?.()
+        firstPaint.current?.()
       }
     }
 
     let frame = 0
     let lastDraw = 0
-    const loop = (time: number) => {
+    let drawing = false
+    const requestDraw = () => {
+      if (disposed || !drawing || !visible || document.hidden || frame !== 0)
+        return
       frame = requestAnimationFrame(loop)
-      if (time - lastDraw < 25) return
-      lastDraw = time
-      draw(time)
+    }
+    const wake = () => {
+      requestDraw()
+    }
+    const loop = (time: number) => {
+      frame = 0
+      if (disposed || !visible || document.hidden) return
+      if (reducedMotion || time - lastDraw >= 25) {
+        lastDraw = time
+        draw(time)
+      }
+      if (!reducedMotion) requestDraw()
     }
 
-    /** Distance to the nearest text or control, used to attenuate the pointer glow. */
-    const nearestTo = (
-      list: HTMLElement[],
+    /** Attenuate the glow near text and controls. */
+    const reach = isHero ? HUSH_REACH : clearReachCss
+    const strengthAt = (
+      quiet: readonly DOMRect[],
       clientX: number,
       clientY: number,
     ) => {
-      let nearest = Infinity
-      for (const el of list) {
-        const rect = el.getBoundingClientRect()
+      let nearest = reach * reach
+      for (const rect of quiet) {
         if (rect.width < 1 || rect.height < 1) continue
         const dx = Math.max(rect.left - clientX, 0, clientX - rect.right)
         const dy = Math.max(rect.top - clientY, 0, clientY - rect.bottom)
-        const dist = Math.sqrt(dx * dx + dy * dy)
-        if (dist < nearest) nearest = dist
+        nearest = Math.min(nearest, dx * dx + dy * dy)
       }
-      return nearest
-    }
-
-    const reach = isHero ? HUSH_REACH : clearReachCss
-
-    const strengthAt = (clientX: number, clientY: number) => {
-      const dist = nearestTo(quietElements, clientX, clientY)
-      return dist >= reach ? 1 : (dist / reach) ** CLEAR_CURVE
+      return (Math.sqrt(nearest) / reach) ** CLEAR_CURVE
     }
 
     const locate = (event: PointerEvent) => {
-      const box = host.getBoundingClientRect()
+      const { clip: box, quiet } = getLayout()
       const inside =
         event.clientX >= box.left &&
         event.clientX <= box.right &&
@@ -1125,7 +1197,7 @@ export function HeroPixelField({
         event.clientY <= box.bottom
       return {
         inside,
-        strength: strengthAt(event.clientX, event.clientY),
+        strength: strengthAt(quiet, event.clientX, event.clientY),
         x: (event.clientX - box.left) * dpr,
         y: (event.clientY - box.top) * dpr,
       }
@@ -1134,6 +1206,7 @@ export function HeroPixelField({
     const onPointerMove = (event: PointerEvent) => {
       if (!visible) return
       const { inside, strength: level, x, y } = locate(event)
+      const wasInside = targetStrength > 0
       // While a press is held or the picker is up, the glow stays muted no
       // matter where the cursor wanders; only a move after both are done
       // wakes it back up.
@@ -1142,16 +1215,20 @@ export function HeroPixelField({
       const pressable = Boolean(press.current) || (isHero && !reducedMotion)
       const onLogo = pressable && !pickerOpen && inside && onLogoAt(x, y)
       if (sectionEl) sectionEl.style.cursor = onLogo ? 'pointer' : ''
-      if (!inside) return
+      if (!inside) {
+        if (wasInside) wake()
+        return
+      }
       pointer.x = x
       pointer.y = y
-      if (reducedMotion) draw(0)
+      wake()
     }
 
     const onPointerDown = (event: PointerEvent) => {
       if (!visible) return
       const { inside, x, y } = locate(event)
       if (!inside) return
+      wake()
       pointer.x = x
       pointer.y = y
       if (onLogoAt(x, y)) {
@@ -1182,6 +1259,7 @@ export function HeroPixelField({
       const now = performance.now()
       launch(holding.x, holding.y, chargeOf(now, holding.start), now)
       holding = null
+      wake()
     }
 
     // Losing the pointer, or the right-click theme picker opening over a
@@ -1192,30 +1270,48 @@ export function HeroPixelField({
     }
 
     // Keep observing zero-size hosts so drawing can start when they become visible.
-    let drawing = false
     const startDrawing = () => {
       if (drawing) return
       drawing = true
-      if (reducedMotion) draw(0)
-      else frame = requestAnimationFrame(loop)
+      wake()
     }
     if (measure()) startDrawing()
+
+    const releaseEtchSurface = () => {
+      etchCanvas.width = etchCanvas.height = 1
+      etchCanvas.style.visibility = 'hidden'
+    }
 
     // Pause drawing while the field is outside the viewport.
     const visibility = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
-        if (reducedMotion) return
-        if (visible && frame === 0) {
-          frame = requestAnimationFrame(loop)
-        } else if (!visible && frame !== 0) {
+        if (visible) {
+          wake()
+        } else {
           cancelAnimationFrame(frame)
           frame = 0
+          targetStrength = 0
+          onPointerCancel()
+          releaseEtchSurface()
         }
       },
       { rootMargin: '64px' },
     )
     visibility.observe(host)
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame)
+        frame = 0
+        targetStrength = 0
+        onPointerCancel()
+        releaseEtchSurface()
+      } else {
+        wake()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
 
     if (finePointer) {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
@@ -1235,7 +1331,7 @@ export function HeroPixelField({
       startDrawing()
       // Repaint in the same tick as the resize. Waiting for the throttled
       // frame would leave a just-cleared buffer on screen mid-drag.
-      draw(reducedMotion ? 0 : lastDraw)
+      if (visible && !document.hidden) draw(reducedMotion ? 0 : lastDraw)
     })
     observer.observe(host)
     const slot = isHero ? document.querySelector('[data-hero-wordmark]') : null
@@ -1243,11 +1339,21 @@ export function HeroPixelField({
 
     return () => {
       disposed = true
+      paintFieldBackdrops({
+        canvas,
+        layout: getLayout,
+        background: palette.bg,
+        ready: false,
+        hasDamage: renderer.hasDamage,
+      })
       etch?.free()
       etch = null
+      releaseEtchSurface()
       cancelAnimationFrame(frame)
       observer.disconnect()
+      layoutObserver.disconnect()
       visibility.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener(THEME_EVENT, onTheme)
       window.removeEventListener(ETCH_EVENT, onEtch)
       window.removeEventListener(PICKER_STATE_EVENT, onPickerState)
@@ -1258,13 +1364,20 @@ export function HeroPixelField({
       window.removeEventListener('contextmenu', onPointerCancel)
       if (isHero) window.dispatchEvent(new CustomEvent(GRID_CLEAR_EVENT))
     }
-  }, [onPainted, isHero])
+  }, [glyph, isHero])
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="hero-canvas-in absolute inset-0 h-full w-full select-none"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="hero-canvas-in absolute origin-top-left select-none [image-rendering:pixelated]"
+      />
+      <canvas
+        ref={etchCanvasRef}
+        aria-hidden="true"
+        className="hero-canvas-in invisible absolute inset-0 h-full w-full select-none"
+      />
+    </>
   )
 }
