@@ -81,6 +81,30 @@ def link_headings(html)
   end
 end
 
+# The headings of each chapter, by slug, as their levels and their ids
+def headings(chapters)
+  chapters.to_h { |chapter| [chapter.slug, render_markdown(chapter).scan(HEADING).map { |level, id, _| [level, id] }] }
+end
+
+# A translated chapter keeps the English addresses in its links to sections,
+# while its headings take their ids from the translated text. The headings are
+# the same in the same order, so each English id has its translated one. Where
+# they aren't, as in a chapter whose translation is behind, its links stay.
+def section_ids(english, translated)
+  translated.to_h do |slug, headings|
+    source = english.fetch(slug, [])
+    [slug, source.map(&:first) == headings.map(&:first) ? source.map(&:last).zip(headings.map(&:last)).to_h : {}]
+  end
+end
+
+def translate_section_links(html, slug, front, ids)
+  html.gsub(%r{href="((?:\.\./(?:([\w-]+)/)?)?)#([^"]+)"}) do
+    path, target, id = $1, $2, $3
+    target ||= path.empty? ? slug : front
+    %(href="#{path}##{ids.fetch(target, {}).fetch(id, id)}")
+  end
+end
+
 def h(text) = CGI.escapeHTML(text)
 
 def render(template, locals)
@@ -95,9 +119,9 @@ def write_page(file, template, title:, **locals)
   File.write file, render("layout", title: title, main: main)
 end
 
-def write_chapters(chapters, root)
+def write_chapters(chapters, root, ids = {})
   chapters.each do |chapter|
-    content = render_markdown(chapter)
+    content = translate_section_links(render_markdown(chapter), chapter.slug, chapters.first.slug, ids)
 
     write_page File.join(root, chapter.path, "index.html"), "chapter",
       title: chapter.title,
@@ -117,8 +141,10 @@ def build(source_dir)
   translations_dir = File.join(SITE_ROOT, "manual-translations")
   FileUtils.rm_rf translations_dir
   translations = Dir[File.join(source_dir, "*", "01-*.md")].map { |file| File.dirname(file) }.sort
+  english = headings(chapters)
   translations.each do |dir|
-    write_chapters load_chapters(dir), File.join(translations_dir, File.basename(dir))
+    translated = load_chapters(dir)
+    write_chapters translated, File.join(translations_dir, File.basename(dir)), section_ids(english, headings(translated))
   end
 
   images_dir = File.join(source_dir, "images")
