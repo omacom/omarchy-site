@@ -51,7 +51,7 @@ export function TypewriterTail({ phrases }: { phrases: readonly string[] }) {
         tallest = Math.max(tallest, block.getBoundingClientRect().height)
       }
       el.textContent = before
-      block.style.minHeight = `${Math.ceil(tallest)}px`
+      block.style.minHeight = `${tallest}px`
     }
 
     const wait = () => {
