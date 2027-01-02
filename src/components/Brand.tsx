@@ -137,6 +137,14 @@ export function OmarchyWordmark({
   )
 }
 
+// The canvas colours a row by its top edge, so on the shorter 404 word a band
+// starts on the next whole row.
+const rowEdge = (percent: number) =>
+  (Math.ceil((percent * NOT_FOUND_HEIGHT) / 100) * 100) / NOT_FOUND_HEIGHT
+const NOT_FOUND_BANDS = `var(--t-word, linear-gradient(to bottom, ${BAND_STOPS.map(
+  ([color, from, to]) => `${color} ${rowEdge(from)}% ${rowEdge(to)}%`,
+).join(', ')}))`
+
 export function NotFoundWordmark({ className, label, ...rest }: WordmarkProps) {
   return (
     <div
@@ -147,6 +155,7 @@ export function NotFoundWordmark({ className, label, ...rest }: WordmarkProps) {
       style={{
         aspectRatio: `${NOT_FOUND_WIDTH * 51} / ${NOT_FOUND_HEIGHT * 50}`,
         backgroundColor: 'currentColor',
+        backgroundImage: NOT_FOUND_BANDS,
         maskImage: 'url(/brand/not-found-wordmark.svg)',
         maskRepeat: 'no-repeat',
         maskSize: '100% 100%',
