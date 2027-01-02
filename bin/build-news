@@ -205,14 +205,17 @@ def write_page(file, post)
   File.write file, render("layout", page_title: "#{post.title} — Omarchy News", main: main)
 end
 
+def dated_files(root, pattern)
+  Dir.glob("[0-9][0-9][0-9][0-9]/[0-9][0-9]/#{pattern}", base: root).map { |path| File.join(root, path) }
+end
+
 def build(site_root: SITE_ROOT)
-  content_dir = File.join(site_root, "content", "news")
-  files = Dir[File.join(content_dir, "[0-9][0-9][0-9][0-9]", "[0-9][0-9]", "*.md")]
+  files = dated_files(File.join(site_root, "content", "news"), "*.md")
   abort "No news posts found under content/news/YYYY/MM/" if files.empty?
 
   posts = files.map { |file| load_post(file, site_root: site_root) }.sort_by(&:date).reverse
 
-  posts.each do |post|
+  outputs = posts.map do |post|
     output = File.join(site_root, post.path.delete_prefix("/"), "index.html")
 
     FileUtils.mkdir_p File.dirname(output)
@@ -220,9 +223,13 @@ def build(site_root: SITE_ROOT)
       FileUtils.cp File.join(File.dirname(post.source), asset), File.join(File.dirname(output), asset)
     end
     write_page output, post
+    output
   end
 
   write_feed posts, site_root: site_root
+
+  pages = dated_files(File.join(site_root, "news"), "*/index.html")
+  FileUtils.rm(pages - outputs)
 
   puts "Built #{posts.size} news #{posts.size == 1 ? "post" : "posts"} into news/"
 end
