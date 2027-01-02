@@ -103,12 +103,14 @@ export const ETCH_EVENT = 'omarchy-etch'
  * play, the server-rendered word is kept out of sight from the very start,
  * so the first the reader sees of the word is the effect making it, not
  * the whole word followed by a reveal of what they just saw. Reduced
- * motion keeps the word. If nothing ever paints the canvas (scripts
- * blocked, an old browser) the word comes back after a few seconds. The
- * script also leaves a mark that stays, so the field can tell the word was
- * held however late it arrives (see wordWasHeld in HeroPixelField).
+ * motion keeps the word. If no effect has begun after five seconds (a file
+ * that failed or hangs, an old browser), the class goes: the word comes
+ * back, and the field gives up on the entrance (see wordHeld in
+ * HeroPixelField). A tab opened in the background has its five seconds from
+ * when it's first looked at. The timer is the window's, so a page left early
+ * can't end the next one's.
  */
-export const etchInitScript = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.documentElement;h.classList.add('etch-pending');h.setAttribute('data-etch-held','');setTimeout(function(){h.classList.remove('etch-pending')},5000)}catch(e){}})()`
+export const etchInitScript = `(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var w=window,d=document,c=d.documentElement.classList;c.add('etch-pending');clearTimeout(w.etchTimer);(function wait(){if(d.hidden)d.addEventListener('visibilitychange',wait,{once:true});else w.etchTimer=setTimeout(function(){c.remove('etch-pending')},5000)})()}catch(e){}})()`
 /**
  * Effect steps per second. ttfx's own default is 240, and at that pace
  * the effects run from a third of a second to eighteen across this word.
@@ -392,7 +394,8 @@ function measureOffset(
 
 /**
  * Start the laser on a bitmap, in the given inks. Resolves once the engine
- * is ready, with the first frame stepped.
+ * is ready, with the first frame stepped, or with null if the effect isn't
+ * `wanted` anymore by the time the engine is in.
  */
 export async function startEtch(
   rows: readonly string[],
@@ -400,8 +403,10 @@ export async function startEtch(
   height: number,
   palette: string[],
   effect: string = DEFAULT_EFFECT,
-): Promise<Etch> {
+  wanted: () => Promise<boolean> = async () => true,
+): Promise<Etch | null> {
   const ttfx = await load()
+  if (!(await wanted())) return null
   const { text, columns, lines } = toText(rows, width, height)
   const { dx, dy } = measureOffset(ttfx, text, columns, lines, rows, effect)
   const stepsPerSecond = STEPS[effect] ?? DEFAULT_STEPS

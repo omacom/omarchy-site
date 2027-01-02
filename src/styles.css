@@ -2192,6 +2192,14 @@ h6 {
 .etch-pending [data-hero-wordmark] {
   visibility: hidden;
 }
+/* Shown by the time a late canvas arrives, it stays while that fades in
+   (canvas-warmup) with the same word in it, through a change of theme too
+   (no-transitions). Hidden already, it stays so. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-wordmark].invisible {
+    transition: visibility 900ms !important;
+  }
+}
 
 @keyframes music-ring {
   0%,

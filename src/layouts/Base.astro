@@ -12,6 +12,7 @@ import { PixelSnap } from '@/components/PixelSnap'
 import { MusicControl } from '@/components/MusicControl'
 import { themeInitScript } from '@/lib/theme'
 import { etchInitScript } from '@/lib/etch'
+import { heroIntroInitScript } from '@/lib/hero-intro'
 import { socialImage, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 import geistCyrillic from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url'
@@ -103,6 +104,7 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     ))}
     <script is:inline data-astro-rerun set:html={themeInitScript} />
     <script is:inline data-astro-rerun set:html={etchInitScript} />
+    <script is:inline data-astro-rerun set:html={heroIntroInitScript} />
   </head>
   <body>
     <a

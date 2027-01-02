@@ -1,63 +1,67 @@
 import { t } from '@/i18n/site'
 import { number as formatNumber } from '@/i18n/format'
 import { Link } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { BankIcon, DownloadIcon, GithubIcon } from '@/components/icons'
 import momentum from '@/data/momentum.json'
 
-function useInView() {
+/**
+ * Counts a card's figure up from zero the first time the card scrolls into
+ * view. The server HTML carries the final values, so a card already on screen
+ * when the page hydrates keeps them.
+ */
+function useCountUp() {
   const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
+  const [progress, setProgress] = useState(1)
+  useLayoutEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const { top, bottom } = el.getBoundingClientRect()
+    if (bottom > 0 && top < innerHeight) return
+    setProgress(0)
+    let frame = 0
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
         io.disconnect()
-        setInView(true)
+        const t0 = performance.now()
+        const step = (t: number) => {
+          const p = Math.min(1, Math.max(0, (t - t0) / 1100))
+          setProgress(1 - Math.pow(1 - p, 3))
+          if (p < 1) frame = requestAnimationFrame(step)
+        }
+        frame = requestAnimationFrame(step)
       },
       { threshold: 0.6 },
     )
     io.observe(el)
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [])
-  return { ref, inView }
+  return { ref, progress }
 }
 
-/** Renders the final value until told to run, then counts up to it once. */
 function Count({
   value,
-  live,
+  progress,
   prefix = '',
-  suffix = '',
 }: {
   value: number
-  live: boolean
+  progress: number
   prefix?: string
-  suffix?: string
 }) {
-  const [shown, setShown] = useState(value)
-  useEffect(() => {
-    if (!live) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t0 = performance.now()
-    let frame = 0
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1100)
-      setShown(value * (1 - Math.pow(1 - p, 3)))
-      if (p < 1) frame = requestAnimationFrame(step)
-    }
-    frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [live, value])
-  const digits = Number.isInteger(value) ? 0 : 1
+  const total = prefix + formatNumber(value, 0)
+  if (progress === 1) return total
   return (
     <>
-      {prefix}
-      {formatNumber(shown, digits)}
-      {suffix}
+      <span className="sr-only print:not-sr-only">{total}</span>
+      <span aria-hidden="true" className="print:hidden">
+        {prefix}
+        {formatNumber(value * progress, 0)}
+      </span>
     </>
   )
 }
@@ -72,10 +76,7 @@ function Card({
   innerRef?: React.Ref<HTMLDivElement>
 }) {
   return (
-    <div
-      ref={innerRef}
-      className="ring-elevation flex flex-col bg-surface p-6"
-    >
+    <div ref={innerRef} className="ring-elevation flex flex-col bg-surface p-6">
       <div className="hidden md:block">{icon}</div>
       {children}
     </div>
@@ -90,9 +91,9 @@ const more =
 
 export function Figures() {
   const { foundation, downloads, github } = momentum
-  const funding = useInView()
-  const isos = useInView()
-  const repo = useInView()
+  const funding = useCountUp()
+  const isos = useCountUp()
+  const repo = useCountUp()
 
   return (
     <div className="mt-6 lg:mt-10 grid gap-4 md:grid-cols-3">
@@ -103,7 +104,7 @@ export function Figures() {
         <span className={number}>
           <Count
             value={foundation.total * 1_000_000}
-            live={funding.inView}
+            progress={funding.progress}
             prefix="$"
           />
           <BankIcon className="size-5 shrink-0 text-brand md:hidden" />
@@ -119,7 +120,7 @@ export function Figures() {
         innerRef={isos.ref}
       >
         <span className={number}>
-          <Count value={downloads.total} live={isos.inView} />
+          <Count value={downloads.total} progress={isos.progress} />
           <DownloadIcon className="size-5 shrink-0 text-brand md:hidden" />
         </span>
         <span className={label}>{t('ISO downloads in year one')}</span>
@@ -133,7 +134,7 @@ export function Figures() {
         innerRef={repo.ref}
       >
         <span className={number}>
-          <Count value={github.stars} live={repo.inView} />
+          <Count value={github.stars} progress={repo.progress} />
           <GithubIcon className="size-5 shrink-0 text-brand md:hidden" />
         </span>
         <span className={label}>{t('stars on GitHub')}</span>
