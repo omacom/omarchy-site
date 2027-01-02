@@ -63,6 +63,43 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(worker.TranslationError):
             worker.validate_value('29 languages', 'sprog')
 
+    def test_numbers_keep_decimals_and_scale(self):
+        worker.validate_value('1.5 seconds', '1,5 sekunder')
+        worker.validate_value('1.5 seconds', '١٫٥ ثانية')
+        worker.validate_value('1.5 million', '1,5 millioner')
+        worker.validate_value('1,200.50', '1.200,50')
+        worker.validate_value('$1,000,000', '১০,০০,০০০ USD')
+        worker.validate_value('a 2011 laptop', '2011 m. kompiuteris')
+        worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 k dispozici')
+        worker.validate_value('Omarchy 4.5 is here', 'Omarchy 4.5 K dispozici')
+        worker.validate_value('Omarchy 4.6.3', 'Omarchy ٤.٦.٣')
+        worker.validate_value('25K', '25 K USD')
+        worker.validate_value('25K followers', '25 K sledujících')
+        worker.validate_value('$3 million', '3 m. USD')
+        worker.validate_value('$3 million', 'milioni 3 USD')
+        worker.validate_value('3,000', '3k')
+        worker.validate_value('3.125 seconds', '3.125 sekunder')
+        worker.validate_value('3.125 seconds', '3,125 sekunder')
+        worker.validate_value('It took 3.125.', 'Det tog 3,125.')
+        worker.validate_value('3.125 seconds', '৩.১২৫ সেকেন্ড')
+        worker.validate_value('3,125 people', '3.125 personer')
+        worker.validate_value('Omarchy 4.10', 'Omarchy 4.10')
+        worker.validate_value('Omarchy 4.10', 'Omarchy ٤.١٠')
+        worker.validate_value('Omarchy 4.10 is here', 'Omarchy 4.10 k dispozici')
+        worker.validate_value('1.50 million', '1,50 millioner')
+        worker.validate_value('1.50 million', '1,5 millioner')
+        for source, value in [('1.5 seconds', '15 seconds'), ('4.6', '46'), ('3.125 seconds', '3125 sekunder'),
+                              ('Omarchy 4.10', 'Omarchy 4.1'), ('Omarchy 4.1', 'Omarchy 4.10'), ('2 million', '2 billion'),
+                              ('Omarchy 4.1', 'Omarchy ٤.١٠'),
+                              ('$3 million', '3 USD'), ('3 million', '3k'), ('3 billion', '3m'),
+                              ('2 million people', '2 billion people and 2 dogs'),
+                              ('3 million', '3.0 billion and 3 dogs'),
+                              ('$1,000,000', '১০,০০,০০১ USD'),
+                              ('2 million', '2万'), ('2 million', '2'), ('1.5 million', '15 millioner'),
+                              ('1 million and 1', '1')]:
+            with self.subTest(value=value), self.assertRaises(worker.TranslationError):
+                worker.validate_value(source, value)
+
     def test_spelled_out_numbers_may_become_numerals(self):
         worker.validate_value('ten principles', '10の原則')
         worker.validate_value('more than twenty years', '20年以上')
@@ -96,6 +133,9 @@ class ValidationTests(unittest.TestCase):
             worker.validate_value('<p>Hello</p><p>World</p>', '<p>Hej</p><p> </p>')
 
     def test_batch_decoding_retains_valid_items(self):
+        valid, errors = worker.decode_batch('{"0":"Hej","1":"١٫٢,٥"}', {'0': 'Hello', '1': '1.25'})
+        self.assertEqual(valid, {'0': 'Hej'})
+        self.assertEqual(set(errors), {'1'})
         items = {'0': 'Hello', '1': 'World'}
         valid, errors = worker.decode_batch('{"0":"Hej","1":""}', items)
         self.assertEqual(valid, {'0': 'Hej'})
