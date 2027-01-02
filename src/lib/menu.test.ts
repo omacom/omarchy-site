@@ -92,11 +92,11 @@ test('filtering keeps the rows whose label contains every term', () => {
   )
   assert.deepEqual(
     filterRows(childrenOf('language'), 'espanol').map((row) => row.id),
-    ['language.es-MX'],
+    ['language.es-ES', 'language.es-MX'],
   )
   assert.deepEqual(
     filterRows(childrenOf('language'), 'Español').map((row) => row.id),
-    ['language.es-MX'],
+    ['language.es-ES', 'language.es-MX'],
   )
   assert.deepEqual(
     filterRows(childrenOf('language'), 'zh-cn').map((row) => row.id),
