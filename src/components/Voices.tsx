@@ -61,7 +61,9 @@ export function Voices() {
     // on the same frame as the height rather than a render later.
     el.classList.toggle('voices-open', !open)
     if (!open) {
-      el.style.maxHeight = `${el.scrollHeight}px`
+      // With less motion there's no transition to take the cap off at its end.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.style.maxHeight = still ? 'none' : `${el.scrollHeight}px`
       setOpen(true)
     } else {
       el.style.maxHeight = `${FOLD_REM}rem`

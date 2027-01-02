@@ -65,11 +65,11 @@ export function useRail<T extends HTMLElement = HTMLDivElement>({
   /** The scroll position that shows slide `i` where the rail aligns it. */
   const targetFor = useCallback(
     (el: HTMLElement, slide: HTMLElement) => {
+      // Centered slides fill the column. Their offsets go negative in RTL.
+      if (align === 'center')
+        return slide.offsetLeft - (el.clientWidth - slide.clientWidth) / 2
       const first = el.children[0] as HTMLElement | undefined
-      const raw =
-        align === 'center'
-          ? slide.offsetLeft - (el.clientWidth - slide.clientWidth) / 2
-          : slide.offsetLeft - (first?.offsetLeft ?? 0)
+      const raw = slide.offsetLeft - (first?.offsetLeft ?? 0)
       return Math.max(0, Math.min(el.scrollWidth - el.clientWidth, raw))
     },
     [align],
@@ -241,6 +241,8 @@ export function useRail<T extends HTMLElement = HTMLDivElement>({
   const onPointerMove = (e: ReactPointerEvent) => {
     const d = drag.current
     if (!d.active || e.pointerId !== d.id) return
+    // Let go outside the rail, before the pointer was captured.
+    if (!e.buttons) return endDrag()
     const el = scroller.current
     if (!el) return
     const now = performance.now()

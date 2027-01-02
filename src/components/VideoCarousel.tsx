@@ -1,4 +1,5 @@
 import { t } from '@/i18n/site'
+import { useInView } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, PlayIcon } from '@/components/icons'
 import { OmarchyMark } from '@/components/Brand'
@@ -15,6 +16,10 @@ export type CarouselVideo = {
   thumb: string
   start?: number
 }
+
+/** Pressing play replaces the button with the player: focus goes along. */
+const focusPlayer = (player: HTMLIFrameElement | null) =>
+  player?.focus({ preventScroll: true })
 
 export function VideoCarousel({
   title,
@@ -33,6 +38,9 @@ export function VideoCarousel({
   const rail = useRail({ count: videos.length, align: 'center' })
   const { index, glideTo } = rail
   const [playing, setPlaying] = useState<string | null>(null)
+  // On a phone the slide in view is a player already, as a tap on a thumbnail
+  // can't start one on iOS: only that slide, and only once it's near.
+  const near = useInView(rail.scroller, { once: true, margin: '600px 0px' })
 
   const goTo = (i: number) => glideTo((i + videos.length) % videos.length)
 
@@ -94,8 +102,9 @@ export function VideoCarousel({
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${videos.length}: ${video.title}`}
           >
-            {narrow || playing === video.id ? (
+            {playing === video.id || (narrow && near && i === index) ? (
               <iframe
+                ref={playing === video.id ? focusPlayer : undefined}
                 src={`https://www.youtube-nocookie.com/embed/${video.id}?${new URLSearchParams(
                   {
                     ...(video.start ? { start: String(video.start) } : {}),
@@ -111,6 +120,7 @@ export function VideoCarousel({
             ) : (
               <button
                 type="button"
+                tabIndex={narrow ? -1 : undefined}
                 onClick={() => (i === index ? setPlaying(video.id) : goTo(i))}
                 className="group relative block w-full cursor-grab text-left active:cursor-grabbing"
                 aria-label={

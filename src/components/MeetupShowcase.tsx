@@ -26,18 +26,27 @@ export function MeetupShowcase({ action }: { action?: ReactNode }) {
     count: upcoming.length,
     align: 'start',
   })
+  // Where every card fits (two on phones, three from sm, four from lg) there's
+  // nothing to scroll.
+  const n = upcoming.length
+  const hiddenWhenAllFit = cn(
+    n <= 2 && 'max-sm:hidden',
+    n <= 3 && 'sm:max-lg:hidden',
+    n <= 4 && 'lg:hidden',
+  )
   const turn = (dir: 1 | -1) => {
     const to = rail.nearest() + dir * rail.perView()
     rail.glideTo(Math.max(0, Math.min(upcoming.length - 1, to)))
   }
 
   const arrows = (
-    <div className="flex items-center gap-2">
+    <div className={cn('flex items-center gap-2', hiddenWhenAllFit)}>
       <Button
         variant="outline"
         size="icon"
         aria-label={t('Previous meetups')}
         disabled={rail.atStart}
+        focusableWhenDisabled
         onClick={() => turn(-1)}
       >
         <ChevronLeftIcon className="size-5" />
@@ -47,6 +56,7 @@ export function MeetupShowcase({ action }: { action?: ReactNode }) {
         size="icon"
         aria-label={t('Next meetups')}
         disabled={rail.atEnd}
+        focusableWhenDisabled
         onClick={() => turn(1)}
       >
         <ChevronRightIcon className="size-5" />
@@ -138,7 +148,9 @@ export function MeetupShowcase({ action }: { action?: ReactNode }) {
       </ul>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <RailBar rail={rail} />
+        <div className={hiddenWhenAllFit}>
+          <RailBar rail={rail} />
+        </div>
         <p className="mt-6 text-[15px] leading-relaxed text-text-secondary">
           {t("Don't see a meetup in your city?")}{' '}
           <a
