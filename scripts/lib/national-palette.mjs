@@ -518,15 +518,6 @@ function tokensWith(theme, lifts) {
         triangle || diagonal ? gridCss(grid) : wordCss(grid, ends),
       ].join(', ')
 
-  // The bar over the hero draws its labels in difference mode, so it asks
-  // for the colour that comes out as the secondary text over the field.
-  const fb = parseHex(fieldBg)
-  const hdr = toHex(
-    parseHex(secondary).map((v, i) =>
-      dark ? Math.min(255, fb[i] + v) : Math.max(0, fb[i] - v),
-    ),
-  )
-
   const [elevation, elevationHover, imgOutline, scrollThumb] =
     ELEVATION[theme.ground]
 
@@ -562,7 +553,6 @@ function tokensWith(theme, lifts) {
     '--t-word': word,
     '--t-word-grid': gridToken(grid),
     'color-scheme': theme.ground,
-    '--t-hdr-text-2': hdr,
   }
   const colors = [...new Set([...shown.keys()].map(color))]
   return { tokens, grid, fieldBg, dark, colors }
