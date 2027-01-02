@@ -1,6 +1,10 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 @import 'tw-animate-css';
 @import './theme-transition.css';
+
+/* Classes are only looked for in these files: one written anywhere else, such
+   as a JSON file or a news post's HTML, gets no style. */
+@source './**/*.{ts,tsx,astro}';
 
 /* Archived routes do not contribute utilities to the live site. */
 @source not './parked';

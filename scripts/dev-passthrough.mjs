@@ -22,11 +22,17 @@ const MIME = {
   '.zip': 'application/zip',
 }
 
-/** Serve only the files the static assembler publishes, including installers. */
+/** Configure the dev server and serve the files the static assembler publishes. */
 export function devPassthrough() {
   return {
     name: 'omarchy-passthrough',
     enforce: 'post',
+    apply: 'serve',
+    config: () => ({
+      // Skip Vite's script transform for large JSON imports like the plugin catalog.
+      // In dev a JSON file then has only a default export: named ones are undefined.
+      json: { stringify: true, namedExports: false },
+    }),
     async configureServer(server) {
       const root = await realpath(
         process.env.OMARCHY_SITE_DIR ?? server.config.root,
