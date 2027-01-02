@@ -84,13 +84,21 @@ const SAMPLES: Record<
   minute: { count: 60, at: (i) => Date.UTC(2026, 0, 1, 0, i) },
 }
 
+const found = new Map<string, number>()
+
 /** A date on which `field` reads value i in `calendar`. Months and days are
- *  searched for, because a Persian month does not start on a Gregorian one. */
+ *  searched for, because a Persian month does not start on a Gregorian one,
+ *  and remembered, because most languages share a calendar. */
 function sampleAt(field: TableField, i: number, calendar: string, tag: string) {
   if (field !== 'month' && field !== 'day') return SAMPLES[field].at(i)
+  const key = `${calendar} ${field} ${i}`
+  if (found.has(key)) return found.get(key)!
   for (let d = 0; d < 400; d++) {
     const at = Date.UTC(2026, 0, 1 + d, 12)
-    if (fieldsIn(new Date(at), 'UTC', calendar)[field] === i) return at
+    if (fieldsIn(new Date(at), 'UTC', calendar)[field] === i) {
+      found.set(key, at)
+      return at
+    }
   }
   throw new Error(`${tag}: no ${field} ${i + 1} in the ${calendar} calendar`)
 }

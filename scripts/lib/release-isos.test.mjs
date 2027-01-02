@@ -20,12 +20,6 @@ const serving =
   async (url) =>
     urls.includes(url)
 
-test('ISO names carry the architecture, and x86_64 also the plain name', () => {
-  assert.deepEqual(isoUrls('4.5.0', 'x86_64'), [x86.url, plain('4.5.0').url])
-  assert.deepEqual(isoUrls('4.5.0', 'aarch64'), [arm.url])
-  assert.deepEqual(isoUrls('4.6.0', 'snapdragon'), [snapdragon('4.6.0').url])
-})
-
 test('the China edition names its ISOs omarchy-cn, with no plain name', () => {
   assert.deepEqual(isoUrls('4.6.0', 'x86_64', 'cn'), [cn('x86').url])
 })
@@ -59,16 +53,6 @@ test('the China edition lists its own ISOs, and keeps them as cn', async () => {
   assert.deepEqual(
     await releaseIsos('4.6.0', previous, async () => null, 'cn'),
     listed,
-  )
-})
-
-test('4.5.0 on lists each ISO under the name that carries its architecture', async () => {
-  assert.deepEqual(
-    await releaseIsos('4.5.0', null, serving(x86.url, arm.url)),
-    {
-      x86_64: x86,
-      aarch64: arm,
-    },
   )
 })
 

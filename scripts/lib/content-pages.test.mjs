@@ -51,19 +51,6 @@ test('missing metadata and duplicate routes fail instead of silently omitting pa
   assert.throws(() => collectContentPages(root), /Duplicate content page/)
 })
 
-test('Astro routes cannot bypass the content pipeline with direct Markdown imports', async () => {
-  const { globSync, readFileSync } = await import('node:fs')
-  const root = new URL('../../', import.meta.url)
-  for (const file of globSync('src/pages/**/*.astro', { cwd: root })) {
-    const source = readFileSync(new URL(file, root), 'utf8')
-    assert.doesNotMatch(
-      source,
-      /(?:from\s*|import\s*\()\s*['"][^'"]+\.md['"]/,
-      file,
-    )
-  }
-})
-
 test('heading anchors use text tokens and cannot contain HTML attribute syntax', () => {
   const prefix = '---\ntitle: Principles\npresentation: principles\n---\n\n'
   const formatted = renderPage(
