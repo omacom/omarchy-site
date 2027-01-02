@@ -10,6 +10,8 @@ type Props = {
   glyph?: FieldGlyph
   /** What a press on the word does. Defaults to the theme picker. */
   onGlyphPress?: () => void
+  /** Whether an eagle comes to stand on the word. */
+  hasEagle?: boolean
 }
 
 function usePixelField() {
@@ -27,7 +29,12 @@ function usePixelField() {
 }
 
 /** The canvas and wordmark share a grid. The host must have a measurable size. */
-export function HeroShader({ onPainted, glyph, onGlyphPress }: Props) {
+export function HeroShader({
+  onPainted,
+  glyph,
+  onGlyphPress,
+  hasEagle,
+}: Props) {
   const Field = usePixelField()
   return (
     <div
@@ -39,6 +46,7 @@ export function HeroShader({ onPainted, glyph, onGlyphPress }: Props) {
           onPainted={onPainted}
           glyph={glyph}
           onGlyphPress={onGlyphPress}
+          hasEagle={hasEagle}
         />
       ) : null}
     </div>

@@ -13,6 +13,7 @@ import {
   startEtch,
 } from '@/lib/etch'
 import { BANDS, loadMusic, music } from '@/lib/music'
+import type { Eagle } from '@/lib/eagle'
 import type { Etch } from '@/lib/etch'
 
 export type FieldGlyph = {
@@ -280,6 +281,8 @@ type Props = {
    * goes home. The hover glow and the pointer cursor come with it either way.
    */
   onGlyphPress?: () => void
+  /** Whether an eagle comes to stand on the word (src/lib/eagle.ts). */
+  hasEagle?: boolean
 }
 
 export function HeroPixelField({
@@ -287,6 +290,7 @@ export function HeroPixelField({
   variant = 'hero',
   glyph = WORDMARK_GLYPH,
   onGlyphPress,
+  hasEagle = false,
 }: Props) {
   // The press handler is read from inside an effect that must outlive every
   // render, so it arrives by ref: putting it in the dependency list would
@@ -298,6 +302,9 @@ export function HeroPixelField({
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const paintedRef = useRef(false)
+  // Kept from one setup of the field to the next, which every re-render of
+  // the page brings, or the eagle would have to fly in again each time.
+  const eagleRef = useRef<Promise<Eagle> | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -531,6 +538,7 @@ export function HeroPixelField({
     let spriteStampAt = Infinity
     let logoPending = false
     let pickerOpen = false
+    let eagle: Eagle | null = null
 
     /** Test the whole wordmark box to avoid hover flicker between letters. */
     const onLogoAt = (px: number, py: number) =>
@@ -568,6 +576,31 @@ export function HeroPixelField({
 
     const between = ([lo, hi]: readonly [number, number]) =>
       lo + Math.random() * (hi - lo)
+
+    /** Elements' boxes, on the canvas. */
+    const boxesOf = (elements: HTMLElement[], box: DOMRect) =>
+      elements
+        .map((el) => el.getBoundingClientRect())
+        .filter((rect) => rect.width >= 1 && rect.height >= 1)
+        .map((rect) => ({
+          l: (rect.left - box.left) * dpr,
+          t: (rect.top - box.top) * dpr,
+          r: (rect.right - box.left) * dpr,
+          b: (rect.bottom - box.top) * dpr,
+        }))
+
+    /** Finds the eagle a perch clear of the hero's own lines and of the bar,
+     *  which sticks to the window, so counts as at the top however far the
+     *  page is scrolled. */
+    const placeEagle = () => {
+      if (!eagle) return
+      const bar = document.querySelector('header')?.offsetHeight ?? 0
+      const lines = quietElements.filter((el) => !el.closest('header'))
+      eagle.place({ x: wmX, y: wmY, cw: wmCW, ch: wmCH }, [
+        { l: 0, t: 0, r: width, b: bar * dpr },
+        ...boxesOf(lines, host.getBoundingClientRect()),
+      ])
+    }
 
     const measure = () => {
       const box = host.getBoundingClientRect()
@@ -628,17 +661,9 @@ export function HeroPixelField({
       cols = Math.ceil((width - wmX) / wmCW) - cMin + 1
       rows = Math.ceil((height - wmY) / wmCH) - rMin + 1
 
-      const quietBoxes = isHero
-        ? []
-        : quietElements
-            .map((el) => el.getBoundingClientRect())
-            .filter((rect) => rect.width >= 1 && rect.height >= 1)
-            .map((rect) => ({
-              l: (rect.left - box.left) * dpr,
-              t: (rect.top - box.top) * dpr,
-              r: (rect.right - box.left) * dpr,
-              b: (rect.bottom - box.top) * dpr,
-            }))
+      placeEagle()
+
+      const quietBoxes = isHero ? [] : boxesOf(quietElements, box)
       const clearReach = CLEAR_REACH * dpr
       const clearOf = (x: number, y: number) => {
         if (quietBoxes.length === 0) return 1
@@ -955,8 +980,10 @@ export function HeroPixelField({
       // fractional grid, so adjacent cells always meet exactly: no seams
       // inside letters, and the outer edge lands on the same pixels as the
       // SSR fallback the canvas replaces.
+      // Where there is an eagle, its nopal takes the place of a letter.
+      const standing = eagle?.rows() ?? glyph.rows
       for (let row = 0; isHero && !etching && row < glyph.height; row++) {
-        const bits = glyph.rows[row]
+        const bits = standing[row]
         const yTop = wmY + row * wmCH
         const y = Math.round(yTop)
         const rowHeight = Math.round(yTop + wmCH) - y
@@ -1075,6 +1102,8 @@ export function HeroPixelField({
           ctx.fillRect(sx, sy, size, size)
         }
       }
+
+      eagle?.draw(ctx, time, !etching)
 
       if (!paintedRef.current) {
         paintedRef.current = true
@@ -1201,6 +1230,20 @@ export function HeroPixelField({
     }
     if (measure()) startDrawing()
 
+    if (hasEagle) {
+      eagleRef.current ??= import('@/lib/eagle').then((mod) =>
+        mod.loadEagle(reducedMotion),
+      )
+      eagleRef.current
+        .then((loaded) => {
+          if (disposed) return
+          eagle = loaded
+          placeEagle()
+          if (reducedMotion && drawing) draw(0)
+        })
+        .catch((error: unknown) => console.warn('eagle: not shown', error))
+    }
+
     // Pause drawing while the field is outside the viewport.
     const visibility = new IntersectionObserver(
       ([entry]) => {
@@ -1258,7 +1301,7 @@ export function HeroPixelField({
       window.removeEventListener('contextmenu', onPointerCancel)
       if (isHero) window.dispatchEvent(new CustomEvent(GRID_CLEAR_EVENT))
     }
-  }, [onPainted, isHero])
+  }, [onPainted, isHero, hasEagle])
 
   return (
     <canvas

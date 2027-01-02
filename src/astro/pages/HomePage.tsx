@@ -316,6 +316,8 @@ const FIXES = [
  * branch of its own.
  */
 const ideographic = ['Hans', 'Hant', 'Jpan'].includes(locale.script)
+/** On omarchy.mx an eagle stands on the word, as on the flag. */
+const hasEagle = language === 'es-MX'
 
 const noteLink =
   'text-text-secondary underline decoration-border-strong underline-offset-4 transition-colors duration-150 ease-out hover:text-text hover:decoration-brand'
@@ -606,7 +608,7 @@ export function HomePage({ data }: { data: HomeData }) {
         }
         style={{ background: 'var(--t-field-bg)' }}
       >
-        <HeroShader onPainted={() => setPainted(true)} />
+        <HeroShader onPainted={() => setPainted(true)} hasEagle={hasEagle} />
         {etchAsked ? <EtchPicker /> : null}
 
         {/* The bar's labels, blended against the canvas. They have to live in
@@ -619,10 +621,20 @@ export function HomePage({ data }: { data: HomeData }) {
           {banner ? (
             <div
               data-hero-quiet
-              className="pointer-events-auto mb-12 flex w-full justify-center lg:mb-[calc(var(--pxr)*5)]"
+              className={
+                'pointer-events-auto flex w-full justify-center' +
+                (hasEagle ? '' : ' mb-12 lg:mb-[calc(var(--pxr)*5)]')
+              }
             >
               <HeroCallout href={banner.href} html={banner.html} />
             </div>
+          ) : null}
+          {/* Headroom for the eagle in the middle of the word: the usual gap,
+              and first call on any height the window can spare, up to the 14
+              rows a full-size bird needs. A short window gets a small bird
+              and keeps its buttons in view. */}
+          {hasEagle ? (
+            <div className="max-h-[calc(var(--pxr)*14)] min-h-12 grow-999 lg:min-h-[calc(var(--pxr)*5)]" />
           ) : null}
           {/* The slot the field measures its cell size from. Server-rendered
               as the SVG so the wordmark is there before any script runs, then
