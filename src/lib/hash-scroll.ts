@@ -31,6 +31,9 @@ export function useHashLink(hash: string) {
     // Honours the scroll-margin-top that holds the section clear of the bar.
     claimNextHashScroll()
     scrollToAnchor(target, true)
+    // So the next Tab continues from the section, not from the link.
+    target.tabIndex = -1
+    target.focus({ preventScroll: true })
     // Replaced, not pushed: pressing the same button three times should not
     // put three entries in the reader's history.
     void navigate({ to: '/', hash, replace: true, resetScroll: false })
@@ -48,24 +51,20 @@ export function useTopLink() {
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
-      event.altKey
+      event.altKey ||
+      window.location.pathname !== '/'
     ) {
       return
     }
     event.preventDefault()
 
-    if (window.location.pathname === '/') {
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-      })
-      // Drops any #section from the address without a second scroll.
-      void navigate({ to: '/', replace: true, resetScroll: false })
-      return
-    }
-    void navigate({ to: '/' })
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
+    // Drops any #section from the address without a second scroll.
+    void navigate({ to: '/', replace: true, resetScroll: false })
   }
 }

@@ -1069,6 +1069,10 @@ html {
     outline: 2px solid var(--t-brand);
     outline-offset: 2px;
   }
+  /* In-page links move focus to their section: no ring around all of it. */
+  .home [tabindex='-1']:focus-visible {
+    outline: none;
+  }
 }
 
 /* Inset focus outlines to avoid clipping inside scroll containers. */
@@ -1129,14 +1133,31 @@ body {
   --pxr: calc(var(--pxc) * 50 / 51);
 }
 
-/* No 300ms double-tap-zoom wait on anything you can press */
-a,
-button,
-input,
-select,
-textarea,
-[role='button'] {
-  touch-action: manipulation;
+/* In the base layer, so a utility class on the element wins. */
+@layer base {
+  /* No 300ms double-tap-zoom wait on anything you can press */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  /* Keep anchor offsets synchronized with the sticky bar height. */
+  [id] {
+    scroll-margin-top: var(--nav-h);
+  }
 }
 
 ::selection {
@@ -1151,12 +1172,6 @@ h4,
 h5,
 h6 {
   font-family: var(--font-sans);
-  text-wrap: balance;
-}
-
-/* Keep anchor offsets synchronized with the sticky bar height. */
-[id] {
-  scroll-margin-top: var(--nav-h);
 }
 
 /* Manual headings retain the same 3rem gap below the bar as chapter titles. */
@@ -1614,6 +1629,10 @@ h6 {
   position: absolute;
   inset: 0;
 }
+/* Above the name link, which covers the card. */
+.ported .member__meta a {
+  position: relative;
+}
 .ported .member:has(a:focus-visible) {
   outline: 2px solid var(--t-brand);
   outline-offset: 2px;
@@ -1856,7 +1875,7 @@ h6 {
   .ported .resident {
     grid-template-columns: 1fr;
   }
-  .ported .staff .resident > :not(.resident__avatar) {
+  .ported .resident > :not(.resident__avatar) {
     grid-column: 1;
   }
   .ported .resident__avatar {
@@ -2339,33 +2358,38 @@ h6 {
 .team-cluster {
   --team-time: 320ms;
   --team-ease: cubic-bezier(0.33, 1, 0.68, 1);
-  /* Face and gap: seven faces at their open spacing have to fit the content
-     column, since that is the row's layout width even while it is pulled
-     together. 44px faces need 356px; a 360px phone has 328px, a 320px one
-     288px. */
+  /* The longest row has to fit its column, pulled together and with 14px to
+     part in: that's twelve faces, each but the first taking its width and gap
+     less 20px. */
   --team-face: 44px;
   --team-gap: 8px;
 }
-@media (max-width: 399px) {
+/* Phones, and where two and four columns only just fit. */
+@media (max-width: 429px),
+  (min-width: 640px) and (max-width: 679px),
+  (min-width: 1024px) and (max-width: 1099px) {
   .team-cluster {
     --team-face: 40px;
     --team-gap: 6px;
   }
 }
-@media (max-width: 349px) {
+@media (max-width: 359px) {
   .team-cluster {
     --team-face: 36px;
     --team-gap: 6px;
   }
 }
 .team-faces {
-  margin-right: calc((var(--n) - 1) * -20px);
-  transition: margin-right var(--team-time) var(--team-ease);
+  --dir: 1;
+  margin-inline-end: calc((var(--n) - 1) * -20px);
+}
+[dir='rtl'] .team-faces {
+  --dir: -1;
 }
 .team-face {
   --shift: 0px;
   z-index: var(--z);
-  transform: translateX(calc(var(--i) * -20px + var(--shift)));
+  transform: translateX(calc((var(--i) * -20px + var(--shift)) * var(--dir)));
   transition: transform var(--team-time) var(--team-ease);
 }
 .team-face a {
@@ -2406,19 +2430,9 @@ h6 {
   --shift: 0px;
 }
 .team-cluster[data-open] .team-faces {
-  margin-right: 0;
-}
-.team-clusters-wrap .team-cluster[data-open] .team-faces {
+  margin-inline-end: 0;
   flex-wrap: wrap;
   row-gap: var(--team-gap);
-  transition: none;
-}
-@media (max-width: 1023px) {
-  .team-cluster[data-open] .team-faces {
-    flex-wrap: wrap;
-    row-gap: var(--team-gap);
-    transition: none;
-  }
 }
 .team-cluster[data-open] .team-face {
   transform: none;

@@ -82,12 +82,15 @@ function catalogNames(json) {
 
 function sizeCanvas(canvas, cssWidth, cssHeight) {
   const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
-  canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     throw new Error('2d canvas is unavailable');
   }
+  // Sizing the canvas resets these, and the painter only sets what it changes.
+  const { font, fillStyle, strokeStyle, lineWidth, globalAlpha } = ctx;
+  canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+  canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+  Object.assign(ctx, { font, fillStyle, strokeStyle, lineWidth, globalAlpha });
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return ctx;
 }

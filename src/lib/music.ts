@@ -120,15 +120,20 @@ function announce() {
   window.dispatchEvent(new CustomEvent(MUSIC_EVENT, { detail: state }))
 }
 
-/** Fetch the timeline once and start the silent clock. */
+/** Fetch the timeline once and start the silent clock. If that fails, the
+ *  next call asks again. */
 export function loadMusic(): Promise<void> {
-  timelineLoading ??= import('@/data/track.json').then((mod) => {
-    timeline = mod.default as Timeline
-    const raw = atob(timeline.spectrum)
-    frames = new Uint8Array(raw.length)
-    for (let i = 0; i < raw.length; i++) frames[i] = raw.charCodeAt(i)
-    clockZero ??= performance.now()
-  })
+  timelineLoading ??= import('@/data/track.json')
+    .then((mod) => {
+      timeline = mod.default as Timeline
+      const raw = atob(timeline.spectrum)
+      frames = new Uint8Array(raw.length)
+      for (let i = 0; i < raw.length; i++) frames[i] = raw.charCodeAt(i)
+      clockZero ??= performance.now()
+    })
+    .catch(() => {
+      timelineLoading = null
+    })
   return timelineLoading
 }
 
@@ -173,6 +178,7 @@ function wire() {
     running = false
   })
   audio.addEventListener('error', () => {
+    if (state === 'muted') return
     state = 'failed'
     announce()
   })
@@ -298,11 +304,16 @@ export const music = {
       return
     }
     try {
-      if (!timeline) await loadMusic()
-      wire()
       state = 'loading'
       announce()
+      // The sound plays without its timeline too, from the start.
+      if (!timeline) void loadMusic()
+      wire()
       if (context!.state !== 'running') await context!.resume()
+      // Turned off again meanwhile.
+      if (!this.sounding) return
+      // The track couldn't be fetched last time: ask again.
+      if (audio!.error) audio!.load()
       setVolume(1)
       audio!.currentTime = clockPosition(performance.now())
       await audio!.play()
