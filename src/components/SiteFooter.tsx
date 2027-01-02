@@ -1,15 +1,14 @@
-import { t, language, locale, scriptGroups } from '@/i18n/site'
+import { t, locale } from '@/i18n/site'
 import { Link } from '@tanstack/react-router'
 import { OmarchyWordmark } from '@/components/Brand'
 import { PixelBackdrop } from '@/components/HeroShader'
+import { FooterLanguages } from '@/components/LanguageSwitcher'
 import {
   CloudflareMark,
   DigitalOceanMark,
   ThirtySevenSignalsMark,
 } from '@/components/PartnerLogos'
 import { useTopLink } from '@/lib/hash-scroll'
-import { localeHref } from '@/lib/menu'
-import { scriptName } from '@/lib/language-switcher'
 
 const columns = [
   {
@@ -29,7 +28,6 @@ const columns = [
       { label: t('Meetups'), to: '/meetups/' },
       { label: t('Teams'), to: '/teams/' },
       { label: t('Workstations'), splat: 'workstations' },
-      { label: t('Doctrine'), to: '/doctrine/' },
     ],
   },
   {
@@ -45,6 +43,7 @@ const columns = [
   {
     title: t('Project'),
     links: [
+      { label: t('Doctrine'), to: '/doctrine/' },
       { label: t('Security'), splat: 'security' },
       { label: 'GitHub', href: 'https://github.com/omacom/omarchy' },
       { label: t('Brand'), splat: 'brand' },
@@ -65,12 +64,8 @@ const footerLink = `text-text-secondary underline decoration-transparent underli
  *  trail the tagline on the same line the way it does in a spaced script. */
 const ideographic = ['Hans', 'Hant', 'Jpan'].includes(locale.script)
 
-/** The footer's language list, every reachable edition by script. */
-const languageGroups = scriptGroups()
-
 export function SiteFooter({ path }: { path: string }) {
   const homeLink = useTopLink()
-  const currentPath = path
   return (
     <footer
       className="relative isolate overflow-hidden border-t border-border-subtle"
@@ -83,7 +78,8 @@ export function SiteFooter({ path }: { path: string }) {
     >
       <PixelBackdrop className="footer-rise" />
 
-      <div className="footer-rise relative mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      {/* Room below the last row for the music player. */}
+      <div className="footer-rise relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:pb-20">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="flex w-full shrink-0 flex-col sm:w-max lg:w-96 lg:self-start">
             <Link
@@ -91,13 +87,15 @@ export function SiteFooter({ path }: { path: string }) {
               aria-label={t('Omarchy home')}
               onClick={homeLink}
               data-quiet
-              className={`group block ${focusRing}`}
+              // Beside the columns, its letters are centered on their titles.
+              className={`group block lg:-mt-1 ${focusRing}`}
             >
               <OmarchyWordmark className="h-6 w-auto text-brand transition-colors duration-150 ease-out group-hover:text-(--t-field-hover)" />
             </Link>
             <p
               data-quiet
-              className="mt-4 text-sm leading-relaxed text-text-muted [text-wrap:pretty]"
+              // Beside the columns, on the same 24px rows as their links.
+              className="mt-4 text-sm leading-relaxed text-text-muted [text-wrap:pretty] lg:mt-[11px] lg:leading-6"
             >
               <span className="block">
                 {ideographic ? (
@@ -124,7 +122,7 @@ export function SiteFooter({ path }: { path: string }) {
               </span>
             </p>
 
-            <div className="mt-4 flex flex-col text-sm leading-relaxed text-text-muted [text-wrap:pretty]">
+            <div className="mt-4 flex flex-col text-sm leading-relaxed text-text-muted [text-wrap:pretty] lg:mt-6 lg:leading-6">
               <p data-quiet>
                 {t('Incubated at')}{' '}
                 {/* Keep the link inline to preserve the paragraph baseline. */}
@@ -156,23 +154,24 @@ export function SiteFooter({ path }: { path: string }) {
                 <h2 className="font-sans text-xs tracking-widest text-text-muted uppercase">
                   {col.title}
                 </h2>
-                <ul className="mt-3.5 flex flex-col gap-2.5">
+                {/* 24px a row, more on a phone, for thumbs. */}
+                <ul className="mt-[17px] flex flex-col gap-1 text-sm max-sm:gap-3.5">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       {'splat' in link ? (
                         <Link
                           to="/$/"
                           params={{ _splat: link.splat }}
-                          className={`text-sm ${footerLink}`}
+                          className={footerLink}
                         >
                           {link.label}
                         </Link>
                       ) : 'to' in link ? (
-                        <Link to={link.to} className={`text-sm ${footerLink}`}>
+                        <Link to={link.to} className={footerLink}>
                           {link.label}
                         </Link>
                       ) : (
-                        <a href={link.href} className={`text-sm ${footerLink}`}>
+                        <a href={link.href} className={footerLink}>
                           {link.label}
                         </a>
                       )}
@@ -184,70 +183,31 @@ export function SiteFooter({ path }: { path: string }) {
           </div>
         </div>
 
-        {/* One real link per edition, to this page where that site has it
-            and its front page where it does not, grouped by script so a
-            reader scans their own alphabet's block rather than a hundred
-            names. A script with a handful of languages is a small block that
-            sits beside the next one; a script with a page of them takes the
-            full width as a grid. scripts/verify-locales.py reads this nav:
-            one anchor per reachable locale, lang matching hreflang, one
-            aria-current. */}
-        <nav
-          aria-label={t('Language')}
-          className="mt-12 flex flex-wrap gap-x-10 gap-y-5 text-sm"
-        >
-          {languageGroups.map((group) => {
-            const wide = group.locales.length > 4
-            return (
-              <div
-                key={group.script}
-                data-quiet
-                className={wide ? 'w-full' : 'min-w-0'}
-              >
-                {languageGroups.length > 1 ? (
-                  <h2 className="font-sans text-[11px] text-text-muted">
-                    {scriptName(group.script)}
-                  </h2>
-                ) : null}
-                <ul
-                  className={
-                    wide
-                      ? 'mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
-                      : 'mt-2 flex flex-wrap gap-x-4 gap-y-1.5'
-                  }
-                >
-                  {group.locales.map(([code, entry]) => (
-                    <li key={code} className="min-w-0">
-                      <a
-                        href={localeHref(code, currentPath)}
-                        hrefLang={code}
-                        lang={code}
-                        dir="auto"
-                        aria-current={language === code ? 'page' : undefined}
-                        className={`inline-block max-w-full break-words aria-[current=page]:text-brand aria-[current=page]:decoration-current ${footerLink}`}
-                      >
-                        {entry.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </nav>
-        <div className="mt-12 flex flex-col gap-2 border-t border-border-subtle pt-6 text-[13px] text-text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p data-quiet>
+        {/* Beside the columns, under the wordmark, Explore and Project. */}
+        <div className="mt-12 flex flex-col gap-2 border-t border-border-subtle pt-6 text-[13px] text-text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-y-5 lg:flex-nowrap lg:gap-10">
+          <p data-quiet className="lg:w-96 lg:shrink-0">
             <Link to="/$/" params={{ _splat: 'brand' }} className={footerLink}>
               Omarchy™
             </Link>
             {t('. All rights reserved.')}
           </p>
-          <p data-quiet>
-            {t('Partner inquiries:')}{' '}
-            <a href="mailto:foundation@omarchy.org" className={footerLink}>
-              foundation@omarchy.org
-            </a>
-          </p>
+          <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:items-center lg:gap-x-6 xl:gap-x-10">
+            <p data-quiet className="lg:min-w-0 lg:flex-1 lg:pe-6">
+              {t('Partner inquiries:')}{' '}
+              <a href="mailto:foundation@omarchy.org" className={footerLink}>
+                foundation@omarchy.org
+              </a>
+            </p>
+            {/* A column wide, with the globe hanging before it so the name is
+                in line with the links. A longer name takes room from the line
+                before it. Taller than its row, for touch. */}
+            <div
+              data-quiet
+              className="flex sm:-my-3 lg:-ms-6 lg:min-w-[calc((100%-4.5rem)/4+1.5rem)] lg:shrink-0 xl:min-w-[calc((100%-7.5rem)/4+1.5rem)]"
+            >
+              <FooterLanguages path={path} />
+            </div>
+          </div>
         </div>
       </div>
     </footer>
