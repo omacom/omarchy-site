@@ -6,6 +6,7 @@ import {
   OPEN_PICKER_EVENT,
   PICKER_STATE_EVENT,
   SITE_THEMES,
+  previewSrc,
   switchTheme,
   paintFavicon,
   watchChrome,
@@ -13,8 +14,6 @@ import {
 } from '@/lib/theme'
 import { useIsNarrow } from '@/lib/use-media-query'
 import { cn } from '@/lib/utils'
-
-const previewSrc = (id: string) => `/assets/images/theme-previews/${id}.webp`
 
 /** Omarchy's card slant: a 2.5% lean, top edge shifted right of the bottom. */
 const PARALLELOGRAM = 'polygon(2.5% 0%, 100% 0%, 97.5% 100%, 0% 100%)'
