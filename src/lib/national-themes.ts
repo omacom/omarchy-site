@@ -399,12 +399,11 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     country: 'IL',
     id: 'israel',
     name: 'ישראל',
-    // The flag's white is the page, its blue the word.
-    ground: 'light',
+    ground: 'dark',
     colors: { blue: '#0038B8', white: '#FFFFFF' },
     base: 'blue',
     button: { fill: 'blue', label: ['white'] },
-    word: { bands: [['blue', 19]], turned: true },
+    word: { bands: [['blue', 19]] },
   },
   {
     country: 'IN',
@@ -684,6 +683,7 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     colors: { green: '#01411C', white: '#FFFFFF' },
     base: 'green',
     button: { fill: 'white', label: ['green'] },
+    hot: 'green',
     word: { bands: [['white', 19]] },
   },
   {
@@ -842,7 +842,7 @@ export const NATIONAL_THEMES: NationalTheme[] = [
     colors: { red: '#E30A17', white: '#FFFFFF' },
     base: 'red',
     button: { fill: 'red', label: ['white'] },
-    hot: 'white',
+    hot: 'red',
     word: { bands: [['white', 19]] },
   },
   {
