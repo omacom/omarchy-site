@@ -89,7 +89,11 @@ export function Voices() {
       >
         <CardRail className="mt-6 lg:mt-10 sm:block sm:columns-2 lg:columns-3">
           {voices.map((post) => (
-            <VoiceCard key={post.url} post={post} />
+            // A column cuts off what pokes past its top and bottom, so a
+            // pixel of room for the card's outline.
+            <div key={post.url} className="mb-3.5 break-inside-avoid py-px">
+              <VoiceCard post={post} />
+            </div>
           ))}
         </CardRail>
       </div>
@@ -106,7 +110,7 @@ function VoiceCard({ post }: { post: (typeof voices)[number] }) {
   const images = 'images' in post ? post.images : undefined
   const video = 'video' in post && post.video
   return (
-    <article className="ring-elevation ring-elevation-hover group relative mb-4 flex w-full flex-col break-inside-avoid gap-4 rounded-xl bg-surface p-6">
+    <article className="ring-elevation ring-elevation-hover group relative flex w-full flex-col gap-4 rounded-xl bg-surface p-6">
       {/* Keep inline links above the stretched card link. */}
       <header className="flex items-center gap-3">
         <img

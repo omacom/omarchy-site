@@ -23,23 +23,27 @@ export function TeamClusters({
 } = {}) {
   /** The cluster fanned out by its name. */
   const [open, setOpen] = useState<string | null>(null)
-  /** On touch, the face last tapped, as "team/name" so a person on two
-   *  teams is lifted in one cluster only. */
-  const [picked, setPicked] = useState<string | null>(null)
-  /** With a mouse, the face last pointed at. */
-  const [hovered, setHovered] = useState<string | null>(null)
+  /** Keys include the team, as one person can be on several. Keep the last
+   *  name to fade out when leaving the row or moving onto its +N bubble. */
+  const [{ lifted, last }, setFace] = useState({ lifted: '', last: '' })
+  const lift = (key: string) =>
+    setFace(({ last }) => ({
+      lifted: key,
+      last: key.endsWith('/+') ? last : key,
+    }))
+  const letGo = () => setFace(({ last }) => ({ lifted: '', last }))
   const root = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    if (!open && !picked) return
+    if (!open && !lifted) return
     const away = (event: PointerEvent) => {
       if (root.current?.contains(event.target as Node)) return
       setOpen(null)
-      setPicked(null)
+      letGo()
     }
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
-  }, [open, picked])
+  }, [open, lifted])
   return (
     <ul
       ref={root}
@@ -54,25 +58,30 @@ export function TeamClusters({
           team.members.length <= maxFaces + 1
             ? team.members
             : team.members.slice(0, maxFaces)
-        const named = shown.find((m) =>
-          [picked, hovered].includes(`${team.id}/${m.name}`),
-        )
+        const named = shown.find((m) => last === `${team.id}/${m.name}`)
         const rest = team.members.length - shown.length
+        const faceProps = (key: string) => ({
+          'data-lit': lifted === key || undefined,
+          onPointerEnter: (event: React.PointerEvent) => {
+            if (event.pointerType === 'mouse') lift(key)
+          },
+          onFocus: (event: React.FocusEvent) => {
+            if (event.target.matches(':focus-visible')) lift(key)
+          },
+          className: 'team-face relative',
+        })
         return (
           <li
             key={team.id}
             data-open={isOpen || undefined}
-            // The name stays until the pointer leaves the whole cluster, so
-            // it can be reached and clicked without vanishing on the way.
-            onPointerLeave={() => setHovered(null)}
-            className="team-cluster flex flex-col gap-3"
+            className="team-cluster relative flex flex-col gap-3"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => {
                 setOpen(isOpen ? null : team.id)
-                setPicked(null)
+                letGo()
               }}
               className="flex flex-col items-start gap-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
@@ -83,106 +92,110 @@ export function TeamClusters({
                 {t(team.description)}
               </span>
             </button>
-            <ul
-              className="team-faces flex gap-(--team-gap)"
-              style={
-                {
-                  '--n': shown.length + (rest > 0 ? 1 : 0),
-                } as React.CSSProperties
-              }
+            {/* As wide as the faces: one stays lifted from face to face and
+                down to its name, and is let go outside. */}
+            <div
+              className="team-reach flex w-fit max-w-full flex-col gap-3"
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse') letGo()
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) letGo()
+              }}
             >
-              {shown.map((member, i) => {
-                const key = `${team.id}/${member.name}`
-                const isPicked = picked === key
-                return (
-                  <li
-                    key={member.name}
-                    data-picked={isPicked || undefined}
-                    onPointerEnter={(event) => {
-                      if (event.pointerType === 'mouse') setHovered(key)
-                    }}
-                    className="team-face relative"
-                    style={
-                      {
-                        '--z': shown.length + 1 - i,
-                        '--i': i,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <a
-                      href={member.href || undefined}
-                      // On touch a tap picks the person instead of following
-                      // the link; the name below carries it.
-                      onClick={(event) => {
-                        if (matchMedia('(hover: hover)').matches) return
-                        event.preventDefault()
-                        setPicked(isPicked ? null : key)
-                      }}
-                      className={
-                        'block size-(--team-face) overflow-hidden rounded-full ring-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
-                        (isPicked
-                          ? 'ring-(--ground) outline-2 -outline-offset-2 outline-brand'
-                          : 'ring-(--ground) hover:outline-2 hover:-outline-offset-2 hover:outline-brand')
+              <ul
+                className="team-faces flex gap-(--team-gap)"
+                style={
+                  {
+                    '--n': shown.length + (rest > 0 ? 1 : 0),
+                  } as React.CSSProperties
+                }
+              >
+                {shown.map((member, i) => {
+                  const key = `${team.id}/${member.name}`
+                  return (
+                    <li
+                      key={member.name}
+                      {...faceProps(key)}
+                      style={
+                        {
+                          '--z': shown.length + 1 - i,
+                          '--i': i,
+                        } as React.CSSProperties
                       }
                     >
-                      {member.avatar ? (
-                        <img
-                          src={member.avatar}
-                          alt={member.name}
-                          width={88}
-                          height={88}
-                          loading="lazy"
-                          decoding="async"
-                          // Rounded itself, or it escapes the clip mid-scale.
-                          className="size-full rounded-full object-cover"
-                        />
-                      ) : null}
-                    </a>
-                  </li>
-                )
-              })}
-              {rest > 0 ? (
-                <li
-                  className="team-face relative"
-                  style={
-                    { '--z': 0, '--i': shown.length } as React.CSSProperties
-                  }
-                >
-                  <Link
-                    to="/teams/"
-                    aria-label={`${rest} more on the teams page`}
-                    className="flex size-(--team-face) items-center justify-center rounded-full bg-surface-2 font-mono text-xs text-text-secondary ring-2 ring-(--ground) transition-colors duration-150 ease-out hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      <a
+                        href={member.href || undefined}
+                        // On touch a tap picks the person instead of following
+                        // the link; the name below carries it.
+                        onClick={(event) => {
+                          if (matchMedia('(hover: hover)').matches) return
+                          event.preventDefault()
+                          if (lifted === key) letGo()
+                          else lift(key)
+                        }}
+                        className="block size-(--team-face) overflow-hidden rounded-full ring-2 ring-(--ground)"
+                      >
+                        {member.avatar ? (
+                          <img
+                            src={member.avatar}
+                            alt={member.name}
+                            width={88}
+                            height={88}
+                            loading="lazy"
+                            decoding="async"
+                            // Rounded itself, or it escapes the clip mid-scale.
+                            className="size-full rounded-full object-cover"
+                          />
+                        ) : null}
+                      </a>
+                    </li>
+                  )
+                })}
+                {rest > 0 ? (
+                  <li
+                    {...faceProps(`${team.id}/+`)}
+                    style={
+                      { '--z': 0, '--i': shown.length } as React.CSSProperties
+                    }
                   >
-                    +{rest}
-                  </Link>
-                </li>
-              ) : null}
-            </ul>
-            {/* Keep revealed names out of grid sizing so longer names and
-                companies cannot resize columns or move neighbouring faces.
+                    <Link
+                      to="/teams/"
+                      aria-label={`${rest} more on the teams page`}
+                      className="flex size-(--team-face) items-center justify-center rounded-full bg-surface-2 font-mono text-xs text-text-secondary ring-2 ring-(--ground)"
+                    >
+                      +{rest}
+                    </Link>
+                  </li>
+                ) : null}
+              </ul>
+              {/* Keep revealed names out of grid sizing so longer names and
+                companies cannot resize columns or move neighbouring faces:
+                they're laid out against the whole cluster, not these faces.
                 Reserve two lines on narrow screens and three on desktop,
                 including while no person is named. */}
-            <p className="relative h-8 lg:h-12 shrink-0 font-mono text-xs text-text-muted">
-              {named ? (
-                <span
-                  key={named.name}
-                  className="team-named absolute inset-x-0 top-0 wrap-break-word"
-                >
-                  {named.href ? (
-                    <a
-                      href={named.href}
-                      className="inline-flex items-center gap-1 text-text underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      {named.name}
-                      <ArrowUpRightIcon className="size-3.5" />
-                    </a>
-                  ) : (
-                    <span className="text-text">{named.name}</span>
-                  )}
-                  {named.meta ? ` - ${tCountries(named.meta)}` : ''}
-                </span>
-              ) : null}
-            </p>
+              <p className="h-8 lg:h-12 shrink-0 font-mono text-xs text-text-muted">
+                {named ? (
+                  <span
+                    data-gone={lifted !== last || undefined}
+                    className="team-named absolute start-0 max-w-full wrap-break-word"
+                  >
+                    {named.href ? (
+                      <a
+                        href={named.href}
+                        className="inline-flex items-center gap-1 text-text underline decoration-transparent underline-offset-[3px] transition-colors duration-150 ease-out hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        {named.name}
+                        <ArrowUpRightIcon className="size-3.5" />
+                      </a>
+                    ) : (
+                      <span className="text-text">{named.name}</span>
+                    )}
+                    {named.meta ? ` - ${tCountries(named.meta)}` : ''}
+                  </span>
+                ) : null}
+              </p>
+            </div>
           </li>
         )
       })}

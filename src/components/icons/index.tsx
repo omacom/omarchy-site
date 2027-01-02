@@ -1,7 +1,7 @@
-// Generated from the square icon sets (radius 0, stroke 1.5). The sets and
-// the generator live in the redesign repository, not here; edit there and
-// regenerate, rather than editing this file by hand.
-// All icons: 24x24 viewBox, square linecaps, currentColor. Size via className.
+// Drawings from the Central Icon System (square, radius 0). Filled with 2px
+// strokes, except beside text (the arrows, copy and console): those are the
+// set's 1.5px outlines, as heavy as the letters.
+// All icons: 24x24 viewBox, currentColor. Size via className.
 import type { SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>
@@ -76,10 +76,8 @@ export function ChevronDownIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M5.75 9.5L12 15.75L18.25 9.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M19.4141 9.5L12 16.9141L4.58594 9.5L6 8.08594L12 14.0859L18 8.08594L19.4141 9.5Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -89,10 +87,8 @@ export function ChevronUpIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M5.75 14.5L12 8.25L18.25 14.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M19.4141 14.5L18 15.9141L12 9.91406L6 15.9141L4.58594 14.5L12 7.08594L19.4141 14.5Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -102,10 +98,8 @@ export function ChevronLeftIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M14.5 18.25L8.25 12L14.5 5.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M15.9141 6L9.91406 12L15.9141 18L14.5 19.4141L7.08594 12L14.5 4.58594L15.9141 6Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -115,10 +109,8 @@ export function ChevronRightIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M9.5 18.25L15.75 12L9.5 5.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M16.9141 12L9.5 19.4141L8.08594 18L14.0859 12L8.08594 6L9.5 4.58594L16.9141 12Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -141,7 +133,7 @@ export function CopyIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M8.75 8.75V2.75H21.25V15.25H15.25M15.25 8.75H2.75V21.25H15.25V8.75Z"
+        d="M15.25 8.75V2.75H2.75V15.25H8.75M8.75 8.75H21.25V21.25H8.75V8.75Z"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="square"
@@ -154,10 +146,8 @@ export function CheckIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M6 14.15L10.0321 18L18 7"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M19.7461 6.7207L10.2041 19.8926L4.23242 14.1904L5.95898 12.3828L9.85938 16.1064L17.7207 5.25488L19.7461 6.7207Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -169,7 +159,7 @@ export function VerifiedIcon(props: IconProps) {
       <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M3 5L12 2L21 5V11.9529C21 14.6903 19.8165 16.7106 18.1412 18.3002C16.4942 19.863 14.3404 21.038 12.3561 22.1086L12 22.3007L11.6439 22.1086C9.65956 21.038 7.5058 19.863 5.85876 18.3002C4.18351 16.7106 3 14.6903 3 11.9529V5ZM15.8107 9.54102L14.75 8.48036L11 12.2304L9.25 10.4804L8.18934 11.541L11 14.3517L15.8107 9.54102Z"
+        d="M3 5.03613L12 1.94238L21 5.03613V11.9122C21 14.7189 19.8511 16.7416 18.1875 18.3166C16.6151 19.8052 14.5552 20.916 12.6319 21.9531L12 22.294L11.3681 21.9531C9.44484 20.916 7.38493 19.8053 5.8125 18.3166C4.14891 16.7416 3 14.7189 3 11.9122V5.03613ZM15.9142 9.75L14.5 8.33579L11 11.8358L9.5 10.3358L8.08579 11.75L11 14.6642L15.9142 9.75Z"
         fill="currentColor"
       />
     </svg>
@@ -180,7 +170,7 @@ export function StarIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M12.0008 0.258789L8.6191 7.34576L0.833984 8.37198L6.52908 13.7782L5.09934 21.4994L12.0008 17.7537L18.9023 21.4994L17.4726 13.7782L23.1677 8.37198L15.3826 7.34576L12.0008 0.258789Z"
+        d="M15.4052 7.31329L12.0002 0.177734L8.59533 7.31329L0.756836 8.34655L6.49098 13.7898L5.05144 21.564L12.0002 17.7926L18.9491 21.564L17.5095 13.7898L23.2437 8.34655L15.4052 7.31329Z"
         fill="currentColor"
       />
     </svg>
@@ -191,10 +181,10 @@ export function DownloadIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M20.25 14.75V20.25H3.75V14.75M12 3.75L12 14M8.5 11.5L12 15L15.5 11.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M13 3V12.0858L15.5 9.58579L16.9142 11L12 15.9142L7.08579 11L8.5 9.58579L11 12.0858V3H13ZM5 14V19H19V14H21V21H3V14H5Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -205,9 +195,16 @@ export function VolumeIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M19.2478 4.75216C21.1027 6.60704 22.25 9.16954 22.25 12C22.25 14.8305 21.1027 17.393 19.2478 19.2478M15.8891 8.11091C16.8844 9.10622 17.5 10.4812 17.5 12C17.5 13.5188 16.8844 14.8938 15.8891 15.8891M1.75 7.75H6L12.25 4.25V19.75L6 16.25H1.75V7.75Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
+        d="M13 20.9289V3.07104L5.74656 6.99999H1V17H5.74656L13 20.9289Z"
+        fill="currentColor"
+      />
+      <path
+        d="M18.3639 5.63687C19.9937 7.26664 20.9999 9.51527 20.9999 12.0008C20.9999 14.4864 19.9937 16.735 18.3639 18.3648L19.7781 19.779C21.7676 17.7895 22.9999 15.0381 22.9999 12.0008C22.9999 8.96354 21.7676 6.21217 19.7781 4.22266L18.3639 5.63687Z"
+        fill="currentColor"
+      />
+      <path
+        d="M15.182 8.81851C15.9974 9.63394 16.5 10.7576 16.5 12.0005C16.5 13.2434 15.9974 14.367 15.182 15.1825L16.5962 16.5967C17.7714 15.4215 18.5 13.7951 18.5 12.0005C18.5 10.2058 17.7714 8.57947 16.5962 7.4043L15.182 8.81851Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -218,10 +215,12 @@ export function VolumeOffIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M21.5 10L19.3787 12.1213M19.3787 12.1213L17.2574 14.2426M19.3787 12.1213L17.2574 10M19.3787 12.1213L21.5 14.2426M1.75 7.75H6L12.25 4.25V19.75L6 16.25H1.75V7.75Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M13 3.07104V20.9289L5.74656 17H1V6.99999H5.74656L13 3.07104Z"
+        fill="currentColor"
+      />
+      <path
+        d="M20.7929 12.1212L22.9142 9.99989L21.5 8.58568L19.3787 10.707L17.2573 8.58568L15.8431 9.99989L17.9644 12.1212L15.8431 14.2425L17.2573 15.6567L19.3787 13.5354L21.5 15.6567L22.9142 14.2425L20.7929 12.1212Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -234,7 +233,7 @@ export function PaletteIcon(props: IconProps) {
       <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M2 12C2 6.71457 6.51697 2.5 12 2.5C17.483 2.5 22 6.71457 22 12C22 13.8878 21.4937 15.1519 20.4345 15.8123C19.4491 16.4266 18.2002 16.3605 17.1496 16.2236C16.7813 16.1757 16.397 16.1121 16.0307 16.0515C15.8617 16.0235 15.6965 15.9962 15.5384 15.9713C15.0184 15.8895 14.5499 15.8295 14.1335 15.8234C13.298 15.8112 12.8925 16.0091 12.671 16.4526C12.539 16.7171 12.5395 17.0363 12.6858 17.4705C12.8149 17.8538 13.0214 18.2277 13.2435 18.63C13.2828 18.7012 13.3226 18.7734 13.3626 18.8465C13.4857 19.0721 13.6169 19.3217 13.7077 19.5624C13.7926 19.7875 13.8875 20.117 13.8161 20.466C13.7303 20.8858 13.4434 21.1713 13.0891 21.3241C12.7768 21.4588 12.3992 21.5 12 21.5C6.51697 21.5 2 17.2854 2 12ZM10.25 6.25C9.42157 6.25 8.75 6.92157 8.75 7.75C8.75 8.57843 9.42157 9.25 10.25 9.25C11.0784 9.25 11.75 8.57843 11.75 7.75C11.75 6.92157 11.0784 6.25 10.25 6.25ZM7.25 10.5C6.42157 10.5 5.75 11.1716 5.75 12C5.75 12.8284 6.42157 13.5 7.25 13.5C8.07843 13.5 8.75 12.8284 8.75 12C8.75 11.1716 8.07843 10.5 7.25 10.5ZM15.25 7.75C14.4216 7.75 13.75 8.42157 13.75 9.25C13.75 10.0784 14.4216 10.75 15.25 10.75C16.0784 10.75 16.75 10.0784 16.75 9.25C16.75 8.42157 16.0784 7.75 15.25 7.75Z"
+        d="M2 12C2 6.70021 6.53177 2.5 12 2.5C17.4682 2.5 22 6.70021 22 12C22 13.8745 21.4956 15.2203 20.3489 15.934C19.3012 16.5862 17.9971 16.505 16.9757 16.3722C16.6127 16.325 16.2303 16.2618 15.8716 16.2026C15.7085 16.1756 15.5503 16.1495 15.401 16.126C14.8971 16.0469 14.457 15.9912 14.0719 15.9856C13.2977 15.9743 13.04 16.156 12.8944 16.4472C12.8115 16.6132 12.7927 16.8404 12.9232 17.2271C13.0404 17.5743 13.2277 17.9133 13.444 18.3048C13.4827 18.3748 13.5223 18.4465 13.5626 18.5203C13.6825 18.7396 13.8185 18.9967 13.9142 19.2501C14.0021 19.4825 14.117 19.8626 14.0318 20.2788C13.9272 20.7897 13.576 21.1307 13.1661 21.3072C12.8121 21.4596 12.4013 21.5 12 21.5C6.53177 21.5 2 17.2998 2 12ZM10.5 9.5C11.3284 9.5 12 8.82843 12 8C12 7.17157 11.3284 6.5 10.5 6.5C9.67157 6.5 9 7.17157 9 8C9 8.82843 9.67157 9.5 10.5 9.5ZM8.75 12.25C8.75 13.0784 8.07843 13.75 7.25 13.75C6.42157 13.75 5.75 13.0784 5.75 12.25C5.75 11.4216 6.42157 10.75 7.25 10.75C8.07843 10.75 8.75 11.4216 8.75 12.25ZM15.5 11C16.3284 11 17 10.3284 17 9.5C17 8.67157 16.3284 8 15.5 8C14.6716 8 14 8.67157 14 9.5C14 10.3284 14.6716 11 15.5 11Z"
         fill="currentColor"
       />
     </svg>
@@ -500,8 +499,8 @@ export function StoreIcon(props: IconProps) {
 export function CalendarFilledIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
-      <path d="M8.5 2V4H15.5V2H17V4H21V9H3V4H7V2H8.5Z" fill="currentColor" />
-      <path d="M3 10.5V21H21V10.5H3Z" fill="currentColor" />
+      <path d="M9 2V4H15V2H17V4H21V9H3V4H7V2H9Z" fill="currentColor" />
+      <path d="M3 11V21H21V11H3Z" fill="currentColor" />
     </svg>
   )
 }
@@ -551,7 +550,7 @@ export function BankIcon(props: IconProps) {
       <path
         fillRule="evenodd"
         clipRule="evenodd"
-        d="M12.0015 1.65967L2.00151 6.71164V9.99994H4.00151V16.4999H3.21094L1.71094 20.9999H22.2921L20.7921 16.4999H20.0015V9.99994H22.0015V6.71164L12.0015 1.65967ZM16.0015 9.99994H18.5015V16.4999H16.0015V9.99994ZM8.00151 16.4999H5.50151V9.99994H8.00151V16.4999ZM9.50151 16.4999V9.99994H14.5015V16.4999H9.50151Z"
+        d="M12 1.38184L2 6.38184V9.99987H4V16H3.27995L1.61328 21H22.3881L20.7215 16H20V9.99987H22V6.38184L12 1.38184ZM18 9.99987H16V16H18V9.99987ZM14 16V9.99987H10V16H14ZM8 16V9.99987H6V16H8Z"
         fill="currentColor"
       />
     </svg>
@@ -607,10 +606,8 @@ export function CrossIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
       <path
-        d="M6.25 6.25L17.75 17.75M17.75 6.25L6.25 17.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        d="M18.9141 6.5L13.4141 12L18.9141 17.5L17.5 18.9141L12 13.4141L6.5 18.9141L5.08594 17.5L10.5859 12L5.08594 6.5L6.5 5.08594L12 10.5859L17.5 5.08594L18.9141 6.5Z"
+        fill="currentColor"
       />
     </svg>
   )
@@ -796,34 +793,34 @@ export function MenuBarsIcon({
   return (
     <svg {...base(props)}>
       <line
-        x1="2.75"
-        y1="5.75"
-        x2="21.25"
-        y2="5.75"
+        x1="2"
+        y1="6"
+        x2="22"
+        y2="6"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-        style={bar(5.75, 'translateY(6.25px) rotate(45deg) scaleX(0.88)')}
+        strokeWidth="2"
+        strokeLinecap="butt"
+        style={bar(6, 'translateY(6px) rotate(45deg) scaleX(0.88)')}
       />
       <line
-        x1="2.75"
+        x1="2"
         y1="12"
-        x2="21.25"
+        x2="22"
         y2="12"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
+        strokeWidth="2"
+        strokeLinecap="butt"
         style={{ ...bar(12, 'scaleX(0)'), opacity: open ? 0 : 1 }}
       />
       <line
-        x1="2.75"
-        y1="18.25"
-        x2="21.25"
-        y2="18.25"
+        x1="2"
+        y1="18"
+        x2="22"
+        y2="18"
         stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-        style={bar(18.25, 'translateY(-6.25px) rotate(-45deg) scaleX(0.88)')}
+        strokeWidth="2"
+        strokeLinecap="butt"
+        style={bar(18, 'translateY(-6px) rotate(-45deg) scaleX(0.88)')}
       />
     </svg>
   )
