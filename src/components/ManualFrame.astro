@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro'
+import { ManualToc, chapterPath } from './ManualLayout'
+import { ManualChapterBar } from './ManualChapterBar'
+import { ManualChapterView } from './ManualChapterView'
+import { getManualChapter } from '../astro/data'
+import { headProps } from '../astro/head'
+import { chapterSeo, manualIndexSeo } from '../astro/page-seo'
+
+interface Props { slug: string }
+const { slug } = Astro.props
+const data = await getManualChapter(slug)
+if (!data.chapter) throw new Error(`Manual chapter not found: ${slug}`)
+const seo = slug === 'index' ? manualIndexSeo() : chapterSeo(data, slug)
+---
+<Base {...headProps(seo, chapterPath(slug))}>
+  <main class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:pt-12">
+    <div class="grid gap-12 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-8">
+      <ManualToc client:load transition:persist="manual-toc" toc={data.toc} activeSlug={slug} />
+      {/* Reveal the current chapter before the first paint. Later visits use astro:after-swap. */}
+      <script is:inline>
+        ;(() => {
+          const toc = document.querySelector('[data-manual-toc]')
+          if (!toc) return
+          const viewport = toc.querySelector('[data-slot="scroll-area-viewport"]')
+          const link = viewport?.querySelector('[aria-current="page"]')
+          if (!link) return
+          const view = viewport.getBoundingClientRect()
+          const rect = link.getBoundingClientRect()
+          const overflow = rect.bottom + rect.height - view.bottom
+          if (overflow > 0) viewport.scrollTop += overflow
+        })()
+      </script>
+      <div data-manual-content class="min-w-0 lg:ms-auto lg:w-full lg:max-w-(--measure)">
+        <ManualChapterBar client:media="(width < 64rem)" toc={data.toc} activeSlug={slug} />
+        <ManualChapterView data={data} />
+      </div>
+    </div>
+  </main>
+</Base>
