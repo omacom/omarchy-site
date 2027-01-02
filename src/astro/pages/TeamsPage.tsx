@@ -50,7 +50,7 @@ export function TeamsPage() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <PageHeading title={t('Teams')} />
 
-      {teams.map((team) => (
+      {teams.map((team, teamIndex) => (
         <section
           key={team.id}
           id={team.id}
@@ -75,7 +75,10 @@ export function TeamsPage() {
             </p>
           </div>
           <ul className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(9rem,1fr))]">
-            {team.members.map((member) => {
+            {team.members.map((member, index) => {
+              // The first photos load with the page, not after its layout. Only
+              // four, so a phone doesn't fetch what it isn't showing.
+              const first = teamIndex === 0 && index < 4
               const face = (
                 <>
                   {member.avatar ? (
@@ -84,8 +87,9 @@ export function TeamsPage() {
                       alt=""
                       width={240}
                       height={240}
-                      loading="lazy"
-                      decoding="async"
+                      loading={first ? undefined : 'lazy'}
+                      decoding={first ? undefined : 'async'}
+                      fetchPriority={first ? 'high' : undefined}
                       className="aspect-square w-full object-cover ring-1 ring-border-subtle"
                     />
                   ) : null}
