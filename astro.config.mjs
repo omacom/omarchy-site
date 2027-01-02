@@ -6,6 +6,7 @@ import path from 'node:path'
 import { devPassthrough } from './scripts/dev-passthrough.mjs'
 import { nationalThemeCss } from './scripts/national-theme-css.mjs'
 import { nationalThemeOf } from './src/lib/national-sites.ts'
+import { scriptName } from './src/lib/language-switcher.ts'
 import { intlData } from './src/i18n/intl-data.ts'
 
 const language = process.env.PUBLIC_SITE_LOCALE || 'en'
@@ -24,6 +25,13 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     define: {
+      __SCRIPT_NAMES__: JSON.stringify(
+        Object.fromEntries(
+          [...new Set(Object.values(locales).map((l) => l.script))].map(
+            (script) => [script, scriptName(script, language)],
+          ),
+        ),
+      ),
       __EDITION_INTL__: JSON.stringify(
         intlData(locales[language].formatLocale),
       ),

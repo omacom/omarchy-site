@@ -276,6 +276,20 @@ html:is(:lang(my), :lang(km), :lang(th), :lang(lo))
   overflow-wrap: anywhere;
 }
 
+html:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* Truncated headings still need to end in an ellipsis. */
+html:lang(ko) .truncate {
+  overflow-wrap: normal;
+}
+
+html:lang(ja) :is(h1, h2, h3, h4) {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
 /* Arabic script joins its letters; tracking pulls the joins apart. The small
    caps the site spaces out - footer headings, page subtitles, the palette's
    crumbs - keep their size and case and lose the spacing. */

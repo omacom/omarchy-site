@@ -65,16 +65,6 @@ export function collectSources(root = process.cwd()) {
           true,
           ts.ScriptKind.TSX,
         )
-        function withinManual(node) {
-          for (let parent = node.parent; parent; parent = parent.parent) {
-            if (
-              ts.isFunctionDeclaration(parent) &&
-              ['manualIndexSeo', 'chapterSeo'].includes(parent.name?.text)
-            )
-              return true
-          }
-          return false
-        }
         function visit(node) {
           if (
             ts.isCallExpression(node) &&
@@ -85,7 +75,6 @@ export function collectSources(root = process.cwd()) {
             add(node.arguments[0].text)
           if (
             relative === 'src/astro/page-seo.ts' &&
-            !withinManual(node) &&
             ts.isPropertyAssignment(node) &&
             ['title', 'description'].includes(node.name.getText(tree)) &&
             literal(node.initializer)
@@ -108,8 +97,10 @@ export function collectSources(root = process.cwd()) {
               for (const item of value.elements)
                 if (literal(item)) add(item.text)
             if (
-              relative === 'src/lib/search.ts' &&
-              node.name.text === 'KIND_LABEL' &&
+              ((relative === 'src/lib/search.ts' &&
+                node.name.text === 'KIND_LABEL') ||
+                (relative === 'src/astro/page-seo.ts' &&
+                  node.name.text === 'WRITTEN')) &&
               value &&
               ts.isObjectLiteralExpression(value)
             )

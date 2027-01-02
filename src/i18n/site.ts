@@ -59,8 +59,14 @@ export const sortedLocales: Array<[string, Locale]> = Object.entries(
 export const contentLocale = locale.contentLocale ?? language
 
 /** English is the source copy; each language keeps its own reviewed catalogue. */
-export function t(english: string): string {
-  return catalogue[english] ?? english
+export function t(
+  english: string,
+  values?: Record<string, string | number>,
+): string {
+  const text = catalogue[english] ?? english
+  return values
+    ? text.replace(/\{(\w+)\}/g, (key, name) => String(values[name] ?? key))
+    : text
 }
 
 /** A locale's flag, from its country code or its domain's suffix; a globe where
@@ -76,7 +82,10 @@ export function flag(domain: string, countryCode?: string) {
 
 /** A team member's countries, "USA/Denmark", each translated on its own. */
 export function tCountries(meta: string): string {
-  return meta.split('/').map(t).join('/')
+  return meta
+    .split('/')
+    .map((country) => t(country))
+    .join('/')
 }
 
 export function hasTranslation(code: string, path: string): boolean {

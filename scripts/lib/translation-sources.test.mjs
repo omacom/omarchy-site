@@ -102,7 +102,7 @@ test('dynamic authored copy is extracted without donor, event, or plugin names',
   put('src/lib/seo.ts', "export const SITE_DESCRIPTION = 'Site summary'")
   put(
     'src/astro/page-seo.ts',
-    "function homeSeo() { return seo({title: 'Home title', description: 'Home summary'}) }; function manualIndexSeo(){ return seo({ title: 'English manual' }) }",
+    "function homeSeo() { return seo({title: 'Home title', description: 'Home summary'}) }; function manualIndexSeo(){ return seo({ title: 'Manual title', description: 'Manual summary' }) }; const WRITTEN = { faq: 'FAQ summary' }",
   )
   assert.deepEqual(
     collectSources(root).messages,
@@ -121,6 +121,9 @@ test('dynamic authored copy is extracted without donor, event, or plugin names',
       'Site summary',
       'Home title',
       'Home summary',
+      'Manual title',
+      'Manual summary',
+      'FAQ summary',
     ].sort(),
   )
 })

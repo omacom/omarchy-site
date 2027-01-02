@@ -130,7 +130,7 @@ function VoiceCard({ post }: { post: (typeof voices)[number] }) {
           href={post.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open the post by ${post.name} on X`}
+          aria-label={t('Open the post by {name} on X', { name: post.name })}
           className="ml-auto flex size-8 shrink-0 items-center justify-center text-text-muted transition-colors duration-150 ease-out group-hover:text-text before:absolute before:inset-0 before:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <XIcon className="size-5" />

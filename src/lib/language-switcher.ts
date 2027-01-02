@@ -93,6 +93,9 @@ export function moveActive(
   }
 }
 
+// Use the build's full ICU even when the browser lacks this language.
+declare const __SCRIPT_NAMES__: Record<string, string>
+
 /** Plain names for when the runtime cannot name a script in the reader's language. */
 const SCRIPT_NAMES: Record<string, string> = {
   Latn: 'Latin',
@@ -137,6 +140,8 @@ const SCRIPT_AS_LANGUAGE: Record<string, string> = {
  * on a locale it does not know; both fall to the English table, then the code.
  */
 export function scriptName(script: string, displayLocale = language): string {
+  if (typeof __SCRIPT_NAMES__ !== 'undefined' && displayLocale === language)
+    return __SCRIPT_NAMES__[script] ?? script
   try {
     const languageTag = SCRIPT_AS_LANGUAGE[script]
     const named = languageTag
