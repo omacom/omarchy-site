@@ -14,6 +14,24 @@ const clock = (seconds: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
+/** Calls `tick` every frame while `el` is on screen. Returns the stop. */
+function whileSeen(el: Element, tick: () => void) {
+  let frame = 0
+  const loop = () => {
+    frame = requestAnimationFrame(loop)
+    tick()
+  }
+  const watch = new IntersectionObserver((entries) => {
+    cancelAnimationFrame(frame)
+    if (entries.at(-1)!.isIntersecting) loop()
+  })
+  watch.observe(el)
+  return () => {
+    cancelAnimationFrame(frame)
+    watch.disconnect()
+  }
+}
+
 /** What the sound is doing, kept in step with the track, and whether this
  *  page shows a control at all: always on the home page, elsewhere only once
  *  the sound has been touched. */
@@ -152,18 +170,17 @@ export function MusicControl({ path = '/' }: { path?: string }) {
   // the track each frame, outside React, so the card never re-renders for
   // them. While a hand is on the range, the range leads and the track
   // follows; otherwise the track leads.
+  const card = useRef<HTMLDivElement>(null)
   const line = useRef<HTMLSpanElement>(null)
   const range = useRef<HTMLInputElement>(null)
   const readout = useRef<HTMLSpanElement>(null)
   const bars = useRef<Array<HTMLSpanElement | null>>([])
   const scrubbing = useRef(false)
   useEffect(() => {
-    if (!shown) return
+    if (!shown || !card.current) return
     const levels = new Float32Array(METER_BARS)
     const smoothed = new Float32Array(METER_BARS)
-    let frame = 0
-    const tick = () => {
-      frame = requestAnimationFrame(tick)
+    return whileSeen(card.current, () => {
       if (!scrubbing.current) {
         const at = music.progress
         if (line.current) line.current.style.transform = `scaleX(${at})`
@@ -179,9 +196,7 @@ export function MusicControl({ path = '/' }: { path?: string }) {
         if (bar)
           bar.style.height = `${Math.max(1, Math.round(smoothed[i] * METER_STEPS)) * 2}px`
       }
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+    })
   }, [shown])
 
   /** The range moved, by hand or key: show it at once, and go there. */
@@ -198,6 +213,7 @@ export function MusicControl({ path = '/' }: { path?: string }) {
 
   return (
     <div
+      ref={card}
       data-hero-quiet
       data-no-stamp
       className="group/card pointer-events-auto fixed bottom-5 left-5 z-(--z-dropdown) hidden h-[46px] items-stretch border border-border-subtle bg-bg/85 supports-backdrop-filter:backdrop-blur-sm sm:flex"

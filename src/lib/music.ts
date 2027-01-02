@@ -272,6 +272,12 @@ function liveBand(b: number) {
   return { raw, level: (raw - floor[b]) / Math.max(0.15, peak[b] - floor[b]) }
 }
 
+/** Takes a band's loudness into its running floor and peak. */
+function adjustBand(b: number, raw: number) {
+  peak[b] = Math.max(peak[b] * 0.9993, raw, 0.2)
+  floor[b] = Math.min(raw, floor[b] + (peak[b] - floor[b]) * 0.003)
+}
+
 export const music = {
   get state() {
     return state
@@ -384,8 +390,7 @@ export const music = {
     for (let b = 0; b < BANDS; b++) {
       const { raw } = liveBand(b)
       rawNow[b] = raw
-      peak[b] = Math.max(peak[b] * 0.9993, raw, 0.2)
-      floor[b] = Math.min(raw, floor[b] + (peak[b] - floor[b]) * 0.003)
+      adjustBand(b, raw)
       const span = Math.max(0.15, peak[b] - floor[b])
       sample.bands[b] =
         Math.max(0, Math.min(1, (raw - floor[b]) / span)) * LIVE_GAIN
@@ -435,7 +440,8 @@ export const music = {
   /**
    * Four coarse levels for a small meter - bass, low mids, high mids,
    * treble - from whichever source is current, without disturbing the
-   * frame sampler above.
+   * frame sampler above. With no hero on screen nothing samples, so then
+   * this keeps the bands' floors and peaks, or the meter would stand still.
    */
   meter(out: Float32Array) {
     const per = BANDS / out.length
@@ -450,10 +456,14 @@ export const music = {
       return
     }
     analyser!.getFloatFrequencyData(freq)
+    const alone = performance.now() - lastSampleAt > 200
     for (let m = 0; m < out.length; m++) {
       let level = 0
-      for (let b = Math.floor(m * per); b < Math.floor((m + 1) * per); b++)
-        level = Math.max(level, liveBand(b).level)
+      for (let b = Math.floor(m * per); b < Math.floor((m + 1) * per); b++) {
+        const band = liveBand(b)
+        level = Math.max(level, band.level)
+        if (alone) adjustBand(b, band.raw)
+      }
       out[m] = Math.max(0, Math.min(1, level)) * LIVE_GAIN
     }
   },
