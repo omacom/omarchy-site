@@ -8,10 +8,10 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ThemePicker } from '@/components/ThemePicker'
 import { SearchPalette } from '@/components/SearchPalette'
-import { PixelSnap } from '@/components/PixelSnap'
 import { MusicControl } from '@/components/MusicControl'
 import { themeInitScript } from '@/lib/theme'
 import { etchInitScript } from '@/lib/etch'
+import { pixelGridScript } from '@/lib/pixel-grid'
 import { socialImage, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
 import geistCyrillic from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url'
@@ -103,6 +103,7 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     ))}
     <script is:inline data-astro-rerun set:html={themeInitScript} />
     <script is:inline data-astro-rerun set:html={etchInitScript} />
+    <script is:inline set:html={pixelGridScript} />
   </head>
   <body>
     <a
@@ -119,7 +120,6 @@ const fontPreloads = [...new Set([...own, geistLatin, monoLatin])]
     <ThemePicker client:load />
     <SearchPalette client:load />
     <MusicControl client:load path={Astro.url.pathname} transition:persist="music-control" />
-    <PixelSnap client:load />
     <script>
       import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
       import { readTheme } from '@/lib/theme'

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { PICKER_STATE_EVENT, THEME_EVENT } from '@/lib/theme'
-import { GRID_CLEAR_EVENT, GRID_EVENT } from '@/lib/pixel-grid'
+import { fitCells } from '@/lib/pixel-grid'
 import {
   WORDMARK_HEIGHT,
   WORDMARK_ROWS,
@@ -255,20 +255,18 @@ function sample(field: Float32Array, x: number, y: number) {
 
 const FIELD_DENSITY = 0.3
 
-/* Match the hero slot width when rendering a field without a wordmark. */
-const SLOT_INSET = 48
-const SLOT_FRACTION = 0.88
-const SLOT_MAX = 896
 const CLEAR_REACH = 150
 const HUSH_REACH = 96
 const CLEAR_CURVE = 3
+/** The cells the hero's resting field leaves dark around its word and copy. */
+const HUSH_CELLS = 2
 
 type Props = {
   /** Fired once the field has painted, so the SSR wordmark can step aside. */
   onPainted?: () => void
   /**
-   * 'hero' draws the wordmark into the field, publishes the lattice for the
-   * DOM to snap to, and treats a press on the logo as the theme picker.
+   * 'hero' draws the wordmark into the field, puts the hero's own content on
+   * its grid, and treats a press on the logo as the theme picker.
    * 'field' is the same drifting texture, the same cursor response and the
    * same click stamps, with none of that: a ground, not a signature.
    */
@@ -315,6 +313,13 @@ export function HeroPixelField({
     const noise = buildNoise(0x9ece6a)
     const jitter = buildJitter(0x0a1f14)
 
+    /** For styles.css, which can't read the color-scheme from a selector. */
+    const markScheme = () => {
+      const hero = host.closest<HTMLElement>('[data-hero-sentinel]')
+      const { colorScheme } = getComputedStyle(document.documentElement)
+      if (hero) hero.dataset.scheme = colorScheme
+    }
+    markScheme()
     let palette = readPalette()
 
     /** A CSS colour as [r, g, b], or null if it is not a plain hex/rgb. */
@@ -450,6 +455,7 @@ export function HeroPixelField({
 
     const onTheme = () => {
       palette = readPalette()
+      markScheme()
       buildRamp()
       buildRestInks()
       if (reducedMotion) draw(lastDraw)
@@ -480,20 +486,30 @@ export function HeroPixelField({
     let height = 0
     let cols = 0
     let rows = 0
-    // One grid for everything, anchored on the wordmark: the slot rect in
-    // device px, divided into fractional cells. Field cells are the same
-    // cells as logo pixels, addressed by the same indices, with the
-    // wordmark occupying columns 0..80 and rows 0..18; the rest of the
-    // field runs into negative and larger indices. Every drawn edge rounds
-    // the same grid line, so cells butt pixel-perfectly everywhere.
+    // One grid for everything (lib/pixel-grid.ts), counted from the
+    // wordmark. Field cells are the same cells as logo pixels, addressed by
+    // the same indices, with the wordmark occupying columns 0..80 and rows
+    // 0..18; the rest of the field runs into negative and larger indices.
+    // Every drawn edge rounds the same grid line, so cells butt
+    // pixel-perfectly everywhere.
     let wmX = 0
     let wmY = 0
     let wmCW = 10
     let wmCH = 10
     let cMin = 0
     let rMin = 0
+    // The field is rarely a whole number of rows tall. The rows from
+    // `evenTo` down share the difference, a pixel each at most, so the
+    // bottom one is whole too.
+    let evenTo = 0
+    let restCH = 10
+    /** Where a row starts, in device px down the field. */
+    const rowTop = (row: number) =>
+      wmY +
+      (row < evenTo
+        ? row * wmCH
+        : evenTo * wmCH + Math.round((row - evenTo) * restCH))
     let ramp = new Float32Array(0)
-    let publishedGrid = ''
 
     // The quiet block's own box is much taller and wider than the words in
     // it, so the ramp is measured from each line of copy instead. Those
@@ -573,7 +589,8 @@ export function HeroPixelField({
       const box = host.getBoundingClientRect()
       if (box.width < 1 || box.height < 1) return false
 
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Uncapped: a canvas stretched to the screen's pixels blurs its cells.
+      dpr = devicePixelRatio
       const nextWidth = Math.round(box.width * dpr)
       const nextHeight = Math.round(box.height * dpr)
       // Assigning canvas.width wipes the buffer, so only do it when the size
@@ -585,60 +602,51 @@ export function HeroPixelField({
         canvas.width = width
         canvas.height = height
       }
-      canvas.style.width = `${box.width}px`
-      canvas.style.height = `${box.height}px`
+      canvas.style.width = `${width / dpr}px`
+      canvas.style.height = `${height / dpr}px`
 
-      // Scope slot measurements to this hero so the footer cannot use its geometry.
-      const slot = isHero
-        ? document.querySelector<HTMLElement>('[data-hero-wordmark]')
-        : null
-      const slotBox = slot?.getBoundingClientRect()
-      const slotWidth =
-        (slotBox?.width ??
-          Math.min(SLOT_FRACTION * (box.width - SLOT_INSET), SLOT_MAX)) * dpr
-      // Align the slotless field to the hero lattice horizontally.
-      wmX = slotBox ? (slotBox.left - box.left) * dpr : (width - slotWidth) / 2
-      wmY = ((slotBox?.top ?? box.top) - box.top) * dpr
-      wmCW = (slotBox ? slotBox.width * dpr : slotWidth) / glyph.width
-      wmCH =
-        (slotBox
-          ? slotBox.height * dpr
-          : (slotWidth * glyph.height) / glyph.width) / glyph.height
-
-      // Publish the lattice so DOM controls over the hero (the CTAs, the
-      // floating navbar) can snap themselves onto the same grid. Publishing
-      // only on change lets the snapper's re-measure requests converge.
-      const gridKey = `${wmX},${wmY},${wmCW},${wmCH}`
-      if (isHero && gridKey !== publishedGrid) {
-        publishedGrid = gridKey
-        window.dispatchEvent(
-          new CustomEvent(GRID_EVENT, {
-            detail: {
-              x: slotBox?.left ?? 0,
-              y: slotBox?.top ?? 0,
-              cw: wmCW / dpr,
-              ch: wmCH / dpr,
-            },
-          }),
-        )
+      const windowHeight = Math.round(
+        document.documentElement.clientHeight * dpr,
+      )
+      const grid = isHero
+        ? window.pixelGrid.fitHero(sectionEl!)
+        : { ...fitCells(width, windowHeight, dpr), left: 0, top: 0, below: 0 }
+      wmCW = grid.col
+      wmCH = grid.row
+      wmX = grid.left * wmCW
+      wmY = grid.top * wmCH
+      cMin = -grid.left
+      rMin = -grid.top
+      cols = Math.round(width / wmCW)
+      // The rows with the word and the buttons on them stay even. Where too
+      // few follow the buttons, the ones under the word share as well.
+      const share = (from: number) => {
+        const left = height - from * wmCH
+        const count = Math.round(left / wmCH)
+        evenTo = from - grid.top
+        restCH = left / count
+        rows = from + count
+        return count > 0 && Math.abs(left - count * wmCH) <= count
       }
+      if (!share(grid.below)) share(grid.top + glyph.height)
 
-      cMin = -Math.ceil(wmX / wmCW) - 1
-      rMin = -Math.ceil(wmY / wmCH) - 1
-      cols = Math.ceil((width - wmX) / wmCW) - cMin + 1
-      rows = Math.ceil((height - wmY) / wmCH) - rMin + 1
-
-      const quietBoxes = isHero
-        ? []
-        : quietElements
-            .map((el) => el.getBoundingClientRect())
-            .filter((rect) => rect.width >= 1 && rect.height >= 1)
-            .map((rect) => ({
-              l: (rect.left - box.left) * dpr,
-              t: (rect.top - box.top) * dpr,
-              r: (rect.right - box.left) * dpr,
-              b: (rect.bottom - box.top) * dpr,
-            }))
+      const quietBoxes = (
+        isHero
+          ? [
+              ...sectionEl!.querySelectorAll(
+                '[data-hero-wordmark], [data-hero-quiet] > *',
+              ),
+            ]
+          : quietElements
+      )
+        .map((el) => el.getBoundingClientRect())
+        .filter((rect) => rect.width >= 1 && rect.height >= 1)
+        .map((rect) => ({
+          l: (rect.left - box.left) * dpr,
+          t: (rect.top - box.top) * dpr,
+          r: (rect.right - box.left) * dpr,
+          b: (rect.bottom - box.top) * dpr,
+        }))
       const clearReach = CLEAR_REACH * dpr
       const clearOf = (x: number, y: number) => {
         if (quietBoxes.length === 0) return 1
@@ -646,16 +654,20 @@ export function HeroPixelField({
         for (const q of quietBoxes) {
           const dx = Math.max(q.l - x, 0, x - q.r)
           const dy = Math.max(q.t - y, 0, y - q.b)
-          const dist = Math.sqrt(dx * dx + dy * dy)
+          const dist = isHero
+            ? Math.max(dx / wmCW, dy / wmCH)
+            : Math.sqrt(dx * dx + dy * dy)
           if (dist < nearest) nearest = dist
         }
+        // From a cell's middle, so half a cell more.
+        if (isHero) return nearest > HUSH_CELLS + 0.49 ? 1 : 0
         if (nearest >= clearReach) return 1
         return (nearest / clearReach) ** CLEAR_CURVE
       }
 
       ramp = new Float32Array(cols * rows)
       for (let r = 0; r < rows; r++) {
-        const y = wmY + (rMin + r + 0.5) * wmCH
+        const y = (rowTop(rMin + r) + rowTop(rMin + r + 1)) / 2
         const ny = (y / height) * 2 - 1
         const clear = isHero
           ? Math.min(1, Math.max(0.16, (y / dpr - 24) / 130))
@@ -670,6 +682,17 @@ export function HeroPixelField({
         }
       }
       return true
+    }
+
+    /** How strong the ground still is as the hero scrolls away: 40% halfway,
+     *  gone with the bar's height and 2rem of hero left. */
+    const recede = () => {
+      if (!isHero) return 1
+      const bar = document.querySelector('header')!.getBoundingClientRect()
+      const end = bar.bottom + 32
+      const { bottom } = host.getBoundingClientRect()
+      const left = Math.min(1, (bottom - end) / (innerHeight - end))
+      return Math.max(0, left > 0.5 ? 1.2 * left - 0.2 : 0.8 * left)
     }
 
     const draw = (time: number) => {
@@ -811,12 +834,13 @@ export function HeroPixelField({
         return amp
       }
 
-      for (let r = 0; r < rows; r++) {
+      const ground = recede()
+      ctx.globalAlpha = ground
+      for (let r = 0; ground > 0 && r < rows; r++) {
         const row = rMin + r
-        const yTop = wmY + row * wmCH
-        const y = Math.round(yTop)
-        const cellH = Math.round(yTop + wmCH) - y
-        const cy = yTop + wmCH / 2
+        const y = rowTop(row)
+        const cellH = rowTop(row + 1) - y
+        const cy = y + cellH / 2
         for (let c = 0; c < cols; c++) {
           const col = cMin + c
           if (
@@ -911,6 +935,8 @@ export function HeroPixelField({
           ctx.fillRect(x, y, Math.round(xLeft + wmCW) - x, cellH)
         }
       }
+
+      ctx.globalAlpha = 1
 
       const glowsOnWordmark = isHero
         ? glows.filter(
@@ -1220,6 +1246,12 @@ export function HeroPixelField({
     if (finePointer) {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
     }
+    // Without the animation loop, the ground dims on scroll.
+    const onScroll = () => {
+      if (visible && drawing) draw(0)
+    }
+    if (isHero && reducedMotion)
+      window.addEventListener('scroll', onScroll, { passive: true })
     // Always attached: the wordmark click must work on touch and under
     // reduced motion too. Stamps gate themselves inside the handlers.
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
@@ -1230,13 +1262,16 @@ export function HeroPixelField({
     window.addEventListener('contextmenu', onPointerCancel, {
       passive: true,
     })
-    const observer = new ResizeObserver(() => {
+    const remeasure = () => {
       if (!measure()) return
       startDrawing()
       // Repaint in the same tick as the resize. Waiting for the throttled
       // frame would leave a just-cleared buffer on screen mid-drag.
       draw(reducedMotion ? 0 : lastDraw)
-    })
+    }
+    const observer = new ResizeObserver(remeasure)
+    // A font can move the word by a row without resizing anything here.
+    document.fonts.addEventListener('loadingdone', remeasure)
     observer.observe(host)
     const slot = isHero ? document.querySelector('[data-hero-wordmark]') : null
     if (slot) observer.observe(slot)
@@ -1247,16 +1282,17 @@ export function HeroPixelField({
       etch = null
       cancelAnimationFrame(frame)
       observer.disconnect()
+      document.fonts.removeEventListener('loadingdone', remeasure)
       visibility.disconnect()
       window.removeEventListener(THEME_EVENT, onTheme)
       window.removeEventListener(ETCH_EVENT, onEtch)
       window.removeEventListener(PICKER_STATE_EVENT, onPickerState)
       window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerCancel)
       window.removeEventListener('contextmenu', onPointerCancel)
-      if (isHero) window.dispatchEvent(new CustomEvent(GRID_CLEAR_EVENT))
     }
   }, [onPainted, isHero])
 

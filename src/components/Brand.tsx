@@ -1,4 +1,5 @@
-import { NOT_FOUND_HEIGHT, NOT_FOUND_WIDTH } from '@/data/not-found-bitmap'
+import { NOT_FOUND_ROWS } from '@/data/not-found-bitmap'
+import { bitmapMask } from '@/lib/pixel-grid'
 import { cn } from '@/lib/utils'
 
 /** The square-spiral glyph from public/brand/omarchy-logo.svg, inlined. The
@@ -101,8 +102,13 @@ type WordmarkProps = {
   label?: string
   /** A CSS background-image to wear instead of the flat currentColor. */
   background?: string
+  /** A mask other than the brand SVG. */
+  mask?: string
   'data-hero-wordmark'?: boolean
+  'data-hero-cells'?: number
 }
+
+const NOT_FOUND_MASK = bitmapMask(NOT_FOUND_ROWS)
 
 /**
  * The pixel wordmark as a mask over currentColor. Masking the shipped SVG
@@ -113,6 +119,7 @@ export function OmarchyWordmark({
   className,
   label,
   background,
+  mask = 'url(/brand/omarchy-wordmark.svg)',
   ...rest
 }: WordmarkProps) {
   return (
@@ -125,10 +132,10 @@ export function OmarchyWordmark({
         aspectRatio: '4131 / 950',
         backgroundColor: 'currentColor',
         backgroundImage: background,
-        maskImage: 'url(/brand/omarchy-wordmark.svg)',
+        maskImage: mask,
         maskRepeat: 'no-repeat',
         maskSize: '100% 100%',
-        WebkitMaskImage: 'url(/brand/omarchy-wordmark.svg)',
+        WebkitMaskImage: mask,
         WebkitMaskRepeat: 'no-repeat',
         WebkitMaskSize: '100% 100%',
       }}
@@ -145,12 +152,11 @@ export function NotFoundWordmark({ className, label, ...rest }: WordmarkProps) {
       aria-hidden={label ? undefined : true}
       className={className}
       style={{
-        aspectRatio: `${NOT_FOUND_WIDTH * 51} / ${NOT_FOUND_HEIGHT * 50}`,
         backgroundColor: 'currentColor',
-        maskImage: 'url(/brand/not-found-wordmark.svg)',
+        maskImage: NOT_FOUND_MASK,
         maskRepeat: 'no-repeat',
         maskSize: '100% 100%',
-        WebkitMaskImage: 'url(/brand/not-found-wordmark.svg)',
+        WebkitMaskImage: NOT_FOUND_MASK,
         WebkitMaskRepeat: 'no-repeat',
         WebkitMaskSize: '100% 100%',
       }}

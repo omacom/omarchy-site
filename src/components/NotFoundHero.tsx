@@ -13,6 +13,7 @@ import {
 import { WORDMARK_HEIGHT } from '@/data/wordmark-bitmap'
 import { Button } from '@/components/ui/button'
 import { useTopLink } from '@/lib/hash-scroll'
+import { fitHeroScript } from '@/lib/pixel-grid'
 
 const GLYPH = {
   rows: NOT_FOUND_ROWS,
@@ -30,8 +31,9 @@ export function NotFoundHero() {
     <main>
       <section
         data-hero-sentinel
-        className="pixel-container relative -mt-(--nav-h) flex min-h-svh flex-col overflow-hidden border-b border-border-subtle pt-(--nav-h) select-none [-webkit-touch-callout:none]"
+        className="pixel-container relative -mt-(--nav-h) flex min-h-svh flex-col overflow-hidden pt-(--nav-h) select-none [-webkit-touch-callout:none] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border-subtle"
         style={{ background: 'var(--t-field-bg)' }}
+        suppressHydrationWarning
       >
         <HeroShader
           glyph={GLYPH}
@@ -41,26 +43,25 @@ export function NotFoundHero() {
 
         <HeroNavGhost />
 
-        <div className="pointer-events-none relative flex flex-1 flex-col items-center px-6">
+        <div
+          data-hero-column
+          suppressHydrationWarning
+          className="pointer-events-none relative flex flex-1 flex-col items-center px-6"
+        >
           <div className="flex-[0.5]" />
           <div
             className="flex w-full items-center justify-center"
             style={{ height: `calc(var(--pxr) * ${WORDMARK_HEIGHT})` }}
           >
-            <div
-              style={{
-                width: `min(calc(var(--pxc) * ${NOT_FOUND_WIDTH}), 100%)`,
-              }}
-            >
-              <NotFoundWordmark
-                data-hero-wordmark
-                label={t('Not found')}
-                className={
-                  'w-full text-[color:var(--t-field-lit)]' +
-                  (painted ? ' invisible' : '')
-                }
-              />
-            </div>
+            <NotFoundWordmark
+              data-hero-wordmark
+              data-hero-cells={NOT_FOUND_WIDTH}
+              label={t('Not found')}
+              className={
+                'h-[calc(min(var(--pxr),(100cqw-48px)/102)*16)] w-[calc(var(--pxc)*102)] max-w-full text-[color:var(--t-field-lit)]' +
+                (painted ? ' invisible' : '')
+              }
+            />
           </div>
 
           <div
@@ -84,22 +85,28 @@ export function NotFoundHero() {
             </p>
             {/* A real control, because the word above is a canvas: keyboards
               and anything without JavaScript need a way out of here too. */}
-            <div className="mt-9 flex w-full max-w-xs flex-col items-stretch sm:w-auto sm:max-w-none">
+            <div
+              data-hero-cta
+              data-hero-line
+              suppressHydrationWarning
+              className="relative mt-9 flex w-full max-w-xs flex-col items-stretch sm:w-auto sm:max-w-none"
+            >
               <Button
                 size="lg"
                 variant="outline"
-                className="h-10 pr-4 has-data-[icon=inline-start]:pl-3"
+                className="relative h-10 ps-3.5 pe-4 lg:h-[calc(var(--pxr)*4)]"
                 nativeButton={false}
                 onClick={home}
                 render={<Link to="/" />}
               >
-                <ArrowLeftIcon data-icon="inline-start" className="rtl:-scale-x-100" />
+                <ArrowLeftIcon className="rtl:-scale-x-100" />
                 {t('Back to Omarchy')}
               </Button>
             </div>
           </div>
           <div className="flex-1" />
         </div>
+        <script dangerouslySetInnerHTML={{ __html: fitHeroScript }} />
       </section>
     </main>
   )
